@@ -94,7 +94,7 @@ class ApiClient {
   }) async {
     final store = cache;
     if (store == null) return get(path, query: query, cancel: cancel);
-    final key = ResponseCache.keyOf(path, query, _language);
+    final key = ResponseCache.keyOf(path, query, _language, account: store.account);
     final fresh = store.takeFresh(key);
     if (fresh != null) return fresh;
     final saved = await store.read(key);

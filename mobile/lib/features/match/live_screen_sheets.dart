@@ -4,7 +4,9 @@ part of 'live_screen.dart';
 extension _LiveSheets on _LiveState {
   Future<void> _subSheet() async {
     final l = L.of(context);
-    final team = _teams[_you]!;
+    // [Sprint 79 3.2] No side shown yet (a moment between states): no sheet.
+    final team = _teams[_you];
+    if (team == null) return;
     MatchPlayer? out, into;
     await showModalBottomSheet<void>(
       context: context,
@@ -83,7 +85,9 @@ extension _LiveSheets on _LiveState {
 
   Future<void> _tacticsSheet() async {
     final l = L.of(context);
-    final current = Map<String, Object>.from(_teams[_you]!.tactics ?? const {});
+    final mine = _teams[_you];
+    if (mine == null) return;
+    final current = Map<String, Object>.from(mine.tactics ?? const {});
     final changes = <String, Object>{};
     await showModalBottomSheet<void>(
       context: context,
@@ -186,7 +190,9 @@ extension _LiveSheets on _LiveState {
   }
 
   Future<void> _formationSheet() async {
-    final now = _teams[_you]!.formation;
+    final mine = _teams[_you];
+    if (mine == null) return;
+    final now = mine.formation;
     final picked = await showModalBottomSheet<String>(
       context: context,
       showDragHandle: true,
@@ -196,7 +202,11 @@ extension _LiveSheets on _LiveState {
           children: [
             for (final f in widget.view.formations)
               ListTile(
-                title: Text(f.startsWith('custom:') ? f : f, textDirection: TextDirection.ltr),
+                // [Sprint 79 3.2] A coach's own formation by its name, not its key («custom:1»).
+                title: Text(
+                  f.startsWith('custom:') ? L.of(ctx).myFormation(f.substring(7)) : f,
+                  textDirection: f.startsWith('custom:') ? null : TextDirection.ltr,
+                ),
                 trailing: f == now ? Icon(Icons.check_rounded, color: ctx.palette.gold) : null,
                 onTap: () => Navigator.pop(ctx, f),
               ),

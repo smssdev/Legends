@@ -20,9 +20,13 @@ class ResponseCache {
 
   static Future<Directory> _defaultDir() async => Directory('${(await getApplicationSupportDirectory()).path}/answers');
 
-  static String keyOf(String path, Map<String, dynamic>? query, String language) {
+  /// [Sprint 79 1.1] The account the answers belong to (its id, set by the sign-in): part of every key, so a second
+  /// account on this phone never reads the first one's saved screens, even if a sign-out could not clear them.
+  String account = '';
+
+  static String keyOf(String path, Map<String, dynamic>? query, String language, {String account = ''}) {
     final q = query == null || query.isEmpty ? '' : '?${(query.keys.toList()..sort()).map((k) => '$k=${query[k]}').join('&')}';
-    return fnv64('$language $path$q');
+    return fnv64('$account $language $path$q');
   }
 
   Future<File> _file(String key) async {

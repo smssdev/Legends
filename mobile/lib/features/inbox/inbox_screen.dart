@@ -71,6 +71,8 @@ class _InboxScreenState extends ConsumerState<InboxScreen> {
       } on ApiError {
         // Read again next time.
       }
+      // [Sprint 79 2.1] The screen may be gone by now: its ref with it.
+      if (!mounted) return;
       ref.invalidate(unreadProvider);
     }
     final route = m.route;
@@ -93,7 +95,12 @@ class _InboxScreenState extends ConsumerState<InboxScreen> {
                   label: l.readAll,
                   onPressed: () async {
                     setState(() => _items.setAll(0, _items.map((m) => m.asRead())));
-                    await _repo.readAll();
+                    try {
+                      await _repo.readAll();
+                    } on ApiError {
+                      // Read again next time: the count below comes from the server.
+                    }
+                    if (!mounted) return;
                     ref.invalidate(unreadProvider);
                   },
                 ),

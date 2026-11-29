@@ -8,6 +8,11 @@
 		<string>$(DEVELOPMENT_LANGUAGE)</string>
 		<key>CFBundleDisplayName</key>
 		<string>المدرب الأسطورة</string>
+		<!-- [Sprint 79 4.2] What the groups ask for: the microphone for a voice note, the photos for a picture. -->
+		<key>NSMicrophoneUsageDescription</key>
+		<string>لتسجيل رسالة صوتية في جروبات اللعبة. Record a voice note in the game's groups.</string>
+		<key>NSPhotoLibraryUsageDescription</key>
+		<string>لإرسال صورة في جروبات اللعبة أو صورة حسابك. Send a picture in the game's groups or for your account.</string>
 		<key>CFBundleExecutable</key>
 		<string>$(EXECUTABLE_NAME)</string>
 		<key>CFBundleIdentifier</key>

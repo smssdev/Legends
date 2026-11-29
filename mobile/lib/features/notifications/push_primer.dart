@@ -60,6 +60,7 @@ class _PushPrimerState extends ConsumerState<PushPrimer> {
                       label: l.pushPrimerAllow,
                       onPressed: () async {
                         await prefs.setBool(pushPrimedKey, true);
+                        if (!mounted) return; // [Sprint 79 2.1] the card may be gone by then
                         setState(() => _gone = true);
                         unawaited(ref.read(pushProvider).start());
                       },
@@ -69,6 +70,7 @@ class _PushPrimerState extends ConsumerState<PushPrimer> {
                       variant: GlmButtonVariant.quiet,
                       onPressed: () async {
                         await prefs.setInt(pushLaterKey, DateTime.now().millisecondsSinceEpoch);
+                        if (!mounted) return;
                         setState(() => _gone = true);
                       },
                     ),

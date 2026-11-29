@@ -108,5 +108,9 @@ class JsonReader {
   static String stringOf(Object? v) => _string(v) ?? (throw ModelError('', '', 'is not a string'));
   static String? stringOrNullOf(Object? v) => _string(v);
   static bool boolOf(Object? v) => _bool(v) ?? (throw ModelError('', '', 'is not a bool'));
+
+  /// [Sprint 79 4.1] A list's or a map's nullable number or bool (`nullable: true` in the contract).
+  static double? numOrNullOf(Object? v) => _num(v);
+  static bool? boolOrNullOf(Object? v) => _bool(v);
   static Object? anyOf(Object? v) => v;
 }

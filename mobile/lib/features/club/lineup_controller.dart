@@ -75,6 +75,9 @@ class LineupEditor extends Notifier<LineupDraft?> {
   }
 
   /// Saves the draft ([positions]: the ten outfield places) or, with [auto], lets the game pick; the error if refused.
+  /// [Sprint 79 3.1] The last save kept a change made while it was on its way: the screen saves again.
+  bool keptChange = false;
+
   Future<ApiError?> save(Lineup saved, {bool auto = false, List<List<int>>? positions}) async {
     final d = _from(saved);
     if (d.busy) return null;
@@ -84,11 +87,19 @@ class LineupEditor extends Notifier<LineupDraft?> {
       final team = auto
           ? await repo.autoLineup(league)
           : await repo.saveLineup(league, d.formation, d.starters, d.bench, positions: positions);
-      state = LineupDraft.of(team.lineup);
+      // [Sprint 79 3.1] The editor closed meanwhile: nothing to show. A change made while this save was on its way
+      // stays on the screen (the screen saves it next), as the site's Lineup.vue keeps it.
+      if (!ref.mounted) return null;
+      final now = state;
+      keptChange =
+          !auto &&
+          now != null &&
+          (now.formation != d.formation || !listEquals(now.starters, d.starters) || !listEquals(now.bench, d.bench));
+      state = keptChange && now != null ? now.copy(busy: false) : LineupDraft.of(team.lineup);
       ref.invalidate(teamProvider(league));
       return null;
     } on ApiError catch (e) {
-      state = d;
+      if (ref.mounted) state = d;
       return e;
     }
   }

@@ -57,7 +57,7 @@ class TakersScreen extends ConsumerWidget {
   Future<void> _set(BuildContext context, WidgetRef ref, TeamData team, String role, int? id) async {
     final body = {for (final r in roles) r: r == role ? id : team.takers[r]?.chosenId};
     final saved = await tryAction(context, () => ref.read(teamRepositoryProvider).saveTakers(leagueId, body));
-    if (saved != null) ref.invalidate(teamProvider(leagueId));
+    if (saved != null && context.mounted) ref.invalidate(teamProvider(leagueId)); // [Sprint 79 2.1]
   }
 }
 

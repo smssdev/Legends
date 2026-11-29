@@ -976,5 +976,6 @@
   "askForPlayer": "Make an offer",
   "runByComputer": "Run by the computer",
   "coachedBy": "Coach {name}",
-  "@coachedBy": { "placeholders": { "name": { "type": "String" } } }
+  "@coachedBy": { "placeholders": { "name": { "type": "String" } } },
+  "myFormation": "My formation {number}"
 }

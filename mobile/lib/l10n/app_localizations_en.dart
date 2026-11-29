@@ -3224,4 +3224,9 @@ class LEn extends L {
   String coachedBy(String name) {
     return 'Coach $name';
   }
+
+  @override
+  String myFormation(String number) {
+    return 'My formation $number';
+  }
 }

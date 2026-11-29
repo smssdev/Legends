@@ -138,12 +138,13 @@ bool _isObject(Map<dynamic, dynamic> s) => s['properties'] is Map || s['allOf'] 
   switch (schema['type']) {
     case 'integer':
       return nullable ? (type: 'int?', read: 'JsonReader.intOrNullOf') : (type: 'int', read: 'JsonReader.intOf');
+    // [Sprint 79 4.1] A nullable number or bool in a list or a map reads as one too.
     case 'number':
-      return (type: 'double', read: 'JsonReader.numOf');
+      return nullable ? (type: 'double?', read: 'JsonReader.numOrNullOf') : (type: 'double', read: 'JsonReader.numOf');
     case 'string':
       return nullable ? (type: 'String?', read: 'JsonReader.stringOrNullOf') : (type: 'String', read: 'JsonReader.stringOf');
     case 'boolean':
-      return (type: 'bool', read: 'JsonReader.boolOf');
+      return nullable ? (type: 'bool?', read: 'JsonReader.boolOrNullOf') : (type: 'bool', read: 'JsonReader.boolOf');
   }
   if (_isObject(schema)) {
     _class(nameIfObject, schema);

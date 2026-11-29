@@ -53,6 +53,16 @@ class _LineupScreenState extends ConsumerState<LineupScreen> {
     _autosave = Timer(const Duration(milliseconds: 600), () => _save(quiet: true));
   }
 
+  /// [Sprint 79 3.1] Leaving within the autosave's moment: the change is saved now (while ref still works), not lost.
+  @override
+  void deactivate() {
+    if (_autosave?.isActive ?? false) {
+      _autosave!.cancel();
+      unawaited(_save(quiet: true));
+    }
+    super.deactivate();
+  }
+
   @override
   void dispose() {
     _autosave?.cancel();
@@ -109,8 +119,11 @@ class _LineupScreenState extends ConsumerState<LineupScreen> {
     final positions = [
       for (final s in _slots(t, ref.read(formationsProvider).value ?? const <Formation>[]).skip(1)) [s.x, s.y],
     ];
-    final e = await _editor.save(t.lineup, auto: auto, positions: positions.length == 10 ? positions : null);
+    final editor = _editor;
+    final e = await editor.save(t.lineup, auto: auto, positions: positions.length == 10 ? positions : null);
     if (!mounted) return;
+    // [Sprint 79 3.1] A change made while this save was on its way: saved in its turn.
+    if (e == null && editor.keptChange) return _changed();
     if (e == null) {
       if (!quiet) showGlmToast(context, L.of(context).saved);
     } else {

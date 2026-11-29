@@ -17631,8 +17631,8 @@ export interface components {
             wrote_this_round: boolean;
             /** @description The round an article is written for */
             round: number;
-            /** @description [Sprint 76 B1] Open to everyone on /news (the owner's switch) */
-            public: boolean;
+            /** @description [Sprint 76 B1] Open to everyone on /news (the owner's switch). Not required: an app reads a server from before it (Sprint 79) */
+            public?: boolean;
         };
         NewspaperEdition: {
             round: number;

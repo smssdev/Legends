@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- [Sprint 79 4.2] The app's name under its icon: Arabic by default, English on a phone set to English. -->
+<resources>
+    <string name="app_name">المدرب الأسطورة</string>
+</resources>

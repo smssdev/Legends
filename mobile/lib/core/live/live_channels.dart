@@ -92,7 +92,12 @@ class ReverbFeed implements LiveFeed {
   void _left(_ReverbSubscription s) => _open.remove(s);
 
   void dispose() {
+    // [Sprint 79 1.3] Every channel still open lets go of its event listeners before the socket goes.
+    for (final s in [..._open]) {
+      s.leave();
+    }
     _life?.cancel();
+    _life = null;
     _client?.dispose();
     _client = null;
   }

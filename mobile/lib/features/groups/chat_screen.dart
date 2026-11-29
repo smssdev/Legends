@@ -104,11 +104,17 @@ class _ChatRoomState extends ConsumerState<ChatRoom> {
         const RecordConfig(encoder: AudioEncoder.aacLc, bitRate: 48000, sampleRate: 22050, numChannels: 1),
         path: '${dir.path}/note-${DateTime.now().millisecondsSinceEpoch}.m4a',
       );
+      // [Sprint 79 2.1] The screen left while the microphone started: nothing to record for.
+      if (!mounted) {
+        unawaited(_recorder.stop());
+        return;
+      }
       setState(() => _recordingSince = DateTime.now());
       return;
     }
     final seconds = DateTime.now().difference(_recordingSince!).inSeconds.clamp(1, 120);
     final path = await _recorder.stop();
+    if (!mounted) return;
     setState(() => _recordingSince = null);
     _chat.busy(true);
     try {
@@ -204,15 +210,21 @@ class _ChatRoomState extends ConsumerState<ChatRoom> {
       children: [
         Expanded(
           // [Sprint 61 F3] Only the messages in view are built; near the oldest, the page before it is asked for.
-          child: ListView.builder(
-            reverse: true,
-            padding: const EdgeInsets.all(12),
-            itemCount: _messages.length,
-            itemBuilder: (context, i) {
-              if (i >= _messages.length - 5) unawaited(ref.read(chatControllerProvider(widget.groupId).notifier).loadOlder());
-              final m = _messages[_messages.length - 1 - i];
-              return m.kind == 'note' ? const SizedBox.shrink() : _bubble(context, l, p, m, mine: m.user?.id == me);
+          // [Sprint 79 2.1] Asked from the scroll, not from building a row (a build must not start a request).
+          child: NotificationListener<ScrollNotification>(
+            onNotification: (n) {
+              if (n.metrics.extentAfter < 600) unawaited(ref.read(chatControllerProvider(widget.groupId).notifier).loadOlder());
+              return false;
             },
+            child: ListView.builder(
+              reverse: true,
+              padding: const EdgeInsets.all(12),
+              itemCount: _messages.length,
+              itemBuilder: (context, i) {
+                final m = _messages[_messages.length - 1 - i];
+                return m.kind == 'note' ? const SizedBox.shrink() : _bubble(context, l, p, m, mine: m.user?.id == me);
+              },
+            ),
           ),
         ),
         if (_replyTo != null)

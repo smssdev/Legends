@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:go_router/go_router.dart';
 import 'package:app_links/app_links.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
@@ -55,9 +56,18 @@ class _GlmAppState extends ConsumerState<GlmApp> {
     links.getInitialLink().then((u) => u == null ? null : open(u)).catchError((_) => null);
     _links = links.uriLinkStream.listen(open, onError: (_) {});
 
-    // [Sprint 66 F1] The screen on show, for a crash report (its path only).
-    final shown = ref.read(routerProvider).routerDelegate;
-    shown.addListener(() => CrashReports.path = shown.currentConfiguration.uri.path);
+    // [Sprint 66 F1] The screen on show, for a crash report (its path only). [Sprint 79 1.2] Taken off on dispose.
+    _shown = ref.read(routerProvider).routerDelegate..addListener(_noteShown);
+
+    // [Sprint 79 1.2] The settings the static helpers read (sounds, touch, the error messages' language), set when they
+    // change rather than in build().
+    ref.listenManual(settingsProvider, (_, settings) {
+      GameSounds.enabled = settings.sounds;
+      GameSounds.ui = settings.soundUi;
+      GameSounds.touch = settings.touch;
+      GameSounds.stadium = settings.soundStadium;
+      ApiError.locale = settings.locale;
+    }, fireImmediately: true);
 
     // [Sprint 19 F1] Pushes: started for a signed-in coach; a tap opens its screen, an arrival refreshes the inbox count.
     final push = ref.read(pushProvider);
@@ -71,8 +81,15 @@ class _GlmAppState extends ConsumerState<GlmApp> {
     }, fireImmediately: true);
   }
 
+  GoRouterDelegate? _shown;
+  void _noteShown() {
+    final shown = _shown;
+    if (shown != null) CrashReports.path = shown.currentConfiguration.uri.path;
+  }
+
   @override
   void dispose() {
+    _shown?.removeListener(_noteShown);
     _links?.cancel();
     _taps?.cancel();
     _arrivals?.cancel();
@@ -82,12 +99,7 @@ class _GlmAppState extends ConsumerState<GlmApp> {
   @override
   Widget build(BuildContext context) {
     final settings = ref.watch(settingsProvider);
-    GameSounds.enabled = settings.sounds;
-    GameSounds.ui = settings.soundUi;
-    GameSounds.touch = settings.touch;
-    GameSounds.stadium = settings.soundStadium;
     final update = ref.watch(updateRequiredProvider).value ?? false;
-    ApiError.locale = settings.locale;
     // [Sprint 59 F12] One MaterialApp: an update the server requires replaces the routed screens, not the app.
     return MaterialApp.router(
       debugShowCheckedModeBanner: false,

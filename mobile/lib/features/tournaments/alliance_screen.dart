@@ -32,14 +32,14 @@ class _AllianceScreenState extends ConsumerState<AllianceScreen> {
     if (other == null) return;
     final client = ref.read(apiProvider);
     // [Sprint 59 F1] Both squads through the generated model (LeaguesClubsByClubAnswer).
-    final lists = [
-      for (final j in await Future.wait([
-        client.get('/leagues/${widget.leagueId}/clubs/$mine'),
-        client.get('/leagues/${widget.leagueId}/clubs/${other.id}'),
-      ]))
-        api.LeaguesClubsByClubAnswer.fromJson(j).players,
-    ];
-    if (!mounted) return;
+    // [Sprint 79 2.1] A failure is said (tryAction), not thrown away.
+    final answers = await tryAction(
+      context,
+      () =>
+          Future.wait([client.get('/leagues/${widget.leagueId}/clubs/$mine'), client.get('/leagues/${widget.leagueId}/clubs/${other.id}')]),
+    );
+    if (answers == null || !mounted) return;
+    final lists = [for (final j in answers) api.LeaguesClubsByClubAnswer.fromJson(j).players];
     final give = <int>{}, take = <int>{};
     final ok = await showModalBottomSheet<bool>(
       context: context,

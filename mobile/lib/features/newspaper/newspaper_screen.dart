@@ -172,7 +172,8 @@ class NewspaperScreen extends ConsumerWidget {
       context: context,
       isScrollControlled: true,
       showDragHandle: true,
-      builder: (ctx) => Padding(
+      // [Sprint 79 4.2] On a phone held sideways (360 high) with its keyboard up, the form scrolls instead of overflowing.
+      builder: (ctx) => SingleChildScrollView(
         padding: EdgeInsets.fromLTRB(16, 0, 16, MediaQuery.of(ctx).viewInsets.bottom + 16),
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -199,7 +200,7 @@ class NewspaperScreen extends ConsumerWidget {
     if (send == true && context.mounted) {
       final r = await tryAction(context, () => ref.read(socialRepositoryProvider).write(leagueId, title.text.trim(), body.text.trim()));
       if (r != null && context.mounted) showGlmToast(context, l.articleSent);
-      ref.invalidate(newspaperProvider(leagueId));
+      if (context.mounted) ref.invalidate(newspaperProvider(leagueId));
     }
     title.dispose();
     body.dispose();

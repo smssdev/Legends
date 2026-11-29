@@ -1685,6 +1685,103 @@ class AppRelease {
   final String version;
 }
 
+class Article {
+  const Article({
+    required this.body,
+    required this.date,
+    required this.minutes,
+    required this.related,
+    required this.slug,
+    required this.summary,
+    required this.title,
+    required this.topic,
+  });
+
+  factory Article.fromJson(Object? json) {
+    final r = JsonReader(json, 'Article');
+    return Article(
+      body: r.list('body', ContentBlock.fromJson),
+      date: r.string('date'),
+      minutes: r.int_('minutes'),
+      related: r.list('related', ArticleCard.fromJson),
+      slug: r.string('slug'),
+      summary: r.string('summary'),
+      title: r.string('title'),
+      topic: r.string('topic'),
+    );
+  }
+
+  final List<ContentBlock> body;
+  final String date;
+
+  /// Reading time
+  final int minutes;
+  final List<ArticleCard> related;
+  final String slug;
+  final String summary;
+  final String title;
+
+  /// The guide section it belongs to
+  final String topic;
+}
+
+/// [Sprint 76 W2] An article in the list
+class ArticleCard {
+  const ArticleCard({
+    required this.date,
+    required this.minutes,
+    required this.slug,
+    required this.summary,
+    required this.title,
+    required this.topic,
+  });
+
+  factory ArticleCard.fromJson(Object? json) {
+    final r = JsonReader(json, 'ArticleCard');
+    return ArticleCard(
+      date: r.string('date'),
+      minutes: r.int_('minutes'),
+      slug: r.string('slug'),
+      summary: r.string('summary'),
+      title: r.string('title'),
+      topic: r.string('topic'),
+    );
+  }
+
+  final String date;
+
+  /// Reading time
+  final int minutes;
+  final String slug;
+  final String summary;
+  final String title;
+
+  /// The guide section it belongs to
+  final String topic;
+}
+
+class ArticlesAnswer {
+  const ArticlesAnswer({required this.articles});
+
+  factory ArticlesAnswer.fromJson(Object? json) {
+    final r = JsonReader(json, 'ArticlesAnswer');
+    return ArticlesAnswer(articles: r.list('articles', ArticleCard.fromJson));
+  }
+
+  final List<ArticleCard> articles;
+}
+
+class ArticlesBySlugAnswer {
+  const ArticlesBySlugAnswer({required this.article});
+
+  factory ArticlesBySlugAnswer.fromJson(Object? json) {
+    final r = JsonReader(json, 'ArticlesBySlugAnswer');
+    return ArticlesBySlugAnswer(article: r.object('article', Article.fromJson));
+  }
+
+  final Article article;
+}
+
 class AssistantAnswer {
   const AssistantAnswer({required this.answer, this.go, this.notice, required this.related, this.remaining, required this.source});
 
@@ -3346,6 +3443,18 @@ class CoachRatingRecentItem {
   /// A trophy's place
   final int? position;
   final String? result;
+}
+
+class ContentBlock {
+  const ContentBlock({required this.text, required this.type});
+
+  factory ContentBlock.fromJson(Object? json) {
+    final r = JsonReader(json, 'ContentBlock');
+    return ContentBlock(text: r.string('text'), type: r.string('type'));
+  }
+
+  final String text;
+  final String type;
 }
 
 class Contracts {
@@ -9252,6 +9361,17 @@ class Negotiation {
   final String status;
 }
 
+class NewsAnswer {
+  const NewsAnswer({required this.newspapers});
+
+  factory NewsAnswer.fromJson(Object? json) {
+    final r = JsonReader(json, 'NewsAnswer');
+    return NewsAnswer(newspapers: r.list('newspapers', PublicNewspaperCard.fromJson));
+  }
+
+  final List<PublicNewspaperCard> newspapers;
+}
+
 /// [UP12, Sprint 59 F1] The league's newspaper (PressController::newspaper): the edition of a played round, and the coaches' articles
 class Newspaper {
   const Newspaper({
@@ -9260,6 +9380,7 @@ class Newspaper {
     required this.isOwner,
     required this.max,
     required this.pending,
+    this.public,
     required this.round,
     required this.wroteThisRound,
   });
@@ -9272,6 +9393,7 @@ class Newspaper {
       isOwner: r.bool_('is_owner'),
       max: r.int_('max'),
       pending: r.list('pending', NewspaperArticle.fromJson),
+      public: r.boolOrNull('public'),
       round: r.int_('round'),
       wroteThisRound: r.bool_('wrote_this_round'),
     );
@@ -9289,6 +9411,9 @@ class Newspaper {
 
   /// Waiting for the owner: all of them for the owner, one's own for a coach
   final List<NewspaperArticle> pending;
+
+  /// [Sprint 76 B1] Open to everyone on /news (the owner's switch). Not required: an app reads a server from before it (Sprint 79)
+  final bool? public;
 
   /// The round an article is written for
   final int round;
@@ -9791,6 +9916,17 @@ class OfferTerms {
   final int? sellOnBp;
 }
 
+class PagesByNameAnswer {
+  const PagesByNameAnswer({required this.page});
+
+  factory PagesByNameAnswer.fromJson(Object? json) {
+    final r = JsonReader(json, 'PagesByNameAnswer');
+    return PagesByNameAnswer(page: r.object('page', SitePage.fromJson));
+  }
+
+  final SitePage page;
+}
+
 class PanelSuggestion {
   const PanelSuggestion({
     required this.at,
@@ -10157,6 +10293,145 @@ class PressConferenceStatementsItemStakes {
   final int draw;
   final int loss;
   final int win;
+}
+
+class PublicNewspaper {
+  const PublicNewspaper({required this.articles, this.edition, required this.league});
+
+  factory PublicNewspaper.fromJson(Object? json) {
+    final r = JsonReader(json, 'PublicNewspaper');
+    return PublicNewspaper(
+      articles: r.list('articles', PublicNewspaperArticlesItem.fromJson),
+      edition: r.objectOrNull('edition', PublicNewspaperEdition.fromJson),
+      league: r.object('league', PublicNewspaperLeague.fromJson),
+    );
+  }
+
+  final List<PublicNewspaperArticlesItem> articles;
+  final PublicNewspaperEdition? edition;
+  final PublicNewspaperLeague league;
+}
+
+class PublicNewspaperArticlesItem {
+  const PublicNewspaperArticlesItem({required this.at, required this.author, required this.body, required this.id, required this.title});
+
+  factory PublicNewspaperArticlesItem.fromJson(Object? json) {
+    final r = JsonReader(json, 'PublicNewspaperArticlesItem');
+    return PublicNewspaperArticlesItem(
+      at: r.string('at'),
+      author: r.string('author'),
+      body: r.string('body'),
+      id: r.int_('id'),
+      title: r.string('title'),
+    );
+  }
+
+  final String at;
+  final String author;
+  final String body;
+  final int id;
+  final String title;
+}
+
+class PublicNewspaperCard {
+  const PublicNewspaperCard({
+    required this.articles,
+    required this.id,
+    required this.name,
+    required this.round,
+    required this.season,
+    required this.teamCount,
+    required this.template,
+  });
+
+  factory PublicNewspaperCard.fromJson(Object? json) {
+    final r = JsonReader(json, 'PublicNewspaperCard');
+    return PublicNewspaperCard(
+      articles: r.int_('articles'),
+      id: r.int_('id'),
+      name: r.string('name'),
+      round: r.int_('round'),
+      season: r.int_('season'),
+      teamCount: r.int_('team_count'),
+      template: r.string('template'),
+    );
+  }
+
+  /// Published articles
+  final int articles;
+  final int id;
+  final String name;
+
+  /// The last round played (0 before the first)
+  final int round;
+  final int season;
+  final int teamCount;
+  final String template;
+}
+
+class PublicNewspaperEdition {
+  const PublicNewspaperEdition({required this.results, required this.round, required this.rounds, required this.stories});
+
+  factory PublicNewspaperEdition.fromJson(Object? json) {
+    final r = JsonReader(json, 'PublicNewspaperEdition');
+    return PublicNewspaperEdition(
+      results: r.list('results', PublicNewspaperEditionResultsItem.fromJson),
+      round: r.int_('round'),
+      rounds: r.list('rounds', JsonReader.intOf),
+      stories: r.list('stories', PublicNewspaperEditionStoriesItem.fromJson),
+    );
+  }
+
+  final List<PublicNewspaperEditionResultsItem> results;
+  final int round;
+  final List<int> rounds;
+  final List<PublicNewspaperEditionStoriesItem> stories;
+}
+
+class PublicNewspaperEditionResultsItem {
+  const PublicNewspaperEditionResultsItem({required this.away, required this.awayGoals, required this.home, required this.homeGoals});
+
+  factory PublicNewspaperEditionResultsItem.fromJson(Object? json) {
+    final r = JsonReader(json, 'PublicNewspaperEditionResultsItem');
+    return PublicNewspaperEditionResultsItem(
+      away: r.string('away'),
+      awayGoals: r.int_('away_goals'),
+      home: r.string('home'),
+      homeGoals: r.int_('home_goals'),
+    );
+  }
+
+  final String away;
+  final int awayGoals;
+  final String home;
+  final int homeGoals;
+}
+
+class PublicNewspaperEditionStoriesItem {
+  const PublicNewspaperEditionStoriesItem({required this.kind, required this.text, required this.title});
+
+  factory PublicNewspaperEditionStoriesItem.fromJson(Object? json) {
+    final r = JsonReader(json, 'PublicNewspaperEditionStoriesItem');
+    return PublicNewspaperEditionStoriesItem(kind: r.string('kind'), text: r.string('text'), title: r.string('title'));
+  }
+
+  final String kind;
+  final String text;
+  final String title;
+}
+
+class PublicNewspaperLeague {
+  const PublicNewspaperLeague({required this.id, required this.name, required this.teamCount, required this.template});
+
+  factory PublicNewspaperLeague.fromJson(Object? json) {
+    final r = JsonReader(json, 'PublicNewspaperLeague');
+    return PublicNewspaperLeague(id: r.int_('id'), name: r.string('name'), teamCount: r.int_('team_count'), template: r.string('template'));
+  }
+
+  final int id;
+  final String name;
+  final int teamCount;
+  final String template;
 }
 
 /// The only tactics the opponent ever sees
@@ -10913,6 +11188,41 @@ class SimIntroIntro {
   }
 
   final List<IntroMoment> moments;
+}
+
+/// [Sprint 76 W3] «من نحن» or «تواصل معنا»
+class SitePage {
+  const SitePage({required this.body, this.channels, required this.name, required this.summary, required this.title});
+
+  factory SitePage.fromJson(Object? json) {
+    final r = JsonReader(json, 'SitePage');
+    return SitePage(
+      body: r.list('body', ContentBlock.fromJson),
+      channels: r.listOrNull('channels', SitePageChannelsItem.fromJson),
+      name: r.string('name'),
+      summary: r.string('summary'),
+      title: r.string('title'),
+    );
+  }
+
+  final List<ContentBlock> body;
+  final List<SitePageChannelsItem>? channels;
+  final String name;
+  final String summary;
+  final String title;
+}
+
+class SitePageChannelsItem {
+  const SitePageChannelsItem({required this.kind, required this.url, required this.value});
+
+  factory SitePageChannelsItem.fromJson(Object? json) {
+    final r = JsonReader(json, 'SitePageChannelsItem');
+    return SitePageChannelsItem(kind: r.string('kind'), url: r.string('url'), value: r.string('value'));
+  }
+
+  final String kind;
+  final String url;
+  final String value;
 }
 
 class Slot {

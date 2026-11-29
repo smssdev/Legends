@@ -12,6 +12,7 @@ import '../../../ui/widgets/game.dart';
 import '../../../ui/widgets/glm_button.dart';
 import '../../../ui/widgets/glm_card.dart';
 import '../../club/club_data.dart';
+import '../page.dart';
 import '../leagues_repository.dart';
 import '../models.dart';
 import '../widgets.dart';
@@ -87,7 +88,9 @@ class ClubTab extends ConsumerWidget {
                         GlmButton(
                           label: l.sign,
                           onPressed: () async {
-                            await ref.read(leaguesRepositoryProvider).signContract(lg.id);
+                            // [Sprint 79 2.1] Its failure said (tryAction), and the league asked again only while shown.
+                            await tryAction(context, () => ref.read(leaguesRepositoryProvider).signContract(lg.id));
+                            if (!context.mounted) return;
                             ref.invalidate(leagueProvider(lg.id));
                           },
                         ),

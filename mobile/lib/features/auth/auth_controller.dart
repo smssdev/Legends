@@ -12,6 +12,8 @@ class AuthController extends AsyncNotifier<Account?> {
   @override
   Future<Account?> build() async {
     ref.listen(unauthorizedProvider, (_, _) => _forget());
+    // [Sprint 79 1.1] The saved answers are keyed by the account signed in now.
+    listenSelf((_, next) => ref.read(responseCacheProvider).account = next.value?.id.toString() ?? '');
     try {
       return await ref.read(authRepositoryProvider).current();
     } on ApiError catch (e) {
@@ -46,12 +48,19 @@ class AuthController extends AsyncNotifier<Account?> {
   }
 
   Future<void> signOut() async {
-    // [Sprint 19 F1] This phone stops getting the account's pushes (while the token is still good).
-    await ref.read(pushProvider).forget();
-    await ref.read(authRepositoryProvider).signOut();
-    // [Sprint 61 F7] The account's saved answers go with it.
-    await ref.read(responseCacheProvider).clear();
-    state = const AsyncData(null);
+    // [Sprint 79 1.1] Signed out on this phone whatever the server or the push service says: the token, the saved
+    // answers and the account go even when a step before them fails (offline, an expired token).
+    try {
+      // [Sprint 19 F1] This phone stops getting the account's pushes (while the token is still good).
+      await ref.read(pushProvider).forget();
+      await ref.read(authRepositoryProvider).signOut();
+    } catch (_) {
+      await ref.read(tokenStoreProvider).clear();
+    } finally {
+      // [Sprint 61 F7] The account's saved answers go with it.
+      await ref.read(responseCacheProvider).clear();
+      state = const AsyncData(null);
+    }
   }
 
   /// The account is gone (deleted): forget it on this phone.

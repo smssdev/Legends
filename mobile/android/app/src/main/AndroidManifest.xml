@@ -3,7 +3,7 @@
     <!-- [Sprint 18] Voice notes in the chat groups. -->
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
     <application
-        android:label="المدرب الأسطورة"
+        android:label="@string/app_name"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <!-- [Sprint 72 R8] Landscape only and never in a split window: every screen is laid out for the whole screen held
