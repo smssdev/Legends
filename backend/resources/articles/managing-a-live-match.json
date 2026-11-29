@@ -1,0 +1,49 @@
+{
+ "slug": "managing-a-live-match",
+ "date": "2026-11-29",
+ "topic": "match",
+ "title": {
+  "ar": "إدارة المباراة الحية: القرارات التي تُتخذ في دقيقة",
+  "en": "Managing a live match: the decisions made in a minute"
+ },
+ "summary": {
+  "ar": "التبديلات حقك وحدك، والأوامر السريعة تغيّر سلوك فريقك أثناء اللعب. كيف تقرأ المباراة وتتدخل في الوقت المناسب.",
+  "en": "Substitutions are yours alone, and quick orders change how your side plays mid-match. How to read the game and step in at the right time."
+ },
+ "body": {
+  "ar": [
+   "في المدرب الأسطورة لا تنتهي مهمتك حين تُقفل التشكيلة. المباراة تُلعب مباشرة دقيقة بدقيقة، وأنت على الخط تراقب وتقرر.",
+   "## التبديل حق المدرب",
+   "اللعبة لا تبدّل لاعبيك بدلاً منك أبداً. لاعب تعب، أو حصل على إنذار، أو لا يقدم شيئاً: القرار لك. ولهذا متابعة المباراة تصنع فرقاً حقيقياً، فالمدرب الغائب يترك فريقه كما بدأ حتى النهاية.",
+   "## الأوامر السريعة",
+   "أثناء المباراة تستطيع أن تغيّر سلوك فريقك بأوامر سريعة: هجوم كامل، أو تراجع لحماية النتيجة، أو تغيير الإيقاع. هذه الأوامر تغيّر طريقة اللعب، لا قوة اللاعبين.",
+   "## متى تتدخل",
+   "- بعد هدف للخصم مبكراً: لا تغيّر كل شيء، فما زال هناك وقت.",
+   "- متقدم بهدف في آخر عشر دقائق: الدفاع والإيقاع الهادئ يحفظان النتيجة.",
+   "- متأخر في آخر ربع ساعة: ارفع الضغط وأدخل مهاجماً إضافياً.",
+   "- لاعب بإنذار وحكم صارم: أخرجه قبل أن يُطرد.",
+   "## بعد المباراة",
+   "تقرير المباراة يشرح لماذا فزت أو خسرت: الاستحواذ في كل منطقة، والفرص، والأخطاء، وتقييم كل لاعب. اقرأه قبل المباراة القادمة، فهو أفضل مدرب مساعد عندك. وإذا فاتتك المباراة، فالملخص السريع يعرض لك أهم لحظاتها في دقيقة.",
+   "## الاستراحة بين الشوطين",
+   "الاستراحة أهم لحظة لقرار هادئ. انظر إلى ما حدث في الشوط الأول: في أي منطقة سيطر الخصم؟ من من لاعبيك انخفضت لياقته أو حصل على إنذار؟ هل خطتك تصنع فرصاً أم أن الكرة تضيع قبل أن تصل؟ إذا كانت المباراة تسير كما خططت فلا تغير لمجرد التغيير. وإذا كانت لا تسير، فغيّر شيئاً واحداً أو اثنين بوضوح: لاعباً متعباً، أو قوة التدخل، أو خطة الهجوم. التغيير الكبير في الاستراحة أفضل من سلسلة تغييرات صغيرة متأخرة.",
+   "المدرب الذي يحضر مبارياته ويتدخل في اللحظة الصحيحة يكسب نقاطاً لا يكسبها من يكتفي بالتشكيلة."
+  ],
+  "en": [
+   "In Game Legend Manager your work does not end when the line-up locks. The match is played live, minute by minute, and you are on the touchline watching and deciding.",
+   "## Substitutions are the coach's right",
+   "The game never substitutes your players for you. A player who is tired, booked or simply not playing well: the decision is yours. That is why watching makes a real difference; an absent coach leaves his side as it started until the end.",
+   "## Quick orders",
+   "During the match you can change how your side plays with quick orders: all-out attack, sit back to protect the score, or change the tempo. These orders change the way of playing, never the players' strength.",
+   "## When to step in",
+   "- An early goal against you: do not change everything, there is still time.",
+   "- One goal up in the last ten minutes: a defensive shape and a calm tempo protect it.",
+   "- Behind in the last quarter of an hour: raise the pressing and bring on another forward.",
+   "- A booked player under a strict referee: take him off before he is sent off.",
+   "## After the match",
+   "The match report explains why you won or lost: possession in each zone, the chances, the fouls and every player's rating. Read it before the next match; it is the best assistant you have. And if you missed the match, the quick recap shows its key moments in a minute.",
+   "## Half-time",
+   "Half-time is the best moment for a calm decision. Look at the first half: in which zone did the opponent dominate? Which of your players is tiring or booked? Is your plan creating chances, or is the ball lost before it gets there? If the match is going as planned, do not change for the sake of change. If it is not, change one or two things clearly: a tired player, the tackling, the attacking plan. One clear change at the break beats a series of small late ones.",
+   "The coach who attends his matches and steps in at the right moment wins points that the one who only picks a line-up never will."
+  ]
+ }
+}

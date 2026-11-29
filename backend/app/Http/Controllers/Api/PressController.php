@@ -7,6 +7,7 @@ use App\League\Members;
 use App\League\Newspaper;
 use App\League\Predictions;
 use App\League\PressRoom;
+use App\League\PublicNewspaper;
 use App\Models\Club;
 use App\Models\League;
 use Illuminate\Http\JsonResponse;
@@ -68,6 +69,8 @@ class PressController extends Controller
             // [Sprint 21 E4.5] One article a round: whether this coach has written this one's.
             'wrote_this_round' => Newspaper::wroteThisRound($league->id, $request->user()->id),
             'round' => Newspaper::writingRound($league->id)[1],
+            // [Sprint 76 B1] Open to everyone on /news (the owner's switch).
+            'public' => (bool) $league->newspaper_public,
         ]);
     }
 
@@ -87,6 +90,16 @@ class PressController extends Controller
         Newspaper::decide($league, $article, (bool) $data['publish']);
 
         return $this->newspaper($request, $league);
+    }
+
+    /** [Sprint 76 B1] The owner opens the newspaper to everyone, or closes it. */
+    public function setPublic(Request $request, League $league): JsonResponse
+    {
+        abort_unless($league->owner_id === $request->user()->id, 403, 'فتح الصحيفة للجميع لمشرف الدوري فقط.');
+        abort_if($league->is_dev, 409, 'دوري التطوير لا يُنشر.');
+        PublicNewspaper::set($league, $request->validate(['public' => 'required|boolean'])['public']);
+
+        return $this->newspaper($request, $league->fresh());
     }
 
     private function member(Request $request, League $league): void

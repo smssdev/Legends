@@ -8,6 +8,8 @@ info:
 servers:
   - url: /api/v1
 tags:
+  - name: content
+    description: 'The site''s public reading: articles, about and contact, and the open league newspapers (Sprint 76)'
   - name: messenger
     description: 'The game''s bots on Telegram and WhatsApp, official and free (Sprint 67)'
   - name: tournaments
@@ -1691,6 +1693,18 @@ paths:
         content: { application/json: { schema: { type: object, required: [publish], properties: { publish: { type: boolean } } } } }
       responses:
         '200': { description: The newspaper after it, content: { application/json: { schema: { type: object, additionalProperties: true } } } }
+        '403': { $ref: '#/components/responses/Error' }
+        '409': { $ref: '#/components/responses/Error' }
+  /leagues/{league}/newspaper/public:
+    parameters: [{ $ref: '#/components/parameters/League' }]
+    put:
+      tags: [media]
+      summary: '[Sprint 76 B1] The owner opens the newspaper to everyone (/news), or closes it, at any time'
+      requestBody:
+        required: true
+        content: { application/json: { schema: { type: object, required: [public], properties: { public: { type: boolean } } } } }
+      responses:
+        '200': { description: The newspaper after it, content: { application/json: { schema: { $ref: '#/components/schemas/Newspaper' } } } }
         '403': { $ref: '#/components/responses/Error' }
         '409': { $ref: '#/components/responses/Error' }
   /leagues/{league}/market/buy-quote:
@@ -3515,6 +3529,52 @@ paths:
                 required: [sections]
                 properties:
                   sections: { type: array, items: { $ref: '#/components/schemas/GuideSection' } }
+  /articles:
+    get:
+      tags: [content]
+      summary: '[Sprint 76 W2] The site''s articles, newest first, in the request''s language. No sign-in. 120 a minute.'
+      security: []
+      responses:
+        '200': { description: The articles, content: { application/json: { schema: { type: object, required: [articles], properties: { articles: { type: array, items: { $ref: '#/components/schemas/ArticleCard' } } } } } } }
+  /articles/{slug}:
+    parameters:
+      - { name: slug, in: path, required: true, schema: { type: string, pattern: '^[a-z0-9-]{1,80}$' } }
+    get:
+      tags: [content]
+      summary: '[Sprint 76 W2] One article: its body in blocks (h, p, li) and three others, the same topic first'
+      security: []
+      responses:
+        '200': { description: The article, content: { application/json: { schema: { type: object, required: [article], properties: { article: { $ref: '#/components/schemas/Article' } } } } } }
+        '404': { $ref: '#/components/responses/Error' }
+  /pages/{name}:
+    parameters:
+      - { name: name, in: path, required: true, schema: { type: string, enum: [about, contact] } }
+    get:
+      tags: [content]
+      summary: '[Sprint 76 W3] «من نحن» or «تواصل معنا»; the contact page adds the channels set on the server'
+      security: []
+      responses:
+        '200': { description: The page, content: { application/json: { schema: { type: object, required: [page], properties: { page: { $ref: '#/components/schemas/SitePage' } } } } } }
+        '404': { $ref: '#/components/responses/Error' }
+  /news:
+    get:
+      tags: [content]
+      summary: '[Sprint 76 B1] The league newspapers their owners opened to everyone, most recently changed first'
+      security: []
+      responses:
+        '200': { description: The open newspapers, content: { application/json: { schema: { type: object, required: [newspapers], properties: { newspapers: { type: array, items: { $ref: '#/components/schemas/PublicNewspaperCard' } } } } } } }
+  /news/{league}:
+    parameters:
+      - { name: league, in: path, required: true, schema: { type: integer } }
+    get:
+      tags: [content]
+      summary: '[Sprint 76 B1] An open newspaper: a played round''s edition and the published articles, by the names shown in the game (no ids, no match links, nothing of the tactics). 404 when it is not open.'
+      security: []
+      parameters:
+        - { name: round, in: query, required: false, schema: { type: integer } }
+      responses:
+        '200': { description: The newspaper, content: { application/json: { schema: { $ref: '#/components/schemas/PublicNewspaper' } } } }
+        '404': { $ref: '#/components/responses/Error' }
   /assistant/start:
     get:
       tags: [assistant]
@@ -6580,6 +6640,70 @@ components:
             type: object
             required: [id, q, a]
             properties: { id: { type: string }, q: { type: string }, a: { type: string } }
+    ArticleCard:
+      type: object
+      description: '[Sprint 76 W2] An article in the list'
+      required: [slug, date, topic, title, summary, minutes]
+      properties:
+        slug: { type: string }
+        date: { type: string, format: date }
+        topic: { type: string, description: The guide section it belongs to }
+        title: { type: string }
+        summary: { type: string }
+        minutes: { type: integer, description: Reading time }
+    ContentBlock:
+      type: object
+      required: [type, text]
+      properties: { type: { type: string, enum: [h, p, li] }, text: { type: string } }
+    Article:
+      allOf:
+        - { $ref: '#/components/schemas/ArticleCard' }
+        - type: object
+          required: [body, related]
+          properties:
+            body: { type: array, items: { $ref: '#/components/schemas/ContentBlock' } }
+            related: { type: array, items: { $ref: '#/components/schemas/ArticleCard' } }
+    SitePage:
+      type: object
+      description: '[Sprint 76 W3] «من نحن» or «تواصل معنا»'
+      required: [name, title, summary, body]
+      properties:
+        name: { type: string, enum: [about, contact] }
+        title: { type: string }
+        summary: { type: string }
+        body: { type: array, items: { $ref: '#/components/schemas/ContentBlock' } }
+        channels:
+          type: array
+          items: { type: object, required: [kind, value, url], properties: { kind: { type: string, enum: [email, whatsapp, telegram] }, value: { type: string }, url: { type: string } } }
+    PublicNewspaperCard:
+      type: object
+      required: [id, name, template, team_count, season, round, articles]
+      properties:
+        id: { type: integer }
+        name: { type: string }
+        template: { type: string }
+        team_count: { type: integer }
+        season: { type: integer }
+        round: { type: integer, description: The last round played (0 before the first) }
+        articles: { type: integer, description: Published articles }
+    PublicNewspaper:
+      type: object
+      required: [league, edition, articles]
+      properties:
+        league: { type: object, required: [id, name, template, team_count], properties: { id: { type: integer }, name: { type: string }, template: { type: string }, team_count: { type: integer } } }
+        edition:
+          type: object
+          nullable: true
+          required: [round, rounds, results, stories]
+          additionalProperties: true
+          properties:
+            round: { type: integer }
+            rounds: { type: array, items: { type: integer } }
+            results: { type: array, items: { type: object, required: [home, away, home_goals, away_goals], properties: { home: { type: string }, away: { type: string }, home_goals: { type: integer }, away_goals: { type: integer } } } }
+            stories: { type: array, items: { type: object, required: [kind, title, text], properties: { kind: { type: string }, title: { type: string }, text: { type: string } } } }
+        articles:
+          type: array
+          items: { type: object, required: [id, title, body, author, at], properties: { id: { type: integer }, title: { type: string }, body: { type: string }, author: { type: string }, at: { type: string, format: date-time } } }
     AdStatus:
       type: object
       description: '[Sprint 20 S4] The rewarded ads beside a task: on or off, the minutes a watch cuts, the most for one task, and how many so far'
@@ -7783,7 +7907,7 @@ components:
     Newspaper:
       type: object
       description: '[UP12, Sprint 59 F1] The league''s newspaper (PressController::newspaper): the edition of a played round, and the coaches'' articles'
-      required: [edition, articles, pending, is_owner, max, wrote_this_round, round]
+      required: [edition, articles, pending, is_owner, max, wrote_this_round, round, public]
       properties:
         edition: { allOf: [{ $ref: '#/components/schemas/NewspaperEdition' }], nullable: true, description: 'Null before any round is played' }
         articles: { type: array, items: { $ref: '#/components/schemas/NewspaperArticle' }, description: 'The published ones, newest first' }
@@ -7792,6 +7916,7 @@ components:
         max: { type: integer, description: An article's longest body }
         wrote_this_round: { type: boolean, description: '[Sprint 21 E4.5] One article a round' }
         round: { type: integer, description: The round an article is written for }
+        public: { type: boolean, description: '[Sprint 76 B1] Open to everyone on /news (the owner''s switch)' }
     NewspaperEdition:
       type: object
       required: [round, rounds, results, stories, team, best_matches, player, coach, scandals]

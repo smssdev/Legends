@@ -1,0 +1,53 @@
+{
+ "slug": "private-league-with-friends",
+ "date": "2026-11-29",
+ "topic": "league",
+ "title": {
+  "ar": "دوري خاص مع أصحابك: من الإنشاء إلى الكأس",
+  "en": "A private league with your friends: from creation to the cup"
+ },
+ "summary": {
+  "ar": "كيف تنشئ دورياً وتدعو أصحابك بكود، وتختار أيام الإجازة ومواعيد الجولات، ولماذا القرعة المباشرة تجعل البداية حدثاً.",
+  "en": "How to create a league and invite your friends with a code, choose the rest days and round times, and why the live draw makes the start an event."
+ },
+ "body": {
+  "ar": [
+   "متعة المدرب الأسطورة الحقيقية في المنافسة مع أشخاص تعرفهم. الدوري الخاص يجمعك بأصحابك في موسم كامل من المباريات والسوق والكأس.",
+   "## الإنشاء",
+   "تختار دوري الأندية الذي تلعبون عليه، وعدد الفرق، وموعد البداية. يمكن أن يبدأ الدوري بفريقين فقط، والأندية التي لا يدربها أحد يديرها الكمبيوتر حتى ينضم إليها مدرب.",
+   "## الدعوة",
+   "لكل دوري كود ورابط دعوة تشاركه في واتساب أو أي مكان. من يفتح الرابط يختار ناديه وينضم.",
+   "## المواعيد",
+   "تحدد عدد الجولات في اليوم ومواعيدها، وتستطيع أن تختار أياماً للإجازة بلا مباريات تناسب أصحابك. وإذا لم يناسب موعد مباراة أحد المدربين، يمكن نقلها بالساعات في يومها نفسه بموافقة الطرفين.",
+   "## القرعة المباشرة",
+   "بدلاً من أن يختار كل مدرب ناديه، يمكن أن تجعل القرعة هي التي توزع الأندية. القرعة تُجرى مباشرة ويشاهدها الجميع في اللحظة نفسها، ويمكن إعادة مشاهدتها.",
+   "## الكأس والبطولات",
+   "إلى جانب الدوري هناك الكأس بنظام خروج المغلوب، وبطولة التحالفات التي يلعب فيها المدربون في فريقين متحالفين.",
+   "## نصائح للمنشئ",
+   "- اختر مواعيد يحضر فيها معظم أصحابك، فالمباراة الحية أجمل حين يحضرها المدربان.",
+   "- فعّل المؤتمرات الصحفية والصحيفة، فهي تصنع الأحاديث بين الجولات.",
+   "## الأندية بلا مدرب",
+   "لا تنتظر حتى يكتمل عدد المدربين لتبدأ. الأندية التي لا يدربها أحد يديرها الكمبيوتر، وتلعب مبارياتها وتنافس على النقاط مثل غيرها. وإذا انضم صديق بعد البداية يستطيع أن يأخذ نادياً من هذه الأندية ويكمل الموسم به. ولهذا يمكن أن يبدأ دوري صغير بمدربين اثنين ثم يكبر مع الوقت. أما المدرب الذي يغيب طويلاً دون إجازة فيُنبه أولاً، ثم يُحذف حسابه حسب قاعدة الغياب المكتوبة في الشروط، فيبقى الدوري حياً لمن يلعبون فيه.",
+   "- إعدادات الدوري تُقفل حين يبدأ، فراجعها قبل البداية."
+  ],
+  "en": [
+   "The real fun of Game Legend Manager is competing with people you know. A private league brings you and your friends together for a full season of matches, transfers and a cup.",
+   "## Creating it",
+   "You choose the league of clubs you will play on, the number of teams and the start date. A league can start with just two teams, and clubs nobody coaches are run by the computer until a coach joins.",
+   "## Inviting",
+   "Every league has a code and an invite link to share on WhatsApp or anywhere else. Whoever opens it picks a club and joins.",
+   "## The schedule",
+   "You set how many rounds a day and at what times, and you can choose rest days with no matches that suit your friends. If a match time does not suit a coach, it can be moved by hours within its day when both sides agree.",
+   "## The live draw",
+   "Instead of each coach picking a club, the draw can hand them out. It runs live and everyone watches it at the same moment, and it can be watched again.",
+   "## The cup and tournaments",
+   "Beside the league there is a knock-out cup, and the alliance tournament where coaches play in two allied sides.",
+   "## Tips for the creator",
+   "- Pick times when most of your friends are free; a live match is better when both coaches attend.",
+   "- Turn on the press conferences and the newspaper: they make the talk between rounds.",
+   "## Clubs with no coach",
+   "You do not have to wait for every place to be taken. Clubs nobody coaches are run by the computer, play their matches and fight for points like the rest. A friend who joins after the start can take one of those clubs and finish the season with it. That is why a small league can start with two coaches and grow over time. A coach who stays away for long without a holiday is warned first, then his account is deleted under the absence rule written in the terms, so the league stays alive for those who play in it.",
+   "- The league's settings lock when it starts, so check them before."
+  ]
+ }
+}

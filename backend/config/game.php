@@ -529,6 +529,8 @@ return [
     // for account and sign-up problems and ideas. A channel left empty has no button.
     'support' => ['whatsapp' => env('SUPPORT_WHATSAPP'), 'telegram' => env('SUPPORT_TELEGRAM'),
         'message' => 'مرحباً، أحتاج مساعدة في لعبة المدرب الأسطورة: '],
+    // [Sprint 76 W3] The address on «تواصل معنا»: the game's own mailbox (the one its emails come from), public.
+    'contact_email' => env('CONTACT_EMAIL', env('GMAIL_ADDRESS', 'game.legend.manager@gmail.com')),
     // The account [X4, 2026-10-24]: a holiday for every league at once, of up to vacation_max_days, and the next one
     // after vacation_rest_days from its end; the picture's largest upload (kilobytes) and its side (pixels).
     // How the coach watches [X10]: the two simulators. Unity opens only once its web build is deployed. The Arabic

@@ -23,6 +23,7 @@ const LINKS = computed(() =>
         { to: '/leagues', label: 'دورياتي' },
         { to: '/profile', label: 'حسابي' },
         { to: '/guide', label: 'طريقة اللعب' },
+        { to: '/articles', label: 'المقالات' },
         { to: '/store', label: 'العروض' },
         { to: '/download', label: 'حمّل التطبيق' },
         { to: '/ideas', label: 'اقتراحات التطوير' },
@@ -30,12 +31,17 @@ const LINKS = computed(() =>
     : [
         { to: '/', label: 'الرئيسية' },
         { to: '/guide', label: 'طريقة اللعب' },
+        { to: '/articles', label: 'المقالات' },
+        { to: '/news', label: 'صحف الدوريات' },
         { to: '/download', label: 'حمّل التطبيق' },
         { to: '/register', label: 'إنشاء حساب مجاني' },
         { to: '/login', label: 'تسجيل الدخول' },
       ],
 )
+// [Sprint 76 W3] «من نحن» and «تواصل معنا» beside the policy and the terms, on every page (AdSense looks for them).
 const LEGAL = [
+  { to: '/about', label: 'من نحن' },
+  { to: '/contact', label: 'تواصل معنا' },
   { to: '/privacy', label: 'سياسة الخصوصية' },
   { to: '/terms', label: 'الشروط والأحكام' },
 ]

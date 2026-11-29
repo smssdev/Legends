@@ -1,0 +1,49 @@
+{
+ "slug": "coach-rating-and-grades",
+ "date": "2026-11-29",
+ "topic": "start",
+ "title": {
+  "ar": "نقاط المدرب ودرجاته: من الواعد إلى الأسطورة",
+  "en": "The coach rating and its grades: from prospect to legend"
+ },
+ "summary": {
+  "ar": "كيف تزيد نقاطك بالفوز وتنقص بالخسارة حسب قوة خصمك، ولماذا الدرجة التي تبلغها لا تضيع أبداً.",
+  "en": "How your points rise with wins and fall with defeats by the strength of your opponent, and why a grade once reached is never lost."
+ },
+ "body": {
+  "ar": [
+   "كل مدرب في اللعبة له نقاط تقيس مسيرته، وترتيب عام للمدربين بهذه النقاط. لكن النقاط لا تُحسب بعدد الانتصارات فقط.",
+   "## قوة الخصم تهم",
+   "الفوز على فريق أقوى منك يمنحك نقاطاً أكثر من الفوز على فريق أضعف. والخسارة أمام فريق أضعف تكلفك أكثر من الخسارة أمام فريق أقوى. والتعادل يحرك نقاطك قليلاً حسب الفارق بين الفريقين: تعادل الفريق الأضعف مع الأقوى مكسب له.",
+   "هذا يعني أن المدرب الذي يدرب فريقاً متوسطاً ويحقق نتائج جيدة ضد الكبار يرتفع بسرعة، حتى لو لم يفز بالدوري.",
+   "## الدرجات السبع",
+   "النقاط تقودك عبر سبع درجات، من «الواعد» إلى «الأسطورة»، ولكل درجة ثلاثة مستويات. والدرجة التي تبلغها لا تُفقد أبداً، حتى لو مرت بك فترة سيئة ونزلت نقاطك. هذا يحفظ لك إنجازك ويشجعك على المغامرة.",
+   "## الألقاب",
+   "الفوز بالدوري أو الكأس يضيف إلى نقاطك، ويظهر في ملفك مع الأوسمة التي جمعتها.",
+   "## كيف ترتفع",
+   "- لا تخف من المباريات الصعبة: الفوز فيها أثمن.",
+   "- احذر الاستهانة بالفرق الأضعف، فالخسارة أمامها مكلفة.",
+   "- احضر مبارياتك: التبديل في الوقت المناسب قد يحول خسارة إلى تعادل.",
+   "## لماذا صُممت النقاط هكذا",
+   "لو كانت النقاط تُحسب بعدد الانتصارات وحده، لربح دائماً من يأخذ أقوى نادٍ في كل دوري، ولما كان لتدريب فريق صغير أي قيمة. لذلك ربطنا النقاط بقوة الخصم: المدرب الذي يأخذ نادياً متوسطاً ويهزم به الكبار يثبت أنه مدرب جيد فعلاً، فيرتفع أسرع من مدرب يفوز بنادٍ أقوى من الجميع. وهذا يجعل لكل مباراة معنى، حتى في دوري لا تنافس فيه على اللقب، فكل نتيجة جيدة أمام خصم أقوى خطوة نحو الدرجة التالية.",
+   "ملفك كمدرب يعرض درجتك ونقاطك ومواجهاتك مع كل مدرب آخر، فهو قصة مسيرتك كلها."
+  ],
+  "en": [
+   "Every coach in the game has points that measure his career, and a general ranking of coaches by those points. But the points are not just a count of wins.",
+   "## The opponent's strength matters",
+   "Beating a stronger side earns more than beating a weaker one. Losing to a weaker side costs more than losing to a stronger one. A draw moves your points a little by the gap between the sides: a draw for the weaker side against the stronger is a gain.",
+   "So a coach who takes a middling side to good results against the big clubs rises fast, even without winning the league.",
+   "## The seven grades",
+   "The points lead you through seven grades, from \"prospect\" to \"legend\", each in three levels. A grade once reached is never lost, even if a bad spell brings your points down. It keeps your achievement and encourages you to take risks.",
+   "## Titles",
+   "Winning the league or the cup adds to your points and shows on your profile with the badges you collected.",
+   "## How to climb",
+   "- Do not fear hard matches: a win there is worth more.",
+   "- Never take weaker sides lightly; losing to them is costly.",
+   "- Attend your matches: a substitution at the right time can turn a defeat into a draw.",
+   "## Why the points work this way",
+   "If the points were a count of wins alone, whoever took the strongest club in every league would always come out on top, and coaching a small side would be worth nothing. So the points are tied to the opponent's strength: a coach who takes a middling club and beats the big ones proves he really is a good coach, and rises faster than one who wins with a side stronger than everyone else. That gives every match a meaning, even in a league where you are not fighting for the title, because every good result against a stronger opponent is a step towards the next grade.",
+   "Your coach profile shows your grade, your points and your record against every other coach: the story of your whole career."
+  ]
+ }
+}

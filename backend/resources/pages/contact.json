@@ -1,0 +1,30 @@
+{
+ "title": {
+  "ar": "تواصل معنا",
+  "en": "Contact us"
+ },
+ "summary": {
+  "ar": "سؤال أو مشكلة في حسابك أو اقتراح للعبة؟ راسلنا وسنرد عليك.",
+  "en": "A question, a problem with your account or an idea for the game? Write to us and we will answer."
+ },
+ "body": {
+  "ar": [
+   "نرد على الرسائل بالعربية والإنجليزية، عادة خلال يوم أو يومين.",
+   "## قبل أن تراسلنا",
+   "- لشرح أي جزء من اللعبة: صفحة «طريقة اللعب»، والمدرب المساعد داخل اللعبة يجيب من الدليل نفسه.",
+   "- لاقتراح ميزة: صفحة الاقتراحات داخل اللعبة، وكل اقتراح نعتمده يأخذ صاحبه مكافأة ويدخل قائمة الشرف.",
+   "- لمشكلة في حسابك أو في الدخول: اكتب بريد حسابك واسم الدوري إن وجد، ولا ترسل كلمة المرور أبداً.",
+   "- لحذف حسابك وبياناتك: من «حسابي» داخل اللعبة، أو راسلنا من بريد الحساب نفسه.",
+   "## طرق التواصل"
+  ],
+  "en": [
+   "We answer in Arabic and English, usually within a day or two.",
+   "## Before you write",
+   "- To understand any part of the game: the \"How to play\" page, and the Assistant Coach inside the game answers from the same guide.",
+   "- To suggest a feature: the ideas page inside the game; every idea we adopt earns its author a reward and a place on the honours list.",
+   "- For a problem with your account or signing in: give your account's email and the league's name if any, and never send your password.",
+   "- To delete your account and data: from \"My account\" inside the game, or write to us from the account's own email.",
+   "## How to reach us"
+  ]
+ }
+}

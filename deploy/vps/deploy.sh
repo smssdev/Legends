@@ -4,7 +4,7 @@
 # The code goes over SSH (the repository is private, the server needs no GitHub key), then the image is rebuilt and
 # the game restarted. The database stays in its volume. Deploy when the admin panel says it is safe (no live match).
 set -e
-HOST="${LEGENDS_HOST:-root@2.24.47.100}"
+HOST="${LEGENDS_HOST:-root@189.105.39.120}"
 KEY="${LEGENDS_KEY:-$HOME/.ssh/legends_vps}"
 ssh_() { ssh -i "$KEY" -o BatchMode=yes "$HOST" "$@"; }
 # [X64] LEGENDS_HOST=local: run on the server itself (legends-deploy), the same steps without SSH.

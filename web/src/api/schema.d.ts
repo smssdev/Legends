@@ -4056,6 +4056,54 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/leagues/{league}/newspaper/public": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                league: components["parameters"]["League"];
+            };
+            cookie?: never;
+        };
+        get?: never;
+        /** [Sprint 76 B1] The owner opens the newspaper to everyone (/news), or closes it, at any time */
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    league: components["parameters"]["League"];
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        public: boolean;
+                    };
+                };
+            };
+            responses: {
+                /** @description The newspaper after it */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Newspaper"];
+                    };
+                };
+                403: components["responses"]["Error"];
+                409: components["responses"]["Error"];
+            };
+        };
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/leagues/{league}/market/buy-quote": {
         parameters: {
             query?: never;
@@ -9719,6 +9767,211 @@ export interface paths {
                         };
                     };
                 };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/articles": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** [Sprint 76 W2] The site's articles, newest first, in the request's language. No sign-in. 120 a minute. */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description The articles */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            articles: components["schemas"]["ArticleCard"][];
+                        };
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/articles/{slug}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        /** [Sprint 76 W2] One article: its body in blocks (h, p, li) and three others, the same topic first */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    slug: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description The article */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            article: components["schemas"]["Article"];
+                        };
+                    };
+                };
+                404: components["responses"]["Error"];
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/pages/{name}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                name: "about" | "contact";
+            };
+            cookie?: never;
+        };
+        /** [Sprint 76 W3] «من نحن» or «تواصل معنا»; the contact page adds the channels set on the server */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    name: "about" | "contact";
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description The page */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            page: components["schemas"]["SitePage"];
+                        };
+                    };
+                };
+                404: components["responses"]["Error"];
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/news": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** [Sprint 76 B1] The league newspapers their owners opened to everyone, most recently changed first */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description The open newspapers */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            newspapers: components["schemas"]["PublicNewspaperCard"][];
+                        };
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/news/{league}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                league: number;
+            };
+            cookie?: never;
+        };
+        /** [Sprint 76 B1] An open newspaper: a played round's edition and the published articles, by the names shown in the game (no ids, no match links, nothing of the tactics). 404 when it is not open. */
+        get: {
+            parameters: {
+                query?: {
+                    round?: number;
+                };
+                header?: never;
+                path: {
+                    league: number;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description The newspaper */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["PublicNewspaper"];
+                    };
+                };
+                404: components["responses"]["Error"];
             };
         };
         put?: never;
@@ -15735,6 +15988,85 @@ export interface components {
                 a: string;
             }[];
         };
+        /** @description [Sprint 76 W2] An article in the list */
+        ArticleCard: {
+            slug: string;
+            /** Format: date */
+            date: string;
+            /** @description The guide section it belongs to */
+            topic: string;
+            title: string;
+            summary: string;
+            /** @description Reading time */
+            minutes: number;
+        };
+        ContentBlock: {
+            /** @enum {string} */
+            type: "h" | "p" | "li";
+            text: string;
+        };
+        Article: components["schemas"]["ArticleCard"] & {
+            body: components["schemas"]["ContentBlock"][];
+            related: components["schemas"]["ArticleCard"][];
+        };
+        /** @description [Sprint 76 W3] «من نحن» or «تواصل معنا» */
+        SitePage: {
+            /** @enum {string} */
+            name: "about" | "contact";
+            title: string;
+            summary: string;
+            body: components["schemas"]["ContentBlock"][];
+            channels?: {
+                /** @enum {string} */
+                kind: "email" | "whatsapp" | "telegram";
+                value: string;
+                url: string;
+            }[];
+        };
+        PublicNewspaperCard: {
+            id: number;
+            name: string;
+            template: string;
+            team_count: number;
+            season: number;
+            /** @description The last round played (0 before the first) */
+            round: number;
+            /** @description Published articles */
+            articles: number;
+        };
+        PublicNewspaper: {
+            league: {
+                id: number;
+                name: string;
+                template: string;
+                team_count: number;
+            };
+            edition: ({
+                round: number;
+                rounds: number[];
+                results: {
+                    home: string;
+                    away: string;
+                    home_goals: number;
+                    away_goals: number;
+                }[];
+                stories: {
+                    kind: string;
+                    title: string;
+                    text: string;
+                }[];
+            } & {
+                [key: string]: unknown;
+            }) | null;
+            articles: {
+                id: number;
+                title: string;
+                body: string;
+                author: string;
+                /** Format: date-time */
+                at: string;
+            }[];
+        };
         /** @description [Sprint 20 S4] The rewarded ads beside a task: on or off, the minutes a watch cuts, the most for one task, and how many so far */
         AdStatus: {
             enabled: boolean;
@@ -17298,6 +17630,8 @@ export interface components {
             wrote_this_round: boolean;
             /** @description The round an article is written for */
             round: number;
+            /** @description [Sprint 76 B1] Open to everyone on /news (the owner's switch) */
+            public: boolean;
         };
         NewspaperEdition: {
             round: number;

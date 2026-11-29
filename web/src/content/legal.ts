@@ -6,7 +6,7 @@ import type { Locale } from '../lib/i18n'
 export type LegalSection = { h: string; p: string[] }
 export type LegalDoc = { title: string; intro: string; sections: LegalSection[] }
 
-export const UPDATED = '2026-11-23'
+export const UPDATED = '2026-11-29'
 
 const PRIVACY: Record<Locale, LegalDoc> = {
   ar: {
@@ -32,6 +32,7 @@ const PRIVACY: Record<Locale, LegalDoc> = {
           'رسائل الجروبات: ما تكتبه أو ترسله في جروب من نص وصور ورسائل صوتية يراه أعضاؤه كلهم ويُحفظ على خادمنا. تحذف رسالتك متى شئت فتظهر لهم «حُذفت» وتُمحى صورتها أو صوتها، وتحذف الإدارة الرسائل القديمة تلقائياً بعد مدة تحددها.',
           'البلاغات: إن بلّغت عن رسالة في جروب يصل للإدارة نص الرسالة وكاتبها وسبب بلاغك وتفاصيله إن كتبتها، ولا يعرف الكاتب من بلّغ عنه. وتحذف الإدارة الرسالة المسيئة، وقد توقف كاتبها عن الإرسال في الجروبات حتى تسمح له.',
           'دردشة القرعة المباشرة: ما تكتبه أو تتفاعل به أثناء قرعة بطولة يراه باسمك كل من يشاهدها الآن أو يعيد مشاهدتها لاحقاً، ويُحذف مع رسائل الجروبات بعد المدة نفسها. وإن شاركت في بطولة ظهر اسمك في قائمة مشاركيها لكل اللاعبين.',
+          'صحيفة الدوري العلنية: إن فتح صاحب الدوري صحيفته للجميع، تظهر في الموقع لأي زائر ولمحركات البحث تقاريرُ الجولات (النتائج وأسماء الأندية والهدافين وفريق الأسبوع ولاعب الجولة ومدربها، وقضايا الاتحاد إن كانت) والمقالات التي نشرها صاحب الدوري، باسم المدرب الظاهر في اللعبة وحده، بلا بريد ولا اسم مستخدم ولا صورة ولا أي شيء من التكتيك. والصحيفة مغلقة حتى يفتحها صاحب الدوري، ويغلقها متى شاء فتختفي من الموقع (وقد تبقى نسخة محركات البحث حتى تزورها مجدداً). فإن كتبت مقالاً في دوري صحيفته علنية فاعلم أن نشره يجعله مقروءاً للجميع.',
           'تقييمك لردود المدرب المساعد: إن ضغطت «أفادني» أو «لم يفدني» نحفظ اختيارك والصفحة التي كنت فيها وملاحظتك إن كتبتها، لنحسّن ردوده. ولا نحفظ معها المحادثة نفسها.',
           'بيانات تقنية: عنوان IP ونوع المتصفح والجهاز وأوقات الدخول، لحماية الحسابات من الاختراق والإساءة ولإصلاح الأعطال.',
         ],
@@ -154,6 +155,7 @@ const PRIVACY: Record<Locale, LegalDoc> = {
           "Group messages: the text, photos and voice notes you send in a group are seen by all its members and kept on our server. You can delete a message at any time: they then see it as deleted and its photo or sound is erased; and old messages are deleted automatically after a period the game's admins set.",
           'Reports: if you report a message in a group, the admins receive the message, its writer, your reason and any details you add; the writer is not told who reported it. The admins may delete an offending message and may stop its writer from sending in groups until they allow it again.',
           "The live draw chat: what you write or react with during a tournament's draw is seen with your name by everyone watching it now or replaying it later, and is deleted with the group messages after the same period. If you enter a tournament, your name shows in its list of entrants to every player.",
+          "A public league newspaper: if a league's owner opens its newspaper to everyone, the site shows any visitor and the search engines its round reports (the results, the clubs' names, the scorers, the team of the week, the round's player and coach, and the FA's cases if any) and the articles the owner published, under the coach's name shown in the game only: no email, no username, no picture and nothing of the tactics. A newspaper stays closed until its owner opens it, and he closes it whenever he likes, which removes it from the site (a search engine's copy may stay until it visits again). If you write an article in a league whose newspaper is public, publishing it makes it readable by everyone.",
           'Your rating of the Assistant Coach\'s answers: if you tap "helpful" or "not helpful" we keep your choice, the page you were on and your note if you wrote one, to improve his answers. The conversation itself is not kept with it.',
           'Technical data: IP address, browser and device type, and sign-in times, to protect accounts from abuse and to fix problems.',
         ],

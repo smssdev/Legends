@@ -69,4 +69,4 @@ for ($i = 1; $i -le 12; $i++) {
     } catch { }
     Start-Sleep -Seconds 5
 }
-Fail "The game did not answer at $Site/api/v1/health within a minute. Logs: ssh -i $Key root@2.24.47.100 docker logs --tail 50 legends-app-1"
+Fail "The game did not answer at $Site/api/v1/health within a minute. Logs: ssh -i $Key root@189.105.39.120 docker logs --tail 50 legends-app-1"

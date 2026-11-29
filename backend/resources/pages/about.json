@@ -1,0 +1,40 @@
+{
+ "title": {
+  "ar": "من نحن",
+  "en": "About us"
+ },
+ "summary": {
+  "ar": "Game Legend Manager (المدرب الأسطورة) لعبة عربية مجانية لإدارة أندية كرة القدم أونلاين، يصنعها فريق صغير يحب الكرة والتكتيك.",
+  "en": "Game Legend Manager (المدرب الأسطورة) is a free Arabic online football management game, made by a small team that loves football and tactics."
+ },
+ "body": {
+  "ar": [
+   "بدأت اللعبة من فكرة بسيطة: أن يجتمع الأصحاب في دوري واحد، كل واحد يدرب نادياً حقيقياً، وتُلعب المباريات مباشرة ويتدخل فيها المدربون كما يحدث على خط الملعب.",
+   "## ما الذي نصنعه",
+   "لعبة إدارة كرة قدم كاملة بالعربية والإنجليزية: التشكيلة والتكتيك والتدريب والسوق والملعب والمالية، ودوريات خاصة بين الأصدقاء، وكأس وبطولات، ومباراة حية بمعلق صوتي، ومحاكي يعرض اللقطات. وتعمل في المتصفح وعلى أندرويد بالحساب نفسه.",
+   "## كيف نصنعها",
+   "- كل قواعد اللعبة على خادمنا، فالمباراة نفسها تظهر للجميع ويمكن إعادتها كما لُعبت.",
+   "- التكتيك يغيّر طريقة اللعب لا قوة اللاعبين، والمباراة لا يحسمها من يدفع أكثر.",
+   "- الأسرار التكتيكية لكل مدرب لا تصل إلى خصمه.",
+   "- نكتب دليل اللعبة ومقالاتها بأنفسنا، ونستمع لاقتراحات المدربين في صفحة الاقتراحات، ونكافئ ما نعتمده منها.",
+   "## الفريق",
+   "سليمان يقود التطوير، وحمزة يراجع كل إصدار ويختبره قبل أن يصل إليكم. ونعمل على اللعبة باستمرار، ونكتب ما تغيّر في كل إصدار.",
+   "## الخصوصية والإعلانات",
+   "اللعبة مجانية، وتمولها الإعلانات. ما نجمعه من بيانات ولماذا مكتوب كاملاً في سياسة الخصوصية، وقواعد اللعب في الشروط والأحكام."
+  ],
+  "en": [
+   "The game began with a simple idea: friends gathered in one league, each coaching a real club, with every match played live and the coaches stepping in as they would on the touchline.",
+   "## What we make",
+   "A complete football management game in Arabic and English: the line-up, tactics, training, the market, the stadium and the money, private leagues between friends, a cup and tournaments, a live match with a voice commentator, and a simulator that shows the action. It runs in the browser and on Android with the same account.",
+   "## How we make it",
+   "- Every rule of the game lives on our server, so a match looks the same to everyone and can be replayed exactly as it was played.",
+   "- Tactics change how a side plays, never the players' strength, and no match is won by whoever pays more.",
+   "- A coach's tactical secrets never reach his opponent.",
+   "- We write the game's guide and articles ourselves, listen to the coaches' suggestions on the ideas page, and reward the ones we adopt.",
+   "## The team",
+   "Suliman leads the development, and Hamza reviews and tests every release before it reaches you. We keep working on the game and note what changed in every release.",
+   "## Privacy and ads",
+   "The game is free and paid for by ads. What we collect and why is written in full in the privacy policy, and the rules of play in the terms and conditions."
+  ]
+ }
+}

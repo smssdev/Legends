@@ -6,7 +6,23 @@ import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
 import { ready, signUp } from './helpers'
 
-const PUBLIC = ['/', '/login', '/register', '/forgot-password', '/privacy', '/terms', '/guide', '/download']
+// [Sprint 76] And the site's reading: the articles, one article, about, contact, a guide section and the newspapers.
+const PUBLIC = [
+  '/',
+  '/login',
+  '/register',
+  '/forgot-password',
+  '/privacy',
+  '/terms',
+  '/guide',
+  '/download',
+  '/articles',
+  '/articles/five-attacking-plans',
+  '/about',
+  '/contact',
+  '/guide/tactics',
+  '/news',
+]
 const COACH = [
   '/',
   '/leagues',

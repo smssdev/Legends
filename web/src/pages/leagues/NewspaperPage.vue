@@ -8,6 +8,7 @@ import { scoreText } from '../../lib/format'
 import { onMounted, ref } from 'vue'
 import { api, asApiError, ensureCsrf } from '../../api/client'
 import AdSlot from '../../components/ads/AdSlot.vue'
+import UiToggle from '../../components/ui/UiToggle.vue'
 
 const props = defineProps<{ id: string }>()
 type Article = { id: number; title: string; body: string; status: string; author: { id: number; name: string }; at: string }
@@ -31,6 +32,7 @@ type Paper = {
   max: number
   wrote_this_round: boolean
   round: number
+  public: boolean
 }
 const p = ref<Paper | null>(null)
 const error = ref('')
@@ -74,6 +76,20 @@ async function decide(id: number, publish: boolean) {
     error.value = asApiError(e).message
   }
 }
+// [Sprint 76 B1] The owner opens the newspaper to everyone on the site (/news), or closes it, at any time.
+const opening = ref(false)
+async function setPublic(open: boolean) {
+  opening.value = true
+  error.value = ''
+  try {
+    await ensureCsrf()
+    p.value = (await api.PUT('/leagues/{league}/newspaper/public', { ...league(), body: { public: open } })).data as Paper
+  } catch (e) {
+    error.value = asApiError(e).message
+  } finally {
+    opening.value = false
+  }
+}
 const LINE = { gk: 'حارس', def: 'دفاع', mid: 'وسط', att: 'هجوم' } as Record<string, string>
 const day = (iso: string) => new Date(iso).toLocaleDateString('ar-EG', { day: 'numeric', month: 'long' })
 onMounted(() => load())
@@ -86,6 +102,21 @@ onMounted(() => load())
       <h1 class="font-display text-3xl font-extrabold">{{ $t('أخبار الدوري') }}</h1>
     </header>
     <p v-if="error" class="rounded-lg bg-live/15 px-4 py-3 text-sm text-danger" role="alert">{{ $t(error) }}</p>
+
+    <!-- [Sprint 76 B1] The owner's switch: the rounds and the published articles open to everyone, by the names shown in
+         the game and nothing of the tactics (the privacy policy says so). -->
+    <div v-if="p?.is_owner" class="flex flex-wrap items-center gap-x-4">
+      <UiToggle
+        :model-value="p.public"
+        :disabled="opening"
+        label="صحيفة علنية"
+        hint="تظهر تقارير الجولات والمقالات المنشورة لكل زوار الموقع ومحركات البحث، بلا شيء من التكتيك. تغلقها متى شئت."
+        @update:model-value="setPublic"
+      />
+      <RouterLink v-if="p.public" :to="`/news/${id}`" class="flex min-h-touch items-center text-sm font-bold underline">{{
+        $t('اعرضها كما يراها الزوار')
+      }}</RouterLink>
+    </div>
 
     <section v-if="p?.edition" class="flex flex-col gap-3 rounded-xl border border-gold/30 bg-surface p-4" aria-labelledby="h-edition">
       <div class="flex flex-wrap items-center gap-2">

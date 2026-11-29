@@ -1,0 +1,43 @@
+{
+ "slug": "league-newspaper-and-press",
+ "date": "2026-11-29",
+ "topic": "league",
+ "title": {
+  "ar": "صحيفة الدوري والمؤتمرات الصحفية: الكرة خارج الملعب",
+  "en": "The league newspaper and press conferences: football off the pitch"
+ },
+ "summary": {
+  "ar": "تقرير كل جولة يكتبه الخادم، ومقالات يكتبها المدربون، وتوقعات ومؤتمرات صحفية. وصحيفة دوريك يمكن أن تصبح علنية للجميع.",
+  "en": "A report every round written by the server, articles by the coaches, predictions and press conferences. And your league's newspaper can now be open to everyone."
+ },
+ "body": {
+  "ar": [
+   "الدوري ليس مباريات فقط. ما يقال بين الجولات جزء من المتعة، ولذلك لكل دوري في المدرب الأسطورة صحيفته وإعلامه.",
+   "## تقرير الجولة",
+   "بعد كل جولة تكتب الصحيفة تقريرها من المباريات نفسها: النتائج، وأكبر فوز، ومفاجأة الجولة، ومهرجان الأهداف، والبطاقات الحمراء، والهاتريك. ومعها فريق الأسبوع من تقييمات اللاعبين، ولاعب الجولة ومدربها، وأفضل المباريات للمشاهدة.",
+   "## مقالات المدربين",
+   "كل مدرب يستطيع أن يكتب مقالاً واحداً في كل جولة: تحليلاً، أو رداً على خصم، أو توقعاً للقمة القادمة. صاحب الدوري يقرأ المقالات وينشر ما يراه مناسباً.",
+   "## المؤتمرات الصحفية والتوقعات",
+   "إذا فعّلها صاحب الدوري، يتكلم المدربان قبل كل مباراة في مؤتمر صحفي. وفي صفحة التوقعات يتوقع الجميع نتائج الجولة وتُحسب النقاط لمن أصاب.",
+   "## صحيفة علنية",
+   "صاحب الدوري يستطيع الآن أن يجعل صحيفة دوريه علنية. حينها تظهر تقارير الجولات والمقالات المنشورة للجميع في صفحة صحف الدوريات، بأسماء الأندية والمدربين كما تظهر في اللعبة، دون أي شيء من التكتيك. ويستطيع أن يغلقها في أي وقت فتختفي من الموقع.",
+   "## كيف تكتب مقالاً يقرؤه الجميع",
+   "المقال الجيد في صحيفة الدوري قصير وواضح وله فكرة واحدة. اكتب عن مباراة بعينها: ماذا حدث، ولماذا فزت أو خسرت، وما الذي ستغيره في المرة القادمة. أو اكتب رسالة لمنافسك قبل القمة، بشرط أن تبقى في روح اللعب النظيف. لا تكشف تكتيكك في المقال، فخصمك يقرؤه أيضاً. والعنوان الجيد نصف المقال: اجعله يقول ما في المقال في كلمات قليلة. وتذكر أن المقالات المنشورة في صحيفة علنية يقرؤها الزوار أيضاً، فاكتب ما تفخر أن يقرأه الآخرون.",
+   "صحيفة علنية تعني أن قصة دوريكم يقرؤها الآخرون، وأن مقالاً جيداً قد يجلب مدربين جدداً إلى اللعبة."
+  ],
+  "en": [
+   "A league is not only matches. What is said between rounds is part of the fun, which is why every league in Game Legend Manager has its own newspaper and media.",
+   "## The round's report",
+   "After every round the newspaper writes its report from the matches themselves: the results, the biggest win, the upset, the goal feast, the red cards and the hat-tricks. With it come the team of the week from the players' ratings, the round's player and coach, and the matches most worth watching.",
+   "## The coaches' articles",
+   "Every coach can write one article a round: an analysis, a reply to a rival or a prediction for the next big match. The league's owner reads the articles and publishes the ones he sees fit.",
+   "## Press conferences and predictions",
+   "When the owner turns them on, both coaches speak before every match in a press conference. On the predictions page everyone guesses the round's results and those who are right score points.",
+   "## A public newspaper",
+   "The league's owner can now make the newspaper public. The round reports and the published articles then appear to everyone on the league newspapers page, with the clubs' and coaches' names as shown in the game and nothing of the tactics. He can close it at any time and it disappears from the site.",
+   "## How to write an article everyone reads",
+   "A good article in the league newspaper is short, clear and has one idea. Write about one match: what happened, why you won or lost, and what you will change next time. Or write a message to your rival before the big game, as long as it stays in the spirit of fair play. Never give away your tactics in an article, because your opponent reads it too. A good title is half the article: make it say what the piece is about in a few words. And remember that the articles published in a public newspaper are read by visitors too, so write what you would be proud for others to read.",
+   "A public newspaper means others read your league's story, and a good article may bring new coaches to the game."
+  ]
+ }
+}

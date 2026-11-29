@@ -33,6 +33,13 @@ function apply(to: RouteLocationNormalized) {
   const { BRAND, PAGES, keywordsOf, urlOf } = content
   const l = locale.value
   const page = PAGES[String(to.name)]
+  // [Sprint 76] A reading page the server writes whole (an article, a guide section, a newspaper...): indexed, its own
+  // address as canonical, and its title and description from its data (readingMeta) once it loads.
+  if (!page && to.meta.served) {
+    meta('name', 'robots', 'index, follow')
+    link('canonical', urlOf(to.path, l))
+    return
+  }
   if (!page) {
     // A screen of the coach's own: the game's name for its tab, and out of Google.
     document.title = BRAND[l]
@@ -57,4 +64,12 @@ function apply(to: RouteLocationNormalized) {
 export function useSeo(router: Router) {
   router.afterEach((to) => apply(to))
   watch(locale, () => apply(router.currentRoute.value))
+}
+
+/** [Sprint 76] A reading page's own title and description, once its data is in. */
+export function readingMeta({ title, description }: { title: string; description: string }) {
+  document.title = `${title} | Game Legend Manager`
+  meta('name', 'description', description)
+  meta('property', 'og:title', title)
+  meta('property', 'og:description', description)
 }

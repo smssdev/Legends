@@ -11,7 +11,7 @@
 # without them the build falls back to the debug key, and this script refuses to upload it.
 set -e
 cd "$(dirname "$0")/.."
-HOST="${LEGENDS_HOST:-root@2.24.47.100}"
+HOST="${LEGENDS_HOST:-root@189.105.39.120}"
 KEY="${LEGENDS_KEY:-$HOME/.ssh/legends_vps}"
 MAX_MB="${SHIP_MAX_MB:-25}"
 
