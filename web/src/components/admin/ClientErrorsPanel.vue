@@ -21,7 +21,8 @@ const PLATFORMS = [
 ] as const
 const load = async () => {
   const query = platform.value === 'all' ? { days: days.value } : { days: days.value, platform: platform.value }
-  rows.value = (await api.GET('/admin/client-errors', { params: { query } })).data?.errors ?? []
+  // [Sprint 77 4.1] A failure leaves the panel empty, not an unhandled rejection.
+  rows.value = (await api.GET('/admin/client-errors', { params: { query } }).catch(() => null))?.data?.errors ?? []
 }
 const total = computed(() => (rows.value ?? []).reduce((n, r) => n + r.count, 0))
 const when = (iso: string) => new Date(iso).toLocaleString(undefined, { dateStyle: 'short', timeStyle: 'short' })

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { isoOrNull } from '../../lib/dates'
 import Icon from '../../components/Icon.vue'
 // [Sprint 29] The live draw (docs/design/legends-ui/Sprint29Drafts.html, 5), filling the screen. Before it: the
 // countdown and the hash announced in advance. At its time every screen plays the same ball at the same moment on the
@@ -159,11 +160,14 @@ const confetti = Array.from({ length: 14 }, (_, i) => ({
 
 async function schedule() {
   message.value = ''
+  // [Sprint 77 4.1] No time picked: said here, not a raw RangeError.
+  const drawAt = isoOrNull(when.value)
+  if (!drawAt) return void (message.value = 'اختر الوقت أولاً.')
   try {
     await ensureCsrf()
     await api.PUT('/leagues/{league}/draw', {
       params: { path: { league: Number(props.id) } },
-      body: { draw_at: new Date(when.value).toISOString() },
+      body: { draw_at: drawAt },
     })
     await load()
     message.value = t('حُدد موعد القرعة.')

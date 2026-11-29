@@ -48,7 +48,14 @@ function left(at: string | null | undefined) {
   return [Math.floor(s / 3600), Math.floor((s % 3600) / 60), s % 60].map((n) => String(n).padStart(2, '0')).join(':')
 }
 
+// [Sprint 77 3.1] One ask at a time: a session that ended is asked for once, not again every second while the answer
+// is on its way (nor every second if the server has not moved it on yet: at most once in AUTO_MS).
+let loading = false
+let autoAt = 0
+const AUTO_MS = 10000
 async function load() {
+  if (loading) return
+  loading = true
   try {
     leagueId.value ??= await currentLeague()
     if (leagueId.value) {
@@ -59,6 +66,8 @@ async function load() {
     }
   } catch (e) {
     error.value = asApiError(e).message
+  } finally {
+    loading = false
   }
   loaded.value = true
 }
@@ -149,7 +158,11 @@ onMounted(() => {
   load()
   tick = window.setInterval(() => {
     now.value = Date.now() + skew
-    if (v.value?.slots.some((s) => s.next_at && new Date(s.next_at).getTime() <= now.value - 2000)) load()
+    if (Date.now() - autoAt < AUTO_MS) return
+    if (v.value?.slots.some((s) => s.next_at && new Date(s.next_at).getTime() <= now.value - 2000)) {
+      autoAt = Date.now()
+      void load()
+    }
   }, 1000)
 })
 onBeforeUnmount(() => clearInterval(tick))

@@ -27,7 +27,13 @@ export const useBoard = defineStore('board', () => {
       pause()
       return
     }
-    if (inflight?.league === leagueId) return inflight.done
+    if (inflight?.league === leagueId) {
+      // [Sprint 77 1.3] A forced reload (after a sale, a session…) must see the change: the request already on its
+      // way may have left before it, so it is waited for and then asked again.
+      if (!force) return inflight.done
+      await inflight.done.catch(() => {})
+      if (inflight?.league === leagueId) return inflight.done
+    }
     if (!force && league.value === leagueId && Date.now() - fetched < 20000) return
     if (league.value !== leagueId) board.value = null
     league.value = leagueId

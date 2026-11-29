@@ -11,7 +11,7 @@ import { uuid } from '../../lib/uuid'
 import UiDialog from '../../components/ui/UiDialog.vue'
 import UiToggle from '../../components/ui/UiToggle.vue'
 import { computed, onMounted, reactive, ref, watch } from 'vue'
-import { api, asApiError } from '../../api/client'
+import { api, asApiError, ensureCsrf } from '../../api/client'
 import { act, busy as isBusy } from '../../lib/action'
 import { nm } from '../../lib/names'
 import { t as tr } from '../../lib/i18n'
@@ -55,10 +55,14 @@ async function run<R>(key: string, fn: () => Promise<R>, o: Parameters<typeof ac
   }
   return r
 }
+// [Sprint 77 3.1] With its token, and a failure handled: the client's toast says it, the list stays as it was.
 const withdraw = (id: number) =>
-  api
-    .POST('/leagues/{league}/transfers/offers/{offer}/cancel' as any, { params: { path: { league: props.leagueId, offer: id } } })
+  ensureCsrf()
+    .then(() =>
+      api.POST('/leagues/{league}/transfers/offers/{offer}/cancel' as any, { params: { path: { league: props.leagueId, offer: id } } }),
+    )
     .then(load)
+    .catch(() => {})
 
 // [X84] Listing a player is in «بيع لاعبيّ» only (SellPanel.vue).
 

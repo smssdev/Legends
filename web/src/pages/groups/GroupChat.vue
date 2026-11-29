@@ -40,9 +40,12 @@ const me = computed(() => auth.user?.id)
 const atBottom = () => !list.value || list.value.scrollHeight - list.value.scrollTop - list.value.clientHeight < 80
 const toBottom = () => nextTick(() => list.value && (list.value.scrollTop = list.value.scrollHeight))
 
+// [Sprint 77 4.1] A switch to another group while this one loads: only the group now open fills the screen.
 async function load() {
+  const asked = gid.value
   try {
-    const { data } = await api.GET('/groups/{group}', { params: { path: { group: gid.value } } })
+    const { data } = await api.GET('/groups/{group}', { params: { path: { group: asked } } })
+    if (asked !== gid.value) return
     group.value = data!.group
     messages.value = data!.messages
     more.value = data!.messages.length >= 50
@@ -81,7 +84,9 @@ function arrived(m: Message) {
     const stick = atBottom()
     messages.value.push(m)
     if (stick) toBottom()
-    void api.POST('/groups/{group}/read', { params: { path: { group: gid.value } }, body: { last_id: m.id } }).catch(() => {})
+    void ensureCsrf()
+      .then(() => api.POST('/groups/{group}/read', { params: { path: { group: gid.value } }, body: { last_id: m.id } }))
+      .catch(() => {})
   }
 }
 

@@ -391,7 +391,7 @@ async function openRanking(by: By) {
                           ? countdown(s.next_match.scheduled_at, now)
                           : when(s.next_match.scheduled_at)
                     }}
-                    · {{ $t(s.next_match.venue === 'home' ? $t('ضد') : $t('عند')) }} {{ $nm(s.next_match.opponent) }}</template
+                    · {{ $t(s.next_match.venue === 'home' ? 'ضد' : 'عند') }} {{ $nm(s.next_match.opponent) }}</template
                   >
                   <template v-else>{{ $t('لا مباريات قادمة') }}</template>
                 </span>

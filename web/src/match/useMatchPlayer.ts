@@ -68,6 +68,20 @@ export function useMatchPlayer(d: PlayerDeps) {
   const buffer: Tick[] = []
   let rerunTicks: Tick[] = []
   let fetching = false
+  // [Sprint 77 2.1] Failed asks in a row: the next one waits longer (0.5 s doubling to 15 s), and after FAIL_MAX the
+  // player stops with its error shown, until the coach presses play again. A server that answers resets it.
+  let failures = 0
+  const FAIL_MAX = 8
+  // [Sprint 77 2.1] The one-shot timers a minute leaves (the break, the coach's window, the final whistle), cleared on
+  // dispose with the others so none fires on a screen that is gone.
+  const later = new Set<number>()
+  function after(fn: () => void, ms: number) {
+    const id = window.setTimeout(() => {
+      later.delete(id)
+      fn()
+    }, ms)
+    later.add(id)
+  }
   let timer = 0
   let htTimer = 0
   let introTimer = 0
@@ -88,8 +102,10 @@ export function useMatchPlayer(d: PlayerDeps) {
     fetching = true
     try {
       buffer.push(...(await sim.ticks(d.id, count)).ticks)
+      failures = 0
     } catch (e) {
       error.value = (e as Error).message
+      failures++
     } finally {
       fetching = false
     }
@@ -111,7 +127,10 @@ export function useMatchPlayer(d: PlayerDeps) {
     waited = 0
     if (!buffer.length) {
       await fetchNext()
-      if (!buffer.length) return schedule(500)
+      if (!buffer.length) {
+        if (failures >= FAIL_MAX) return void (playing.value = false)
+        return schedule(failures ? Math.min(500 * 2 ** failures, 15000) : 500)
+      }
     }
     const t = buffer.shift()!
     fixedPace = !!t.moment && t.moment.ms <= 3400 && t.moment.kind !== 'shootout'
@@ -187,7 +206,7 @@ export function useMatchPlayer(d: PlayerDeps) {
         // [X41] A goal in the half's last minute has its replay first: the break waits for the minute to end.
         if (e.name === 'halftime' && animate) {
           const l = left()
-          if (l > 0) window.setTimeout(startHalftime, l)
+          if (l > 0) after(startHalftime, l)
           else startHalftime()
         }
       } else if (e.type === 'shootout') {
@@ -203,12 +222,12 @@ export function useMatchPlayer(d: PlayerDeps) {
         }
       }
       const l = left()
-      if (l > 0) window.setTimeout(open, l)
+      if (l > 0) after(open, l)
       else open()
     }
     d.orders().settle(t, minuteText.value)
     if (t.finished) {
-      if (animate) window.setTimeout(() => (finished.value = true), 1600)
+      if (animate) after(() => (finished.value = true), 1600)
       else finished.value = true
     }
   }
@@ -233,6 +252,7 @@ export function useMatchPlayer(d: PlayerDeps) {
 
   function togglePlay() {
     playing.value = !playing.value
+    failures = 0
     if (playing.value) schedule(100)
     else clearTimeout(timer)
   }
@@ -359,6 +379,8 @@ export function useMatchPlayer(d: PlayerDeps) {
   const pause = ref<LiveSync['pause']>(null)
 
   function dispose() {
+    for (const id of later) clearTimeout(id)
+    later.clear()
     clearTimeout(timer)
     clearInterval(htTimer)
     clearTimeout(introTimer)

@@ -575,16 +575,12 @@ async function remove() {
         <p v-if="viewMsg" class="text-sm" :class="viewErr ? 'text-danger' : 'text-success'" role="status">{{ $t(viewMsg) }}</p>
       </section>
 
-      <!-- [X98] The team's own site (the developers' page is gone). -->
-      <a
-        :href="TEAM.url"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="flex min-h-touch items-center justify-between rounded-xl bg-surface px-4 py-3"
+      <!-- [X98] Who made the game: [Sprint 77 1.1] the game's own «من نحن» (Sprint 76), nesr.site being gone. -->
+      <RouterLink :to="TEAM.url" class="flex min-h-touch items-center justify-between rounded-xl bg-surface px-4 py-3"
         ><span
           ><b class="block">{{ $t('فريق التطوير') }}</b
           ><span class="text-sm text-text-muted">{{ $t('تعرّف على من صنع اللعبة') }}</span></span
-        ><span class="font-bold text-gold">←</span></a
+        ><span class="font-bold text-gold">←</span></RouterLink
       >
 
       <section class="flex flex-col gap-3 rounded-2xl bg-surface p-4 sm:p-5" aria-labelledby="h-holiday">

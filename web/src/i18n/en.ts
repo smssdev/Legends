@@ -3146,4 +3146,5 @@ export const EN: Record<string, string> = {
   'هذه الصحيفة ليست مفتوحة للجميع': 'This newspaper is not open to everyone',
   'أقسام الدليل': 'The guide',
   'فريق الأسبوع': 'Team of the week',
+  'اختر الوقت أولاً.': 'Pick the time first.',
 }

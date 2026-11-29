@@ -9,6 +9,7 @@
 </template>
 
 <script setup lang="ts">
+import { loadScript } from '../../match/unity/loader'
 import { onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import type { Tick } from '../../api/sim'
 import { canRunUnity, unityClock, unityFiles, unityMinute, unityQuality } from '../../match/unity/bridge'
@@ -72,17 +73,6 @@ function tickClock() {
   if (state.value !== 'ready') return
   const c = props.clock()
   if (c) send('OnClock', unityClock(c.tick, c.t, props.rate))
-}
-
-function loadScript(src: string): Promise<void> {
-  return new Promise((resolve, reject) => {
-    const s = document.createElement('script')
-    s.src = src
-    s.async = true
-    s.onload = () => resolve()
-    s.onerror = () => reject(new Error('loader'))
-    document.head.appendChild(s)
-  })
 }
 
 onMounted(async () => {

@@ -4,6 +4,7 @@
 // the activity day by day, the accounts (admins apart, search by number, suspend, delete), the leagues, the
 // announcements (each opened whole with its sender and time), the holidays, the conversations with the coaches,
 // the alliances, the backups and the commentary templates.
+import { isoOrNull } from '../lib/dates'
 import FunnelPanel from '../components/admin/FunnelPanel.vue'
 import ClientErrorsPanel from '../components/admin/ClientErrorsPanel.vue'
 import ClientFramesPanel from '../components/admin/ClientFramesPanel.vue'
@@ -16,7 +17,7 @@ import DataEditor from './admin/DataEditor.vue'
 import StoreAdmin from './admin/StoreAdmin.vue'
 import AppReleasesAdmin from './admin/AppReleasesAdmin.vue'
 import AnnouncementCard from '../components/AnnouncementCard.vue'
-import { computed, onMounted, ref } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { api, asApiError, ensureCsrf } from '../api/client'
 import type { components } from '../api/schema'
 import { intlLocale, t } from '../lib/i18n'
@@ -209,7 +210,10 @@ const day = (iso: string) =>
 const when = (iso: string) =>
   new Intl.DateTimeFormat(intlLocale(), { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }).format(new Date(iso))
 
+// [Sprint 77 4.2] One action at a time: a second tap while one is on its way does nothing (a gift of coins made twice
+// with two keys was possible), and the panel frees itself whatever happens.
 async function run(fn: () => Promise<void>) {
+  if (busy.value) return
   busy.value = true
   error.value = ''
   try {
@@ -217,8 +221,9 @@ async function run(fn: () => Promise<void>) {
     await fn()
   } catch (e) {
     error.value = asApiError(e).message
+  } finally {
+    busy.value = false
   }
-  busy.value = false
 }
 
 const load = () =>
@@ -351,6 +356,7 @@ function pickImage(e: Event) {
   if (annPreview.value) URL.revokeObjectURL(annPreview.value)
   annPreview.value = f ? URL.createObjectURL(f) : null
 }
+onBeforeUnmount(() => annPreview.value && URL.revokeObjectURL(annPreview.value))
 const announce = () =>
   run(async () => {
     const form = new FormData()
@@ -363,6 +369,7 @@ const announce = () =>
     }
     const { data } = await api.POST('/admin/announcements', { body: form as never, bodySerializer: (b) => b as unknown as FormData })
     annImage.value = null
+    if (annPreview.value) URL.revokeObjectURL(annPreview.value) // [Sprint 77 4.2] the picture's memory let go
     annPreview.value = null
     annCtaLabel.value = annCtaUrl.value = ''
     notice.value = t('أُرسل إلى {v0} حساب، ووصل إشعاراً لكل الأجهزة المشتركة.', { v0: data!.sent })
@@ -471,7 +478,7 @@ const openPoll = () =>
       body: {
         question: d.question.trim(),
         body: d.body.trim() || null,
-        starts_at: d.starts ? new Date(d.starts).toISOString() : null,
+        starts_at: isoOrNull(d.starts), // [Sprint 77 4.1]
         hours: d.hours,
         options: d.options.filter((o) => o.label.trim()).map((o) => ({ label: o.label.trim(), suggestion_id: o.suggestion_id })),
       },

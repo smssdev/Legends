@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { isoOrNull } from '../../lib/dates'
 import Icon from '../../components/Icon.vue'
 // The alliance tournament [X27]: the owner's request (it waits for the developers), the two alliances with their
 // captains, and the rounds. A title left to one alliance is its own without another match.
@@ -76,7 +77,14 @@ async function openSwap(x: Tie) {
         players: P[]
       }
     ).players
-  squads.value = { mine: await squad(x.winner_id!), theirs: await squad(other) }
+  // [Sprint 77 4.1] Both squads together, and a failure said (the swap window closes again).
+  try {
+    const [mine, theirs] = await Promise.all([squad(x.winner_id!), squad(other)])
+    if (swapping.value === x) squads.value = { mine, theirs }
+  } catch (e) {
+    message.value = asApiError(e).message
+    swapping.value = null
+  }
 }
 const pickIn = (list: number[], id: number, max: number) =>
   list.includes(id) ? list.splice(list.indexOf(id), 1) : list.length < max && list.push(id)
@@ -100,14 +108,17 @@ async function swap() {
 }
 
 async function create() {
-  busy.value = true
   message.value = ''
+  // [Sprint 77 4.1] No first round picked: said here, not a raw RangeError.
+  const firstRound = isoOrNull(form.value.first_round_at)
+  if (!firstRound) return void (message.value = 'اختر الوقت أولاً.')
+  busy.value = true
   try {
     await ensureCsrf()
     view.value = (
       await api.POST('/leagues/{league}/alliance', {
         ...path.value,
-        body: { ...form.value, first_round_at: new Date(form.value.first_round_at).toISOString() },
+        body: { ...form.value, first_round_at: firstRound },
       })
     ).data!
     message.value = 'أُرسلت البطولة للمطورين، وتبدأ بعد اعتمادها.'

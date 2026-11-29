@@ -1,7 +1,8 @@
-import { describe, expect, it, vi } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { ref } from 'vue'
 
-vi.mock('../api/sim', () => ({ sim: { ticks: async () => ({ ticks: [] }) }, leagueMatch: {} }))
+const ticks = vi.hoisted(() => vi.fn(async () => ({ ticks: [] as unknown[] })))
+vi.mock('../api/sim', () => ({ sim: { ticks }, leagueMatch: {} }))
 vi.mock('./commentary', () => ({ line: () => '' }))
 
 import { useMatchPlayer } from './useMatchPlayer'
@@ -56,5 +57,47 @@ describe('useMatchPlayer', () => {
     P.show({ ...goal, finished: true }, false)
     expect(play).not.toHaveBeenCalled()
     expect([P.score.value, P.feed.value.length, P.finished.value]).toEqual([{ home: 1, away: 0 }, 1, true])
+  })
+
+  // [Sprint 77 2.1] A server that keeps failing is not asked every 500 ms for ever.
+  describe('when the server fails', () => {
+    afterEach(() => {
+      vi.useRealTimers()
+      ticks.mockReset()
+      ticks.mockImplementation(async () => ({ ticks: [] }))
+    })
+
+    it('waits longer each time, then stops with the error until play is pressed again', async () => {
+      vi.useFakeTimers()
+      ticks.mockRejectedValue(new Error('خطأ 500'))
+      const { P } = make()
+      P.togglePlay() // paused
+      P.togglePlay() // playing: the first step in 100 ms
+      await vi.advanceTimersByTimeAsync(100)
+      expect(ticks).toHaveBeenCalledTimes(1)
+      await vi.advanceTimersByTimeAsync(999) // the second waits 1 s, not 0.5
+      expect(ticks).toHaveBeenCalledTimes(1)
+      await vi.advanceTimersByTimeAsync(1)
+      expect(ticks).toHaveBeenCalledTimes(2)
+      await vi.advanceTimersByTimeAsync(120_000)
+      expect(ticks).toHaveBeenCalledTimes(8)
+      expect([P.playing.value, P.error.value]).toEqual([false, 'خطأ 500'])
+      await vi.advanceTimersByTimeAsync(120_000)
+      expect(ticks).toHaveBeenCalledTimes(8)
+      P.togglePlay()
+      await vi.advanceTimersByTimeAsync(100)
+      expect(ticks).toHaveBeenCalledTimes(9)
+    })
+
+    it('a minute’s own timers (the final whistle) do not fire after dispose', async () => {
+      vi.useFakeTimers()
+      const { P } = make()
+      P.show({ ...goal, finished: true }, true)
+      P.onCue('goal')
+      P.onCue('reveal')
+      P.dispose()
+      await vi.advanceTimersByTimeAsync(5000)
+      expect(P.finished.value).toBe(false)
+    })
   })
 })

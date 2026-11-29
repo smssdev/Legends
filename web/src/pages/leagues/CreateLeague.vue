@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { isoOrNull } from '../../lib/dates'
 import { scrollToTop } from '../../lib/scroll'
 import Icon from '../../components/Icon.vue'
 // Make a league (Sprint 13 W1), after the drafts WebCreateLeague and MobileCreateLeague, then choose the owner's club.
@@ -11,7 +12,7 @@ import RestDaysPicker from '../../components/league/RestDaysPicker.vue'
 import { computed, onMounted, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import { track } from '../../lib/track'
-import { api, asApiError, ensureCsrf, type ApiError } from '../../api/client'
+import { api, ApiError, asApiError, ensureCsrf } from '../../api/client'
 import { budget, END_MODES, lockFromRound, roundsFor } from '../../api/leagues'
 import type { components } from '../../api/schema'
 import UiInput from '../../components/ui/UiInput.vue'
@@ -169,6 +170,9 @@ async function toClubs() {
 async function create() {
   if (drawMode.value ? picked.value.length !== count.value : !club.value) return
   error.value = null
+  // [Sprint 77 4.1] No start picked: said here, not a raw RangeError.
+  const starts = isoOrNull(startsAt.value)
+  if (!starts) return void (error.value = new ApiError(422, { message: 'اختر الوقت أولاً.' }))
   sending.value = true
   try {
     await ensureCsrf()
@@ -176,7 +180,7 @@ async function create() {
       body: {
         name: name.value.trim() || null,
         template: template.value,
-        starts_at: new Date(startsAt.value).toISOString(),
+        starts_at: starts,
         // The free league plays at this owner's evening, in their own time zone.
         timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
         ...changes.value,
