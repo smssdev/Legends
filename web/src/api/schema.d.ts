@@ -8559,7 +8559,7 @@ export interface paths {
         get?: never;
         put?: never;
         post?: never;
-        /** [Sprint 20 S4] Delete an ad */
+        /** [Sprint 20 S4] Delete an ad (logged in the admins' log, Sprint 78) */
         delete: {
             parameters: {
                 query?: never;
@@ -8582,6 +8582,7 @@ export interface paths {
                         };
                     };
                 };
+                404: components["responses"]["Error"];
             };
         };
         options?: never;

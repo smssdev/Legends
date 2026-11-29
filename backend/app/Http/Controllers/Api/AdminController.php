@@ -16,6 +16,7 @@ use App\Chat\Moderation;
 use App\Console\Commands\MatchesLive;
 use App\Experience\Funnel;
 use App\Http\Controllers\Controller;
+use App\Jobs\SendAnnouncement;
 use App\League\Alliance;
 use App\Messages\Inbox;
 use App\Messenger\Messenger;
@@ -41,7 +42,7 @@ use Illuminate\Validation\Rule;
 use Symfony\Component\HttpFoundation\BinaryFileResponse;
 
 /**
- * The admin panel [PLAN 2.17, 2.22, Sprint 37]: for the admin only, after the two-step code. The users, the
+ * The admin panel [PLAN 2.17, 2.22, Sprint 37]: for the admin only, signed in with the password (Sprint 39 A1). The users, the
  * leagues, the backups, the commentary templates, and the activity and return indicators.
  */
 class AdminController extends Controller
@@ -305,12 +306,9 @@ class AdminController extends Controller
             DB::table('announcement_images')->insert(['announcement_id' => $id, 'image' => $jpeg, 'created_at' => $now]);
         }
         $payload = ['title' => $data['title'], 'body' => $data['body'], 'from' => $from->name, 'username' => $this->officialName($from->username), 'announcement_id' => $id];
-        $sent = 0;
-        foreach (User::query()->pluck('id') as $uid) {
-            Inbox::send($uid, 'announcement', $payload);
-            $sent++;
-        }
-        DB::table('announcements')->where('id', $id)->update(['sent' => $sent]);
+        // [Sprint 78 3.2] To every account on the queue (SendAnnouncement); the answer says how many it goes to.
+        $sent = User::query()->count();
+        SendAnnouncement::dispatch($id, $payload);
         // [Sprint 67] And to the game's public channel.
         Messenger::post('announcement', $data['title']."\n\n".$data['body'].(isset($data['cta_url']) && str_starts_with($data['cta_url'], 'https://') ? "\n".$data['cta_url'] : ''));
 
@@ -477,9 +475,13 @@ class AdminController extends Controller
         return response()->json($gone);
     }
 
-    public function deleteHouseAd(int $id): JsonResponse
+    public function deleteHouseAd(Request $request, int $id): JsonResponse
     {
+        // [Sprint 78 3.2] An ad that is not there is 404, and each deletion is in the admins' log.
+        $title = DB::table('house_ads')->where('id', $id)->value('title');
+        abort_if($title === null, 404, 'الإعلان غير موجود.');
         DB::table('house_ads')->where('id', $id)->delete();
+        $this->log($request, 'house_ad_delete', null, (string) $title);
 
         return response()->json(['ok' => true]);
     }

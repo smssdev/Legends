@@ -3205,9 +3205,10 @@ paths:
         '404': { $ref: '#/components/responses/Error' }
     delete:
       tags: [admin]
-      summary: '[Sprint 20 S4] Delete an ad'
+      summary: '[Sprint 20 S4] Delete an ad (logged in the admins'' log, Sprint 78)'
       responses:
         '200': { description: Deleted, content: { application/json: { schema: { type: object, required: [ok], properties: { ok: { type: boolean } } } } } }
+        '404': { $ref: '#/components/responses/Error' }
   /admin/events:
     get:
       tags: [admin]

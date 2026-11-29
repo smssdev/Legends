@@ -51,7 +51,8 @@ class DataEditorController extends Controller
     /** The data's leagues, with their clubs, and those too small for a new league (under six). */
     public function leagues(): JsonResponse
     {
-        $rows = DB::table('master_clubs')->where('data_version', self::version())->groupBy('league_name')
+        // [Sprint 78 3.3] The leagues a new league can copy: not the national teams.
+        $rows = DB::table('master_clubs')->where('data_version', self::version())->where('source', '!=', 'nation')->groupBy('league_name')
             ->selectRaw('league_name as name, count(*) as clubs')->orderBy('league_name')->get()
             ->map(fn ($r) => ['name' => $r->name, 'clubs' => (int) $r->clubs, 'too_small' => (int) $r->clubs < 6]);
 
@@ -87,8 +88,10 @@ class DataEditorController extends Controller
         $attrs = $data['line'] === 'gk'
             ? array_fill_keys(['gk_diving', 'gk_handling', 'gk_kicking', 'gk_positioning', 'gk_reflexes'], $data['overall'])
             : array_fill_keys(['pac', 'sho', 'pas', 'dri', 'def', 'phy'], $data['overall']);
-        $id = DB::table('master_players')->insertGetId($data + $attrs + ['data_version' => self::version(), 'source' => 'editor',
-            'external_id' => 900_000_000 + (int) DB::table('master_players')->max('id') + 1, 'created_at' => $now, 'updated_at' => $now]);
+        // [Sprint 78 3.3] The next id read and used inside one transaction (which takes the write lock first, as every
+        // transaction here): two admins adding at once never collide on (data_version, external_id).
+        $id = DB::transaction(fn () => DB::table('master_players')->insertGetId($data + $attrs + ['data_version' => self::version(), 'source' => 'editor',
+            'external_id' => 900_000_000 + (int) DB::table('master_players')->max('id') + 1, 'created_at' => $now, 'updated_at' => $now]));
         $this->log($request, 'player', $id, 'create', $data);
 
         return response()->json(['row' => DB::table('master_players')->find($id)], 201);
@@ -145,7 +148,8 @@ class DataEditorController extends Controller
             'name' => [$r, 'string', 'min:2', 'max:80', new NotJunk], 'position' => [$r, 'string', 'max:4'], 'line' => [$r, Rule::in(['gk', 'def', 'mid', 'att'])],
             'age' => [$r, 'integer', 'between:15,45'], 'nationality' => ['sometimes', 'nullable', 'string', 'max:60'],
             'overall' => [$r, 'integer', 'between:30,99'], 'potential' => [$r, 'integer', 'between:30,99', 'gte:overall'],
-            'value' => [$r, 'integer', 'min:1000'], 'master_club_id' => [$r, 'integer', Rule::exists('master_clubs', 'id')],
+            'value' => [$r, 'integer', 'min:1000'], // [Sprint 78 3.3] A club of the current data, never a national team (Sprint 29: those are built from the players).
+            'master_club_id' => [$r, 'integer', Rule::exists('master_clubs', 'id')->where('data_version', self::version())->where(fn ($q) => $q->where('source', '!=', 'nation'))],
         ];
     }
 

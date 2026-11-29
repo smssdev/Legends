@@ -20,9 +20,11 @@ return Application::configure(basePath: dirname(__DIR__))
         api: __DIR__.'/../routes/api.php',
         apiPrefix: 'api/v1',
         commands: __DIR__.'/../routes/console.php',
-        channels: __DIR__.'/../routes/channels.php',
         health: '/up',
     )
+    // [Sprint 78 2.3] The web signs its private channels at /broadcasting/auth with its session, as limited as the
+    // app's /api/v1/broadcasting/auth (240 a minute), and by the same rules (routes/channels.php).
+    ->withBroadcasting(__DIR__.'/../routes/channels.php', ['middleware' => ['web', 'throttle:240,1,broadcast-auth-web']])
     ->withMiddleware(function (Middleware $middleware): void {
         // The web app signs in with Sanctum's session cookie; the app sends a Bearer token.
         $middleware->statefulApi();

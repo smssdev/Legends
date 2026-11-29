@@ -19,7 +19,7 @@ return [
     */
 
     'stateful' => explode(',', env('SANCTUM_STATEFUL_DOMAINS', sprintf(
-        '%s%s',
+        '%s%s%s',   // [Sprint 78 1.2] the three: the list, the app's own address and the request's host
         // the Vite dev server (5173) and the API itself (8000); a packaged build is served by
         // the API, so the request's own host counts too
         'localhost,localhost:5173,localhost:8000,127.0.0.1,127.0.0.1:5173,127.0.0.1:8000,::1',

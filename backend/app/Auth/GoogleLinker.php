@@ -31,7 +31,8 @@ class GoogleLinker
         if (! $google->emailVerified) {
             throw ValidationException::withMessages(['google' => 'بريدك في جوجل غير مؤكد، أكّده عند جوجل أولاً.']);
         }
-        if (User::where('google_id', $google->sub)->orWhere('email', $google->email)->where('id', '!=', $guest->id)->exists()) {
+        // [Sprint 78 1.1] Both matches grouped, so «not this guest» holds for each of them.
+        if (User::where(fn ($q) => $q->where('google_id', $google->sub)->orWhere('email', $google->email))->where('id', '!=', $guest->id)->exists()) {
             throw ValidationException::withMessages(['google' => 'حساب جوجل هذا له حساب في اللعبة. ادخل به، أو احفظ حسابك باسم مستخدم.']);
         }
         $guest->forceFill(['google_id' => $google->sub, 'email' => $google->email, 'guest_at' => null,

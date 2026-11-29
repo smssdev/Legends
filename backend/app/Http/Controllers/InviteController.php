@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Security\SecurityPolicy;
 use App\Models\League;
 use Illuminate\Http\Response;
 
@@ -43,6 +44,15 @@ class InviteController extends Controller
         $html = preg_replace('#<title>.*?</title>#s', '', $html, 1);
         $html = str_replace('</head>', '    <title>'.e($title)."</title>\n    {$meta}\n  </head>", $html);
 
-        return response($html, 200, ['Content-Type' => 'text/html; charset=UTF-8', 'Cache-Control' => 'no-cache']);
+        // [Sprint 78 2.2] The page's inline scripts (the splash, the theme) by their hashes in its CSP, as router.php sends
+        // the built pages: the middleware keeps a policy the route set.
+        $headers = ['Content-Type' => 'text/html; charset=UTF-8', 'Cache-Control' => 'no-cache'];
+        foreach (SecurityPolicy::headers(request()->isSecure(), SecurityPolicy::inlineScriptHashes($html)) as $name => $value) {
+            if (str_starts_with($name, 'Content-Security-Policy')) {
+                $headers[$name] = $value;
+            }
+        }
+
+        return response($html, 200, $headers);
     }
 }
