@@ -81,7 +81,7 @@
   - `npm run dev`.
   - `npm run build`: يولّد `src/styles/tokens.css` من `docs/design/tokens.json`.
   - `npm run api`: بعد أي تغيير في `docs/api/openapi.yaml`، وCI يفشل إن لم يكن محدّثاً.
-- **السيرفر:** سبع خدمات (`README.md` 8.1)، وسجل كل واحدة `docker logs legends-<الخدمة>-1`. ونقرة مزدوجة على `deploy\vps\Deploy-GLM.cmd` على جهاز سليمان للنشر (آخر `main` من GitHub، ويرفض وحده إن كانت مباراة حية، ثم يفحص الصحة)، أو `sh deploy/vps/deploy.sh` من جذر المستودع، أو `legends-deploy` على السيرفر نفسه (Web console في hPanel)، والسجلات `ssh -i ~/.ssh/legends_vps root@2.24.47.100 docker logs --tail 50 legends-app-1`.
+- **السيرفر:** سبع خدمات (`README.md` 8.1)، وسجل كل واحدة `docker logs legends-<الخدمة>-1`. ونقرة مزدوجة على `deploy\vps\Deploy-GLM.cmd` على جهاز سليمان للنشر (آخر `main` من GitHub، ويرفض وحده إن كانت مباراة حية، ثم يفحص الصحة)، أو `sh deploy/vps/deploy.sh` من جذر المستودع، أو `legends-deploy` على السيرفر نفسه (Web console في hPanel)، والسجلات `ssh -i ~/.ssh/legends_vps root@189.105.39.120 docker logs --tail 50 legends-app-1`.
 - **ملاحظات التشغيل:**
   - `.env` يحتاج متغيرات Reverb من `.env.example`، وبـ `BROADCAST_CONNECTION=log` يعمل كل شيء إلا البث.
   - PHP 8.4 مستحسن. على 8.3 تفتح المعاملات بـ `BEGIN IMMEDIATE` عبر `App\Database\ImmediatePdo` (اختبار `ImmediateTransactionTest`).

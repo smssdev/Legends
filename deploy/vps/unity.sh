@@ -9,7 +9,7 @@
 # match screen loads it. The game restarts to read it (about 30 seconds): run it when the admin panel says it is safe.
 # The code is not touched (deploy.sh does that); the volume is kept across deploys.
 set -e
-HOST="${LEGENDS_HOST:-root@2.24.47.100}"
+HOST="${LEGENDS_HOST:-root@189.105.39.120}"
 KEY="${LEGENDS_KEY:-$HOME/.ssh/legends_vps}"
 ssh_() { ssh -i "$KEY" -o BatchMode=yes "$HOST" "$@"; }
 [ "$HOST" = local ] && ssh_() { sh -c "$1"; }
