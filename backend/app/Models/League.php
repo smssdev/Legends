@@ -32,6 +32,8 @@ class League extends Model
             'settings_locked_at' => 'datetime',
             'fair_league' => 'boolean',
             'is_dev' => 'boolean',
+            'newspaper_public' => 'boolean',
+            'newspaper_public_at' => 'datetime',
             'draw_at' => 'datetime',
             'drawn_at' => 'datetime',
         ];

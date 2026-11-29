@@ -202,6 +202,50 @@ export const router = createRouter({
     { path: '/download', name: 'download', component: () => import('./pages/DownloadPage.vue'), meta: { reading: true } },
     // [X59] The game's guide, open to everyone
     { path: '/guide', name: 'guide', component: () => import('./pages/GuidePage.vue'), meta: { reading: true } },
+    // [Sprint 76] The site's reading, open to everyone, each page written whole by the server for the crawlers (served):
+    // the articles, «من نحن» and «تواصل معنا», a section of the guide, and the league newspapers their owners opened.
+    {
+      path: '/articles',
+      name: 'articles',
+      component: () => import('./pages/reading/ArticlesPage.vue'),
+      meta: { reading: true, served: true },
+    },
+    {
+      path: '/articles/:slug([a-z0-9-]+)',
+      name: 'article',
+      component: () => import('./pages/reading/ArticlePage.vue'),
+      props: true,
+      meta: { reading: true, served: true },
+    },
+    {
+      path: '/about',
+      name: 'about',
+      component: () => import('./pages/reading/SitePage.vue'),
+      props: { name: 'about' },
+      meta: { reading: true, served: true },
+    },
+    {
+      path: '/contact',
+      name: 'contact',
+      component: () => import('./pages/reading/SitePage.vue'),
+      props: { name: 'contact' },
+      meta: { reading: true, served: true },
+    },
+    {
+      path: '/guide/:section([a-z]+)',
+      name: 'guide-section',
+      component: () => import('./pages/reading/GuideSectionPage.vue'),
+      props: true,
+      meta: { reading: true, served: true },
+    },
+    { path: '/news', name: 'news', component: () => import('./pages/reading/NewsPage.vue'), meta: { reading: true, served: true } },
+    {
+      path: '/news/:id(\\d+)',
+      name: 'news-league',
+      component: () => import('./pages/reading/PublicNewspaperPage.vue'),
+      props: true,
+      meta: { reading: true, served: true },
+    },
     // The match and its report fill the screen
     // A league match, live from the server (Sprint 18): the simulator's viewer on the league's match
     {

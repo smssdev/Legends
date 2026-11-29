@@ -109,6 +109,9 @@ foreach (LARAVEL as $prefix) {
         break;
     }
 }
+// [Sprint 76 W1] The reading pages the server writes whole (App\Content\PublicPages): the articles, «من نحن» and
+// «تواصل معنا», a section of the guide (the guide itself stays the build's own page), the open newspapers, their sitemap.
+$laravel = $laravel || preg_match('#^/(articles(/[a-z0-9-]+)?|about|contact|guide/[a-z]+|news(/\d+)?|sitemap-content\.xml)/?$#', $uri) === 1;
 
 if (! $laravel && $uri !== '/' && $file !== false && str_starts_with($file, $public.'/') && is_file($file) && ! str_ends_with($file, '.php')) {
     $lasting = $hourly = false;

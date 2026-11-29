@@ -1,0 +1,47 @@
+{
+ "slug": "offside-trap-and-marking",
+ "date": "2026-11-29",
+ "topic": "tactics",
+ "title": {
+  "ar": "خطة التسلل والمراقبة: دفاع المنطقة أم رجل لرجل؟",
+  "en": "The offside trap and marking: zonal or man to man?"
+ },
+ "summary": {
+  "ar": "متى تتقدم بخط دفاعك لتوقع المهاجم في التسلل، ومتى تختار المراقبة الفردية لإيقاف أخطر لاعبي الخصم.",
+  "en": "When to step your back line up to catch the forward offside, and when to choose man marking to stop the opponent's most dangerous player."
+ },
+ "body": {
+  "ar": [
+   "الدفاع ليس مجرد عدد المدافعين في التشكيلة. قراران في شاشة التكتيك يحددان كيف يتصرف خط دفاعك حين يهاجم الخصم: خطة التسلل، ونوع المراقبة.",
+   "## خطة التسلل",
+   "حين تفعّلها يتقدم المدافعون معاً في اللحظة نفسها ليتركوا مهاجم الخصم متسللاً. تنجح كثيراً ضد الكرات الطويلة والمرتدات، لأنها تقوم كلها على تمريرة إلى ما وراء الدفاع. لكن الخطر واضح: إذا فشلت مرة، يجد المهاجم نفسه وحيداً أمام حارسك.",
+   "لذلك تحتاج خطة التسلل مدافعين متقاربين في المستوى وسرعة معقولة للعودة. وإذا كان الخصم يلعب بالتمرير القصير أو التسديد من بعيد فلن تمنحك الكثير.",
+   "## المراقبة",
+   "لديك خياران. مراقبة المنطقة: كل لاعب يحرس مساحته، وهي آمنة ضد أي تشكيل لأنها لا تتأثر بعدد مهاجمي الخصم. والمراقبة الفردية: كل مدافع يلتصق بلاعب، فتحد من أخطر مهاجم عند الخصم، لكنها تضعف أمام ثلاثة مهاجمين أو أكثر لأن المدافعين يُسحبون من أماكنهم.",
+   "## كيف تقرأ المواجهة",
+   "- خصم بمهاجم واحد نجم: المراقبة الفردية خيار جيد.",
+   "- خصم بثلاثة مهاجمين أو أجنحة كثيرة: المنطقة أسلم.",
+   "- خصم يعتمد على الكرات الطويلة والمرتدات: خطة التسلل تقطع طريقه.",
+   "- خصم يلعب التمرير الصبور: خطة التسلل تفقد قيمتها، وقد تعرّضك لتمريرة بينية واحدة قاتلة.",
+   "## أخطاء شائعة",
+   "الخطأ الأول أن تفعّل خطة التسلل في كل مباراة لأنها نجحت مرة. هي سلاح ضد نوع معين من الهجوم، وضد فريق يمرر قصيراً لا تفيدك. والخطأ الثاني أن تختار المراقبة الفردية ضد فريق بثلاثة مهاجمين، فيُسحب مدافعوك إلى الأطراف وتفتح المساحة في العمق. والخطأ الثالث أن تنسى أن الخصم يرى قراريك بعد الإقفال، فإذا رأى خطة التسلل قد يغيّر خطته إلى التمرير. لذلك فكّر في القرار الدفاعي على أنه جواب عن هجوم الخصم، لا عادة ثابتة في كل مباراة.",
+   "والقراران كلاهما يراهما الخصم بعد إقفال التشكيلتين، كما ترى أنت قراريه. فاقرأ ما اختاره قبل صافرة البداية، فقد يغيّر ذلك ما تفعله في الشوط الثاني."
+  ],
+  "en": [
+   "Defending is more than the number of defenders in your line-up. Two choices on the tactics screen decide how your back line behaves when the opponent attacks: the offside trap and the kind of marking.",
+   "## The offside trap",
+   "Turned on, your defenders step up together at the same moment to leave the opposing forward offside. It works well against long balls and counters, because both rely on a pass in behind. The danger is plain: if it fails once, the forward is alone in front of your keeper.",
+   "So the trap needs defenders of a similar level and some pace to recover. If the opponent plays short passes or shoots from distance, it will not give you much.",
+   "## Marking",
+   "You have two options. Zonal: each player guards their space, safe against any formation because it does not care how many forwards the opponent fields. Man to man: each defender sticks to a player, limiting the opponent's most dangerous forward, but weaker against three forwards or more because defenders are pulled out of position.",
+   "## Reading the match-up",
+   "- One star forward: man marking is a good option.",
+   "- Three forwards or many wingers: zonal is safer.",
+   "- Long balls and counters: the offside trap cuts their road.",
+   "- Patient passing: the trap loses its value and may leave you open to one deadly through ball.",
+   "## Common mistakes",
+   "The first mistake is turning on the offside trap in every match because it worked once. It is a weapon against one kind of attack, and it does little against a side that passes short. The second is choosing man marking against a side with three forwards, so your defenders are pulled wide and the centre opens. The third is forgetting that the opponent sees both choices after the lock: if he sees the trap, he may switch his plan to passing. So think of your defensive choices as an answer to the opponent's attack, not a habit you keep in every match.",
+   "Both choices are seen by the opponent once the line-ups are locked, just as you see theirs. Read what they picked before kick-off; it may change what you do in the second half."
+  ]
+ }
+}

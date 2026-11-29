@@ -1,0 +1,49 @@
+{
+ "slug": "selling-in-the-market",
+ "date": "2026-11-29",
+ "topic": "market",
+ "title": {
+  "ar": "البيع في السوق: السعر والانتظار والمشتري المناسب",
+  "en": "Selling in the market: price, waiting and the right buyer"
+ },
+ "summary": {
+  "ar": "كلما رفعت سعر لاعبك فوق قيمته طال انتظار المشتري. كيف يؤثر العمر والقوة في الطلب، ولماذا لا يتجاوز السعر حداً معيناً.",
+  "en": "The higher you price a player above his value, the longer the buyer takes. How age and strength drive demand, and why the price has a ceiling."
+ },
+ "body": {
+  "ar": [
+   "حين تعرض لاعباً للبيع، أنت تختار بين أمرين: سعر أعلى أو بيع أسرع. نادراً ما تحصل على الاثنين معاً.",
+   "## السعر والانتظار",
+   "لكل لاعب قيمة تحسبها اللعبة من قوته وعمره. تستطيع أن تعرضه بأعلى من قيمته، حتى مرتين ونصف قيمته، لكن كلما ارتفع السعر طال الوقت قبل أن يأتي مشترٍ. بسعر قريب من القيمة يأتي المشتري خلال ساعات، وبالسعر الأعلى قد تنتظر أياماً.",
+   "## العمر والطلب",
+   "الطلب على اللاعب يتغير بعمره. المشترون يدفعون أكثر في لاعب في منتصف العشرينات، ويتحمسون أقل للاعب كبير. فإذا كان لديك لاعب يقترب من الثلاثين ولا تحتاجه، فالبيع اليوم أفضل من البيع بعد موسم.",
+   "## ضوابط تحفظ الاقتصاد",
+   "هناك حد لعدد اللاعبين الذين تعرضهم في الوقت نفسه، وحد موسمي لما تربحه من البيع خارج الدوري فوق ما دفعته في اللاعب. هذه الضوابط تمنع أن يتحول السوق إلى طريق سهل للثراء، وتجعل قرارات البيع حقيقية.",
+   "## متى تبيع",
+   "- لاعب لا يلعب ولا يتطور: بعه بسعر معقول وبسرعة.",
+   "- لاعب شاب ارتفعت قيمته بالتدريب: هنا السعر الأعلى يستحق الانتظار.",
+   "- تحتاج المال لمباراة حاسمة أو لتوسيع الملعب: اختر سعراً قريباً من القيمة.",
+   "- تذكر الحد الأدنى للفريق: لن تستطيع بيع لاعب ينزل بخط من خطوطك تحت حده.",
+   "## الشراء وجه البيع الآخر",
+   "كل ما قلناه عن البيع ينطبق على الشراء من الجهة الأخرى. لاعب في منتصف العشرينات بقوة عالية سيكلفك أكثر لأن الطلب عليه أكبر، ولاعب كبير قد يكون صفقة جيدة لموسم واحد إذا كان فريقك يحتاجه الآن. قبل أن تشتري اسأل: هل يدخل التشكيلة الأساسية؟ هل يلعب في مركزه؟ وكم سيبقى من قيمته بعد موسم؟ الصفقة الذكية هي التي تقويك الآن ولا تتحول إلى عبء على ميزانيتك غداً.",
+   "البيع الجيد لا يقاس بالسعر وحده، بل بما تفعله بالمال بعده."
+  ],
+  "en": [
+   "When you list a player you choose between two things: a higher price or a quicker sale. You rarely get both.",
+   "## Price and waiting",
+   "Every player has a value the game works out from his strength and age. You may ask more than his value, up to two and a half times it, but the higher the price the longer a buyer takes to come. Near the value a buyer comes within hours; at the top you may wait days.",
+   "## Age and demand",
+   "Demand for a player changes with his age. Buyers pay more for a player in his mid-twenties and are less keen on an older one. If you have a player close to thirty that you do not need, selling today beats selling a season later.",
+   "## Rules that keep the economy whole",
+   "There is a limit on how many players you list at once, and a seasonal limit on how much you gain from selling outside the league above what you paid for a player. These rules stop the market from becoming an easy road to riches and keep selling decisions real.",
+   "## When to sell",
+   "- A player who neither plays nor improves: sell him quickly at a fair price.",
+   "- A young player whose value rose with training: here the higher price is worth the wait.",
+   "- You need money for a key match or to grow the stadium: pick a price close to the value.",
+   "- Remember the squad's floor: you cannot sell a player that takes one of your lines below its minimum.",
+   "## Buying, the other side of selling",
+   "Everything said about selling applies to buying from the other side. A strong player in his mid-twenties costs more because demand for him is higher, while an older player can be a good deal for one season if your side needs him now. Before you buy, ask: will he make the starting eleven? Will he play in his position? How much of his value will be left after a season? A smart deal makes you stronger now and does not become a burden on your budget tomorrow.",
+   "A good sale is not measured by its price alone, but by what you do with the money afterwards."
+  ]
+ }
+}

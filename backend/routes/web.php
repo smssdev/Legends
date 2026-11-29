@@ -3,6 +3,7 @@
 use App\Ads\AdSense;
 use App\Http\Controllers\AccountLinkController;
 use App\Http\Controllers\InviteController;
+use App\Http\Controllers\PublicPagesController;
 use Illuminate\Support\Facades\Route;
 
 // The interface is the Vue app in web/. In development Vite serves it; in a
@@ -45,6 +46,19 @@ Route::get('/.well-known/assetlinks.json', function () {
         'relation' => ['delegate_permission/common.handle_all_urls'],
         'target' => ['namespace' => 'android_app', 'package_name' => config('game.app.android_package'), 'sha256_cert_fingerprints' => $prints],
     ]], 200, ['Cache-Control' => 'public, max-age=3600']);
+});
+
+// [Sprint 76 W1] The reading pages, written whole by the server for the crawlers (App\Content\PublicPages), and
+// their sitemap beside the build's own (robots.txt names both).
+Route::controller(PublicPagesController::class)->middleware('throttle:120,1')->group(function () {
+    Route::get('/articles', 'show');
+    Route::get('/articles/{slug}', 'show')->where('slug', '[a-z0-9-]{1,80}');
+    Route::get('/about', 'show');
+    Route::get('/contact', 'show');
+    Route::get('/guide/{section}', 'show')->where('section', '[a-z]{1,20}');
+    Route::get('/news', 'show');
+    Route::get('/news/{league}', 'show')->whereNumber('league');
+    Route::get('/sitemap-content.xml', 'sitemap');
 });
 
 Route::get('/', $spa);

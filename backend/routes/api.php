@@ -29,6 +29,7 @@ use App\Http\Controllers\Api\MessageController;
 use App\Http\Controllers\Api\MessengerController;
 use App\Http\Controllers\Api\NotificationController;
 use App\Http\Controllers\Api\PressController;
+use App\Http\Controllers\Api\PublicContentController;
 use App\Http\Controllers\Api\QuestController;
 use App\Http\Controllers\Api\ScoutController;
 use App\Http\Controllers\Api\SimulatorController;
@@ -255,6 +256,8 @@ Route::prefix('leagues')->middleware(['auth:sanctum', 'throttle:120,1,leagues', 
         Route::get('newspaper', 'newspaper');
         Route::post('newspaper/articles', 'write')->middleware('throttle:6,1,articles');
         Route::post('newspaper/articles/{article}/decide', 'decide')->whereNumber('article');
+        // [Sprint 76 B1] The newspaper open to everyone, the owner's choice.
+        Route::put('newspaper/public', 'setPublic');
     });
     // The market between coaches: the transfer list and the offers [Sprint 25].
     Route::controller(TransferController::class)->prefix('{league}/transfers')->whereNumber('league')->group(function () {
@@ -509,6 +512,14 @@ Route::prefix('notifications')->middleware(['auth:sanctum', 'throttle:30,1,notif
 
 // [X59] The game's guide, public: the "how to play" page for visitors and search engines.
 Route::get('guide', [AssistantController::class, 'guide'])->middleware('throttle:60,1,guide');
+// [Sprint 76] The site's public reading: the articles, the open newspapers, and the guide by section.
+Route::controller(PublicContentController::class)->middleware('throttle:120,1,public')->group(function () {
+    Route::get('articles', 'articles');
+    Route::get('articles/{slug}', 'article')->where('slug', '[a-z0-9-]{1,80}');
+    Route::get('news', 'newspapers');
+    Route::get('news/{league}', 'newspaper')->whereNumber('league');
+    Route::get('pages/{name}', 'page')->where('name', '[a-z]{1,20}');
+});
 
 // [Sprint 22] The Assistant Coach (Manager Bot): the conversation's opening on a page, and one answer (each smart
 // answer counts against the coach's day; the guide's answers are free).
