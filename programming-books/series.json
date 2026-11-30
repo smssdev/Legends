@@ -1626,7 +1626,8 @@
             },
             {
               "en": "Building Agents",
-              "ar": "بناء الوكلاء"
+              "ar": "بناء الوكلاء",
+              "src": "b8/agents"
             },
             {
               "en": "Cost, Speed and Caching",

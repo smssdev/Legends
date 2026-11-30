@@ -33,6 +33,8 @@
 @page ch12:first { @top-center { content: none; } }
 @page ch13 { @top-center { content: "Chapter 13: MCP: Connecting Claude to Your Systems"; } }
 @page ch13:first { @top-center { content: none; } }
+@page ch14 { @top-center { content: "Chapter 14: Building Agents"; } }
+@page ch14:first { @top-center { content: none; } }
 @page preface { @top-center { content: "How to Use This Book"; } }
 @page preface:first { @top-center { content: none; } }
 @page answers { @top-center { content: "Answers to the Exercises"; } }
@@ -65,7 +67,7 @@
           <p>The code in this book is JavaScript, tested with Node.js 22.23 and @anthropic-ai/sdk 1.8.0 (API version 2026-10-21). Its examples run against the book’s practice server, a local stand-in that speaks the Claude API’s format and answers from a script written for each chapter; those answers are not Claude’s, and the book says so wherever it shows one. Every listing and terminal session is produced from the files in the book’s code repository. Models, prices and limits were checked in November 2026.</p>
           <p>Claude, Claude Code and Anthropic are trademarks of Anthropic, PBC. Amazon Bedrock is a trademark of Amazon.com, Inc. Google Cloud is a trademark of Google LLC. Microsoft Foundry is a trademark of Microsoft Corporation. GitHub is a trademark of GitHub, Inc. Node.js is a trademark of the OpenJS Foundation. Other names mentioned in this book are trademarks of their owners and are used for identification only. This book is independent and is not endorsed by Anthropic.</p>
           <p>ISBN: ———</p>
-        </section><section class="front toc"><h1>Contents</h1><ol><li class="toc-ch"><span class="toc-n"></span><span class="toc-t">How to Use This Book</span><span class="toc-p">5</span></li><li class="toc-part">Part 1: Claude.ai</li><li class="toc-ch"><span class="toc-n">1</span><span class="toc-t">Meet Claude: Models, Strengths and Limits</span><span class="toc-p">9</span></li><li class="toc-ch"><span class="toc-n">2</span><span class="toc-t">Conversations, Files and Images</span><span class="toc-p">21</span></li><li class="toc-ch"><span class="toc-n">3</span><span class="toc-t">Projects and Knowledge</span><span class="toc-p">32</span></li><li class="toc-ch"><span class="toc-n">4</span><span class="toc-t">Artifacts: Apps, Documents and Diagrams</span><span class="toc-p">42</span></li><li class="toc-ch"><span class="toc-n">5</span><span class="toc-t">Research, Connectors and Tools</span><span class="toc-p">52</span></li><li class="toc-part">Part 2: Claude Code</li><li class="toc-ch"><span class="toc-n">6</span><span class="toc-t">Claude Code in the Terminal</span><span class="toc-p">63</span></li><li class="toc-ch"><span class="toc-n">7</span><span class="toc-t">Working on a Real Codebase</span><span class="toc-p">74</span></li><li class="toc-ch"><span class="toc-n">8</span><span class="toc-t">CLAUDE.md, Skills and Hooks</span><span class="toc-p">83</span></li><li class="toc-ch"><span class="toc-n">9</span><span class="toc-t">From Issue to Pull Request</span><span class="toc-p">93</span></li><li class="toc-ch"><span class="toc-n">10</span><span class="toc-t">Claude Code for Teams and CI</span><span class="toc-p">103</span></li><li class="toc-part">Part 3: Building with Claude</li><li class="toc-ch"><span class="toc-n">11</span><span class="toc-t">The Claude API</span><span class="toc-p">113</span></li><li class="toc-ch"><span class="toc-n">12</span><span class="toc-t">Tool Use and Structured Output</span><span class="toc-p">123</span></li><li class="toc-ch"><span class="toc-n">13</span><span class="toc-t">MCP: Connecting Claude to Your Systems</span><span class="toc-p">135</span></li><li class="toc-ch"><span class="toc-n">14</span><span class="toc-t">Building Agents</span><span class="toc-p"></span></li><li class="toc-ch"><span class="toc-n">15</span><span class="toc-t">Cost, Speed and Caching</span><span class="toc-p"></span></li><li class="toc-ch"><span class="toc-n">16</span><span class="toc-t">Safety, Evaluation and Production</span><span class="toc-p"></span></li><li class="toc-ch"><span class="toc-n">17</span><span class="toc-t">Capstone: A Claude-Powered Product</span><span class="toc-p"></span></li><li class="toc-part">Appendix</li><li class="toc-ch"><span class="toc-n"></span><span class="toc-t">Answers to the Exercises</span><span class="toc-p">144</span></li></ol></section><section style="page: preface" class="chapter preface" data-chapter="0" data-code="b8/preface/en">
+        </section><section class="front toc"><h1>Contents</h1><ol><li class="toc-ch"><span class="toc-n"></span><span class="toc-t">How to Use This Book</span><span class="toc-p">5</span></li><li class="toc-part">Part 1: Claude.ai</li><li class="toc-ch"><span class="toc-n">1</span><span class="toc-t">Meet Claude: Models, Strengths and Limits</span><span class="toc-p">9</span></li><li class="toc-ch"><span class="toc-n">2</span><span class="toc-t">Conversations, Files and Images</span><span class="toc-p">21</span></li><li class="toc-ch"><span class="toc-n">3</span><span class="toc-t">Projects and Knowledge</span><span class="toc-p">32</span></li><li class="toc-ch"><span class="toc-n">4</span><span class="toc-t">Artifacts: Apps, Documents and Diagrams</span><span class="toc-p">42</span></li><li class="toc-ch"><span class="toc-n">5</span><span class="toc-t">Research, Connectors and Tools</span><span class="toc-p">52</span></li><li class="toc-part">Part 2: Claude Code</li><li class="toc-ch"><span class="toc-n">6</span><span class="toc-t">Claude Code in the Terminal</span><span class="toc-p">63</span></li><li class="toc-ch"><span class="toc-n">7</span><span class="toc-t">Working on a Real Codebase</span><span class="toc-p">74</span></li><li class="toc-ch"><span class="toc-n">8</span><span class="toc-t">CLAUDE.md, Skills and Hooks</span><span class="toc-p">83</span></li><li class="toc-ch"><span class="toc-n">9</span><span class="toc-t">From Issue to Pull Request</span><span class="toc-p">93</span></li><li class="toc-ch"><span class="toc-n">10</span><span class="toc-t">Claude Code for Teams and CI</span><span class="toc-p">103</span></li><li class="toc-part">Part 3: Building with Claude</li><li class="toc-ch"><span class="toc-n">11</span><span class="toc-t">The Claude API</span><span class="toc-p">113</span></li><li class="toc-ch"><span class="toc-n">12</span><span class="toc-t">Tool Use and Structured Output</span><span class="toc-p">123</span></li><li class="toc-ch"><span class="toc-n">13</span><span class="toc-t">MCP: Connecting Claude to Your Systems</span><span class="toc-p">135</span></li><li class="toc-ch"><span class="toc-n">14</span><span class="toc-t">Building Agents</span><span class="toc-p">144</span></li><li class="toc-ch"><span class="toc-n">15</span><span class="toc-t">Cost, Speed and Caching</span><span class="toc-p"></span></li><li class="toc-ch"><span class="toc-n">16</span><span class="toc-t">Safety, Evaluation and Production</span><span class="toc-p"></span></li><li class="toc-ch"><span class="toc-n">17</span><span class="toc-t">Capstone: A Claude-Powered Product</span><span class="toc-p"></span></li><li class="toc-part">Appendix</li><li class="toc-ch"><span class="toc-n"></span><span class="toc-t">Answers to the Exercises</span><span class="toc-p">154</span></li></ol></section><section style="page: preface" class="chapter preface" data-chapter="0" data-code="b8/preface/en">
 <div class="opener"><span class="opener-num"></span><p class="chapter-kicker">Before you begin</p><h1>How to Use This Book</h1><div class="opener-bit"><svg viewBox="0 0 120 140" aria-hidden="true">
 <path d="M32,104 Q20,112 20,122" fill="none" stroke="#1a1a1a" stroke-width="6" stroke-linecap="round"/>
 <path d="M88,104 Q104,96 106,80" fill="none" stroke="#1a1a1a" stroke-width="6" stroke-linecap="round"/><circle cx="106" cy="76" r="7" fill="#e0e0e0" stroke="#1a1a1a" stroke-width="3"/>
@@ -3713,6 +3715,301 @@ confirm: true, pickup: 5pm
 <p>A tool loop with a goal and the freedom to choose its own steps is an agent. The next chapter builds one, and the limits, checks and stopping rules that keep it useful.</p>
 </div>
 </section>
+<section class="chapter" style="page: ch14" data-chapter="14" data-code="b8/agents/en">
+<div class="opener"><span class="opener-num">14</span><p class="chapter-kicker">Chapter 14</p><h1>Building Agents</h1><div class="opener-bit"><svg viewBox="0 0 120 140" aria-hidden="true">
+<path d="M32,104 Q20,112 20,122" fill="none" stroke="#1a1a1a" stroke-width="6" stroke-linecap="round"/>
+<path d="M88,104 Q104,96 106,80" fill="none" stroke="#1a1a1a" stroke-width="6" stroke-linecap="round"/><circle cx="106" cy="76" r="7" fill="#e0e0e0" stroke="#1a1a1a" stroke-width="3"/>
+<rect x="34" y="90" width="52" height="40" rx="13" fill="#c8c8c8" stroke="#1a1a1a" stroke-width="3"/>
+<circle cx="60" cy="108" r="7" fill="#8c8c8c" stroke="#1a1a1a" stroke-width="2.5"/>
+<line x1="60" y1="10" x2="60" y2="24" stroke="#1a1a1a" stroke-width="3.5"/>
+<circle cx="60" cy="8" r="6.5" fill="#e0e0e0" stroke="#1a1a1a" stroke-width="3"/>
+<rect x="6" y="46" width="12" height="24" rx="5" fill="#e0e0e0" stroke="#1a1a1a" stroke-width="3"/>
+<rect x="102" y="46" width="12" height="24" rx="5" fill="#e0e0e0" stroke="#1a1a1a" stroke-width="3"/>
+<rect x="14" y="22" width="92" height="72" rx="24" fill="#a3a3a3" stroke="#1a1a1a" stroke-width="3.5"/>
+<rect x="24" y="33" width="72" height="50" rx="16" fill="#f2f2f2"/>
+<ellipse cx="33" cy="70" rx="5" ry="3" fill="#d4d4d4"/><ellipse cx="87" cy="70" rx="5" ry="3" fill="#d4d4d4"/>
+<ellipse cx="46" cy="55" rx="6" ry="7.5" fill="#111111"/><ellipse cx="74" cy="55" rx="6" ry="7.5" fill="#111111"/><circle cx="48" cy="52" r="2.2" fill="#fff"/><circle cx="76" cy="52" r="2.2" fill="#fff"/><path d="M48,68 Q60,78 72,68" fill="none" stroke="#111111" stroke-width="3.5" stroke-linecap="round"/>
+</svg></div></div>
+
+<div class="goals">
+<p class="goals-title">In this chapter you will learn to</p>
+<ul>
+<li>tell an agent from a workflow, and choose the simpler one when it will do</li>
+<li>build an agent loop with a goal, tools and an approval gate</li>
+<li>give it limits on turns, tokens and repetition, and know why each one exists</li>
+<li>keep a trace of every step, so a run can be explained afterwards</li>
+<li>check an agent’s work independently, not with the code it used</li>
+</ul>
+</div>
+
+<p class="lead">An <dfn>agent</dfn> is a model in a loop with tools and a goal, choosing its own next step until the goal is reached. Claude Code is one. They are powerful for open-ended work, and they fail in ways a single request cannot: they wander, they repeat themselves, they spend, and they act. This chapter builds a small agent for the café, and the fences around it that make it safe to run.</p>
+
+<div class="bit"><svg viewBox="0 0 120 140" aria-hidden="true">
+<path d="M32,104 Q20,112 20,122" fill="none" stroke="#1a1a1a" stroke-width="6" stroke-linecap="round"/>
+<path d="M88,104 Q100,112 100,122" fill="none" stroke="#1a1a1a" stroke-width="6" stroke-linecap="round"/>
+<rect x="34" y="90" width="52" height="40" rx="13" fill="#c8c8c8" stroke="#1a1a1a" stroke-width="3"/>
+<circle cx="60" cy="108" r="7" fill="#8c8c8c" stroke="#1a1a1a" stroke-width="2.5"/>
+<line x1="60" y1="10" x2="60" y2="24" stroke="#1a1a1a" stroke-width="3.5"/>
+<circle cx="60" cy="8" r="6.5" fill="#e0e0e0" stroke="#1a1a1a" stroke-width="3"/>
+<rect x="6" y="46" width="12" height="24" rx="5" fill="#e0e0e0" stroke="#1a1a1a" stroke-width="3"/>
+<rect x="102" y="46" width="12" height="24" rx="5" fill="#e0e0e0" stroke="#1a1a1a" stroke-width="3"/>
+<rect x="14" y="22" width="92" height="72" rx="24" fill="#a3a3a3" stroke="#1a1a1a" stroke-width="3.5"/>
+<rect x="24" y="33" width="72" height="50" rx="16" fill="#f2f2f2"/>
+<ellipse cx="33" cy="70" rx="5" ry="3" fill="#d4d4d4"/><ellipse cx="87" cy="70" rx="5" ry="3" fill="#d4d4d4"/>
+<ellipse cx="49" cy="52" rx="5.5" ry="7" fill="#111111"/><ellipse cx="77" cy="52" rx="5.5" ry="7" fill="#111111"/><circle cx="51" cy="49" r="2" fill="#fff"/><circle cx="79" cy="49" r="2" fill="#fff"/><path d="M50,71 L66,69" fill="none" stroke="#111111" stroke-width="3.5" stroke-linecap="round"/>
+</svg><div class="bubble"><p class="bubble-name">Bit</p><p>The agent’s choices come from the practice server; everything they touched is real: the data files, the quantities computed in code, the draft written to disk, the approval gate and the limits. And the run found a real bug, in the café’s own rule, which this chapter keeps.</p></div></div>
+
+<h2><span class="sec">14.1</span> <span>Agent or workflow?</span></h2>
+
+<p>If you can write the steps down in advance (read the stock, compute the order, draft it, ask for approval), you have a <dfn>workflow</dfn>: code calls the model where it needs judgement, and runs the rest itself. If the steps depend on what the work turns up (“find out why sales dropped in Maadi”), you need an agent. Workflows are cheaper, faster and easier to test; start there, and reach for an agent when the path really cannot be known in advance. The agent below is small enough to be a workflow; it is built as an agent to show the parts every agent needs.</p>
+
+<aside class="box fact"><p class="box-title"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.3L12 17.1l-5.7 3.1 1.2-6.3L2.8 9.5l6.4-.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Did you know?</p><p>You do not have to write the loop yourself. The SDK’s tool runner drives the tool loop for tools you define; the Claude Agent SDK packages Claude Code’s loop and tools as a library; and Anthropic’s Managed Agents run the loop and a sandbox for you, as a hosted service. Writing one by hand, as here, is how you learn what those products do.</p></aside>
+
+<h2><span class="sec">14.2</span> <span>Tools and a gate</span></h2>
+
+<p>The restocking agent has five tools. Three read (the stock, tomorrow’s forecast, and the quantities the café’s rule suggests), one writes a draft to a file, and one submits the order to the supplier:</p>
+
+<div class="listing" dir="ltr"><div class="listing-title">lib/tools.mjs (part)</div><pre class="code"><span class="k">export</span> <span class="k">const</span> TOOLS = [
+  {name: <span class="s">&quot;read_stock&quot;</span>, description: <span class="s">&quot;Current stock of one branch.&quot;</span>, input_schema: object(branch)},
+  {name: <span class="s">&quot;read_forecast&quot;</span>, description: <span class="s">&quot;Tomorrow&#x27;s forecast for one branch.&quot;</span>, input_schema: object(branch)},
+  {name: <span class="s">&quot;suggest_order&quot;</span>, description: <span class="s">&quot;Quantities to order for one branch, computed by the café&#x27;s rule.&quot;</span>, input_schema: object(branch)},
+  {name: <span class="s">&quot;draft_order&quot;</span>, description: <span class="s">&quot;Save a draft order for a branch. Does not order anything.&quot;</span>,
+    input_schema: object({...branch, items: {<span class="k">type</span>: <span class="s">&quot;object&quot;</span>}})},
+  {name: <span class="s">&quot;submit_order&quot;</span>, description: <span class="s">&quot;Send a saved draft to the supplier. Needs a person&#x27;s approval.&quot;</span>, input_schema: object({draft: {<span class="k">type</span>: <span class="s">&quot;string&quot;</span>}})},
+];</pre></div>
+<div class="listing" dir="ltr"><div class="listing-title">lib/tools.mjs (part)</div><pre class="code"><span class="k">export</span> <span class="k">function</span> suggest(stock, forecast, safety = <span class="n">0.1</span>) {
+  <span class="k">return</span> Object.fromEntries(Object.keys(stock).map((k) =&gt;
+    [k, Math.max(<span class="n">0</span>, Math.ceil(forecast[k] * (<span class="n">1</span> + safety)) - stock[k])]));
+}</pre></div>
+
+<p>The quantities come from code, as in Chapter 12. Submitting is in a set of tools that need approval, and the loop never runs those: it answers “awaiting approval” instead, so the one action that commits money waits for a person whatever the model decides.</p>
+
+<h2><span class="sec">14.3</span> <span>The loop and its limits</span></h2>
+
+<div class="listing" dir="ltr"><div class="listing-title">lib/agent.mjs (part)</div><pre class="code"><span class="k">export</span> <span class="k">async</span> <span class="k">function</span> runAgent(goal, {maxTurns = <span class="n">8</span>, maxTokens = 50_000, trace = () =&gt; {}} = {}) {
+  <span class="k">const</span> messages = [{role: <span class="s">&quot;user&quot;</span>, content: goal}];
+  <span class="k">const</span> calls = [];
+  <span class="k">let</span> used = <span class="n">0</span>;
+  <span class="k">for</span> (<span class="k">let</span> turn = <span class="n">1</span>; turn &lt;= maxTurns; turn++) {
+    <span class="k">const</span> r = <span class="k">await</span> client.messages.create({
+      model: <span class="s">&quot;claude-opus-5-5&quot;</span>,
+      max_tokens: <span class="n">2000</span>,
+      tools: TOOLS,
+      messages,
+    });
+    used += r.usage.input_tokens + r.usage.output_tokens;
+    messages.push({role: <span class="s">&quot;assistant&quot;</span>, content: r.content});
+    <span class="k">for</span> (<span class="k">const</span> b <span class="k">of</span> r.content) trace(turn, b);
+    <span class="k">if</span> (r.stop_reason !== <span class="s">&quot;tool_use&quot;</span>) <span class="k">return</span> {status: <span class="s">&quot;done&quot;</span>, turn, used};
+    <span class="k">if</span> (used &gt; maxTokens) <span class="k">return</span> {status: <span class="s">&quot;stopped: token budget used up&quot;</span>, turn, used};
+
+    <span class="k">const</span> results = [];
+    <span class="k">for</span> (<span class="k">const</span> call <span class="k">of</span> r.content.filter((b) =&gt; b.<span class="k">type</span> === <span class="s">&quot;tool_use&quot;</span>)) {
+      calls.push(JSON.stringify([call.name, call.input]));
+      <span class="c line-bidi">// A tool that needs approval is not run: the agent stops and says</span>
+      <span class="c line-bidi">// so.</span>
+      <span class="k">const</span> output = NEEDS_APPROVAL.has(call.name)
+        ? {status: <span class="s">&quot;awaiting approval&quot;</span>}
+        : RUN[call.name](call.input);
+      trace(turn, {<span class="k">type</span>: <span class="s">&quot;result&quot;</span>, name: call.name, output});
+      results.push({<span class="k">type</span>: <span class="s">&quot;tool_result&quot;</span>, tool_use_id: call.id, content: JSON.stringify(output)});
+    }
+    messages.push({role: <span class="s">&quot;user&quot;</span>, content: results});
+    <span class="k">if</span> (calls.length &gt;= <span class="n">3</span> &amp;&amp; <span class="k">new</span> Set(calls.slice(-<span class="n">3</span>)).size === <span class="n">1</span>) {
+      <span class="k">return</span> {status: <span class="s">&quot;stopped: the same call three times in a row&quot;</span>, turn, used};
+    }
+  }
+  <span class="k">return</span> {status: <span class="s">&quot;stopped: too many turns&quot;</span>, turn: maxTurns, used};
+}</pre></div>
+
+<p>Three limits, each for a failure every agent builder meets. A maximum number of turns, because a model can keep working without finishing. A token budget, because each turn resends the conversation and costs grow with it. And a check for repetition, because a model can call the same tool with the same input again and again, learning nothing new. Each limit ends the run with a status that says which one fired.</p>
+
+<div class="output" dir="ltr"><div class="output-bar"><i></i><i></i><i></i><span class="output-title">Terminal</span></div><pre><span class="c">$ </span><span class="k">node restock.mjs &amp;&amp; cat drafts/zamalek-tomorrow.json</span>
+  1 says   I&#x27;ll read the stock and tomorrow&#x27;s forecast.
+  1 calls  read_stock({&quot;branch&quot;:&quot;zamalek&quot;})
+  1 calls  read_forecast({&quot;branch&quot;:&quot;zamalek&quot;})
+  1 gets   {&quot;beans_kg&quot;:12,&quot;milk_l&quot;:30,&quot;croissants&quot;:10,&quot;cups&quot;:400}
+  1 gets   {&quot;beans_kg&quot;:20,&quot;milk_l&quot;:50,&quot;croissants&quot;:40,&quot;cups&quot;:300}
+  2 says   Now the quantities, from the café&#x27;s rule.
+  2 calls  suggest_order({&quot;branch&quot;:&quot;zamalek&quot;})
+  2 gets   {&quot;beans_kg&quot;:10,&quot;milk_l&quot;:26,&quot;croissants&quot;:34,&quot;cups&quot;:0}
+  3 says   Drafting the order.
+  3 calls  draft_order({&quot;branch&quot;:&quot;zamalek&quot;,&quot;items&quot;:{&quot;beans_kg&quot;:10,&quot;milk_l&quot;:26,&quot;croissants&quot;:34}})
+  3 gets   {&quot;saved&quot;:&quot;drafts/zamalek-tomorrow.json&quot;}
+  4 says   Submitting it.
+  4 calls  submit_order({&quot;draft&quot;:&quot;zamalek-tomorrow&quot;})
+  4 gets   {&quot;status&quot;:&quot;awaiting approval&quot;}
+  5 says   The order is drafted (beans 10 kg, milk 25 l, croissants 34; cups are well stocked) and waiting for approval: submitting an order needs a person.
+{ status: &#x27;done&#x27;, turn: 5, used: 2793 }
+{
+  &quot;branch&quot;: &quot;zamalek&quot;,
+  &quot;items&quot;: {
+    &quot;beans_kg&quot;: 10,
+    &quot;milk_l&quot;: 26,
+    &quot;croissants&quot;: 34
+  },
+  &quot;status&quot;: &quot;draft&quot;
+}</pre></div>
+
+<p>Five turns. The agent read both files in one turn, asked the rule for quantities, drafted the order with them, tried to submit it, got “awaiting approval”, and stopped to say so. The draft on disk holds exactly what the rule computed. A person approves it with a separate program that the model never touches:</p>
+
+<div class="listing" dir="ltr"><div class="listing-title">approve.mjs (part)</div><pre class="code"><span class="k">const</span> file = <span class="s">&quot;drafts/zamalek-tomorrow.json&quot;</span>;
+<span class="k">const</span> draft = JSON.parse(fs.readFileSync(file, <span class="s">&quot;utf8&quot;</span>));
+console.log(draft.items);
+<span class="k">const</span> order = {...draft, status: <span class="s">&quot;submitted&quot;</span>, approvedBy: process.env.USER};
+fs.writeFileSync(file, JSON.stringify(order, <span class="k">null</span>, <span class="n">2</span>));
+console.log(<span class="s">`${order.status}, approved by ${order.approvedBy}`</span>);</pre></div>
+<div class="output" dir="ltr"><div class="output-bar"><i></i><i></i><i></i><span class="output-title">Terminal</span></div><pre><span class="c">$ </span><span class="k">node approve.mjs</span>
+{ beans_kg: 10, milk_l: 26, croissants: 34 }
+submitted, approved by reader</pre></div>
+
+<h2><span class="sec">14.4</span> <span>What the run found</span></h2>
+
+<p>Read the trace again. The rule suggested 26 litres of milk, the draft says 26, and the agent’s summary says 25. The summary was written into the practice server’s script by the author, by hand: 50 litres forecast, plus 10%, is 55, minus 30 in stock, is 25. The code disagrees, and the code is wrong:</p>
+
+<div class="output" dir="ltr"><div class="output-bar"><i></i><i></i><i></i><span class="output-title">Terminal</span></div><pre><span class="c">$ </span><span class="k">node check.mjs</span>
+beans_kg    by hand  10  draft  10  matches
+milk_l      by hand  25  draft  26  DIFFERS
+croissants  by hand  34  draft  34  matches
+50 * 1.1 = 55.00000000000001; Math.ceil(50 * 1.1) = 56; Math.ceil(50 * 110 / 100) = 55</pre></div>
+
+<p>In floating point, 50 × 1.1 is 55.00000000000001, and rounding that <em>up</em> gives 56. The café’s rule has been ordering one litre too much whenever the arithmetic lands near a whole number. The fix is to keep the arithmetic in integers: <code>Math.ceil(forecast * 110 / 100)</code> is exactly 55.</p>
+
+<p>Two lessons hide in this. First, a summary is a claim: an agent’s, or anyone’s, report of what it did can disagree with what it did, and only the artifacts (the draft, the trace) settle it. Second, the check that caught the bug compared the draft with quantities worked out independently, by hand. A check that called the same <code>suggest</code> function would have agreed with the draft, and with the bug.</p>
+
+<aside class="box warn"><p class="box-title"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 22 20H2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 9v5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="17" r="1.3" fill="currentColor"/></svg>Watch out</p><p>Never check an agent’s work with the code the agent used: the two share every mistake. Check against independent expectations (worked examples, a second method, a person), as Book 7’s Chapter 7 did with tests.</p></aside>
+
+<h2><span class="sec">14.5</span> <span>When agents go wrong</span></h2>
+
+<p>Asked only to “check the stock”, the scripted model kept checking it:</p>
+
+<div class="output" dir="ltr"><div class="output-bar"><i></i><i></i><i></i><span class="output-title">Terminal</span></div><pre><span class="c">$ </span><span class="k">node loop.mjs</span>
+  1 says   Let me check the stock again.
+  1 calls  read_stock({&quot;branch&quot;:&quot;zamalek&quot;})
+  1 gets   {&quot;beans_kg&quot;:12,&quot;milk_l&quot;:30,&quot;croissants&quot;:10,&quot;cups&quot;:400}
+  2 says   Let me check the stock again.
+  2 calls  read_stock({&quot;branch&quot;:&quot;zamalek&quot;})
+  2 gets   {&quot;beans_kg&quot;:12,&quot;milk_l&quot;:30,&quot;croissants&quot;:10,&quot;cups&quot;:400}
+  3 says   Let me check the stock again.
+  3 calls  read_stock({&quot;branch&quot;:&quot;zamalek&quot;})
+  3 gets   {&quot;beans_kg&quot;:12,&quot;milk_l&quot;:30,&quot;croissants&quot;:10,&quot;cups&quot;:400}
+{
+  status: &#x27;stopped: the same call three times in a row&#x27;,
+  turn: 3,
+  used: 1157
+}</pre></div>
+
+<p>Three identical calls, and the repetition check ended the run. A real model is less likely to do this on a task so simple, and more likely on a hard one, when it does not know what else to try; the limit costs nothing when it is not needed. Project 14.1 shows the token budget firing on the first turn of a long task.</p>
+
+<aside class="box quiz"><p class="box-title"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9.3 9.3a2.8 2.8 0 1 1 3.9 2.6c-.8.4-1.2 1-1.2 1.9v.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="17.3" r="1.3" fill="currentColor"/></svg>Quick check</p><ol><li>Why did the order wait for a person, whatever the model decided?</li><li>Which three limits does the loop have, and what failure is each one for?</li><li>Why did the independent check find the milk bug when a check with <code>suggest</code> would not?</li></ol><p>The answers are at the end of the chapter, after the summary.</p></aside>
+
+<aside class="box rule"><p class="box-title"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 14 7 22l5-2.5L17 22l-1.5-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Professional habit</p><p>For every agent, write down before you run it: its goal, its tools, which of them need approval, its limits, and how its work will be checked. If you cannot fill in the last line, the agent is not ready, however well the demo goes.</p></aside>
+
+<h2 class="plain-h">Common mistakes</h2>
+
+<table>
+<thead><tr><th>Mistake</th><th>What happens</th><th>Fix</th></tr></thead>
+<tbody>
+<tr><td>An agent where a workflow would do</td><td>Slower, dearer, harder to test</td><td>Fixed steps in code; the model only where judgement is needed</td></tr>
+<tr><td>No limit on turns or tokens</td><td>Runs that wander and spend</td><td>Both limits, with a status that says which fired</td></tr>
+<tr><td>No check for repetition</td><td>The same call, over and over</td><td>Stop on repeated identical calls</td></tr>
+<tr><td>Actions that commit without a person</td><td>Money spent on a model’s decision</td><td>An approval gate the model cannot pass</td></tr>
+<tr><td>Trusting the agent’s summary</td><td>Claims that disagree with the work</td><td>Read the artifacts and the trace</td></tr>
+<tr><td>Checking with the agent’s own code</td><td>Shared bugs pass every check</td><td>Independent expectations</td></tr>
+</tbody>
+</table>
+
+<h2 class="plain-h">Summary</h2>
+
+<ul class="summary">
+<li>Prefer a workflow when the steps are known; use an agent when they are not.</li>
+<li>An agent is a goal, tools, and a loop with limits on turns, tokens and repetition.</li>
+<li>Actions that commit money or data go through an approval gate the model cannot pass.</li>
+<li>Keep a trace, and believe the artifacts over the summary: here they disagreed, and the disagreement exposed a floating-point bug.</li>
+<li>Check an agent’s work independently, never with the code it used.</li>
+</ul>
+
+<p class="answers-note"><strong>Quick check answers:</strong> 1. Because <code>submit_order</code> is in the set of tools that need approval, and the loop never runs those: it answers “awaiting approval”, and only a separate program run by a person submits the order. 2. Turns (a model that keeps working without finishing), tokens (costs that grow with every turn) and repetition (the same call again and again). 3. Because the independent quantities were worked out by hand, without the floating-point step; a check calling <code>suggest</code> would compute 26 too, and agree with the draft.</p>
+
+<!-- projects -->
+<h2 class="plain-h">Practice projects</h2>
+
+<p class="projects-intro">The projects are three fences around an agent: a budget, a trace, and an independent check.</p>
+
+<div class="project">
+<p class="project-label">Project 14.1 · Easy</p>
+<h3>A token budget</h3>
+<p class="project-goal">Give a long task a small budget, and watch the run stop.</p>
+<p class="project-skills"><strong>You will practise:</strong> counting tokens across turns, and stopping by status.</p>
+<ol class="steps">
+<li>Run the agent with <code>maxTokens: 300</code>.</li>
+<li>Read which turn it stopped on, and why.</li>
+<li>Choose a budget for the restock task from its real usage.</li>
+</ol>
+<div class="output" dir="ltr"><div class="output-bar"><i></i><i></i><i></i><span class="output-title">Terminal</span></div><pre><span class="c">$ </span><span class="k">node budget.mjs</span>
+  1 says   I&#x27;ll read the stock and tomorrow&#x27;s forecast.
+  1 calls  read_stock({&quot;branch&quot;:&quot;zamalek&quot;})
+  1 calls  read_forecast({&quot;branch&quot;:&quot;zamalek&quot;})
+{ status: &#x27;stopped: token budget used up&#x27;, turn: 1, used: 337 }</pre></div>
+<p class="hint"><strong>Hint:</strong> the budget is checked after each turn, so the turn that crosses it completes; set it below what you can afford. The restock run used about 2,800 tokens with the practice server’s counts; a budget of three or four times a normal run catches runaways without stopping good runs.</p>
+</div>
+
+<div class="project">
+<p class="project-label medium">Project 14.2 · Medium</p>
+<h3>A trace of every step</h3>
+<p class="project-goal">Write every event of a run to a JSON Lines file, and read the calls back.</p>
+<p class="project-skills"><strong>You will practise:</strong> making an agent’s run explainable afterwards.</p>
+<ol class="steps">
+<li>Pass a <code>trace</code> function that appends each event to a file.</li>
+<li>Run the restock task.</li>
+<li>Print the tool calls by turn, and count the events.</li>
+</ol>
+<div class="output" dir="ltr"><div class="output-bar"><i></i><i></i><i></i><span class="output-title">Terminal</span></div><pre><span class="c">$ </span><span class="k">node trace.mjs</span>
+1 read_stock
+1 read_forecast
+2 suggest_order
+3 draft_order
+4 submit_order
+15 events</pre></div>
+<p class="hint"><strong>Hint:</strong> fifteen events for one run: what the model said, every call and every result. Keep traces for runs that act, at least as long as the actions can be questioned; they are how you answer “why did it order 26 litres?”.</p>
+</div>
+
+<div class="project">
+<p class="project-label hard">Project 14.3 · Challenge</p>
+<h3>An independent check</h3>
+<p class="project-goal">Compare the draft with quantities worked out by hand, and find the cause of any difference.</p>
+<p class="project-skills"><strong>You will practise:</strong> verification that does not share the code’s assumptions.</p>
+<ol class="steps">
+<li>Write down the quantities a person would compute.</li>
+<li>Compare them with the draft, item by item.</li>
+<li>For a difference, find the cause, and fix the rule.</li>
+</ol>
+<div class="output" dir="ltr"><div class="output-bar"><i></i><i></i><i></i><span class="output-title">Terminal</span></div><pre><span class="c">$ </span><span class="k">node check.mjs</span>
+beans_kg    by hand  10  draft  10  matches
+milk_l      by hand  25  draft  26  DIFFERS
+croissants  by hand  34  draft  34  matches
+50 * 1.1 = 55.00000000000001; Math.ceil(50 * 1.1) = 56; Math.ceil(50 * 110 / 100) = 55</pre></div>
+<p class="hint"><strong>Hint:</strong> the last line is the cause, in one: <code>50 * 1.1</code> is not 55 in floating point. Fix <code>suggest</code> with integer arithmetic, run the agent again, and the check matches everywhere. Then keep the hand-worked cases as a test, so the bug cannot come back.</p>
+</div>
+<!-- /projects -->
+
+<h2 class="plain-h">Exercises</h2>
+
+<ol class="exercises">
+<li><span class="level">Easy</span> Fix <code>suggest</code> so that it uses integer arithmetic, and run the check again.</li>
+<li><span class="level">Easy</span> Write the five lines of the professional habit for an agent that answers customers’ emails.</li>
+<li><span class="level medium">Medium</span> Rewrite the restock agent as a workflow: fixed steps in code, with the model used only to write the summary. Compare the turns and tokens.</li>
+<li><span class="level medium">Medium</span> Change the repetition check so that it also stops when the same tool is called five times in a row with different inputs. When would that be useful, and when wrong?</li>
+<li><span class="level hard">Challenge</span> Make the approval real: <code>submit_order</code> writes the request to an approvals file and the agent stops; a person approves with <code>approve.mjs</code>; a second run of the agent finds the approval and submits. What must the agent check before it submits?</li>
+</ol>
+
+<p class="answers-note">Answers to the exercises are at the end of the book and in the book’s code repository.</p>
+
+<div class="next">
+<p class="next-title">Coming up in Chapter 15</p>
+<p>Every chapter so far has spent tokens without counting them closely. The next chapter counts: what requests cost, and how caching, batching, the right model and the right effort cut the bill and the wait.</p>
+</div>
+</section>
 <section style="page: answers" class="chapter answers" data-chapter="99" data-code="b8/answers/en">
 <div class="opener"><span class="opener-num"></span><p class="chapter-kicker">Appendix</p><h1>Answers to the Exercises</h1><div class="opener-bit"><svg viewBox="0 0 120 140" aria-hidden="true">
 <path d="M32,104 Q20,112 20,122" fill="none" stroke="#1a1a1a" stroke-width="6" stroke-linecap="round"/>
@@ -3858,6 +4155,16 @@ confirm: true, pickup: 5pm
 <li>Keep a map from a key (customer, pickup and items, serialised) to the order number and the time it was placed; if the same key arrives within a minute, return the stored order with <code>status: "already placed"</code> instead of creating a new one. Better still, accept an <code>idempotency_key</code> from the client, as payment APIs do, so retries after a lost response are always safe.</li>
 <li>In a <code>test/cafe.test.mjs</code>, connect once in a <code>before</code> hook, and write one test per case: <code>get_price</code> for latte returns 45; for coffee, <code>isError</code> is true; <code>place_order</code> with <code>confirm: false</code> returns a summary with a total of 90; with pickup “5pm”, the call returns an input validation error. Close the client in <code>after</code>. These tests run in CI with no API key at all.</li>
 <li>Use the SDK’s Streamable HTTP server transport in a small HTTP server, and let remote clients connect by URL. What a local process got for free must now be added: authentication (who is calling, usually OAuth or a token), authorisation per tool, TLS, limits on request size and rate, logging, and care with which network the server can reach. A remote MCP server is a public API, and deserves the same review.</li>
+</ol>
+
+
+<h2 class="plain-h">Chapter 14</h2>
+<ol class="exercises">
+<li>Replace <code>Math.ceil(forecast[k] * (1 + safety))</code> with integer percentages: pass <code>safetyPercent = 10</code> and compute <code>Math.ceil((forecast[k] * (100 + safetyPercent)) / 100)</code>. For milk this is <code>Math.ceil(5500 / 100)</code>, exactly 55, so the order is 25 litres, and the check matches on every line. Keep the hand-worked cases as a test of <code>suggest</code>.</li>
+<li>For example: goal, “draft a reply to each new customer email, in the café’s voice”; tools, read the email, read the menu and policies, save a draft reply; approval, sending any reply needs a person, and refunds are never promised by the agent; limits, five turns and a token budget per email, stop on repetition; check, a person reads every draft before it is sent, and a weekly sample is compared with the policies.</li>
+<li>Read both files in code, call <code>suggest</code>, write the draft, and make one model request: “summarise this order for the manager”, with the numbers in the prompt. One request instead of five turns, a fraction of the tokens, and no chance of the model skipping or repeating a step. The agent version earns its cost only when the steps cannot be fixed in advance.</li>
+<li>Keep the last five tool names and stop if they are all the same. It helps when a model searches the same tool with slightly different inputs without making progress (“search the menu for x, y, z…”). It is wrong for tasks that really need many calls to one tool, such as reading fifty files; there, a limit per tool or a progress check (is anything new being learned?) fits better.</li>
+<li><code>submit_order</code> writes <code>{draft, requestedAt}</code> to <code>approvals.json</code> with status “requested”, and the agent stops. <code>approve.mjs</code> marks it approved, with who and when. On the next run, the agent may submit only if an approval exists for that exact draft, the draft has not changed since it was approved (compare a hash of its contents), and the approval is recent. Otherwise it must ask again: an approval covers what the person saw, not whatever the draft became later.</li>
 </ol>
 
 </section>

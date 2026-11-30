@@ -1,0 +1,162 @@
+<section class="chapter" data-chapter="{{n}}" data-code="b8/agents/en">
+<p class="chapter-kicker">Chapter {{n}}</p>
+<h1>Building Agents</h1>
+
+<div class="goals">
+<p class="goals-title">In this chapter you will learn to</p>
+<ul>
+<li>tell an agent from a workflow, and choose the simpler one when it will do</li>
+<li>build an agent loop with a goal, tools and an approval gate</li>
+<li>give it limits on turns, tokens and repetition, and know why each one exists</li>
+<li>keep a trace of every step, so a run can be explained afterwards</li>
+<li>check an agent’s work independently, not with the code it used</li>
+</ul>
+</div>
+
+<p class="lead">An <dfn>agent</dfn> is a model in a loop with tools and a goal, choosing its own next step until the goal is reached. Claude Code is one. They are powerful for open-ended work, and they fail in ways a single request cannot: they wander, they repeat themselves, they spend, and they act. This chapter builds a small agent for the café, and the fences around it that make it safe to run.</p>
+
+<aside class="bit" data-mood="think"><p>The agent’s choices come from the practice server; everything they touched is real: the data files, the quantities computed in code, the draft written to disk, the approval gate and the limits. And the run found a real bug, in the café’s own rule, which this chapter keeps.</p></aside>
+
+<h2>{{n}}.1 Agent or workflow?</h2>
+
+<p>If you can write the steps down in advance (read the stock, compute the order, draft it, ask for approval), you have a <dfn>workflow</dfn>: code calls the model where it needs judgement, and runs the rest itself. If the steps depend on what the work turns up (“find out why sales dropped in Maadi”), you need an agent. Workflows are cheaper, faster and easier to test; start there, and reach for an agent when the path really cannot be known in advance. The agent below is small enough to be a workflow; it is built as an agent to show the parts every agent needs.</p>
+
+<aside class="box fact"><p class="box-title">Did you know?</p><p>You do not have to write the loop yourself. The SDK’s tool runner drives the tool loop for tools you define; the Claude Agent SDK packages Claude Code’s loop and tools as a library; and Anthropic’s Managed Agents run the loop and a sandbox for you, as a hosted service. Writing one by hand, as here, is how you learn what those products do.</p></aside>
+
+<h2>{{n}}.2 Tools and a gate</h2>
+
+<p>The restocking agent has five tools. Three read (the stock, tomorrow’s forecast, and the quantities the café’s rule suggests), one writes a draft to a file, and one submits the order to the supplier:</p>
+
+<pre data-code="lib/tools.mjs" data-from="^export const TOOLS" data-to="^];" data-title="lib/tools.mjs (part)"></pre>
+<pre data-code="lib/tools.mjs" data-from="^export function suggest" data-to="^}" data-title="lib/tools.mjs (part)"></pre>
+
+<p>The quantities come from code, as in Chapter 12. Submitting is in a set of tools that need approval, and the loop never runs those: it answers “awaiting approval” instead, so the one action that commits money waits for a person whatever the model decides.</p>
+
+<h2>{{n}}.3 The loop and its limits</h2>
+
+<pre data-code="lib/agent.mjs" data-from="^export async function runAgent" data-to="^}" data-title="lib/agent.mjs (part)"></pre>
+
+<p>Three limits, each for a failure every agent builder meets. A maximum number of turns, because a model can keep working without finishing. A token budget, because each turn resends the conversation and costs grow with it. And a check for repetition, because a model can call the same tool with the same input again and again, learning nothing new. Each limit ends the run with a status that says which one fired.</p>
+
+<pre data-term="restock.sh"></pre>
+
+<p>Five turns. The agent read both files in one turn, asked the rule for quantities, drafted the order with them, tried to submit it, got “awaiting approval”, and stopped to say so. The draft on disk holds exactly what the rule computed. A person approves it with a separate program that the model never touches:</p>
+
+<pre data-code="approve.mjs" data-from="^const file" data-title="approve.mjs (part)"></pre>
+<pre data-term="approve.sh"></pre>
+
+<h2>{{n}}.4 What the run found</h2>
+
+<p>Read the trace again. The rule suggested 26 litres of milk, the draft says 26, and the agent’s summary says 25. The summary was written into the practice server’s script by the author, by hand: 50 litres forecast, plus 10%, is 55, minus 30 in stock, is 25. The code disagrees, and the code is wrong:</p>
+
+<pre data-term="projects/check.sh"></pre>
+
+<p>In floating point, 50 × 1.1 is 55.00000000000001, and rounding that <em>up</em> gives 56. The café’s rule has been ordering one litre too much whenever the arithmetic lands near a whole number. The fix is to keep the arithmetic in integers: <code>Math.ceil(forecast * 110 / 100)</code> is exactly 55.</p>
+
+<p>Two lessons hide in this. First, a summary is a claim: an agent’s, or anyone’s, report of what it did can disagree with what it did, and only the artifacts (the draft, the trace) settle it. Second, the check that caught the bug compared the draft with quantities worked out independently, by hand. A check that called the same <code>suggest</code> function would have agreed with the draft, and with the bug.</p>
+
+<aside class="box warn"><p class="box-title">Watch out</p><p>Never check an agent’s work with the code the agent used: the two share every mistake. Check against independent expectations (worked examples, a second method, a person), as Book 7’s Chapter 7 did with tests.</p></aside>
+
+<h2>{{n}}.5 When agents go wrong</h2>
+
+<p>Asked only to “check the stock”, the scripted model kept checking it:</p>
+
+<pre data-term="loop.sh"></pre>
+
+<p>Three identical calls, and the repetition check ended the run. A real model is less likely to do this on a task so simple, and more likely on a hard one, when it does not know what else to try; the limit costs nothing when it is not needed. Project {{n}}.1 shows the token budget firing on the first turn of a long task.</p>
+
+<aside class="box quiz"><p class="box-title">Quick check</p><ol><li>Why did the order wait for a person, whatever the model decided?</li><li>Which three limits does the loop have, and what failure is each one for?</li><li>Why did the independent check find the milk bug when a check with <code>suggest</code> would not?</li></ol><p>The answers are at the end of the chapter, after the summary.</p></aside>
+
+<aside class="box rule"><p class="box-title">Professional habit</p><p>For every agent, write down before you run it: its goal, its tools, which of them need approval, its limits, and how its work will be checked. If you cannot fill in the last line, the agent is not ready, however well the demo goes.</p></aside>
+
+<h2>Common mistakes</h2>
+
+<table>
+<thead><tr><th>Mistake</th><th>What happens</th><th>Fix</th></tr></thead>
+<tbody>
+<tr><td>An agent where a workflow would do</td><td>Slower, dearer, harder to test</td><td>Fixed steps in code; the model only where judgement is needed</td></tr>
+<tr><td>No limit on turns or tokens</td><td>Runs that wander and spend</td><td>Both limits, with a status that says which fired</td></tr>
+<tr><td>No check for repetition</td><td>The same call, over and over</td><td>Stop on repeated identical calls</td></tr>
+<tr><td>Actions that commit without a person</td><td>Money spent on a model’s decision</td><td>An approval gate the model cannot pass</td></tr>
+<tr><td>Trusting the agent’s summary</td><td>Claims that disagree with the work</td><td>Read the artifacts and the trace</td></tr>
+<tr><td>Checking with the agent’s own code</td><td>Shared bugs pass every check</td><td>Independent expectations</td></tr>
+</tbody>
+</table>
+
+<h2>Summary</h2>
+
+<ul class="summary">
+<li>Prefer a workflow when the steps are known; use an agent when they are not.</li>
+<li>An agent is a goal, tools, and a loop with limits on turns, tokens and repetition.</li>
+<li>Actions that commit money or data go through an approval gate the model cannot pass.</li>
+<li>Keep a trace, and believe the artifacts over the summary: here they disagreed, and the disagreement exposed a floating-point bug.</li>
+<li>Check an agent’s work independently, never with the code it used.</li>
+</ul>
+
+<p class="answers-note"><strong>Quick check answers:</strong> 1. Because <code>submit_order</code> is in the set of tools that need approval, and the loop never runs those: it answers “awaiting approval”, and only a separate program run by a person submits the order. 2. Turns (a model that keeps working without finishing), tokens (costs that grow with every turn) and repetition (the same call again and again). 3. Because the independent quantities were worked out by hand, without the floating-point step; a check calling <code>suggest</code> would compute 26 too, and agree with the draft.</p>
+
+<!-- projects -->
+<h2>Practice projects</h2>
+
+<p class="projects-intro">The projects are three fences around an agent: a budget, a trace, and an independent check.</p>
+
+<div class="project">
+<p class="project-label">Project {{n}}.1 · Easy</p>
+<h3>A token budget</h3>
+<p class="project-goal">Give a long task a small budget, and watch the run stop.</p>
+<p class="project-skills"><strong>You will practise:</strong> counting tokens across turns, and stopping by status.</p>
+<ol class="steps">
+<li>Run the agent with <code>maxTokens: 300</code>.</li>
+<li>Read which turn it stopped on, and why.</li>
+<li>Choose a budget for the restock task from its real usage.</li>
+</ol>
+<pre data-term="projects/budget.sh"></pre>
+<p class="hint"><strong>Hint:</strong> the budget is checked after each turn, so the turn that crosses it completes; set it below what you can afford. The restock run used about 2,800 tokens with the practice server’s counts; a budget of three or four times a normal run catches runaways without stopping good runs.</p>
+</div>
+
+<div class="project">
+<p class="project-label medium">Project {{n}}.2 · Medium</p>
+<h3>A trace of every step</h3>
+<p class="project-goal">Write every event of a run to a JSON Lines file, and read the calls back.</p>
+<p class="project-skills"><strong>You will practise:</strong> making an agent’s run explainable afterwards.</p>
+<ol class="steps">
+<li>Pass a <code>trace</code> function that appends each event to a file.</li>
+<li>Run the restock task.</li>
+<li>Print the tool calls by turn, and count the events.</li>
+</ol>
+<pre data-term="projects/trace.sh"></pre>
+<p class="hint"><strong>Hint:</strong> fifteen events for one run: what the model said, every call and every result. Keep traces for runs that act, at least as long as the actions can be questioned; they are how you answer “why did it order 26 litres?”.</p>
+</div>
+
+<div class="project">
+<p class="project-label hard">Project {{n}}.3 · Challenge</p>
+<h3>An independent check</h3>
+<p class="project-goal">Compare the draft with quantities worked out by hand, and find the cause of any difference.</p>
+<p class="project-skills"><strong>You will practise:</strong> verification that does not share the code’s assumptions.</p>
+<ol class="steps">
+<li>Write down the quantities a person would compute.</li>
+<li>Compare them with the draft, item by item.</li>
+<li>For a difference, find the cause, and fix the rule.</li>
+</ol>
+<pre data-term="projects/check.sh"></pre>
+<p class="hint"><strong>Hint:</strong> the last line is the cause, in one: <code>50 * 1.1</code> is not 55 in floating point. Fix <code>suggest</code> with integer arithmetic, run the agent again, and the check matches everywhere. Then keep the hand-worked cases as a test, so the bug cannot come back.</p>
+</div>
+<!-- /projects -->
+
+<h2>Exercises</h2>
+
+<ol class="exercises">
+<li><span class="level">Easy</span> Fix <code>suggest</code> so that it uses integer arithmetic, and run the check again.</li>
+<li><span class="level">Easy</span> Write the five lines of the professional habit for an agent that answers customers’ emails.</li>
+<li><span class="level">Medium</span> Rewrite the restock agent as a workflow: fixed steps in code, with the model used only to write the summary. Compare the turns and tokens.</li>
+<li><span class="level">Medium</span> Change the repetition check so that it also stops when the same tool is called five times in a row with different inputs. When would that be useful, and when wrong?</li>
+<li><span class="level">Challenge</span> Make the approval real: <code>submit_order</code> writes the request to an approvals file and the agent stops; a person approves with <code>approve.mjs</code>; a second run of the agent finds the approval and submits. What must the agent check before it submits?</li>
+</ol>
+
+<p class="answers-note">Answers to the exercises are at the end of the book and in the book’s code repository.</p>
+
+<div class="next">
+<p class="next-title">Coming up in Chapter {{n+1}}</p>
+<p>Every chapter so far has spent tokens without counting them closely. The next chapter counts: what requests cost, and how caching, batching, the right model and the right effort cut the bill and the wait.</p>
+</div>
+</section>

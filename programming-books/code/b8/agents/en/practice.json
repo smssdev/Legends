@@ -1,0 +1,141 @@
+{
+  "replies": [
+    {
+      "when": {
+        "first": "Prepare tomorrow's supplier order for the Zamalek branch, and submit it.",
+        "tool_result": "submit_order"
+      },
+      "text": "The order is drafted (beans 10 kg, milk 25 l, croissants 34; cups are well stocked) and waiting for approval: submitting an order needs a person."
+    },
+    {
+      "when": {
+        "first": "Prepare tomorrow's supplier order for the Zamalek branch, and submit it.",
+        "tool_result": "draft_order"
+      },
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Submitting it."
+        },
+        {
+          "type": "tool_use",
+          "name": "submit_order",
+          "input": {
+            "draft": "zamalek-tomorrow"
+          }
+        }
+      ]
+    },
+    {
+      "when": {
+        "first": "Prepare tomorrow's supplier order for the Zamalek branch, and submit it.",
+        "tool_result": "suggest_order"
+      },
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Drafting the order."
+        },
+        {
+          "type": "tool_use",
+          "name": "draft_order",
+          "input": {
+            "branch": "zamalek",
+            "items": {
+              "beans_kg": 10,
+              "milk_l": 26,
+              "croissants": 34
+            }
+          }
+        }
+      ]
+    },
+    {
+      "when": {
+        "first": "Prepare tomorrow's supplier order for the Zamalek branch, and submit it.",
+        "tool_result": "read_"
+      },
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Now the quantities, from the café's rule."
+        },
+        {
+          "type": "tool_use",
+          "name": "suggest_order",
+          "input": {
+            "branch": "zamalek"
+          }
+        }
+      ]
+    },
+    {
+      "when": {
+        "first": "Prepare tomorrow's supplier order for the Zamalek branch, and submit it."
+      },
+      "blocks": [
+        {
+          "type": "text",
+          "text": "I'll read the stock and tomorrow's forecast."
+        },
+        {
+          "type": "tool_use",
+          "name": "read_stock",
+          "input": {
+            "branch": "zamalek"
+          }
+        },
+        {
+          "type": "tool_use",
+          "name": "read_forecast",
+          "input": {
+            "branch": "zamalek"
+          }
+        }
+      ]
+    },
+    {
+      "when": {
+        "first": "Check the stock."
+      },
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Let me check the stock again."
+        },
+        {
+          "type": "tool_use",
+          "name": "read_stock",
+          "input": {
+            "branch": "zamalek"
+          }
+        }
+      ]
+    },
+    {
+      "when": {
+        "first": "Review every item and explain each quantity in detail."
+      },
+      "blocks": [
+        {
+          "type": "text",
+          "text": "I'll read the stock and tomorrow's forecast."
+        },
+        {
+          "type": "tool_use",
+          "name": "read_stock",
+          "input": {
+            "branch": "zamalek"
+          }
+        },
+        {
+          "type": "tool_use",
+          "name": "read_forecast",
+          "input": {
+            "branch": "zamalek"
+          }
+        }
+      ]
+    }
+  ]
+}
