@@ -193,8 +193,20 @@ function caching(body) {
   if (end < 0) parts.forEach((p, i) => { if (marked(p)) end = i + 1; });
   const total = tokens(parts);
   if (end < 0) return {input_tokens: total, cache_creation_input_tokens: 0, cache_read_input_tokens: 0};
-  const prefix = JSON.stringify([body.model, parts.slice(0, end)]);
-  const size = tokens(parts.slice(0, end));
+  // The cached prefix ends at the block that carries cache_control: blocks after it, in the same system
+  // prompt or message, are not part of it.
+  const kept = parts.slice(0, end);
+  if (!body.cache_control) {
+    const last = kept.at(-1);
+    const blocks = Array.isArray(last) ? last : Array.isArray(last?.content) ? last.content : null;
+    const at = blocks ? blocks.findLastIndex((b) => b.cache_control) : -1;
+    if (blocks && at >= 0 && at < blocks.length - 1) {
+      const cut = blocks.slice(0, at + 1);
+      kept[kept.length - 1] = Array.isArray(last) ? cut : {...last, content: cut};
+    }
+  }
+  const prefix = JSON.stringify([body.model, kept]);
+  const size = tokens(kept);
   if (size < MIN_CACHE) return {input_tokens: total, cache_creation_input_tokens: 0, cache_read_input_tokens: 0};
   const key = crypto.createHash("sha256").update(prefix).digest("hex");
   if (cache.has(key)) return {input_tokens: total - size, cache_creation_input_tokens: 0, cache_read_input_tokens: size};

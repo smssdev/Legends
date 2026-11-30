@@ -1631,7 +1631,8 @@
             },
             {
               "en": "Cost, Speed and Caching",
-              "ar": "التكلفة والسرعة والتخزين المؤقت"
+              "ar": "التكلفة والسرعة والتخزين المؤقت",
+              "src": "b8/cost"
             },
             {
               "en": "Safety, Evaluation and Production",
