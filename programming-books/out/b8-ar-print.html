@@ -29,6 +29,8 @@
 @page ch10:first { @top-center { content: none; } }
 @page ch11 { @top-center { content: "الفصل 11: واجهة Claude البرمجية"; } }
 @page ch11:first { @top-center { content: none; } }
+@page ch12 { @top-center { content: "الفصل 12: استخدام الأدوات والمخرجات المنظمة"; } }
+@page ch12:first { @top-center { content: none; } }
 @page preface { @top-center { content: "كيف تستخدم هذا الكتاب"; } }
 @page preface:first { @top-center { content: none; } }
 @page answers { @top-center { content: "حلول التمارين"; } }
@@ -61,7 +63,7 @@
           <p>الكود في هذا الكتاب JavaScript، اختُبر على Node.js 22.23 و@anthropic-ai/sdk 1.8.0 (إصدار الواجهة 2026-10-21). وأمثلته تعمل على خادم التدريب الخاص بالكتاب، بديل محلي يتكلم بصيغة واجهة Claude البرمجية ويجيب من نص مكتوب لكل فصل؛ وتلك الأجوبة ليست أجوبة Claude، والكتاب يقول ذلك حيثما عرض واحداً منها. وكل مثال وجلسة طرفية منتَج من ملفات مستودع الكود الخاص بالكتاب. وفُحصت النماذج والأسعار والحدود في نوفمبر 2026.</p>
           <p>Claude وClaude Code وAnthropic علامات تجارية لـ Anthropic, PBC، وAmazon Bedrock علامة تجارية لـ Amazon.com, Inc.، وGoogle Cloud علامة تجارية لـ Google LLC، وMicrosoft Foundry علامة تجارية لـ Microsoft Corporation، وGitHub علامة تجارية لـ GitHub, Inc.، وNode.js علامة تجارية لـ OpenJS Foundation. وغيرها من الأسماء الواردة في هذا الكتاب علامات تجارية لأصحابها، وتُذكر للتعريف فقط. وهذا الكتاب مستقل ولا تتبناه Anthropic.</p>
           <p>ISBN: ———</p>
-        </section><section class="front toc"><h1>المحتويات</h1><ol><li class="toc-ch"><span class="toc-n"></span><span class="toc-t">كيف تستخدم هذا الكتاب</span><span class="toc-p">6</span></li><li class="toc-part">الجزء 1: Claude.ai</li><li class="toc-ch"><span class="toc-n">1</span><span class="toc-t">تعرّف على Claude: النماذج ونقاط القوة والحدود</span><span class="toc-p">10</span></li><li class="toc-ch"><span class="toc-n">2</span><span class="toc-t">المحادثات والملفات والصور</span><span class="toc-p">24</span></li><li class="toc-ch"><span class="toc-n">3</span><span class="toc-t">المشاريع والمعرفة</span><span class="toc-p">36</span></li><li class="toc-ch"><span class="toc-n">4</span><span class="toc-t">Artifacts: التطبيقات والمستندات والرسوم</span><span class="toc-p"></span></li><li class="toc-ch"><span class="toc-n">5</span><span class="toc-t">البحث والموصلات والأدوات</span><span class="toc-p">59</span></li><li class="toc-part">الجزء 2: Claude Code</li><li class="toc-ch"><span class="toc-n">6</span><span class="toc-t">Claude Code في الطرفية</span><span class="toc-p">71</span></li><li class="toc-ch"><span class="toc-n">7</span><span class="toc-t">العمل على مستودع كود حقيقي</span><span class="toc-p"></span></li><li class="toc-ch"><span class="toc-n">8</span><span class="toc-t">CLAUDE.md والمهارات والخطافات</span><span class="toc-p"></span></li><li class="toc-ch"><span class="toc-n">9</span><span class="toc-t">من المهمة إلى طلب الدمج</span><span class="toc-p">107</span></li><li class="toc-ch"><span class="toc-n">10</span><span class="toc-t">Claude Code للفرق والتكامل المستمر</span><span class="toc-p">117</span></li><li class="toc-part">الجزء 3: البناء بـ Claude</li><li class="toc-ch"><span class="toc-n">11</span><span class="toc-t">واجهة Claude البرمجية</span><span class="toc-p">128</span></li><li class="toc-ch"><span class="toc-n">12</span><span class="toc-t">استخدام الأدوات والمخرجات المنظمة</span><span class="toc-p"></span></li><li class="toc-ch"><span class="toc-n">13</span><span class="toc-t">MCP: ربط Claude بأنظمتك</span><span class="toc-p"></span></li><li class="toc-ch"><span class="toc-n">14</span><span class="toc-t">بناء الوكلاء</span><span class="toc-p"></span></li><li class="toc-ch"><span class="toc-n">15</span><span class="toc-t">التكلفة والسرعة والتخزين المؤقت</span><span class="toc-p"></span></li><li class="toc-ch"><span class="toc-n">16</span><span class="toc-t">الأمان والتقييم والإنتاج</span><span class="toc-p"></span></li><li class="toc-ch"><span class="toc-n">17</span><span class="toc-t">المشروع الختامي: منتج يعمل بـ Claude</span><span class="toc-p"></span></li><li class="toc-part">ملحق</li><li class="toc-ch"><span class="toc-n"></span><span class="toc-t">حلول التمارين</span><span class="toc-p">139</span></li></ol></section><section style="page: preface" class="chapter preface" data-chapter="0" data-code="b8/preface/ar">
+        </section><section class="front toc"><h1>المحتويات</h1><ol><li class="toc-ch"><span class="toc-n"></span><span class="toc-t">كيف تستخدم هذا الكتاب</span><span class="toc-p">6</span></li><li class="toc-part">الجزء 1: Claude.ai</li><li class="toc-ch"><span class="toc-n">1</span><span class="toc-t">تعرّف على Claude: النماذج ونقاط القوة والحدود</span><span class="toc-p">10</span></li><li class="toc-ch"><span class="toc-n">2</span><span class="toc-t">المحادثات والملفات والصور</span><span class="toc-p">24</span></li><li class="toc-ch"><span class="toc-n">3</span><span class="toc-t">المشاريع والمعرفة</span><span class="toc-p">36</span></li><li class="toc-ch"><span class="toc-n">4</span><span class="toc-t">Artifacts: التطبيقات والمستندات والرسوم</span><span class="toc-p"></span></li><li class="toc-ch"><span class="toc-n">5</span><span class="toc-t">البحث والموصلات والأدوات</span><span class="toc-p">59</span></li><li class="toc-part">الجزء 2: Claude Code</li><li class="toc-ch"><span class="toc-n">6</span><span class="toc-t">Claude Code في الطرفية</span><span class="toc-p">71</span></li><li class="toc-ch"><span class="toc-n">7</span><span class="toc-t">العمل على مستودع كود حقيقي</span><span class="toc-p"></span></li><li class="toc-ch"><span class="toc-n">8</span><span class="toc-t">CLAUDE.md والمهارات والخطافات</span><span class="toc-p"></span></li><li class="toc-ch"><span class="toc-n">9</span><span class="toc-t">من المهمة إلى طلب الدمج</span><span class="toc-p">107</span></li><li class="toc-ch"><span class="toc-n">10</span><span class="toc-t">Claude Code للفرق والتكامل المستمر</span><span class="toc-p">117</span></li><li class="toc-part">الجزء 3: البناء بـ Claude</li><li class="toc-ch"><span class="toc-n">11</span><span class="toc-t">واجهة Claude البرمجية</span><span class="toc-p">128</span></li><li class="toc-ch"><span class="toc-n">12</span><span class="toc-t">استخدام الأدوات والمخرجات المنظمة</span><span class="toc-p">139</span></li><li class="toc-ch"><span class="toc-n">13</span><span class="toc-t">MCP: ربط Claude بأنظمتك</span><span class="toc-p"></span></li><li class="toc-ch"><span class="toc-n">14</span><span class="toc-t">بناء الوكلاء</span><span class="toc-p"></span></li><li class="toc-ch"><span class="toc-n">15</span><span class="toc-t">التكلفة والسرعة والتخزين المؤقت</span><span class="toc-p"></span></li><li class="toc-ch"><span class="toc-n">16</span><span class="toc-t">الأمان والتقييم والإنتاج</span><span class="toc-p"></span></li><li class="toc-ch"><span class="toc-n">17</span><span class="toc-t">المشروع الختامي: منتج يعمل بـ Claude</span><span class="toc-p"></span></li><li class="toc-part">ملحق</li><li class="toc-ch"><span class="toc-n"></span><span class="toc-t">حلول التمارين</span><span class="toc-p">154</span></li></ol></section><section style="page: preface" class="chapter preface" data-chapter="0" data-code="b8/preface/ar">
 <div class="opener"><span class="opener-num"></span><p class="chapter-kicker">قبل أن تبدأ</p><h1>كيف تستخدم هذا الكتاب</h1><div class="opener-bit"><svg viewBox="0 0 120 140" aria-hidden="true">
 <path d="M32,104 Q20,112 20,122" fill="none" stroke="#1a1a1a" stroke-width="6" stroke-linecap="round"/>
 <path d="M88,104 Q104,96 106,80" fill="none" stroke="#1a1a1a" stroke-width="6" stroke-linecap="round"/><circle cx="106" cy="76" r="7" fill="#e0e0e0" stroke="#1a1a1a" stroke-width="3"/>
@@ -3120,6 +3122,358 @@ ok     msg_practice_0021  request-id: req_practice_0022
 <p>حتى الآن لم يُجب Claude إلا بنص. والفصل التالي يعطيه أدوات يستدعيها، وأجوبة بأشكال دقيقة: استخدام الأدوات والمخرجات المنظّمة، حيث يبدأ Claude يتصرف داخل برنامجك.</p>
 </div>
 </section>
+<section class="chapter" style="page: ch12" data-chapter="12" data-code="b8/tools/ar">
+<div class="opener"><span class="opener-num">12</span><p class="chapter-kicker">الفصل 12</p><h1>استخدام الأدوات والمخرجات المنظّمة</h1><div class="opener-bit"><svg viewBox="0 0 120 140" aria-hidden="true">
+<path d="M32,104 Q20,112 20,122" fill="none" stroke="#1a1a1a" stroke-width="6" stroke-linecap="round"/>
+<path d="M88,104 Q104,96 106,80" fill="none" stroke="#1a1a1a" stroke-width="6" stroke-linecap="round"/><circle cx="106" cy="76" r="7" fill="#e0e0e0" stroke="#1a1a1a" stroke-width="3"/>
+<rect x="34" y="90" width="52" height="40" rx="13" fill="#c8c8c8" stroke="#1a1a1a" stroke-width="3"/>
+<circle cx="60" cy="108" r="7" fill="#8c8c8c" stroke="#1a1a1a" stroke-width="2.5"/>
+<line x1="60" y1="10" x2="60" y2="24" stroke="#1a1a1a" stroke-width="3.5"/>
+<circle cx="60" cy="8" r="6.5" fill="#e0e0e0" stroke="#1a1a1a" stroke-width="3"/>
+<rect x="6" y="46" width="12" height="24" rx="5" fill="#e0e0e0" stroke="#1a1a1a" stroke-width="3"/>
+<rect x="102" y="46" width="12" height="24" rx="5" fill="#e0e0e0" stroke="#1a1a1a" stroke-width="3"/>
+<rect x="14" y="22" width="92" height="72" rx="24" fill="#a3a3a3" stroke="#1a1a1a" stroke-width="3.5"/>
+<rect x="24" y="33" width="72" height="50" rx="16" fill="#f2f2f2"/>
+<ellipse cx="33" cy="70" rx="5" ry="3" fill="#d4d4d4"/><ellipse cx="87" cy="70" rx="5" ry="3" fill="#d4d4d4"/>
+<ellipse cx="46" cy="55" rx="6" ry="7.5" fill="#111111"/><ellipse cx="74" cy="55" rx="6" ry="7.5" fill="#111111"/><circle cx="48" cy="52" r="2.2" fill="#fff"/><circle cx="76" cy="52" r="2.2" fill="#fff"/><path d="M48,68 Q60,78 72,68" fill="none" stroke="#111111" stroke-width="3.5" stroke-linecap="round"/>
+</svg></div></div>
+
+<div class="goals">
+<p class="goals-title">في هذا الفصل ستتعلم أن</p>
+<ul>
+<li>تعرّف أدوات يستطيع Claude استدعاءها، بمخططات وأوصاف يفهمها</li>
+<li>تشغّل حلقة الأدوات: تنفّذ كل استدعاء في كودك وتعيد كل النتائج</li>
+<li>تُبقي الحقائق والحساب في الكود، حيث تكون دقيقة</li>
+<li>تبلّغ عن إخفاق أداة ليستطيع Claude التعافي منه</li>
+<li>تحصل على أجوبة بشكل JSON دقيق، وتفحصها مع ذلك</li>
+</ul>
+</div>
+
+<p class="lead">النموذج الذي يكتب نصاً فقط يستطيع أن يصف سعراً؛ والنموذج الذي يستطيع استدعاء كودك يستطيع أن يبحث عنه. و<dfn>استخدام الأدوات</dfn> يتيح لـ Claude أن يطلب من برنامجك تشغيل دالة، ويقرأ النتيجة، ويكمل. وبه يقرأ Claude قاعدة بياناتك، ويفحص أسعارك، ويتصرف في أنظمتك، وهو أساس كل وكيل في هذا الكتاب. ورفيقه، <dfn>المخرجات المنظّمة</dfn>، يجعل Claude يجيب بشكل يستطيع كودك قراءته دون تخمين.</p>
+
+<div class="bit"><svg viewBox="0 0 120 140" aria-hidden="true">
+<path d="M32,104 Q20,112 20,122" fill="none" stroke="#1a1a1a" stroke-width="6" stroke-linecap="round"/>
+<path d="M88,104 Q100,112 100,122" fill="none" stroke="#1a1a1a" stroke-width="6" stroke-linecap="round"/>
+<rect x="34" y="90" width="52" height="40" rx="13" fill="#c8c8c8" stroke="#1a1a1a" stroke-width="3"/>
+<circle cx="60" cy="108" r="7" fill="#8c8c8c" stroke="#1a1a1a" stroke-width="2.5"/>
+<line x1="60" y1="10" x2="60" y2="24" stroke="#1a1a1a" stroke-width="3.5"/>
+<circle cx="60" cy="8" r="6.5" fill="#e0e0e0" stroke="#1a1a1a" stroke-width="3"/>
+<rect x="6" y="46" width="12" height="24" rx="5" fill="#e0e0e0" stroke="#1a1a1a" stroke-width="3"/>
+<rect x="102" y="46" width="12" height="24" rx="5" fill="#e0e0e0" stroke="#1a1a1a" stroke-width="3"/>
+<rect x="14" y="22" width="92" height="72" rx="24" fill="#a3a3a3" stroke="#1a1a1a" stroke-width="3.5"/>
+<rect x="24" y="33" width="72" height="50" rx="16" fill="#f2f2f2"/>
+<ellipse cx="33" cy="70" rx="5" ry="3" fill="#d4d4d4"/><ellipse cx="87" cy="70" rx="5" ry="3" fill="#d4d4d4"/>
+<circle cx="46" cy="55" r="8.5" fill="#111111"/><circle cx="74" cy="55" r="8.5" fill="#111111"/><circle cx="49" cy="52" r="3" fill="#fff"/><circle cx="77" cy="52" r="3" fill="#fff"/><ellipse cx="60" cy="72" rx="5" ry="6" fill="#111111"/>
+</svg><div class="bubble"><p class="bubble-name">بِت</p><p>كل سعر وكل إجمالي في هذا الفصل حسبه كود الفصل نفسه: خادم التدريب قرر فقط أي الأدوات يستدعي. ومرّت الاستدعاءات والنتائج والخطأ عبر حلقة الأدوات الحقيقية، كما كانت ستمر مع Claude بالضبط.</p></div></div>
+
+<h2><span class="sec">12.1</span> <span>الأدوات</span></h2>
+
+<p>الأداة اسم، ووصف، ومخطط JSON لمدخلاتها. والوصف لـ Claude: منه يقرر متى تناسب الأداة. والمخطط للاثنين: يملؤه Claude، ومع <code dir="ltr">strict: true</code> تضمن الواجهة البرمجية أن المدخلات تطابقه بالضبط.</p>
+
+<div class="listing" dir="ltr"><div class="listing-title">lib/tools.mjs (جزء)</div><pre class="code"><span class="k">export</span> <span class="k">const</span> TOOLS = [
+  {
+    name: <span class="s">&quot;get_price&quot;</span>,
+    description: <span class="s">&quot;سعر صنف واحد من القائمة بالجنيه. استخدم اسم القائمة بالضبط.&quot;</span>,
+    strict: <span class="k">true</span>,
+    input_schema: {
+      <span class="k">type</span>: <span class="s">&quot;object&quot;</span>,
+      properties: {item: {<span class="k">type</span>: <span class="s">&quot;string&quot;</span>}},
+      required: [<span class="s">&quot;item&quot;</span>],
+      additionalProperties: <span class="k">false</span>,
+    },
+  },
+  {
+    name: <span class="s">&quot;order_total&quot;</span>,
+    description: <span class="s">&quot;إجمالي طلب: سطور من السعر والكمية، مع الضريبة.&quot;</span>,
+    strict: <span class="k">true</span>,
+    input_schema: {
+      <span class="k">type</span>: <span class="s">&quot;object&quot;</span>,
+      properties: {
+        lines: {
+          <span class="k">type</span>: <span class="s">&quot;array&quot;</span>,
+          items: {
+            <span class="k">type</span>: <span class="s">&quot;object&quot;</span>,
+            properties: {price: {<span class="k">type</span>: <span class="s">&quot;number&quot;</span>}, qty: {<span class="k">type</span>: <span class="s">&quot;integer&quot;</span>}},
+            required: [<span class="s">&quot;price&quot;</span>, <span class="s">&quot;qty&quot;</span>],
+            additionalProperties: <span class="k">false</span>,
+          },
+        },
+        vat_rate: {<span class="k">type</span>: <span class="s">&quot;number&quot;</span>},
+      },
+      required: [<span class="s">&quot;lines&quot;</span>, <span class="s">&quot;vat_rate&quot;</span>],
+      additionalProperties: <span class="k">false</span>,
+    },
+  },
+];</pre></div>
+
+<p>والدوال خلف الأدوات كود عادي. القائمة جدول؛ والإجمالي حساب، مقرّب إلى القروش:</p>
+
+<div class="listing" dir="ltr"><div class="listing-title">lib/tools.mjs (جزء)</div><pre class="code"><span class="k">export</span> <span class="k">const</span> RUN = {
+  get_price: ({item}) =&gt; {
+    <span class="k">if</span> (!(item <span class="k">in</span> MENU)) <span class="k">throw</span> <span class="k">new</span> Error(<span class="s">`${item} is not on the menu`</span>);
+    <span class="k">return</span> {item, price: MENU[item]};
+  },
+  order_total: ({lines, vat_rate}) =&gt; {
+    <span class="k">const</span> subtotal = lines.reduce((sum, l) =&gt; sum + l.price * l.qty, <span class="n">0</span>);
+    <span class="k">const</span> vat = round(subtotal * vat_rate);
+    <span class="k">return</span> {subtotal, vat, total: round(subtotal + vat)};
+  },
+};</pre></div>
+
+<h2><span class="sec">12.2</span> <span>حلقة الأدوات</span></h2>
+
+<p>حين يريد Claude أداة، ينتهي رده بـ <code>stop_reason</code> قيمته <code>tool_use</code> ويحوي كتلة <code>tool_use</code> أو أكثر. فيشغّل برنامجك كلاً منها ويعيد النتائج في رسالة المستخدم التالية، وكل <code>tool_result</code> يسمّي الاستدعاء الذي يجيبه. ثم يكمل Claude، وقد يستدعي أدوات أخرى، حتى يجيب بنص:</p>
+
+<div class="listing" dir="ltr"><div class="listing-title">lib/loop.mjs (جزء)</div><pre class="code"><span class="k">export</span> <span class="k">async</span> <span class="k">function</span> ask(question, {log = () =&gt; {}} = {}) {
+  <span class="k">const</span> messages = [{role: <span class="s">&quot;user&quot;</span>, content: question}];
+  <span class="k">for</span> (<span class="k">let</span> turn = <span class="n">1</span>; turn &lt;= <span class="n">5</span>; turn++) {
+    <span class="k">const</span> r = <span class="k">await</span> client.messages.create({
+      model: <span class="s">&quot;claude-opus-5-5&quot;</span>,
+      max_tokens: <span class="n">2000</span>,
+      tools: TOOLS,
+      messages,
+    });
+    messages.push({role: <span class="s">&quot;assistant&quot;</span>, content: r.content});
+    <span class="k">if</span> (r.stop_reason !== <span class="s">&quot;tool_use&quot;</span>) {
+      <span class="k">return</span> r.content.filter((b) =&gt; b.<span class="k">type</span> === <span class="s">&quot;text&quot;</span>).map((b) =&gt; b.text).join(<span class="s">&quot;&quot;</span>);
+    }
+    <span class="k">const</span> results = [];
+    <span class="k">for</span> (<span class="k">const</span> call <span class="k">of</span> r.content.filter((b) =&gt; b.<span class="k">type</span> === <span class="s">&quot;tool_use&quot;</span>)) {
+      <span class="k">try</span> {
+        <span class="k">const</span> output = RUN[call.name](call.input);
+        log(call, output);
+        results.push({<span class="k">type</span>: <span class="s">&quot;tool_result&quot;</span>, tool_use_id: call.id, content: JSON.stringify(output)});
+      } <span class="k">catch</span> (error) {
+        log(call, error.message);
+        results.push({<span class="k">type</span>: <span class="s">&quot;tool_result&quot;</span>, tool_use_id: call.id, content: error.message, is_error: <span class="k">true</span>});
+      }
+    }
+    messages.push({role: <span class="s">&quot;user&quot;</span>, content: results});
+  }
+  <span class="k">throw</span> <span class="k">new</span> Error(<span class="s">&quot;too many tool turns&quot;</span>);
+}</pre></div>
+<div class="output" dir="ltr"><div class="output-bar"><i></i><i></i><i></i><span class="output-title">الطرفية</span></div><pre><span class="c">$ </span><span class="k">node order.mjs</span>
+  get_price({&quot;item&quot;:&quot;latte&quot;}) → {&quot;item&quot;:&quot;latte&quot;,&quot;price&quot;:45}
+  get_price({&quot;item&quot;:&quot;croissant&quot;}) → {&quot;item&quot;:&quot;croissant&quot;,&quot;price&quot;:30}
+  order_total({&quot;lines&quot;:[{&quot;price&quot;:45,&quot;qty&quot;:2},{&quot;price&quot;:30,&quot;qty&quot;:1}],&quot;vat_rate&quot;:0.14}) → {&quot;subtotal&quot;:120,&quot;vat&quot;:16.8,&quot;total&quot;:136.8}
+لاتيهان وكرواسون بـ 120.00 جنيهاً قبل الضريبة؛ ومع ضريبة 14%، بـ 136.80 جنيهاً.</pre></div>
+
+<p>ثلاثة استدعاءات في دورين. في الدور الأول طلب Claude السعرين معاً، كتلتا <code>tool_use</code> في رد واحد، وأعادت الحلقة النتيجتين في رسالة واحدة، كما تتوقع الواجهة البرمجية: فتقسيمهما على رسائل يعلّم النموذج أن يكف عن الاستدعاء المتوازي. وفي الدور الثاني طلب الإجمالي. والجملة الأخيرة تقتبس 136.80، التي جاءت من <code>order_total</code>، لا من حساب النموذج. وهذا المقصود من الأداة: النموذج يقرر ماذا يُحسب؛ وكودك يحسبه.</p>
+
+<aside class="box tip"><p class="box-title"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0-3.5 10.9V16h7v-2.1A6 6 0 0 0 12 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9.5 19h5M10.5 21.5h3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>نصيحة</p><p>اجعل لكل حلقة أدوات حداً للأدوار، كما تفعل <code>ask</code> بخمسة. فالنموذج الذي يظل يستدعي الأدوات دون أن يصل إلى جواب نادر، لكن الحلقة بلا حد تحوّل المشكلة النادرة إلى فاتورة بلا حد.</p></aside>
+
+<h2><span class="sec">12.3</span> <span>حين تفشل أداة</span></h2>
+
+<p>قد تفشل الأداة: الصنف ليس في القائمة، أو قاعدة البيانات معطلة، أو المدخل بلا معنى. فلا تُسقط الاستدعاء، ولا تخترع نتيجة. أعد الخطأ نتيجةً للأداة، مع <code dir="ltr">is_error: true</code>، ودع Claude يقرر ما يفعل به:</p>
+
+<div class="output" dir="ltr"><div class="output-bar"><i></i><i></i><i></i><span class="output-title">الطرفية</span></div><pre><span class="c">$ </span><span class="k">node missing.mjs</span>
+  get_price({&quot;item&quot;:&quot;cappuccino&quot;}) → &quot;cappuccino is not on the menu&quot;
+ليس لدينا كابتشينو في القائمة. وأقرب مشروب نقدّمه اللاتيه (45 جنيهاً).</pre></div>
+
+<p>رمت الدالة «cappuccino is not on the menu»، وأعادت الحلقة ذلك النص معلّماً كخطأ، وقال الجواب للزبون الحقيقة وعرض أقرب ما يقدّمه المقهى. ورسالة الخطأ المكتوبة للناس («ليس في القائمة») تساعد النموذج بقدر ما تساعد إنساناً يقرأ السجلات.</p>
+
+<h2><span class="sec">12.4</span> <span>إجبار Claude على أداة</span></h2>
+
+<p>في النماذج الأقدم، كان <code>tool_choice</code> يستطيع إجبار النموذج على أداة بعينها. والنماذج الحالية ترفضه:</p>
+
+<div class="output" dir="ltr"><div class="output-bar"><i></i><i></i><i></i><span class="output-title">الطرفية</span></div><pre><span class="c">$ </span><span class="k">node forced.mjs</span>
+400 BadRequestError
+  tool_choice: type &quot;tool&quot; and &quot;any&quot; are not supported for this model.</pre></div>
+
+<p>استخدم <code dir="ltr">tool_choice: {type: "auto"}</code> (الافتراضي)، وقل في التعليمات متى يجب استخدام أداة، وأبقِ <code dir="ltr">strict: true</code> على الأداة لتكون مدخلاتها صالحة دائماً. وإن كنت تُجبر على أداة لتحصل على JSON فقط، فالمخرجات المنظّمة الأداة الأفضل.</p>
+
+<aside class="box quiz"><p class="box-title"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9.3 9.3a2.8 2.8 0 1 1 3.9 2.6c-.8.4-1.2 1-1.2 1.9v.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="17.3" r="1.3" fill="currentColor"/></svg>اختبر نفسك</p><ol><li>من أين جاءت 136.80: من النموذج أم من الكود؟</li><li>لماذا تُعاد نتيجتا السعرين في رسالة واحدة؟</li><li>ماذا يجب أن تعيد حلقة الأدوات حين ترمي أداة خطأً؟</li></ol><p>الإجابات في آخر الفصل، بعد الملخص.</p></aside>
+
+<h2><span class="sec">12.5</span> <span>المخرجات المنظّمة</span></h2>
+
+<p>حين تحتاج بيانات لا نثراً، أعطِ الطلب <code>output_config.format</code> بمخطط JSON. فتقيّد الواجهة البرمجية الجواب بذلك المخطط، فينجح <code dir="ltr">JSON.parse</code> دائماً ويكون كل حقل مطلوب موجوداً:</p>
+
+<div class="listing" dir="ltr"><div class="listing-title">lib/schema.mjs (جزء)</div><pre class="code"><span class="k">export</span> <span class="k">const</span> ORDER = {
+  <span class="k">type</span>: <span class="s">&quot;object&quot;</span>,
+  properties: {
+    customer: {<span class="k">type</span>: <span class="s">&quot;string&quot;</span>},
+    pickup: {<span class="k">type</span>: <span class="s">&quot;string&quot;</span>, description: <span class="s">&quot;24-hour time, HH:MM&quot;</span>},
+    items: {
+      <span class="k">type</span>: <span class="s">&quot;array&quot;</span>,
+      items: {
+        <span class="k">type</span>: <span class="s">&quot;object&quot;</span>,
+        properties: {
+          name: {<span class="k">type</span>: <span class="s">&quot;string&quot;</span>},
+          qty: {<span class="k">type</span>: <span class="s">&quot;integer&quot;</span>},
+          milk: {<span class="k">type</span>: [<span class="s">&quot;string&quot;</span>, <span class="s">&quot;null&quot;</span>]},
+        },
+        required: [<span class="s">&quot;name&quot;</span>, <span class="s">&quot;qty&quot;</span>, <span class="s">&quot;milk&quot;</span>],
+        additionalProperties: <span class="k">false</span>,
+      },
+    },
+  },
+  required: [<span class="s">&quot;customer&quot;</span>, <span class="s">&quot;pickup&quot;</span>, <span class="s">&quot;items&quot;</span>],
+  additionalProperties: <span class="k">false</span>,
+};</pre></div>
+<div class="listing" dir="ltr"><div class="listing-title">extract.mjs (جزء)</div><pre class="code"><span class="k">const</span> order = JSON.parse(r.content[<span class="n">0</span>].text);
+console.log(order);
+
+<span class="c line-bidi">// افحص الجواب المحلَّل بالكود: المخطط وعد، لا برهان.</span>
+<span class="k">const</span> MENU = [<span class="s">&quot;latte&quot;</span>, <span class="s">&quot;iced latte&quot;</span>, <span class="s">&quot;croissant&quot;</span>, <span class="s">&quot;mint tea&quot;</span>, <span class="s">&quot;date cake&quot;</span>];
+<span class="k">const</span> problems = [
+  ...order.items.filter((i) =&gt; !MENU.includes(i.name)).map((i) =&gt; <span class="s">`not on the menu: ${i.name}`</span>),
+  ...order.items.filter((i) =&gt; i.qty &lt; <span class="n">1</span> || i.qty &gt; <span class="n">20</span>).map((i) =&gt; <span class="s">`odd quantity: ${i.qty} ${i.name}`</span>),
+  ...(/^([<span class="n">01</span>]\d|<span class="n">2</span>[<span class="n">0</span>-<span class="n">3</span>]):[<span class="n">0</span>-<span class="n">5</span>]\d$/.test(order.pickup) ? [] : [<span class="s">`pickup time: ${order.pickup}`</span>]),
+];
+console.log(<span class="s">`stop: ${r.stop_reason}; المشكلات: ${problems.length ? problems.join(&quot;; &quot;) : &quot;لا شيء&quot;}`</span>);</pre></div>
+<div class="output" dir="ltr"><div class="output-bar"><i></i><i></i><i></i><span class="output-title">الطرفية</span></div><pre><span class="c">$ </span><span class="k">node extract.mjs</span>
+{
+  customer: &#x27;منى&#x27;,
+  pickup: &#x27;17:00&#x27;,
+  items: [
+    { name: &#x27;iced latte&#x27;, qty: 2, milk: &#x27;oat&#x27; },
+    { name: &#x27;date cake&#x27;, qty: 1, milk: null }
+  ]
+}
+stop: end_turn; المشكلات: لا شيء</pre></div>
+
+<p>كتبت الزبونة «2 لاتيه مثلج بحليب الشوفان وكعكة تمر واحدة، أستلمها الساعة 5»؛ والجواب كائن بالاسم، والوقت بنظام 24 ساعة، وكل صنف بكميته وحليبه. ومع الواجهة الحقيقية، الشكل مضمون. أما المعنى فلا: فالمخطط لا يستطيع أن يقول إن «iced latte» يجب أن يكون في القائمة، أو إن 200 لاتيه خطأ كتابة على الأرجح، أو إن «5» تعني الخامسة عصراً. فيفحص البرنامج ما يهم العمل في الكود، بعد التحليل. وهنا لم تجد الفحوص شيئاً؛ ورسالة تطلب «كابتشينو» كانت ستُلتقط.</p>
+
+<aside class="box warn"><p class="box-title"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 22 20H2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 9v5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="17" r="1.3" fill="currentColor"/></svg>انتبه</p><p>الشكل الصالح ليس جواباً صحيحاً. فالمخرجات المنظّمة تزيل أخطاء التحليل؛ ولا تزيل الأسماء الخاطئة، ولا الأرقام الخاطئة، ولا الأوقات الخاطئة. افحص القيم مقابل بياناتك قبل أن تتصرف بها، كما تفحص نموذجاً ملأه زبون.</p></aside>
+
+<aside class="box rule"><p class="box-title"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 14 7 22l5-2.5L17 22l-1.5-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>عادة المحترفين</p><p>ارسم الخط بوضوح: Claude يختار ويقرأ؛ والكود يبحث ويحسب ويقرر. فالأسعار، والإجماليات، والتواريخ، والصلاحيات، وكل ما يحرّك المال يأتي من كودك، في كل مرة، حتى حين كان النموذج سيصيبه.</p></aside>
+
+<h2 class="plain-h">أخطاء شائعة</h2>
+
+<table>
+<thead><tr><th>الخطأ</th><th>ما يحدث</th><th>الحل</th></tr></thead>
+<tbody>
+<tr><td>ترك الحساب للنموذج</td><td>إجماليات صحيحة تقريباً</td><td>أداة تحسب في الكود</td></tr>
+<tr><td>أوصاف أدوات غامضة</td><td>أدوات تُستدعى في الوقت الخطأ، أو لا تُستدعى</td><td>قل ماذا تفعل، وما تحتاجه، ومتى تُستخدم</td></tr>
+<tr><td>نتائج مقسّمة على رسائل</td><td>يكف النموذج عن الاستدعاء المتوازي</td><td>كل نتائج الدور في رسالة مستخدم واحدة</td></tr>
+<tr><td>إسقاط استدعاء فاشل</td><td>خطأ، أو جواب مخترع</td><td>أعد الخطأ مع <code dir="ltr">is_error: true</code></td></tr>
+<tr><td>إجبار أداة على نموذج حالي</td><td>400</td><td><code>auto</code>، والتعليمات، و<code dir="ltr">strict: true</code></td></tr>
+<tr><td>الثقة بقيم المخرجات المنظّمة</td><td>JSON صالح بمحتوى خاطئ</td><td>افحص قواعد العمل في الكود بعد التحليل</td></tr>
+</tbody>
+</table>
+
+<h2 class="plain-h">الملخص</h2>
+
+<ul class="summary">
+<li>الأداة اسم، ووصف لـ Claude، ومخطط JSON؛ و<code dir="ltr">strict: true</code> تضمن مدخلات صالحة.</li>
+<li>الحلقة تشغّل كل استدعاء وتعيد كل نتائج الدور في رسالة واحدة، حتى يجيب Claude بنص، بحد للأدوار.</li>
+<li>الحقائق والحساب مكانها الأدوات: هنا جاءت الأسعار والإجمالي من الكود.</li>
+<li>الأدوات الفاشلة تبلّغ عن خطئها مع <code dir="ltr">is_error: true</code>؛ والنماذج الحالية ترفض الإجبار على أداة.</li>
+<li>المخرجات المنظّمة تضمن شكل الجواب؛ والكود ما زال يفحص معناه.</li>
+</ul>
+
+<p class="answers-note"><strong>إجابات «اختبر نفسك»:</strong> 1. من الكود: حسبت <code>order_total</code> المجموع الفرعي والضريبة والإجمالي، والنموذج اقتبس النتيجة فقط. 2. لأن الواجهة البرمجية تتوقع كل نتائج الدور في رسالة مستخدم واحدة؛ والتقسيم يعمل، لكنه يعلّم النموذج أن يكف عن الاستدعاءات المتوازية. 3. <code>tool_result</code> لذلك الاستدعاء محتواه رسالة الخطأ مع <code dir="ltr">is_error: true</code>، ليعرف النموذج أنه فشل ولماذا.</p>
+
+<!-- projects -->
+<h2 class="plain-h">مشاريع للتدريب</h2>
+
+<p class="projects-intro">تقوّي المشاريع حلقة الأدوات: سجل لكل استدعاء، وفحص مدخلات الأداة، وطلب من رسالة.</p>
+
+<div class="project">
+<p class="project-label">المشروع 12.1 · سهل</p>
+<h3>سجل لكل استدعاء أداة</h3>
+<p class="project-goal">سجّل كل استدعاء، ومدخلاته ونتيجته، سطر JSON لكل منها، عبر سؤالين.</p>
+<p class="project-skills"><strong>ستتدرب على:</strong> مراقبة الوكيل بما يفعله، لا بما يقوله.</p>
+<ol class="steps">
+<li>مرّر دالة <code>log</code> إلى الحلقة.</li>
+<li>أضف سطراً لكل استدعاء إلى ملف.</li>
+<li>اطرح سؤالين واقرأ الملف.</li>
+</ol>
+<div class="output" dir="ltr"><div class="output-bar"><i></i><i></i><i></i><span class="output-title">الطرفية</span></div><pre><span class="c">$ </span><span class="k">node log.mjs</span>
+{&quot;tool&quot;:&quot;get_price&quot;,&quot;input&quot;:{&quot;item&quot;:&quot;latte&quot;},&quot;output&quot;:{&quot;item&quot;:&quot;latte&quot;,&quot;price&quot;:45}}
+{&quot;tool&quot;:&quot;get_price&quot;,&quot;input&quot;:{&quot;item&quot;:&quot;croissant&quot;},&quot;output&quot;:{&quot;item&quot;:&quot;croissant&quot;,&quot;price&quot;:30}}
+{&quot;tool&quot;:&quot;order_total&quot;,&quot;input&quot;:{&quot;lines&quot;:[{&quot;price&quot;:45,&quot;qty&quot;:2},{&quot;price&quot;:30,&quot;qty&quot;:1}],&quot;vat_rate&quot;:0.14},&quot;output&quot;:{&quot;subtotal&quot;:120,&quot;vat&quot;:16.8,&quot;total&quot;:136.8}}
+{&quot;tool&quot;:&quot;get_price&quot;,&quot;input&quot;:{&quot;item&quot;:&quot;cappuccino&quot;},&quot;output&quot;:&quot;cappuccino is not on the menu&quot;}</pre></div>
+<p class="hint"><strong>تلميح:</strong> أربعة استدعاءات، منها الذي فشل. وحين يشتكي مستخدم من جواب، يُظهر هذا الملف أي الحقائق أُعطيت للنموذج، وهناك يكون التفسير عادة.</p>
+</div>
+
+<div class="project">
+<p class="project-label medium">المشروع 12.2 · متوسط</p>
+<h3>افحص مدخلات الأداة</h3>
+<p class="project-goal">تحقق من مدخلات الأداة مقابل مخططها في الكود قبل تشغيل الأداة.</p>
+<p class="project-skills"><strong>ستتدرب على:</strong> مدقّق مخططات صغير، والدفاع بالعمق.</p>
+<ol class="steps">
+<li>افحص نوع كل قيمة، مع قبول العدد الصحيح حيث يُتوقع عدد.</li>
+<li>افحص الخصائص المطلوبة، وارفض المجهولة.</li>
+<li>شغّله على مدخل صالح واثنين غير صالحين.</li>
+</ol>
+<div class="listing" dir="ltr"><div class="listing-title">validate.mjs (جزء)</div><pre class="code"><span class="k">export</span> <span class="k">function</span> validate(schema, value, path = <span class="s">&quot;input&quot;</span>) {
+  <span class="k">const</span> problems = [];
+  <span class="k">const</span> types = [schema.<span class="k">type</span>].flat();
+  <span class="k">const</span> <span class="k">type</span> = value === <span class="k">null</span> ? <span class="s">&quot;null&quot;</span> : Array.isArray(value) ? <span class="s">&quot;array&quot;</span>
+    : Number.isInteger(value) &amp;&amp; types.includes(<span class="s">&quot;integer&quot;</span>) ? <span class="s">&quot;integer&quot;</span> : <span class="k">typeof</span> value;
+  <span class="k">if</span> (!types.includes(<span class="k">type</span>) &amp;&amp; !(<span class="k">type</span> === <span class="s">&quot;integer&quot;</span> &amp;&amp; types.includes(<span class="s">&quot;number&quot;</span>))) {
+    <span class="k">return</span> [<span class="s">`${path}: expected ${types.join(&quot; or &quot;)}, got ${type}`</span>];
+  }
+  <span class="k">if</span> (<span class="k">type</span> === <span class="s">&quot;object&quot;</span>) {
+    <span class="k">for</span> (<span class="k">const</span> key <span class="k">of</span> schema.required ?? []) <span class="k">if</span> (!(key <span class="k">in</span> value)) problems.push(<span class="s">`${path}.${key}: missing`</span>);
+    <span class="k">for</span> (<span class="k">const</span> [key, v] <span class="k">of</span> Object.entries(value)) {
+      <span class="k">if</span> (!schema.properties?.[key]) problems.push(<span class="s">`${path}.${key}: not allowed`</span>);
+      <span class="k">else</span> problems.push(...validate(schema.properties[key], v, <span class="s">`${path}.${key}`</span>));
+    }
+  }
+  <span class="k">if</span> (<span class="k">type</span> === <span class="s">&quot;array&quot;</span>) value.forEach((v, i) =&gt; problems.push(...validate(schema.items, v, <span class="s">`${path}[${i}]`</span>)));
+  <span class="k">return</span> problems;
+}</pre></div>
+<p><strong>يجب أن تبدو نتيجتك هكذا:</strong></p>
+<div class="output" dir="ltr"><div class="output-bar"><i></i><i></i><i></i><span class="output-title">الطرفية</span></div><pre><span class="c">$ </span><span class="k">node validate.mjs</span>
+صالح  {&quot;lines&quot;:[{&quot;price&quot;:45,&quot;qty&quot;:2}],&quot;vat_rate&quot;:0.14}
+غير صالح  {&quot;lines&quot;:[{&quot;price&quot;:&quot;45&quot;,&quot;qty&quot;:2}],&quot;vat_rate&quot;:0.14}
+    input.lines[0].price: expected number, got string
+غير صالح  {&quot;lines&quot;:[{&quot;price&quot;:45,&quot;qty&quot;:2.5}]}
+    input.vat_rate: missing
+    input.lines[0].qty: expected integer, got number</pre></div>
+<p class="hint"><strong>تلميح:</strong> مع <code dir="ltr">strict: true</code> تضمن الواجهة البرمجية الشكل أصلاً، فلماذا الفحص؟ لأن ليس كل أداة تعمل والصرامة مشغّلة، وقد تصل المدخلات من أماكن أخرى (طابور، أو اختبار، أو عميل أقدم)، والفحص يكلّف أجزاء من الملّي ثانية. وفي بيئة الإنتاج استخدم مكتبة JSON Schema كاملة؛ وهذه تُظهر الفكرة في ثلاثين سطراً.</p>
+</div>
+
+<div class="project">
+<p class="project-label hard">المشروع 12.3 · تحدٍّ</p>
+<h3>طلب من رسالة</h3>
+<p class="project-goal">حوّل رسالة زبون إلى طلب يستطيع المطبخ الوثوق به.</p>
+<p class="project-skills"><strong>ستتدرب على:</strong> المخرجات المنظّمة مع فحوص العمل.</p>
+<ol class="steps">
+<li>اكتب مخططاً فيه اسم، ووقت استلام، وأصناف.</li>
+<li>اطلب الطلب بـ <code>output_config.format</code>.</li>
+<li>افحص الأصناف مقابل القائمة، والكميات مقابل المنطق، والوقت مقابل صيغته.</li>
+</ol>
+<div class="listing" dir="ltr"><div class="listing-title">extract.mjs (جزء)</div><pre class="code"><span class="k">const</span> MENU = [<span class="s">&quot;latte&quot;</span>, <span class="s">&quot;iced latte&quot;</span>, <span class="s">&quot;croissant&quot;</span>, <span class="s">&quot;mint tea&quot;</span>, <span class="s">&quot;date cake&quot;</span>];
+<span class="k">const</span> problems = [
+  ...order.items.filter((i) =&gt; !MENU.includes(i.name)).map((i) =&gt; <span class="s">`not on the menu: ${i.name}`</span>),
+  ...order.items.filter((i) =&gt; i.qty &lt; <span class="n">1</span> || i.qty &gt; <span class="n">20</span>).map((i) =&gt; <span class="s">`odd quantity: ${i.qty} ${i.name}`</span>),
+  ...(/^([<span class="n">01</span>]\d|<span class="n">2</span>[<span class="n">0</span>-<span class="n">3</span>]):[<span class="n">0</span>-<span class="n">5</span>]\d$/.test(order.pickup) ? [] : [<span class="s">`pickup time: ${order.pickup}`</span>]),
+];
+console.log(<span class="s">`stop: ${r.stop_reason}; المشكلات: ${problems.length ? problems.join(&quot;; &quot;) : &quot;لا شيء&quot;}`</span>);</pre></div>
+<div class="output" dir="ltr"><div class="output-bar"><i></i><i></i><i></i><span class="output-title">الطرفية</span></div><pre><span class="c">$ </span><span class="k">node extract.mjs</span>
+{
+  customer: &#x27;منى&#x27;,
+  pickup: &#x27;17:00&#x27;,
+  items: [
+    { name: &#x27;iced latte&#x27;, qty: 2, milk: &#x27;oat&#x27; },
+    { name: &#x27;date cake&#x27;, qty: 1, milk: null }
+  ]
+}
+stop: end_turn; المشكلات: لا شيء</pre></div>
+<p class="hint"><strong>تلميح:</strong> الفحوص قصيرة، وفيها يعيش العمل. أضف واحداً آخر: إن فشل أي فحص، فلا تضع الطلب؛ ورُدّ على الزبون بالمشكلة بكلمات بسيطة، ودع إنساناً ينظر في الرسالة.</p>
+</div>
+<!-- /projects -->
+
+<h2 class="plain-h">تمارين</h2>
+
+<ol class="exercises">
+<li><span class="level">سهل</span> أضف أداة <code>get_hours</code> تعيد مواعيد فرع، بوصف يقول متى تُستخدم. وأضف إلى <code>practice.json</code> جواباً يستدعيها.</li>
+<li><span class="level">سهل</span> احذف <code dir="ltr">additionalProperties: false</code> من مخطط الطلب. ماذا قد يضيف النموذج حينها إلى الطلب، ولماذا قد يهم؟</li>
+<li><span class="level medium">متوسط</span> اجعل <code>get_price</code> تقبل أسماء بتهجئة أو حالة أحرف مختلفة («Latte»، «lattes»)، دون أن تجعلها تخمّن. أين مكان هذا المنطق؟</li>
+<li><span class="level medium">متوسط</span> غيّر الحلقة لتشغّل استدعاءات الدور الواحد متزامنة بـ <code dir="ltr">Promise.all</code>، مع إبقاء النتائج بترتيب الاستدعاءات.</li>
+<li><span class="level hard">تحدٍّ</span> أضف أداة تضع طلباً. ما الذي يجب أن يكون صحيحاً قبل أن تعمل، وكيف تتأكد أن إنساناً يؤكد الطلبات فوق 500 جنيه؟</li>
+</ol>
+
+<p class="answers-note">إجابات التمارين في آخر الكتاب وفي مستودع الكود الخاص بالكتاب.</p>
+
+<div class="next">
+<p class="next-title">في الفصل 13</p>
+<p>الأدوات المعرّفة داخل برنامج واحد تخدم ذلك البرنامج. والفصل التالي يضعها خلف بروتوكول قياسي، MCP، ليستطيع أي عميل لـ Claude (التطبيقات، وClaude Code، وكودك) استخدام الأدوات نفسها.</p>
+</div>
+</section>
 <section style="page: answers" class="chapter answers" data-chapter="99" data-code="b8/answers/ar">
 <div class="opener"><span class="opener-num"></span><p class="chapter-kicker">ملحق</p><h1>حلول التمارين</h1><div class="opener-bit"><svg viewBox="0 0 120 140" aria-hidden="true">
 <path d="M32,104 Q20,112 20,122" fill="none" stroke="#1a1a1a" stroke-width="6" stroke-linecap="round"/>
@@ -3245,6 +3599,16 @@ ok     msg_practice_0021  request-id: req_practice_0022
 <li>غلّف الاستدعاء: سجّل وقت البدء، واستدعِ بـ <code dir="ltr">.withResponse()</code>، ثم أضف <code dir="ltr">JSON.stringify({model, requestId, stop: data.stop_reason, tokens: data.usage, ms})</code> إلى ملف سجل؛ وفي <code>catch</code>، اكتب الحقول نفسها مع <code>status</code> الخطأ و<code>requestID</code>. وسطر لكل استدعاء يجعل السجل سهل البحث وسهل التحميل في أي أداة.</li>
 <li>أنشئ خادماً بـ <code dir="ltr">http.createServer</code>؛ ولطلب، اكتب الترويسة <code dir="ltr">content-type: text/event-stream</code>، وابدأ <code dir="ltr">client.messages.stream(...)</code>، ومع كل حدث <code>text</code> اكتب <code dir="ltr">data: ${JSON.stringify(piece)}\n\n</code>؛ وحين تنتهي <code dir="ltr">finalMessage()</code>، اكتب حدث نهاية وأغلق. وفي الصفحة، اقرأه بـ <code>EventSource</code>. وتعامل مع انقطاع العميل بإيقاف البث، فتتوقف عن الدفع لجواب لا يقرؤه أحد.</li>
 <li>احفظ طابوراً بالطلبات العشرين وابدأ طلباً جديداً كلما كان أقل من 4 يعمل (مجموعة صغيرة من «العاملين» يأخذ كل منهم الطلب التالي حتى يفرغ الطابور). وأبقِ إعادات الحزمة مشغّلة؛ وعدّ النتائج حسب الحصيلة وحسب صنف الخطأ. ومع خادم التدريب، أضف قاعدة 429 بـ <code>"times"</code> لبعض الأسئلة: ستراها تنجح بعد الإعادات، والأخرى لا تتأثر. والمجموعة تحدّ من شدة ضربك للحد من الأساس، وهذا أفضل من الإعادة بعد ضربه.</li>
+</ol>
+
+
+<h2 class="plain-h">الفصل 12</h2>
+<ol class="exercises">
+<li>أضف أداة بـ <code dir="ltr">{name: "get_hours", description: "...", input_schema: {type: "object", properties: {branch: {enum: ["Zamalek", "Maadi", "Heliopolis"]}}, required: ["branch"], additionalProperties: false}, strict: true}</code> ووصف يقول: مواعيد فرع واحد، تُستخدم حين يسأل الزبون متى يفتح فرع أو يغلق؛ ودالة تقرأ جدولاً. والـ <code>enum</code> في المخطط يُبقي النموذج في الفروع الموجودة. وفي <code>practice.json</code>، أضف قاعدة لسؤال عن المواعيد تعيد كتلة <code>tool_use</code> لها، وأخرى لنتيجتها <code>tool_result</code>.</li>
+<li>بدونه قد يضيف النموذج حقولاً لم يطلبها المخطط: ملاحظة، أو خصماً، أو رقم هاتف ثانياً. والكود الذي ينسخ الكائن إلى طلب، أو إلى قاعدة بيانات، سيحملها معه. ومع المخرجات المنظّمة الصارمة تشترط الواجهة البرمجية <code dir="ltr">additionalProperties: false</code> أصلاً؛ وإبقاؤه صريحاً يوثّق القصد.</li>
+<li>في كود الأداة: وحّد المدخل (أحرف صغيرة، وحذف المسافات، وحذف «s» الجمع) وابحث عنه في جدول بالأسماء المعروفة وبدائلها؛ وإن لم يطابق شيء، فأعد الخطأ مع أقرب الأسماء كاقتراحات. فالمطابقة التقريبية مكانها الكود لأنها يجب أن تكون متوقعة وقابلة للاختبار؛ وترك النموذج «يصحّح» الأسماء يخفي الأخطاء.</li>
+<li>حوّل الاستدعاءات إلى وعود تشغّل الأداة وتلتقط خطأها، وانتظرها بـ <code dir="ltr">await Promise.all</code>، وابنِ مصفوفة النتائج بالترتيب نفسه. والترتيب مهم للقراءة فقط: فكل نتيجة تسمّي استدعاءها بـ <code>tool_use_id</code>. والتزامن يفيد حين تكون الأدوات بطيئة (شبكة، أو قاعدة بيانات)، لا لعمليات البحث في الذاكرة مثل هذه.</li>
+<li>يجب أن يكون لديها طلب صالح (مفحوص كما في المشروع 12.3)، وزبون معروف، وأسعار يعيد الكود حسابها لحظة الطلب. وفوق 500 جنيه، يجب ألا تضع الأداة الطلب بل تعيد «يحتاج تأكيداً» مع ملخص؛ ويعرض تطبيقك الملخص على إنسان، يؤكد بفعل منفصل لا يمر عبر النموذج. فالنموذج يستطيع أن يقترح طلباً؛ ولا يضعه إلا كود يفحص، وإنسان للطلبات الكبيرة.</li>
 </ol>
 
 </section>
