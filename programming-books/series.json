@@ -1621,7 +1621,8 @@
             },
             {
               "en": "MCP: Connecting Claude to Your Systems",
-              "ar": "MCP: ربط Claude بأنظمتك"
+              "ar": "MCP: ربط Claude بأنظمتك",
+              "src": "b8/mcp"
             },
             {
               "en": "Building Agents",

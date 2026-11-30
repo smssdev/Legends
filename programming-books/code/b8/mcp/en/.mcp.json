@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "cafe": {
+      "command": "node",
+      "args": [
+        "mcp/cafe.mjs"
+      ]
+    }
+  }
+}

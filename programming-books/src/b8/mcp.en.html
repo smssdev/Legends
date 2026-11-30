@@ -1,0 +1,154 @@
+<section class="chapter" data-chapter="{{n}}" data-code="b8/mcp/en">
+<p class="chapter-kicker">Chapter {{n}}</p>
+<h1>MCP: Connecting Claude to Your Systems</h1>
+
+<div class="goals">
+<p class="goals-title">In this chapter you will learn to</p>
+<ul>
+<li>explain what MCP is, and why one server can serve every Claude client</li>
+<li>write an MCP server with tools and a resource, using the official SDK</li>
+<li>test the server with a client, before any model is involved</li>
+<li>connect Claude Code to it, and control which of its tools may run</li>
+<li>design tools that change things so that a careless call cannot do harm</li>
+</ul>
+</div>
+
+<p class="lead">The tools of Chapter 12 lived inside one program. Your team has more than one program that talks to Claude: the apps, Claude Code, a support bot, a CI job. The <dfn>Model Context Protocol</dfn> (MCP) is an open standard for putting tools and data behind one server that any of them can connect to. Write the café’s price lookup once, as an MCP server, and every Claude client can use it, with the same schema, the same checks and the same permissions.</p>
+
+<aside class="bit" data-mood="wow"><p>The MCP server, the client and Claude Code in this chapter are all real, and so is every result: the prices, the input validation that rejected “5pm”, and Claude Code refusing a tool until it was allowed. Only the model’s choices and words come from the practice server.</p></aside>
+
+<h2>{{n}}.1 What MCP is</h2>
+
+<p>An MCP server offers three kinds of things: <dfn>tools</dfn> (functions Claude can call, like Chapter 12’s), <dfn>resources</dfn> (data a client can read, such as a document or today’s menu) and <dfn>prompts</dfn> (ready-made instructions). A client (Claude Code, the Claude apps through connectors, or your own program) connects to the server, asks what it offers, and passes the tools to the model. The connection can be a local process talking over standard input and output, as here, or a remote server over HTTP, which is how the connectors of Chapter 5 work.</p>
+
+<h2>{{n}}.2 A server for the café</h2>
+
+<p>With the official TypeScript SDK, a server is a few registrations. Each tool has a description and an input schema (written with <code>zod</code>, which the SDK turns into JSON Schema), and returns content, or an error:</p>
+
+<pre data-code="mcp/cafe.mjs" data-from="^server.registerTool" data-to="^);" data-title="mcp/cafe.mjs (part)"></pre>
+
+<p>The order tool changes something, so it is designed to be hard to misuse: its schema only accepts times like <code>17:00</code> and quantities from 1 to 20, it checks every item against the menu, and it does not place anything unless <code>confirm</code> is true (Project {{n}}.3). The menu is also offered as a resource, so a client can read it without asking the model.</p>
+
+<h2>{{n}}.3 Test it without a model</h2>
+
+<p>An MCP server is a program with an interface, and it can be tested like one. A client from the same SDK starts it, lists its tools, calls them and reads the resource:</p>
+
+<pre data-code="client.mjs" data-from="^const client" data-title="client.mjs (part)"></pre>
+<pre data-term="client.sh"></pre>
+
+<p>A price for a latte, an error for coffee (not on this menu), and the menu as JSON. Every answer a model will ever get from this server can be checked like this first, in milliseconds and for free. Test servers this way in CI, as you test any other API.</p>
+
+<aside class="box tip"><p class="box-title">Tip</p><p>Write tool errors for the model and for people at once: what was wrong and what would be right (“coffee is not on the menu”). A model recovers far better from a clear error than from a stack trace, and so does the developer reading the log.</p></aside>
+
+<h2>{{n}}.4 Claude Code with the server</h2>
+
+<p>Claude Code reads MCP servers from a <code>.mcp.json</code> file in the project, or from <code>--mcp-config</code>. Its tools appear to the model with names like <code>mcp__cafe__get_price</code>: the server’s name and the tool’s name. Like any tool that is not read-only, they need permission:</p>
+
+<pre data-code=".mcp.json" data-title=".mcp.json"></pre>
+<pre data-term="denied.sh"></pre>
+<pre data-term="allowed.sh"></pre>
+
+<p>Refused, then allowed by name, and the answer came from the server: Claude Code started <code>mcp/cafe.mjs</code>, sent it the call, and passed the result to the model. The same server would work, unchanged, as a connector in the Claude apps or from your own program with the SDK’s client.</p>
+
+<aside class="box warn"><p class="box-title">Watch out</p><p>An MCP server runs with your permissions and can reach whatever it was written to reach: a database, an API with your keys, your files. Install servers only from sources you trust, read what their tools do, and remember that the text they return is input to the model, which can carry instructions like any web page (Chapter 5).</p></aside>
+
+<aside class="box quiz"><p class="box-title">Quick check</p><ol><li>What are the three kinds of things an MCP server can offer?</li><li>Why test a server with a client before connecting a model?</li><li>What name does Claude Code give the café’s price tool, and why does it need permission?</li></ol><p>The answers are at the end of the chapter, after the summary.</p></aside>
+
+<h2>{{n}}.5 Tools that change things</h2>
+
+<p>Asked to place an order, the scripted model called <code>place_order</code> with <code>confirm: true</code> at once, skipping the confirmation step its description asks for (Project {{n}}.2). It did not matter: only the price tool was allowed, so the call was refused, and the answer said what a person needs to do. Two layers held where the model’s judgement did not: the client’s permissions, and the server’s own design. Design write tools for the model you might get, not the one you hope for: validate everything, require an explicit confirmation, make actions reversible where you can, and keep the permission to call them with a person.</p>
+
+<aside class="box rule"><p class="box-title">Professional habit</p><p>Split read tools from write tools, and allow them separately. Reading the menu can be allowed for everyone; placing, refunding and deleting should need a person, a confirmation, or both. One server can hold both kinds; your permission rules decide which a session may use.</p></aside>
+
+<h2>Common mistakes</h2>
+
+<table>
+<thead><tr><th>Mistake</th><th>What happens</th><th>Fix</th></tr></thead>
+<tbody>
+<tr><td>Copying tools into every program</td><td>Different checks and answers in each</td><td>One MCP server for every client</td></tr>
+<tr><td>Testing a server only through a model</td><td>Slow, costly, unclear failures</td><td>Test it with a client first, in CI</td></tr>
+<tr><td>Loose schemas on write tools</td><td>Bad data reaches your systems</td><td>Strict types, formats and ranges</td></tr>
+<tr><td>Trusting the model to follow a protocol</td><td>Steps skipped, as here</td><td>Enforce it in the server and in permissions</td></tr>
+<tr><td>Allowing all of a server’s tools</td><td>Write tools allowed with read tools</td><td>Allow tools by name</td></tr>
+<tr><td>Installing servers without reading them</td><td>Code with your permissions, unseen</td><td>Trusted sources; read what each tool does</td></tr>
+</tbody>
+</table>
+
+<h2>Summary</h2>
+
+<ul class="summary">
+<li>MCP puts tools, resources and prompts behind one server that every Claude client can use.</li>
+<li>The SDK makes a server a few registrations, with schemas, content and errors.</li>
+<li>Test servers with a client, without a model, the way you test any API.</li>
+<li>Claude Code loads servers from <code>.mcp.json</code>; their tools need permission, by name.</li>
+<li>Write tools validate, require confirmation and stay with a person: the model skipped a step, and the design held.</li>
+</ul>
+
+<p class="answers-note"><strong>Quick check answers:</strong> 1. Tools, resources and prompts. 2. Because a client tests exactly what the server returns, quickly, cheaply and repeatably; a model adds cost and variation and hides where a failure comes from. 3. <code>mcp__cafe__get_price</code>, the server’s name and the tool’s; MCP tools are not built-in read-only tools, so Claude Code asks before running them, unless a rule allows them.</p>
+
+<!-- projects -->
+<h2>Practice projects</h2>
+
+<p class="projects-intro">The projects look at a server from the client’s side: what it advertises, what a session may call, and how its write tool protects itself.</p>
+
+<div class="project">
+<p class="project-label">Project {{n}}.1 · Easy</p>
+<h3>What a client sees</h3>
+<p class="project-goal">List each tool with its fields and description, as a client receives them.</p>
+<p class="project-skills"><strong>You will practise:</strong> reading a server’s interface, which is all the model sees.</p>
+<ol class="steps">
+<li>Connect and list the tools.</li>
+<li>Print each field, marking the optional ones.</li>
+<li>Read each description as the model will.</li>
+</ol>
+<pre data-term="projects/schemas.sh"></pre>
+<p class="hint"><strong>Hint:</strong> the description of <code>place_order</code> tells the model the protocol: confirm: false first. Descriptions are instructions, and Project {{n}}.2 shows that instructions are not enough on their own.</p>
+</div>
+
+<div class="project">
+<p class="project-label medium">Project {{n}}.2 · Medium</p>
+<h3>A write tool out of reach</h3>
+<p class="project-goal">Allow only the read tool, and watch an order request get refused.</p>
+<p class="project-skills"><strong>You will practise:</strong> permissions per tool, as the boundary that holds.</p>
+<ol class="steps">
+<li>Allow <code>mcp__cafe__get_price</code> only.</li>
+<li>Ask Claude Code to place an order.</li>
+<li>Read the call it made, and the refusal.</li>
+</ol>
+<pre data-term="projects/order.sh"></pre>
+<p class="hint"><strong>Hint:</strong> look at the call: <code>confirm: true</code> on the first try. If the tool had been allowed, the server would have placed the order. In a real product, let the model prepare an order with <code>confirm: false</code>, show the summary in your own interface, and have the person’s click send the confirmed call.</p>
+</div>
+
+<div class="project">
+<p class="project-label hard">Project {{n}}.3 · Challenge</p>
+<h3>Confirmation and validation in the server</h3>
+<p class="project-goal">Call the order tool as a careful client would, and once with a bad time.</p>
+<p class="project-skills"><strong>You will practise:</strong> making a write tool safe by its own design.</p>
+<ol class="steps">
+<li>Call it with <code>confirm: false</code> and read the summary.</li>
+<li>Call it again with <code>confirm: true</code>.</li>
+<li>Call it with a pickup time in the wrong format.</li>
+</ol>
+<pre data-code="mcp/cafe.mjs" data-from="async ({customer" data-to="^  }," data-title="mcp/cafe.mjs (part)"></pre>
+<pre data-term="projects/confirm.sh"></pre>
+<p class="hint"><strong>Hint:</strong> the total is computed by the server, from its own menu: 90. The third call never reached the function: the SDK rejected “5pm” against the schema. Every rule the server enforces is one no client, careful or careless, can get around.</p>
+</div>
+<!-- /projects -->
+
+<h2>Exercises</h2>
+
+<ol class="exercises">
+<li><span class="level">Easy</span> Add an <code>opening_hours</code> tool to the server, and test it with <code>client.mjs</code> before anything else.</li>
+<li><span class="level">Easy</span> Read the menu resource from Claude Code’s side: what is the difference between a resource and a tool that returns the menu?</li>
+<li><span class="level">Medium</span> Make <code>place_order</code> idempotent: the same customer, time and items within a minute return the same order number instead of a second order.</li>
+<li><span class="level">Medium</span> Write a test file for the server with <code>node:test</code> and the SDK’s client, covering a price, a missing item, a summary and a rejected time.</li>
+<li><span class="level">Challenge</span> Serve the same tools over HTTP instead of standard input and output, so a remote client can use them. What must you add that a local process did not need?</li>
+</ol>
+
+<p class="answers-note">Answers to the exercises are at the end of the book and in the book’s code repository.</p>
+
+<div class="next">
+<p class="next-title">Coming up in Chapter {{n+1}}</p>
+<p>A tool loop with a goal and the freedom to choose its own steps is an agent. The next chapter builds one, and the limits, checks and stopping rules that keep it useful.</p>
+</div>
+</section>

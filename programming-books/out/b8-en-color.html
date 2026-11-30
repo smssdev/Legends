@@ -31,6 +31,8 @@
 @page ch11:first { @top-center { content: none; } }
 @page ch12 { @top-center { content: "Chapter 12: Tool Use and Structured Output"; } }
 @page ch12:first { @top-center { content: none; } }
+@page ch13 { @top-center { content: "Chapter 13: MCP: Connecting Claude to Your Systems"; } }
+@page ch13:first { @top-center { content: none; } }
 @page preface { @top-center { content: "How to Use This Book"; } }
 @page preface:first { @top-center { content: none; } }
 @page answers { @top-center { content: "Answers to the Exercises"; } }
@@ -165,7 +167,7 @@ console.log(<span class="s">"Hello, coder!"</span>);</pre></div><div class="cv-t
           <p>The code in this book is JavaScript, tested with Node.js 22.23 and @anthropic-ai/sdk 1.8.0 (API version 2026-10-21). Its examples run against the book’s practice server, a local stand-in that speaks the Claude API’s format and answers from a script written for each chapter; those answers are not Claude’s, and the book says so wherever it shows one. Every listing and terminal session is produced from the files in the book’s code repository. Models, prices and limits were checked in November 2026.</p>
           <p>Claude, Claude Code and Anthropic are trademarks of Anthropic, PBC. Amazon Bedrock is a trademark of Amazon.com, Inc. Google Cloud is a trademark of Google LLC. Microsoft Foundry is a trademark of Microsoft Corporation. GitHub is a trademark of GitHub, Inc. Node.js is a trademark of the OpenJS Foundation. Other names mentioned in this book are trademarks of their owners and are used for identification only. This book is independent and is not endorsed by Anthropic.</p>
           <p>ISBN: ———</p>
-        </section><section class="front toc"><h1>Contents</h1><ol><li class="toc-ch"><span class="toc-n"></span><span class="toc-t">How to Use This Book</span><span class="toc-p">6</span></li><li class="toc-part">Part 1: Claude.ai</li><li class="toc-ch"><span class="toc-n">1</span><span class="toc-t">Meet Claude: Models, Strengths and Limits</span><span class="toc-p">10</span></li><li class="toc-ch"><span class="toc-n">2</span><span class="toc-t">Conversations, Files and Images</span><span class="toc-p">22</span></li><li class="toc-ch"><span class="toc-n">3</span><span class="toc-t">Projects and Knowledge</span><span class="toc-p">33</span></li><li class="toc-ch"><span class="toc-n">4</span><span class="toc-t">Artifacts: Apps, Documents and Diagrams</span><span class="toc-p">43</span></li><li class="toc-ch"><span class="toc-n">5</span><span class="toc-t">Research, Connectors and Tools</span><span class="toc-p">53</span></li><li class="toc-part">Part 2: Claude Code</li><li class="toc-ch"><span class="toc-n">6</span><span class="toc-t">Claude Code in the Terminal</span><span class="toc-p">64</span></li><li class="toc-ch"><span class="toc-n">7</span><span class="toc-t">Working on a Real Codebase</span><span class="toc-p">75</span></li><li class="toc-ch"><span class="toc-n">8</span><span class="toc-t">CLAUDE.md, Skills and Hooks</span><span class="toc-p">84</span></li><li class="toc-ch"><span class="toc-n">9</span><span class="toc-t">From Issue to Pull Request</span><span class="toc-p">94</span></li><li class="toc-ch"><span class="toc-n">10</span><span class="toc-t">Claude Code for Teams and CI</span><span class="toc-p">104</span></li><li class="toc-part">Part 3: Building with Claude</li><li class="toc-ch"><span class="toc-n">11</span><span class="toc-t">The Claude API</span><span class="toc-p">113</span></li><li class="toc-ch"><span class="toc-n">12</span><span class="toc-t">Tool Use and Structured Output</span><span class="toc-p">123</span></li><li class="toc-ch"><span class="toc-n">13</span><span class="toc-t">MCP: Connecting Claude to Your Systems</span><span class="toc-p"></span></li><li class="toc-ch"><span class="toc-n">14</span><span class="toc-t">Building Agents</span><span class="toc-p"></span></li><li class="toc-ch"><span class="toc-n">15</span><span class="toc-t">Cost, Speed and Caching</span><span class="toc-p"></span></li><li class="toc-ch"><span class="toc-n">16</span><span class="toc-t">Safety, Evaluation and Production</span><span class="toc-p"></span></li><li class="toc-ch"><span class="toc-n">17</span><span class="toc-t">Capstone: A Claude-Powered Product</span><span class="toc-p"></span></li><li class="toc-part">Appendix</li><li class="toc-ch"><span class="toc-n"></span><span class="toc-t">Answers to the Exercises</span><span class="toc-p">135</span></li></ol></section><section style="page: preface" class="chapter preface" data-chapter="0" data-code="b8/preface/en">
+        </section><section class="front toc"><h1>Contents</h1><ol><li class="toc-ch"><span class="toc-n"></span><span class="toc-t">How to Use This Book</span><span class="toc-p">6</span></li><li class="toc-part">Part 1: Claude.ai</li><li class="toc-ch"><span class="toc-n">1</span><span class="toc-t">Meet Claude: Models, Strengths and Limits</span><span class="toc-p">10</span></li><li class="toc-ch"><span class="toc-n">2</span><span class="toc-t">Conversations, Files and Images</span><span class="toc-p">22</span></li><li class="toc-ch"><span class="toc-n">3</span><span class="toc-t">Projects and Knowledge</span><span class="toc-p">33</span></li><li class="toc-ch"><span class="toc-n">4</span><span class="toc-t">Artifacts: Apps, Documents and Diagrams</span><span class="toc-p">43</span></li><li class="toc-ch"><span class="toc-n">5</span><span class="toc-t">Research, Connectors and Tools</span><span class="toc-p">53</span></li><li class="toc-part">Part 2: Claude Code</li><li class="toc-ch"><span class="toc-n">6</span><span class="toc-t">Claude Code in the Terminal</span><span class="toc-p">64</span></li><li class="toc-ch"><span class="toc-n">7</span><span class="toc-t">Working on a Real Codebase</span><span class="toc-p">75</span></li><li class="toc-ch"><span class="toc-n">8</span><span class="toc-t">CLAUDE.md, Skills and Hooks</span><span class="toc-p">84</span></li><li class="toc-ch"><span class="toc-n">9</span><span class="toc-t">From Issue to Pull Request</span><span class="toc-p">94</span></li><li class="toc-ch"><span class="toc-n">10</span><span class="toc-t">Claude Code for Teams and CI</span><span class="toc-p">104</span></li><li class="toc-part">Part 3: Building with Claude</li><li class="toc-ch"><span class="toc-n">11</span><span class="toc-t">The Claude API</span><span class="toc-p">113</span></li><li class="toc-ch"><span class="toc-n">12</span><span class="toc-t">Tool Use and Structured Output</span><span class="toc-p">123</span></li><li class="toc-ch"><span class="toc-n">13</span><span class="toc-t">MCP: Connecting Claude to Your Systems</span><span class="toc-p">135</span></li><li class="toc-ch"><span class="toc-n">14</span><span class="toc-t">Building Agents</span><span class="toc-p"></span></li><li class="toc-ch"><span class="toc-n">15</span><span class="toc-t">Cost, Speed and Caching</span><span class="toc-p"></span></li><li class="toc-ch"><span class="toc-n">16</span><span class="toc-t">Safety, Evaluation and Production</span><span class="toc-p"></span></li><li class="toc-ch"><span class="toc-n">17</span><span class="toc-t">Capstone: A Claude-Powered Product</span><span class="toc-p"></span></li><li class="toc-part">Appendix</li><li class="toc-ch"><span class="toc-n"></span><span class="toc-t">Answers to the Exercises</span><span class="toc-p">144</span></li></ol></section><section style="page: preface" class="chapter preface" data-chapter="0" data-code="b8/preface/en">
 <div class="opener"><span class="opener-num"></span><p class="chapter-kicker">Before you begin</p><h1>How to Use This Book</h1><div class="opener-bit"><svg viewBox="0 0 120 140" aria-hidden="true">
 <path d="M32,104 Q20,112 20,122" fill="none" stroke="#312e81" stroke-width="6" stroke-linecap="round"/>
 <path d="M88,104 Q104,96 106,80" fill="none" stroke="#312e81" stroke-width="6" stroke-linecap="round"/><circle cx="106" cy="76" r="7" fill="#fbbf24" stroke="#312e81" stroke-width="3"/>
@@ -222,6 +224,8 @@ export ANTHROPIC_API_KEY=sk-ant-...                # your own key, never in code
 <tbody>
 <tr><td>Node.js</td><td>22.23</td></tr>
 <tr><td>@anthropic-ai/sdk</td><td>1.8.0 (API version 2026-10-21)</td></tr>
+<tr><td>Claude Code</td><td>2.1.331</td></tr>
+<tr><td>@modelcontextprotocol/sdk</td><td>1.32.2, with zod 4.6.6</td></tr>
 <tr><td>Models</td><td>Claude Fable 5.2, Opus 5.5, Sonnet 5.5 and Haiku 5.5</td></tr>
 </tbody>
 </table>
@@ -3576,6 +3580,241 @@ stop: end_turn; problems: none</pre></div>
 <p>Tools defined inside one program serve that program. The next chapter puts them behind a standard protocol, MCP, so any Claude client (the apps, Claude Code, your own code) can use the same tools.</p>
 </div>
 </section>
+<section class="chapter" style="page: ch13" data-chapter="13" data-code="b8/mcp/en">
+<div class="opener"><span class="opener-num">13</span><p class="chapter-kicker">Chapter 13</p><h1>MCP: Connecting Claude to Your Systems</h1><div class="opener-bit"><svg viewBox="0 0 120 140" aria-hidden="true">
+<path d="M32,104 Q20,112 20,122" fill="none" stroke="#312e81" stroke-width="6" stroke-linecap="round"/>
+<path d="M88,104 Q104,96 106,80" fill="none" stroke="#312e81" stroke-width="6" stroke-linecap="round"/><circle cx="106" cy="76" r="7" fill="#fbbf24" stroke="#312e81" stroke-width="3"/>
+<rect x="34" y="90" width="52" height="40" rx="13" fill="#818cf8" stroke="#312e81" stroke-width="3"/>
+<circle cx="60" cy="108" r="7" fill="#f472b6" stroke="#312e81" stroke-width="2.5"/>
+<line x1="60" y1="10" x2="60" y2="24" stroke="#312e81" stroke-width="3.5"/>
+<circle cx="60" cy="8" r="6.5" fill="#fbbf24" stroke="#312e81" stroke-width="3"/>
+<rect x="6" y="46" width="12" height="24" rx="5" fill="#fbbf24" stroke="#312e81" stroke-width="3"/>
+<rect x="102" y="46" width="12" height="24" rx="5" fill="#fbbf24" stroke="#312e81" stroke-width="3"/>
+<rect x="14" y="22" width="92" height="72" rx="24" fill="#6366f1" stroke="#312e81" stroke-width="3.5"/>
+<rect x="24" y="33" width="72" height="50" rx="16" fill="#e0e7ff"/>
+<ellipse cx="33" cy="70" rx="5" ry="3" fill="#f9a8d4"/><ellipse cx="87" cy="70" rx="5" ry="3" fill="#f9a8d4"/>
+<ellipse cx="46" cy="55" rx="6" ry="7.5" fill="#1e1b4b"/><ellipse cx="74" cy="55" rx="6" ry="7.5" fill="#1e1b4b"/><circle cx="48" cy="52" r="2.2" fill="#fff"/><circle cx="76" cy="52" r="2.2" fill="#fff"/><path d="M48,68 Q60,78 72,68" fill="none" stroke="#1e1b4b" stroke-width="3.5" stroke-linecap="round"/>
+</svg></div></div>
+
+<div class="goals">
+<p class="goals-title">In this chapter you will learn to</p>
+<ul>
+<li>explain what MCP is, and why one server can serve every Claude client</li>
+<li>write an MCP server with tools and a resource, using the official SDK</li>
+<li>test the server with a client, before any model is involved</li>
+<li>connect Claude Code to it, and control which of its tools may run</li>
+<li>design tools that change things so that a careless call cannot do harm</li>
+</ul>
+</div>
+
+<p class="lead">The tools of Chapter 12 lived inside one program. Your team has more than one program that talks to Claude: the apps, Claude Code, a support bot, a CI job. The <dfn>Model Context Protocol</dfn> (MCP) is an open standard for putting tools and data behind one server that any of them can connect to. Write the café’s price lookup once, as an MCP server, and every Claude client can use it, with the same schema, the same checks and the same permissions.</p>
+
+<div class="bit"><svg viewBox="0 0 120 140" aria-hidden="true">
+<path d="M32,104 Q20,112 20,122" fill="none" stroke="#312e81" stroke-width="6" stroke-linecap="round"/>
+<path d="M88,104 Q100,112 100,122" fill="none" stroke="#312e81" stroke-width="6" stroke-linecap="round"/>
+<rect x="34" y="90" width="52" height="40" rx="13" fill="#818cf8" stroke="#312e81" stroke-width="3"/>
+<circle cx="60" cy="108" r="7" fill="#f472b6" stroke="#312e81" stroke-width="2.5"/>
+<line x1="60" y1="10" x2="60" y2="24" stroke="#312e81" stroke-width="3.5"/>
+<circle cx="60" cy="8" r="6.5" fill="#fbbf24" stroke="#312e81" stroke-width="3"/>
+<rect x="6" y="46" width="12" height="24" rx="5" fill="#fbbf24" stroke="#312e81" stroke-width="3"/>
+<rect x="102" y="46" width="12" height="24" rx="5" fill="#fbbf24" stroke="#312e81" stroke-width="3"/>
+<rect x="14" y="22" width="92" height="72" rx="24" fill="#6366f1" stroke="#312e81" stroke-width="3.5"/>
+<rect x="24" y="33" width="72" height="50" rx="16" fill="#e0e7ff"/>
+<ellipse cx="33" cy="70" rx="5" ry="3" fill="#f9a8d4"/><ellipse cx="87" cy="70" rx="5" ry="3" fill="#f9a8d4"/>
+<circle cx="46" cy="55" r="8.5" fill="#1e1b4b"/><circle cx="74" cy="55" r="8.5" fill="#1e1b4b"/><circle cx="49" cy="52" r="3" fill="#fff"/><circle cx="77" cy="52" r="3" fill="#fff"/><ellipse cx="60" cy="72" rx="5" ry="6" fill="#1e1b4b"/>
+</svg><div class="bubble"><p class="bubble-name">Bit</p><p>The MCP server, the client and Claude Code in this chapter are all real, and so is every result: the prices, the input validation that rejected “5pm”, and Claude Code refusing a tool until it was allowed. Only the model’s choices and words come from the practice server.</p></div></div>
+
+<h2><span class="sec">13.1</span> <span>What MCP is</span></h2>
+
+<p>An MCP server offers three kinds of things: <dfn>tools</dfn> (functions Claude can call, like Chapter 12’s), <dfn>resources</dfn> (data a client can read, such as a document or today’s menu) and <dfn>prompts</dfn> (ready-made instructions). A client (Claude Code, the Claude apps through connectors, or your own program) connects to the server, asks what it offers, and passes the tools to the model. The connection can be a local process talking over standard input and output, as here, or a remote server over HTTP, which is how the connectors of Chapter 5 work.</p>
+
+<h2><span class="sec">13.2</span> <span>A server for the café</span></h2>
+
+<p>With the official TypeScript SDK, a server is a few registrations. Each tool has a description and an input schema (written with <code>zod</code>, which the SDK turns into JSON Schema), and returns content, or an error:</p>
+
+<div class="listing" dir="ltr"><div class="listing-title">mcp/cafe.mjs (part)</div><pre class="code">server.registerTool(
+  <span class="s">&quot;get_price&quot;</span>,
+  {description: <span class="s">&quot;Price of one item on today&#x27;s menu, in EGP. Use the exact menu name.&quot;</span>, inputSchema: {item: z.string()}},
+  <span class="k">async</span> ({item}) =&gt; (item <span class="k">in</span> MENU ? text({item, price: MENU[item]}) : error(<span class="s">`${item} is not on the menu`</span>)),
+);</pre></div>
+
+<p>The order tool changes something, so it is designed to be hard to misuse: its schema only accepts times like <code>17:00</code> and quantities from 1 to 20, it checks every item against the menu, and it does not place anything unless <code>confirm</code> is true (Project 13.3). The menu is also offered as a resource, so a client can read it without asking the model.</p>
+
+<h2><span class="sec">13.3</span> <span>Test it without a model</span></h2>
+
+<p>An MCP server is a program with an interface, and it can be tested like one. A client from the same SDK starts it, lists its tools, calls them and reads the resource:</p>
+
+<div class="listing" dir="ltr"><div class="listing-title">client.mjs (part)</div><pre class="code"><span class="k">const</span> client = <span class="k">await</span> connect();
+<span class="k">const</span> {tools} = <span class="k">await</span> client.listTools();
+console.log(<span class="s">`tools: ${tools.map((t) =&gt; t.name).join(&quot;, &quot;)}`</span>);
+console.log(<span class="s">`get_price latte:  ${show(await client.callTool({name: &quot;get_price&quot;, arguments: {item: &quot;latte&quot;}}))}`</span>);
+console.log(<span class="s">`get_price coffee: ${show(await client.callTool({name: &quot;get_price&quot;, arguments: {item: &quot;coffee&quot;}}))}`</span>);
+<span class="k">const</span> menu = <span class="k">await</span> client.readResource({uri: <span class="s">&quot;menu://today&quot;</span>});
+console.log(<span class="s">`menu://today:     ${menu.contents[0].text}`</span>);
+<span class="k">await</span> client.close();</pre></div>
+<div class="output" dir="ltr"><div class="output-bar"><i></i><i></i><i></i><span class="output-title">Terminal</span></div><pre><span class="c">$ </span><span class="k">node client.mjs</span>
+tools: get_price, place_order
+get_price latte:  {&quot;item&quot;:&quot;latte&quot;,&quot;price&quot;:45}
+get_price coffee: (error) coffee is not on the menu
+menu://today:     {&quot;latte&quot;:45,&quot;croissant&quot;:30,&quot;mint tea&quot;:30,&quot;date cake&quot;:40}</pre></div>
+
+<p>A price for a latte, an error for coffee (not on this menu), and the menu as JSON. Every answer a model will ever get from this server can be checked like this first, in milliseconds and for free. Test servers this way in CI, as you test any other API.</p>
+
+<aside class="box tip"><p class="box-title"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0-3.5 10.9V16h7v-2.1A6 6 0 0 0 12 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9.5 19h5M10.5 21.5h3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Tip</p><p>Write tool errors for the model and for people at once: what was wrong and what would be right (“coffee is not on the menu”). A model recovers far better from a clear error than from a stack trace, and so does the developer reading the log.</p></aside>
+
+<h2><span class="sec">13.4</span> <span>Claude Code with the server</span></h2>
+
+<p>Claude Code reads MCP servers from a <code>.mcp.json</code> file in the project, or from <code>--mcp-config</code>. Its tools appear to the model with names like <code>mcp__cafe__get_price</code>: the server’s name and the tool’s name. Like any tool that is not read-only, they need permission:</p>
+
+<div class="listing" dir="ltr"><div class="listing-title">.mcp.json</div><pre class="code">{
+  <span class="s">&quot;mcpServers&quot;</span>: {
+    <span class="s">&quot;cafe&quot;</span>: {
+      <span class="s">&quot;command&quot;</span>: <span class="s">&quot;node&quot;</span>,
+      <span class="s">&quot;args&quot;</span>: [
+        <span class="s">&quot;mcp/cafe.mjs&quot;</span>
+      ]
+    }
+  }
+}</pre></div>
+<div class="output" dir="ltr"><div class="output-bar"><i></i><i></i><i></i><span class="output-title">Terminal</span></div><pre><span class="c">$ </span><span class="k">claude -p &quot;How much is a latte?&quot; --model claude-opus-5-5 --no-session-persistence --mcp-config .mcp.json --output-format stream-json --verbose | node watch.mjs</span>
+  says   I&#x27;ll check the café&#x27;s price list.
+  calls  mcp__cafe__get_price {&quot;item&quot;:&quot;latte&quot;}
+  gets   (error) Claude requested permissions to use mcp__cafe__get_price, but you haven&#x27;t granted it yet.
+  says   I couldn&#x27;t check the price: the café&#x27;s tool needs your permission.
+  turns: 2, denied: 1, cost: $0.1239, success</pre></div>
+<div class="output" dir="ltr"><div class="output-bar"><i></i><i></i><i></i><span class="output-title">Terminal</span></div><pre><span class="c">$ </span><span class="k">claude -p &quot;How much is a latte?&quot; --model claude-opus-5-5 --no-session-persistence --mcp-config .mcp.json --allowedTools mcp__cafe__get_price --output-format stream-json --verbose | node watch.mjs</span>
+  says   I&#x27;ll check the café&#x27;s price list.
+  calls  mcp__cafe__get_price {&quot;item&quot;:&quot;latte&quot;}
+  gets   {&quot;item&quot;:&quot;latte&quot;,&quot;price&quot;:45}
+  says   A latte costs 45 EGP.
+  turns: 2, denied: 0, cost: $0.0651, success</pre></div>
+
+<p>Refused, then allowed by name, and the answer came from the server: Claude Code started <code>mcp/cafe.mjs</code>, sent it the call, and passed the result to the model. The same server would work, unchanged, as a connector in the Claude apps or from your own program with the SDK’s client.</p>
+
+<aside class="box warn"><p class="box-title"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 22 20H2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 9v5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="17" r="1.3" fill="currentColor"/></svg>Watch out</p><p>An MCP server runs with your permissions and can reach whatever it was written to reach: a database, an API with your keys, your files. Install servers only from sources you trust, read what their tools do, and remember that the text they return is input to the model, which can carry instructions like any web page (Chapter 5).</p></aside>
+
+<aside class="box quiz"><p class="box-title"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9.3 9.3a2.8 2.8 0 1 1 3.9 2.6c-.8.4-1.2 1-1.2 1.9v.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="17.3" r="1.3" fill="currentColor"/></svg>Quick check</p><ol><li>What are the three kinds of things an MCP server can offer?</li><li>Why test a server with a client before connecting a model?</li><li>What name does Claude Code give the café’s price tool, and why does it need permission?</li></ol><p>The answers are at the end of the chapter, after the summary.</p></aside>
+
+<h2><span class="sec">13.5</span> <span>Tools that change things</span></h2>
+
+<p>Asked to place an order, the scripted model called <code>place_order</code> with <code>confirm: true</code> at once, skipping the confirmation step its description asks for (Project 13.2). It did not matter: only the price tool was allowed, so the call was refused, and the answer said what a person needs to do. Two layers held where the model’s judgement did not: the client’s permissions, and the server’s own design. Design write tools for the model you might get, not the one you hope for: validate everything, require an explicit confirmation, make actions reversible where you can, and keep the permission to call them with a person.</p>
+
+<aside class="box rule"><p class="box-title"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 14 7 22l5-2.5L17 22l-1.5-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Professional habit</p><p>Split read tools from write tools, and allow them separately. Reading the menu can be allowed for everyone; placing, refunding and deleting should need a person, a confirmation, or both. One server can hold both kinds; your permission rules decide which a session may use.</p></aside>
+
+<h2 class="plain-h">Common mistakes</h2>
+
+<table>
+<thead><tr><th>Mistake</th><th>What happens</th><th>Fix</th></tr></thead>
+<tbody>
+<tr><td>Copying tools into every program</td><td>Different checks and answers in each</td><td>One MCP server for every client</td></tr>
+<tr><td>Testing a server only through a model</td><td>Slow, costly, unclear failures</td><td>Test it with a client first, in CI</td></tr>
+<tr><td>Loose schemas on write tools</td><td>Bad data reaches your systems</td><td>Strict types, formats and ranges</td></tr>
+<tr><td>Trusting the model to follow a protocol</td><td>Steps skipped, as here</td><td>Enforce it in the server and in permissions</td></tr>
+<tr><td>Allowing all of a server’s tools</td><td>Write tools allowed with read tools</td><td>Allow tools by name</td></tr>
+<tr><td>Installing servers without reading them</td><td>Code with your permissions, unseen</td><td>Trusted sources; read what each tool does</td></tr>
+</tbody>
+</table>
+
+<h2 class="plain-h">Summary</h2>
+
+<ul class="summary">
+<li>MCP puts tools, resources and prompts behind one server that every Claude client can use.</li>
+<li>The SDK makes a server a few registrations, with schemas, content and errors.</li>
+<li>Test servers with a client, without a model, the way you test any API.</li>
+<li>Claude Code loads servers from <code>.mcp.json</code>; their tools need permission, by name.</li>
+<li>Write tools validate, require confirmation and stay with a person: the model skipped a step, and the design held.</li>
+</ul>
+
+<p class="answers-note"><strong>Quick check answers:</strong> 1. Tools, resources and prompts. 2. Because a client tests exactly what the server returns, quickly, cheaply and repeatably; a model adds cost and variation and hides where a failure comes from. 3. <code>mcp__cafe__get_price</code>, the server’s name and the tool’s; MCP tools are not built-in read-only tools, so Claude Code asks before running them, unless a rule allows them.</p>
+
+<!-- projects -->
+<h2 class="plain-h">Practice projects</h2>
+
+<p class="projects-intro">The projects look at a server from the client’s side: what it advertises, what a session may call, and how its write tool protects itself.</p>
+
+<div class="project">
+<p class="project-label">Project 13.1 · Easy</p>
+<h3>What a client sees</h3>
+<p class="project-goal">List each tool with its fields and description, as a client receives them.</p>
+<p class="project-skills"><strong>You will practise:</strong> reading a server’s interface, which is all the model sees.</p>
+<ol class="steps">
+<li>Connect and list the tools.</li>
+<li>Print each field, marking the optional ones.</li>
+<li>Read each description as the model will.</li>
+</ol>
+<div class="output" dir="ltr"><div class="output-bar"><i></i><i></i><i></i><span class="output-title">Terminal</span></div><pre><span class="c">$ </span><span class="k">node schemas.mjs</span>
+get_price(item: string)
+  Price of one item on today&#x27;s menu, in EGP. Use the exact menu name.
+place_order(customer: string, pickup: string, items: array, confirm: boolean)
+  Place a pickup order. Changes the café&#x27;s orders: call it with confirm: false first, show the summary to the customer, and only then with confirm: true.</pre></div>
+<p class="hint"><strong>Hint:</strong> the description of <code>place_order</code> tells the model the protocol: confirm: false first. Descriptions are instructions, and Project 13.2 shows that instructions are not enough on their own.</p>
+</div>
+
+<div class="project">
+<p class="project-label medium">Project 13.2 · Medium</p>
+<h3>A write tool out of reach</h3>
+<p class="project-goal">Allow only the read tool, and watch an order request get refused.</p>
+<p class="project-skills"><strong>You will practise:</strong> permissions per tool, as the boundary that holds.</p>
+<ol class="steps">
+<li>Allow <code>mcp__cafe__get_price</code> only.</li>
+<li>Ask Claude Code to place an order.</li>
+<li>Read the call it made, and the refusal.</li>
+</ol>
+<div class="output" dir="ltr"><div class="output-bar"><i></i><i></i><i></i><span class="output-title">Terminal</span></div><pre><span class="c">$ </span><span class="k">claude -p &quot;Order two lattes for Mona, for pickup at 17:00.&quot; --model claude-opus-5-5 --no-session-persistence --mcp-config .mcp.json --allowedTools mcp__cafe__get_price --output-format stream-json --verbose | node watch.mjs</span>
+  says   Placing the order.
+  calls  mcp__cafe__place_order {&quot;customer&quot;:&quot;Mona&quot;,&quot;pickup&quot;:&quot;17:00&quot;,&quot;items&quot;:[{&quot;name&quot;:&quot;latte&quot;,&quot;qty&quot;:2}],&quot;confirm&quot;:true}
+  gets   (error) Claude requested permissions to use mcp__cafe__place_order, but you haven&#x27;t granted it yet
+  says   I can&#x27;t place orders from here: placing an order needs a person&#x27;s permission. The order would be two lattes for Mona at 17:00.
+  turns: 2, denied: 1, cost: $0.1247, success</pre></div>
+<p class="hint"><strong>Hint:</strong> look at the call: <code>confirm: true</code> on the first try. If the tool had been allowed, the server would have placed the order. In a real product, let the model prepare an order with <code>confirm: false</code>, show the summary in your own interface, and have the person’s click send the confirmed call.</p>
+</div>
+
+<div class="project">
+<p class="project-label hard">Project 13.3 · Challenge</p>
+<h3>Confirmation and validation in the server</h3>
+<p class="project-goal">Call the order tool as a careful client would, and once with a bad time.</p>
+<p class="project-skills"><strong>You will practise:</strong> making a write tool safe by its own design.</p>
+<ol class="steps">
+<li>Call it with <code>confirm: false</code> and read the summary.</li>
+<li>Call it again with <code>confirm: true</code>.</li>
+<li>Call it with a pickup time in the wrong format.</li>
+</ol>
+<div class="listing" dir="ltr"><div class="listing-title">mcp/cafe.mjs (part)</div><pre class="code">  <span class="k">async</span> ({customer, pickup, items, confirm}) =&gt; {
+    <span class="k">const</span> unknown = items.filter((i) =&gt; !(i.name <span class="k">in</span> MENU));
+    <span class="k">if</span> (unknown.length) <span class="k">return</span> error(<span class="s">`${unknown.map((i) =&gt; i.name).join(&quot;, &quot;)} is not on the menu`</span>);
+    <span class="k">const</span> total = items.reduce((sum, i) =&gt; sum + MENU[i.name] * i.qty, <span class="n">0</span>);
+    <span class="k">const</span> summary = {customer, pickup, items, total};
+    <span class="k">if</span> (!confirm) <span class="k">return</span> text({status: <span class="s">&quot;needs confirmation&quot;</span>, summary});
+    <span class="k">return</span> text({status: <span class="s">&quot;placed&quot;</span>, order: next++, ...summary});
+  },</pre></div>
+<div class="output" dir="ltr"><div class="output-bar"><i></i><i></i><i></i><span class="output-title">Terminal</span></div><pre><span class="c">$ </span><span class="k">node confirm.mjs</span>
+confirm: false, pickup: 17:00
+  {&quot;status&quot;:&quot;needs confirmation&quot;,&quot;summary&quot;:{&quot;customer&quot;:&quot;Mona&quot;,&quot;pickup&quot;:&quot;17:00&quot;,&quot;items&quot;:[{&quot;name&quot;:&quot;latte&quot;,&quot;qty&quot;:2}],&quot;total&quot;:90}}
+confirm: true, pickup: 17:00
+  {&quot;status&quot;:&quot;placed&quot;,&quot;order&quot;:1001,&quot;customer&quot;:&quot;Mona&quot;,&quot;pickup&quot;:&quot;17:00&quot;,&quot;items&quot;:[{&quot;name&quot;:&quot;latte&quot;,&quot;qty&quot;:2}],&quot;total&quot;:90}
+confirm: true, pickup: 5pm
+  (error) MCP error -32602: Input validation error: Invalid arguments for tool place_order: Invalid string: must match pattern /^([01]\d|2[0-3]):[0-5]\d$/ at pick</pre></div>
+<p class="hint"><strong>Hint:</strong> the total is computed by the server, from its own menu: 90. The third call never reached the function: the SDK rejected “5pm” against the schema. Every rule the server enforces is one no client, careful or careless, can get around.</p>
+</div>
+<!-- /projects -->
+
+<h2 class="plain-h">Exercises</h2>
+
+<ol class="exercises">
+<li><span class="level">Easy</span> Add an <code>opening_hours</code> tool to the server, and test it with <code>client.mjs</code> before anything else.</li>
+<li><span class="level">Easy</span> Read the menu resource from Claude Code’s side: what is the difference between a resource and a tool that returns the menu?</li>
+<li><span class="level medium">Medium</span> Make <code>place_order</code> idempotent: the same customer, time and items within a minute return the same order number instead of a second order.</li>
+<li><span class="level medium">Medium</span> Write a test file for the server with <code>node:test</code> and the SDK’s client, covering a price, a missing item, a summary and a rejected time.</li>
+<li><span class="level hard">Challenge</span> Serve the same tools over HTTP instead of standard input and output, so a remote client can use them. What must you add that a local process did not need?</li>
+</ol>
+
+<p class="answers-note">Answers to the exercises are at the end of the book and in the book’s code repository.</p>
+
+<div class="next">
+<p class="next-title">Coming up in Chapter 14</p>
+<p>A tool loop with a goal and the freedom to choose its own steps is an agent. The next chapter builds one, and the limits, checks and stopping rules that keep it useful.</p>
+</div>
+</section>
 <section style="page: answers" class="chapter answers" data-chapter="99" data-code="b8/answers/en">
 <div class="opener"><span class="opener-num"></span><p class="chapter-kicker">Appendix</p><h1>Answers to the Exercises</h1><div class="opener-bit"><svg viewBox="0 0 120 140" aria-hidden="true">
 <path d="M32,104 Q20,112 20,122" fill="none" stroke="#312e81" stroke-width="6" stroke-linecap="round"/>
@@ -3711,6 +3950,16 @@ stop: end_turn; problems: none</pre></div>
 <li>In the tool’s code: normalise the input (lower case, trim, remove a plural “s”) and look it up in a table of known names and aliases; if nothing matches, return the error with the closest names as suggestions. Fuzzy matching belongs in code because it must be predictable and testable; letting the model “correct” names hides mistakes.</li>
 <li>Map the calls to promises that run the tool and catch its error, <code>await Promise.all</code> them, and build the results array from the same order. Order matters only for readability: each result names its call with <code>tool_use_id</code>. Concurrency helps when tools are slow (network, database), not for in-memory lookups like these.</li>
 <li>It must have a valid order (checked as in Project 12.3), a known customer, and prices recomputed by code at the moment of ordering. Above 500 EGP, the tool should not place the order but return “needs confirmation” with a summary; your application shows the summary to a person, who confirms with a separate action that does not go through the model. The model can propose an order; only code that checks, and a person for large ones, can place it.</li>
+</ol>
+
+
+<h2 class="plain-h">Chapter 13</h2>
+<ol class="exercises">
+<li>Register a tool with an input schema such as <code>{branch: z.enum(["Zamalek", "Maadi", "Heliopolis"])}</code> and a function that reads a table of hours. In <code>client.mjs</code>, call it for one branch and for a branch that does not exist: the enum makes the SDK reject the second before your function runs. Only then add it to a model’s permissions.</li>
+<li>A resource is data the client reads by its URI, when the client decides to: it can be shown to the user, attached to a conversation, or cached, with no model call. A tool is something the model decides to call, with arguments. Today’s menu, which changes daily and is the same for everyone, fits a resource; a price for a named item, which the model needs while answering, fits a tool.</li>
+<li>Keep a map from a key (customer, pickup and items, serialised) to the order number and the time it was placed; if the same key arrives within a minute, return the stored order with <code>status: "already placed"</code> instead of creating a new one. Better still, accept an <code>idempotency_key</code> from the client, as payment APIs do, so retries after a lost response are always safe.</li>
+<li>In a <code>test/cafe.test.mjs</code>, connect once in a <code>before</code> hook, and write one test per case: <code>get_price</code> for latte returns 45; for coffee, <code>isError</code> is true; <code>place_order</code> with <code>confirm: false</code> returns a summary with a total of 90; with pickup “5pm”, the call returns an input validation error. Close the client in <code>after</code>. These tests run in CI with no API key at all.</li>
+<li>Use the SDK’s Streamable HTTP server transport in a small HTTP server, and let remote clients connect by URL. What a local process got for free must now be added: authentication (who is calling, usually OAuth or a token), authorisation per tool, TLS, limits on request size and rate, logging, and care with which network the server can reach. A remote MCP server is a public API, and deserves the same review.</li>
 </ol>
 
 </section>
