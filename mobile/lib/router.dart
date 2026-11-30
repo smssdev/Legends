@@ -78,19 +78,23 @@ final routerProvider = Provider<GoRouter>((ref) {
     redirect: (context, state) {
       final auth = ref.read(authProvider);
       final here = state.matchedLocation;
-      if (auth.isLoading && !auth.hasValue) return here == '/start' ? null : '/start';
+      // [Sprint 79 1.2] A link that opens the app while the account loads (an invitation, a notification) waits on
+      // /start in `from`, and is followed once the account is known, never dropped.
+      if (auth.isLoading && !auth.hasValue) {
+        return here == '/start' ? null : '/start?from=${Uri.encodeComponent(state.uri.toString())}';
+      }
       if (auth.hasError && !auth.hasValue) return '/offline';
       // [2026-11-06] The opening plays to its end (or a tap) before the game; a link that arrives meanwhile wins.
       if (here == '/start' && !ref.read(introDoneProvider)) return null;
       final signedIn = auth.value != null;
+      final from = inAppLink(state.uri.queryParameters['from']);
+      // The link that waited on /start, or the one asked now.
+      final wanted = here == '/start' && from != null ? from : state.uri.toString();
       // A guest from an invite link signs in first, then lands on the link.
       if (!signedIn) {
-        return guest.contains(here)
-            ? null
-            : (here.startsWith('/join') ? '/login?from=${Uri.encodeComponent(state.uri.toString())}' : '/login');
+        return guest.contains(here) ? null : (wanted.startsWith('/join') ? '/login?from=${Uri.encodeComponent(wanted)}' : '/login');
       }
-      final from = state.uri.queryParameters['from'];
-      if (from != null && guest.contains(here)) return from;
+      if (from != null && (guest.contains(here) || here == '/start')) return from;
       // [Sprint 64 F1] A new account plays its first match before the home screen.
       if (guest.contains(here) && ref.read(firstMatchWantedProvider)) return '/first-match';
       return guest.contains(here) || here == '/start' || here == '/offline' ? '/' : null;
@@ -286,3 +290,7 @@ bool knownRoute(GoRouter router, String? route) {
   if (uri == null || uri.hasScheme || uri.hasAuthority) return false;
   return router.configuration.findMatch(uri).isNotEmpty;
 }
+
+/// [Sprint 79 1.2] A `from` the router may follow: a page of this app (one leading slash), never another site
+/// (`https://…`) or a host-relative `//…` address.
+String? inAppLink(String? from) => from != null && from.startsWith('/') && !from.startsWith('//') && !from.contains('://') ? from : null;

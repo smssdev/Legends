@@ -1,10 +1,11 @@
 <script setup lang="ts">
+import { isoOrNull } from '../../lib/dates'
 import Icon from '../../components/Icon.vue'
 // [Sprint 29] Make a tournament (docs/design/legends-ui/Sprint29Drafts.html, 3): a template fills the teams and the
 // shape (World Cup, Club World Cup, AFCON, EURO, Asian Cup, or custom), and everything stays editable: the teams
 // (national teams by continent and clubs by search, 2 to 32), the format, the groups, the live draw's time, and the
 // maker's own team (or none: the organizer only).
-import { computed, onMounted, ref, watch } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import { api, asApiError, ensureCsrf } from '../../api/client'
 import type { components, paths } from '../../api/schema'
@@ -82,8 +83,13 @@ async function apply(key: string) {
   const ids = t.teams.filter((id) => !nations.has(id))
   let clubs: Card[] = []
   if (ids.length) {
-    const { data } = await api.GET('/tournaments/clubs', { params: { query: { ids: ids.join(',') } } })
-    clubs = data!.clubs
+    // [Sprint 77 4.1] A failure is said under the form, and the template's nations still come in.
+    try {
+      const { data } = await api.GET('/tournaments/clubs', { params: { query: { ids: ids.join(',') } } })
+      clubs = data!.clubs
+    } catch (e) {
+      error.value = asApiError(e).message
+    }
   }
   const byId = new Map(clubs.map((c) => [c.id, c]))
   picked.value = t.teams.map((id) => nations.get(id) ?? byId.get(id)).filter((c): c is Card => !!c)
@@ -91,15 +97,23 @@ async function apply(key: string) {
   conf.value = t.confederation ?? ''
 }
 
+// [Sprint 77 4.1] The search: a failure leaves the last results, an answer for an older word is dropped, and the wait
+// is cleared when the page is left.
 let timer = 0
 watch(q, () => {
   window.clearTimeout(timer)
   timer = window.setTimeout(async () => {
-    if (q.value.trim().length < 2) return void (found.value = [])
-    const { data } = await api.GET('/tournaments/clubs', { params: { query: { q: q.value.trim() } } })
-    found.value = data!.clubs
+    const word = q.value.trim()
+    if (word.length < 2) return void (found.value = [])
+    try {
+      const { data } = await api.GET('/tournaments/clubs', { params: { query: { q: word } } })
+      if (word === q.value.trim()) found.value = data!.clubs
+    } catch {
+      /* the last results stay */
+    }
   }, 300)
 })
+onBeforeUnmount(() => window.clearTimeout(timer))
 
 const isIn = (id: number) => picked.value.some((c) => c.id === id)
 function toggle(c: Card) {
@@ -135,6 +149,10 @@ const shape = computed(() => {
 
 async function create() {
   error.value = ''
+  // [Sprint 77 4.1] No start (or no draw time when the draw is live): said here, not a raw RangeError.
+  const starts = isoOrNull(startsAt.value)
+  const drawTime = liveDraw.value ? isoOrNull(drawAt.value) : null
+  if (!starts || (liveDraw.value && !drawTime)) return void (error.value = 'اختر الوقت أولاً.')
   sending.value = true
   try {
     await ensureCsrf()
@@ -150,8 +168,8 @@ async function create() {
         legs: format.value === 'knockout' ? null : (legs.value as 1),
         round_times: [time.value],
         rounds_per_day: 1,
-        starts_at: new Date(startsAt.value).toISOString(),
-        draw_at: liveDraw.value ? new Date(drawAt.value).toISOString() : null,
+        starts_at: starts,
+        draw_at: drawTime,
         club_id: entryMode.value === 'draw' ? null : myTeam.value,
         entry_mode: entryMode.value,
         owners: entryMode.value === 'assign' ? Object.fromEntries(Object.entries(owners.value).filter(([, u]) => u.trim())) : null,

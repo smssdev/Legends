@@ -121,6 +121,7 @@ class MilestonesCard extends ConsumerWidget {
             variant: GlmButtonVariant.quiet,
             onPressed: () async {
               await tryAction(context, () => ref.read(apiProvider).post('/leagues/$leagueId/team/milestones/seen'));
+              if (!context.mounted) return; // [Sprint 79 2.1]
               ref.invalidate(clubSummaryProvider(leagueId));
             },
           ),
@@ -169,6 +170,7 @@ class AllReadyCard extends ConsumerWidget {
                     'kinds': {'match_soon': true},
                   }),
                 );
+                if (!context.mounted) return;
                 ref.invalidate(notificationSettingsProvider);
               },
             ),

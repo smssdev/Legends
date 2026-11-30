@@ -21,7 +21,7 @@ class SimulatorController extends Controller
 
     public function leagues()
     {
-        return DB::table('master_clubs')->where('source', '!=', 'nation')->select('league_name as name', DB::raw('count(*) as clubs'), DB::raw('max(strength_cp) as top'))
+        return DB::table('master_clubs')->where('source', '!=', 'nation')->where('data_version', DB::table('master_clubs')->max('data_version'))->select('league_name as name', DB::raw('count(*) as clubs'), DB::raw('max(strength_cp) as top'))
             ->groupBy('league_name')->orderByDesc('top')->get();
     }
 
@@ -34,7 +34,8 @@ class SimulatorController extends Controller
         ]);
         $names = array_values(array_filter($data['names'] ?? []));
 
-        return MasterClub::query()->where('source', '!=', 'nation')
+        // [Sprint 78 3.3] The data's latest version only (an older import's clubs are not offered twice).
+        return MasterClub::query()->where('source', '!=', 'nation')->where('data_version', MasterClub::query()->max('data_version'))
             ->when($data['q'] ?? null, fn ($q, $term) => $q->where(fn ($w) => $w->whereLike('name', '%'.$term.'%')
                 ->when($names, fn ($w) => $w->orWhereIn('name', $names))))
             ->when($data['league'] ?? null, fn ($q, $league) => $q->where('league_name', $league))

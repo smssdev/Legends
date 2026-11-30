@@ -246,6 +246,7 @@
       :halftime="halftime"
       :conceded="mine ? score[mine === 'home' ? 'away' : 'home'] : 0"
       :finished="finished"
+      @coach="drawer = 'coach'"
     />
   </main>
 </template>

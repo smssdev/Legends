@@ -20,4 +20,5 @@ export const SOCIALS: Social[] = [
  * «Made with ♥ by …»: the team's name and where it links. An address starting with / is a page of the game; a full
  * https:// address opens in a new tab [X98: the team's own site, the developers' page is gone]. Change these two lines to rename it.
  */
-export const TEAM = { name: 'GLM Team', url: 'https://nesr.site' }
+// [Sprint 77 1.1] nesr.site is gone (X77): the team's link is the game's own «من نحن» (Sprint 76).
+export const TEAM = { name: 'GLM Team', url: '/about' }

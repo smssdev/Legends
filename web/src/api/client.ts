@@ -42,13 +42,7 @@ const session: Middleware = {
     return request
   },
   async onResponse({ request, response }) {
-    if (response.ok) {
-      // [X85] A tap that changed something in a league (a sale, a session, a part, a contract…): the club's money
-      // on the top bar is asked again (stores/board.ts listens), so it is right the moment the coach looks at it.
-      const league = request.method !== 'GET' && /\/leagues\/(\d+)\//.exec(new URL(request.url).pathname)?.[1]
-      if (league && typeof window !== 'undefined') window.dispatchEvent(new CustomEvent('glm:league-changed', { detail: Number(league) }))
-      return response
-    }
+    if (response.ok) return changed(request, response)
     // [X50] The session ended under the page (a deploy, a restart): a new XSRF token, then the same request again.
     // The remember-me cookie signs the coach back in on it, so the tap still does what it should.
     const again = unsent.get(request)
@@ -58,7 +52,8 @@ const session: Middleware = {
       again.headers.set('X-XSRF-TOKEN', cookie('XSRF-TOKEN'))
       again.headers.set('X-Retried', '1')
       const retried = await fetch(again)
-      if (retried.ok) return retried
+      // [Sprint 77 1.2] The retried tap tells the top bar too, as a first try that went through does.
+      if (retried.ok) return changed(request, retried)
       response = retried
     }
     const body = await response
@@ -75,6 +70,16 @@ const session: Middleware = {
     failed(request, error)
     return error
   },
+}
+
+/**
+ * [X85] A tap that changed something in a league (a sale, a session, a part, a contract…): the club's money on the
+ * top bar is asked again (stores/board.ts listens), so it is right the moment the coach looks at it.
+ */
+function changed(request: Request, response: Response): Response {
+  const league = request.method !== 'GET' && /\/leagues\/(\d+)\//.exec(new URL(request.url).pathname)?.[1]
+  if (league && typeof window !== 'undefined') window.dispatchEvent(new CustomEvent('glm:league-changed', { detail: Number(league) }))
+  return response
 }
 
 /**
@@ -99,11 +104,28 @@ function failed(request: Request, error: ApiError) {
 export const api = createClient<paths>({ baseUrl: '/api/v1', headers: { Accept: 'application/json' }, credentials: 'same-origin' })
 api.use(session)
 
-/** Sanctum's XSRF cookie, once, before the first request that changes something. */
+/**
+ * Sanctum's XSRF cookie, once, before the first request that changes something. [Sprint 77 1.2] A fetch that failed
+ * (offline) is not kept: the next tap asks again, even when an older cookie is still there.
+ */
 let csrf: Promise<unknown> | null = null
 export function ensureCsrf(): Promise<unknown> {
   if (!cookie('XSRF-TOKEN')) csrf = null
-  return (csrf ??= fetch('/sanctum/csrf-cookie', { credentials: 'same-origin' }))
+  return (csrf ??= fetch('/sanctum/csrf-cookie', { credentials: 'same-origin' }).then(
+    (r) => {
+      if (!r.ok) csrf = null
+      return r
+    },
+    (e) => {
+      csrf = null
+      throw e
+    },
+  ))
+}
+
+/** [Sprint 77 1.2] The next ensureCsrf asks the server again (a 419 outside the typed client: api/sim.ts). */
+export function forgetCsrf(): void {
+  csrf = null
 }
 
 /** For a network failure (no answer at all), the same Arabic error the screens show. */

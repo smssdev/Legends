@@ -170,12 +170,19 @@ useEscape(
   () => !!celebrate.value,
 )
 const done = ref<{ player: string; from: string | null; to: string; price: number; at: string }[]>([])
+// [Sprint 77 3.1] A quick change of line or tab: the last one asked wins, and a failure is said, not thrown away.
+let listAsk = 0
 async function loadList() {
   if (!leagueId.value) return
-  const { data } = await api.GET('/leagues/{league}/market', {
-    params: { path: { league: leagueId.value }, query: { source: 'list', line: line.value } as any },
-  })
-  list.value = data as unknown as ListView
+  const mine = ++listAsk
+  try {
+    const { data } = await api.GET('/leagues/{league}/market', {
+      params: { path: { league: leagueId.value }, query: { source: 'list', line: line.value } as any },
+    })
+    if (mine === listAsk) list.value = data as unknown as ListView
+  } catch (e) {
+    if (mine === listAsk) error.value = asApiError(e).message
+  }
 }
 async function pick(p: Row) {
   picked.value = p
@@ -232,8 +239,12 @@ async function buy(compensate: boolean) {
   await Promise.all([load(), loadList()])
 }
 async function loadDone() {
-  if (leagueId.value)
+  if (!leagueId.value) return
+  try {
     done.value = (await api.GET('/leagues/{league}/market/done', { params: { path: { league: leagueId.value } } })).data!.transfers
+  } catch (e) {
+    error.value = asApiError(e).message
+  }
 }
 
 async function load() {
@@ -331,17 +342,17 @@ onBeforeUnmount(() => window.removeEventListener('glm:league-changed', changed))
           <EmptyState v-if="!done.length" icon="market" title="لا انتقالات بعد هذا الموسم." text="كل صفقة تتم في دوريك تظهر هنا." />
           <ul class="flex flex-col">
             <li
-              v-for="(t, i) in done"
+              v-for="(row, i) in done"
               :key="i"
               class="v-row flex flex-wrap items-center gap-2 border-t border-text/5 px-2 py-2 text-sm first:border-0"
             >
               <b class="min-w-0 flex-1 truncate"
-                ><bdi>{{ $nm(t.player) }}</bdi></b
+                ><bdi>{{ $nm(row.player) }}</bdi></b
               >
               <span class="text-text-muted"
-                >{{ t.from ? $nm(t.from) : $t('من خارج الدوري') }} ← <b class="text-text">{{ $nm(t.to) }}</b></span
+                >{{ row.from ? $nm(row.from) : $t('من خارج الدوري') }} ← <b class="text-text">{{ $nm(row.to) }}</b></span
               >
-              <span class="w-20 text-end font-numbers font-bold" dir="ltr">{{ money(t.price) }}</span>
+              <span class="w-20 text-end font-numbers font-bold" dir="ltr">{{ money(row.price) }}</span>
             </li>
           </ul>
         </section>

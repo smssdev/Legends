@@ -10,6 +10,7 @@ use App\League\PressRoom;
 use App\League\PublicNewspaper;
 use App\Models\Club;
 use App\Models\League;
+use App\Rules\NotJunk;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -77,7 +78,8 @@ class PressController extends Controller
     public function write(Request $request, League $league): JsonResponse
     {
         $this->member($request, $league);
-        $data = $request->validate(['title' => 'required|string|min:3|max:120', 'body' => 'required|string|min:10|max:'.config('game.press.article_max')]);
+        // [Sprint 78 3.4] Never a test's text (NotJunk), as the announcements: an article may now be public (Sprint 76).
+        $data = $request->validate(['title' => ['required', 'string', 'min:3', 'max:120', new NotJunk], 'body' => ['required', 'string', 'min:10', 'max:'.config('game.press.article_max'), new NotJunk]]);
         Newspaper::write($league, $request->user()->id, trim($data['title']), trim($data['body']));
 
         return $this->newspaper($request, $league);

@@ -68,8 +68,13 @@ class AuthController extends Controller
             'ref' => ['sometimes', 'nullable', 'integer', 'between:10000,99999'],
         ]);
         $request->merge(['remember' => true]);
-        $user = User::create(['name' => trim($data['name']), 'username' => $data['username'], 'email' => ($data['email'] ?? '') !== '' ? $data['email'] : null, 'password' => $data['password']]);
-        Referral::link($user, $data['ref'] ?? null);
+        // [Sprint 78 1.3] The account and its inviter together, or neither.
+        $user = DB::transaction(function () use ($data) {
+            $user = User::create(['name' => trim($data['name']), 'username' => $data['username'], 'email' => ($data['email'] ?? '') !== '' ? $data['email'] : null, 'password' => $data['password']]);
+            Referral::link($user, $data['ref'] ?? null);
+
+            return $user;
+        });
         // The account is made even if the email cannot leave now: the banner in the app sends it again [X8].
         $sent = $user->email !== null && Mailer::attempt(fn () => $user->sendEmailVerificationNotification(), 'verify '.$user->id);
 
@@ -212,6 +217,16 @@ class AuthController extends Controller
             throw ValidationException::withMessages(['current_password' => 'كلمة المرور الحالية غير صحيحة.']);
         }
         $user->update(['password' => $request->input('password')]);
+        // [Sprint 78 1.3] A new password signs the other devices out: the app's other tokens go (this one stays, when the
+        // change came from the app), and the remember-me cookie of every browser stops working. This session stays.
+        $current = $user->currentAccessToken();
+        $user->tokens()->when($current && method_exists($current, 'getKey'), fn ($q) => $q->where('id', '!=', $current->getKey()))->delete();
+        $user->forceFill(['remember_token' => Str::random(60)])->save();
+        if ($request->hasSession() && Auth::guard('web')->check()) {
+            // This browser keeps its remember-me with the new token.
+            Auth::guard('web')->login($user, true);
+            $request->session()->regenerate();
+        }
 
         return response()->json(['user' => $user->toAccount()]);
     }

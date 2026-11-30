@@ -3262,4 +3262,9 @@ class LAr extends L {
   String coachedBy(String name) {
     return 'المدرب $name';
   }
+
+  @override
+  String myFormation(String number) {
+    return 'خطتي $number';
+  }
 }

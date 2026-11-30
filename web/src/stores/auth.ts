@@ -71,19 +71,28 @@ export const useAuth = defineStore('auth', () => {
     } catch {}
     const { data } = await api.POST('/auth/register', { body: { name, username, password, ref } })
     user.value = data!.user
+    // [Sprint 77 1.3] The account's language from the start, as a sign-in does.
+    adoptLocale(user.value?.locale)
     rebootSession()
     track('sign_up')
     return data!.verification_sent !== false
   }
   async function logout() {
-    await ensureCsrf()
-    await api.POST('/auth/logout')
-    user.value = null
-    rebootSession()
-    // [Sprint 58 W6] The club board's refresh stops with the account.
-    useBoard().pause()
-    // [Sprint 51 W5] The Assistant Coach's conversation stays with the account, not on a shared device.
-    void import('./bot').then((m) => m.useBot().forget(true))
+    // [Sprint 77 1.3] Signed out on this device whatever the server says: a session that had already ended (401, 419)
+    // or no answer at all leaves no account on the screen.
+    try {
+      await ensureCsrf()
+      await api.POST('/auth/logout')
+    } catch {
+      /* the session is gone either way */
+    } finally {
+      user.value = null
+      rebootSession()
+      // [Sprint 58 W6] The club board's refresh stops with the account.
+      useBoard().pause()
+      // [Sprint 51 W5] The Assistant Coach's conversation stays with the account, not on a shared device.
+      void import('./bot').then((m) => m.useBot().forget(true))
+    }
   }
   const set = (u: Account | null) => (user.value = u)
 

@@ -1,7 +1,8 @@
 import { storage } from '../lib/storage'
 import type { components } from './schema'
 // Simulator API client (docs/api/openapi.yaml, docs/api/match-events.md).
-import { api, asApiError, ensureCsrf } from './client'
+import { api, asApiError, ensureCsrf, forgetCsrf } from './client'
+import { locale } from '../lib/i18n'
 import { clubsNamed } from '../lib/names'
 import { uuid } from '../lib/uuid'
 import type { ServerStory } from '../match/feed/told'
@@ -224,24 +225,32 @@ export const seats = {
 /** [Sprint 64 B1] A moment of the intro match: its minute, and the guide's words for it. */
 export type IntroMoment = { kind: 'style' | 'sub' | 'effect'; minute: number; title: string; text: string }
 
-async function call<T>(method: string, path: string, body?: unknown): Promise<T> {
+async function call<T>(method: string, path: string, body?: unknown, retried = false): Promise<T> {
   const match = path.match(/^\/matches\/([^/?]+)/)?.[1]
   const seat = match ? seats.get(match) : null
-  // With a session cookie (a signed-in player) Sanctum checks CSRF on every write: send the token when there is one.
+  // With a session cookie (a signed-in player) Sanctum checks CSRF on every write: [Sprint 77 1.2] the token is asked
+  // for first, as the typed client's screens do, and a write refused for an expired one (419) goes once more.
+  if (method !== 'GET') await ensureCsrf().catch(() => {})
   const xsrf = document.cookie
     .split('; ')
     .find((c) => c.startsWith('XSRF-TOKEN='))
     ?.slice(11)
   const res = await fetch(`/api/v1/sim${path}`, {
     method,
+    credentials: 'same-origin',
     headers: {
       Accept: 'application/json',
       'Content-Type': 'application/json',
+      'Accept-Language': locale.value,
       ...(seat ? { 'X-Seat': seat } : {}),
       ...(xsrf ? { 'X-XSRF-TOKEN': decodeURIComponent(xsrf) } : {}),
     },
     body: body === undefined ? undefined : JSON.stringify(body),
   })
+  if (res.status === 419 && method !== 'GET' && !retried) {
+    forgetCsrf()
+    return call<T>(method, path, body, true)
+  }
   if (!res.ok) {
     // On the free test server the disk is wiped on every restart, so an old match link can vanish.
     if (res.status === 404 && (path.startsWith('/matches/') || path.startsWith('/rooms/')))

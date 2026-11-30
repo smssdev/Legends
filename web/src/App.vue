@@ -5,10 +5,10 @@
       <!-- A league match's viewer starts afresh when the coach switches to his other live match. The match page stays
        alive while the coach looks at another screen [X41]: its sound and commentary carry on, like the TV in the next
        room (stores/broadcast, the bar in AppShell). One match at a time: opening another closes the one before. -->
-      <RouterView v-slot="{ Component, route }">
+      <RouterView v-slot="{ Component, route: shown }">
         <!-- [X74] Only a live match stays behind the other screens; a recorded one, or one closed from the bar, goes. -->
         <KeepAlive :include="broadcast.keep ? 'SimMatch' : []" :max="1">
-          <component :is="Component" :key="route.name === 'league-match' || route.name === 'sim-match' ? route.path : undefined" />
+          <component :is="Component" :key="shown.name === 'league-match' || shown.name === 'sim-match' ? shown.path : undefined" />
         </KeepAlive>
       </RouterView>
       <!-- [UP4] The splash, once per visit, over the game until the server answers. -->

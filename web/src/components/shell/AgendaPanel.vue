@@ -68,46 +68,46 @@ const fillTraining = () =>
       </h2>
       <p v-if="!b" class="py-4 text-center text-sm text-text-muted">{{ $t('جارٍ التحميل…') }}</p>
       <ul v-else-if="props.kind === 'timers'" class="flex flex-col gap-1.5">
-        <li v-for="(t, i) in b.timers" :key="i" class="flex items-center gap-1.5">
+        <li v-for="(tm, i) in b.timers" :key="i" class="flex items-center gap-1.5">
           <!-- [X88] The daily reward, ready: taken here in one tap. -->
           <button
-            v-if="t.kind === 'daily' && !(t.at && countdown(t.at, now))"
+            v-if="tm.kind === 'daily' && !(tm.at && countdown(tm.at, now))"
             type="button"
             class="agenda-row"
             :disabled="busy('daily')"
             @click="claimDaily"
           >
-            <Icon :name="TIMER[t.kind].icon as never" :size="18" class="shrink-0 text-text-muted" />
+            <Icon :name="TIMER[tm.kind].icon as never" :size="18" class="shrink-0 text-text-muted" />
             <span class="min-w-0 flex-1 text-start"
-              ><b class="block truncate text-sm">{{ $t(TIMER[t.kind].label) }}</b
-              ><span class="block truncate text-xs text-text-muted">{{ $t('{v0} كوينز', { v0: t.amount }) }}</span></span
+              ><b class="block truncate text-sm">{{ $t(TIMER[tm.kind].label) }}</b
+              ><span class="block truncate text-xs text-text-muted">{{ $t('{v0} كوينز', { v0: tm.amount }) }}</span></span
             >
             <span class="shrink-0 rounded-pill bg-gold px-3 py-1 text-xs font-bold text-on-gold">{{
               busy('daily') ? '...' : $t('خذها')
             }}</span>
           </button>
-          <button v-else type="button" class="agenda-row" @click="go(TIMER[t.kind].to)">
-            <Icon :name="TIMER[t.kind].icon as never" :size="18" class="shrink-0 text-text-muted" />
+          <button v-else type="button" class="agenda-row" @click="go(TIMER[tm.kind].to)">
+            <Icon :name="TIMER[tm.kind].icon as never" :size="18" class="shrink-0 text-text-muted" />
             <span class="min-w-0 flex-1 text-start">
-              <b class="block truncate text-sm">{{ $t(TIMER[t.kind].label) }}</b>
+              <b class="block truncate text-sm">{{ $t(TIMER[tm.kind].label) }}</b>
               <span class="block truncate text-xs text-text-muted">
-                <template v-if="t.kind === 'match'">{{
-                  t.live ? $t('مباشر الآن') : $t('ضد {v0}', { v0: $nm(t.opponent ?? '') })
+                <template v-if="tm.kind === 'match'">{{
+                  tm.live ? $t('مباشر الآن') : $t('ضد {v0}', { v0: $nm(tm.opponent ?? '') })
                 }}</template>
-                <template v-else-if="t.kind === 'training'"
-                  ><bdi>{{ $nm(t.player ?? '') }}</bdi> · {{ $t(LINE_NAMES[t.line ?? ''] ?? '') }}</template
+                <template v-else-if="tm.kind === 'training'"
+                  ><bdi>{{ $nm(tm.player ?? '') }}</bdi> · {{ $t(LINE_NAMES[tm.line ?? ''] ?? '') }}</template
                 >
-                <template v-else-if="t.kind === 'stadium'"
-                  >{{ $t(SECTION_NAMES[t.section ?? ''] ?? '') }} · {{ $t('الجزء {v0} من 5', { v0: t.part }) }}</template
+                <template v-else-if="tm.kind === 'stadium'"
+                  >{{ $t(SECTION_NAMES[tm.section ?? ''] ?? '') }} · {{ $t('الجزء {v0} من 5', { v0: tm.part }) }}</template
                 >
-                <template v-else-if="t.kind === 'daily'">{{ $t('{v0} كوينز', { v0: t.amount }) }}</template>
+                <template v-else-if="tm.kind === 'daily'">{{ $t('{v0} كوينز', { v0: tm.amount }) }}</template>
               </span>
             </span>
-            <span v-if="t.at && countdown(t.at, now)" class="shrink-0 font-numbers text-lg text-gold" dir="ltr">{{
-              countdown(t.at, now)
+            <span v-if="tm.at && countdown(tm.at, now)" class="shrink-0 font-numbers text-lg text-gold" dir="ltr">{{
+              countdown(tm.at, now)
             }}</span>
             <span v-else class="shrink-0 rounded-pill bg-gold px-3 py-1 text-xs font-bold text-on-gold">{{
-              $t(t.kind === 'daily' ? 'خذها' : 'الآن')
+              $t(tm.kind === 'daily' ? 'خذها' : 'الآن')
             }}</span>
           </button>
         </li>

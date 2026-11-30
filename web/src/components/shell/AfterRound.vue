@@ -9,7 +9,7 @@ import { scoreText } from '../../lib/format'
 import { useEscape } from '../../lib/escape'
 import { computed, onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
-import { api } from '../../api/client'
+import { api, ensureCsrf } from '../../api/client'
 import type { components } from '../../api/schema'
 import { useBoard } from '../../stores/board'
 import MatchRecap from './MatchRecap.vue'
@@ -30,12 +30,19 @@ useEscape(
 )
 
 onMounted(async () => {
-  matches.value = (await api.GET('/leagues/{league}/team/missed', path)).data?.matches ?? []
+  matches.value = (await api.GET('/leagues/{league}/team/missed', path).catch(() => null))?.data?.matches ?? []
 })
+// [Sprint 77 4.1] «Later» closes the window at once; the server is told with its token, and a failure (the toast says
+// it) only means these matches are offered again next time.
 async function skipAll() {
   const ids = matches.value.map((x) => x.match_id)
   matches.value = []
-  await api.POST('/leagues/{league}/team/missed/seen', { ...path, body: { match_ids: ids } })
+  try {
+    await ensureCsrf()
+    await api.POST('/leagues/{league}/team/missed/seen', { ...path, body: { match_ids: ids } })
+  } catch {
+    /* offered again next time */
+  }
   board.refresh()
 }
 function open(to: string) {

@@ -132,6 +132,20 @@ void main() {
     expect(find.byType(NotFoundScreen), findsOneWidget);
   });
 
+  // [Sprint 79 1.2] A link that waited on /start is followed, and a `from` that is not a page of the app is not.
+  testWidgets('a link that waited on the start screen is followed, and another site never', (t) async {
+    await start(t, signedIn: true);
+    await go(t, '/login?from=${Uri.encodeComponent('/join/ABCD2345')}');
+    expect(here(), '/join/ABCD2345');
+    await go(t, '/login?from=${Uri.encodeComponent('//evil.test/x')}');
+    expect(here(), '/');
+    await go(t, '/login?from=${Uri.encodeComponent('https://evil.test/x')}');
+    expect(here(), '/');
+    expect(inAppLink('/join/ABCD2345'), '/join/ABCD2345');
+    expect(inAppLink('//evil.test'), isNull);
+    expect(inAppLink(null), isNull);
+  });
+
   testWidgets('a token the server refuses (401) signs the coach out, back to the sign-in', (t) async {
     await start(t, signedIn: true);
     expect(here(), '/');

@@ -42,14 +42,18 @@ function pick(e: Event) {
 }
 
 async function upload() {
+  // [Sprint 77 4.2] One upload at a time.
+  if (progress.value !== null) return
   if (!file.value || !version.value) return toast.show(t('اختر الملف واكتب النسخة.'), 'error')
   const f = file.value
   progress.value = 0
+  let id: number | null = null
   try {
     await ensureCsrf()
-    const id = (
+    const made: number = (
       (await api.POST('/admin/app-releases', { body: { version: version.value, bytes: f.size, notes: notes.value || null } })).data as any
     ).id
+    id = made
     const size = chunkKb.value * 1024
     let offset = 0
     while (offset < f.size) {
@@ -58,7 +62,7 @@ async function upload() {
       for (;;) {
         try {
           const r = await api.PUT('/admin/app-releases/{id}/chunk', {
-            params: { path: { id }, query: { offset } },
+            params: { path: { id: made }, query: { offset } },
             body: piece as never,
             bodySerializer: (b: unknown) => b as Blob,
             headers: { 'Content-Type': 'application/octet-stream' },
@@ -72,7 +76,7 @@ async function upload() {
       }
       progress.value = Math.floor((offset * 100) / f.size)
     }
-    await api.POST('/admin/app-releases/{id}/finish', { params: { path: { id } } })
+    await api.POST('/admin/app-releases/{id}/finish', { params: { path: { id: made } } })
     toast.show(t('نُشرت النسخة {v} للتنزيل من الموقع.', { v: version.value }))
     file.value = null
     version.value = ''
@@ -80,6 +84,8 @@ async function upload() {
     await load()
   } catch (e) {
     toast.show(asApiError(e).message, 'error')
+    // [Sprint 77 4.2] A piece that would not go after its tries leaves no half release behind on the server.
+    if (id !== null) await api.DELETE('/admin/app-releases/{id}', { params: { path: { id } } }).catch(() => {})
   }
   progress.value = null
 }

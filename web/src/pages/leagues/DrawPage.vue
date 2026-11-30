@@ -2,6 +2,7 @@
 // The live draw [X26]: before it, the time and the announced hash; at its time the slots are revealed one by
 // one on the server clock (every member sees the same slot at the same moment), then the first round and the
 // cup's ties, and the seed with how to check it. The committee is the league's owner.
+import { isoOrNull } from '../../lib/dates'
 import { intlLocale } from '../../lib/i18n'
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { api, asApiError, ensureCsrf } from '../../api/client'
@@ -61,11 +62,14 @@ const card = (c: unknown) => c as Card
 
 async function schedule() {
   message.value = ''
+  // [Sprint 77 4.1] No time picked: said here, not a raw RangeError.
+  const drawAt = isoOrNull(when.value)
+  if (!drawAt) return void (message.value = 'اختر الوقت أولاً.')
   try {
     await ensureCsrf()
     const { data } = await api.PUT('/leagues/{league}/draw', {
       params: { path: { league: Number(props.id) } },
-      body: { draw_at: new Date(when.value).toISOString() },
+      body: { draw_at: drawAt },
     })
     draw.value = data!
     message.value = 'حُدد موعد القرعة.'

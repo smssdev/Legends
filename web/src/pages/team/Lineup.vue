@@ -379,14 +379,27 @@ const isSelected = (s: Spot) =>
   (choosing.value?.zone === s.zone && choosing.value.index === s.index) ||
   (picking.value?.mode === 'player' && playerAt(s) === picking.value.id)
 
+// [Sprint 77 3.1] «تحسين»: one ask at a time, its failure said under the pitch, and an answer that arrives after the
+// coach moved to another league is dropped.
+const improving = ref(false)
 async function improve() {
-  if (!leagueId.value) return
-  const { data } = await api.GET('/leagues/{league}/team/suggestion', { params: { path: { league: leagueId.value } } })
-  remember()
-  const keep = saved.value
-  apply(data!.lineup)
-  saved.value = keep
-  later()
+  const league = leagueId.value
+  if (!league || improving.value) return
+  improving.value = true
+  message.value = ''
+  try {
+    const { data } = await api.GET('/leagues/{league}/team/suggestion', { params: { path: { league } } })
+    if (leagueId.value !== league || !data) return
+    remember()
+    const keep = saved.value
+    apply(data.lineup)
+    saved.value = keep
+    later()
+  } catch (e) {
+    message.value = asApiError(e).message
+  } finally {
+    improving.value = false
+  }
 }
 
 async function save() {
@@ -419,8 +432,10 @@ async function save() {
   queued.value = false
   saving.value = false
 }
-const dirtyAgainst = (l: { formation: string; starters: (number | null)[]; bench: number[] }) =>
-  JSON.stringify([l.formation, l.starters, l.bench]) !== JSON.stringify([formation.value, starters.value, bench.value])
+// [Sprint 77 3.1] The places on the grass count too: a player dragged while the save was on its way keeps his spot.
+const dirtyAgainst = (l: { formation: string; starters: (number | null)[]; bench: number[]; slots: { x: number; y: number }[] }) =>
+  JSON.stringify([l.formation, l.starters, l.bench, l.slots.slice(1).map((x) => [x.x, x.y])]) !==
+  JSON.stringify([formation.value, starters.value, bench.value, places.value])
 
 // [Sprint 48 T4] The captain and the set-piece takers have their own page (TakersPage.vue).
 
@@ -735,9 +750,14 @@ async function saveCustom() {
             </button>
           </template>
         </section>
-        <UiButton class="lineup-improve" size="sm" :title="$t('أفضل اللاعبين المناسبين للطريقة المختارة')" @click="improve">{{
-          $t('تحسين')
-        }}</UiButton>
+        <UiButton
+          class="lineup-improve"
+          size="sm"
+          :loading="improving"
+          :title="$t('أفضل اللاعبين المناسبين للطريقة المختارة')"
+          @click="improve"
+          >{{ $t('تحسين') }}</UiButton
+        >
       </div>
       <p v-if="message" class="lineup-message">{{ $t(message) }}</p>
       <p class="sr-only" role="status" aria-live="polite" aria-atomic="true">{{ message ? $t(message) : said }}</p>

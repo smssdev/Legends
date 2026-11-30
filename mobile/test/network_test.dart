@@ -150,6 +150,9 @@ void main() {
     expect(ResponseCache.keyOf('/leagues/8/market', {'line': 'gk', 'q': 'x'}, 'en'), isNot(a));
     expect(ResponseCache.keyOf('/leagues/8/market', {'line': 'df', 'q': 'x'}, 'ar'), isNot(a));
     expect(a, matches(RegExp(r'^[0-9a-f]{16}$')));
+    // [Sprint 79 1.1] Another account on the same phone never reads this one's saved answers.
+    expect(ResponseCache.keyOf('/leagues/8/market', {'line': 'gk', 'q': 'x'}, 'ar', account: '7'), isNot(a));
+    expect(ResponseCache.keyOf('/home', null, 'ar', account: '7'), isNot(ResponseCache.keyOf('/home', null, 'ar', account: '8')));
   });
 
   testWidgets('[Sprint 61 F9] one bar above the frame while offline, gone at the return, and the screens told', (t) async {

@@ -86,9 +86,13 @@ watch(
     current.value = null
   },
 )
+// [Sprint 77 2.2] The coach's panel lives in a drawer that is closed: the screen opens it (as IntroCoach asks), then
+// it is brought into view once drawn.
+const emit = defineEmits<{ coach: [] }>()
 function go() {
   current.value = null
-  document.getElementById('coach')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  emit('coach')
+  requestAnimationFrame(() => document.getElementById('coach')?.scrollIntoView({ behavior: 'smooth', block: 'start' }))
 }
 </script>
 

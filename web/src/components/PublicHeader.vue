@@ -12,7 +12,9 @@ const auth = useAuth()
 <template>
   <header class="sticky top-0 z-10 border-b border-text/10 bg-bg/95 backdrop-blur">
     <div class="mx-auto flex max-w-5xl items-center gap-3 px-4 py-2">
-      <RouterLink to="/" class="flex min-h-touch min-w-0 shrink items-center overflow-hidden" :aria-label="$t('الرئيسية')"><BrandMark size="sm" /></RouterLink>
+      <RouterLink to="/" class="flex min-h-touch min-w-0 shrink items-center overflow-hidden" :aria-label="$t('الرئيسية')"
+        ><BrandMark size="sm"
+      /></RouterLink>
       <span class="flex-1" />
       <RouterLink to="/guide" class="hidden min-h-touch items-center px-2 text-sm font-bold sm:flex">{{ $t('طريقة اللعب') }}</RouterLink>
       <RouterLink to="/articles" class="hidden min-h-touch items-center px-2 text-sm font-bold sm:flex">{{ $t('المقالات') }}</RouterLink>

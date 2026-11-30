@@ -74,8 +74,13 @@ async function sendSpy() {
 
 // [Sprint 27 B2] After a move is asked, answered or taken back: the match again, with its time.
 async function reload() {
-  if (leagueId.value)
+  if (!leagueId.value) return
+  // [Sprint 77 3.1] A failure is said on the screen, not an unhandled rejection.
+  try {
     match.value = (await api.GET('/leagues/{league}/team/next-match', { params: { path: { league: leagueId.value } } })).data!.match ?? null
+  } catch (e) {
+    error.value = asApiError(e).message
+  }
 }
 
 let timer = 0
@@ -108,6 +113,7 @@ const wide = ref(typeof matchMedia === 'function' && matchMedia('(min-width: 900
 let mq: MediaQueryList | null = null
 const onWide = () => (wide.value = !!mq?.matches)
 onMounted(() => {
+  if (typeof matchMedia !== 'function') return
   mq = matchMedia('(min-width: 900px)')
   mq.addEventListener('change', onWide)
 })

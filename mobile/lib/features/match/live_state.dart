@@ -165,7 +165,8 @@ class _LiveState extends ConsumerState<_Live> with WidgetsBindingObserver {
                         final st = ref.read(liveMatchProvider(_id));
                         final numbers = {
                           for (final side in ['home', 'away'])
-                            for (final p in s.$4[side]!.players) '${p.id}': (side, p.no),
+                            // [Sprint 79 3.2] A side not in yet (a moment between states): no numbers for it.
+                            for (final p in s.$4[side]?.players ?? const <MatchPlayer>[]) '${p.id}': (side, p.no),
                         };
                         return BroadcastStage(
                           look: _clipLook(context, kits),
@@ -202,8 +203,12 @@ class _LiveState extends ConsumerState<_Live> with WidgetsBindingObserver {
               ),
             ),
           ),
-          // [Sprint 64 F6] A league match before its whistle: the waiting room, gone by itself at kick-off.
-          if (!_sim && !_started && !_finished && (widget.view.kickoffAt?.isAfter(DateTime.now()) ?? false))
+          // [Sprint 64 F6] A league match before its whistle: the waiting room, gone by itself at kick-off. [Sprint 79 3.2]
+          // On the server's clock (_offset), as the rest of the screen: a phone running late no longer holds it.
+          if (!_sim &&
+              !_started &&
+              !_finished &&
+              (widget.view.kickoffAt?.isAfter(DateTime.now().add(Duration(milliseconds: _offset))) ?? false))
             Positioned.fill(
               child: SafeArea(
                 child: Padding(

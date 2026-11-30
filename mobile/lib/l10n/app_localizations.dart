@@ -5827,6 +5827,12 @@ abstract class L {
   /// In ar, this message translates to:
   /// **'المدرب {name}'**
   String coachedBy(String name);
+
+  /// [Sprint 79 3.2] A coach's own formation (custom:N) in the live match's list
+  ///
+  /// In ar, this message translates to:
+  /// **'خطتي {number}'**
+  String myFormation(String number);
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

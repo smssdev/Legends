@@ -1,9 +1,10 @@
 <script setup lang="ts">
+import { isoOrNull } from '../../lib/dates'
 import Icon from '../../components/Icon.vue'
 // [Sprint 43 W2] The store in the admin panel (Sprint43Drafts.html): add a package (it stays until changed or deleted)
 // or an offer (it ends at the time set here), with a picture uploaded from the device (cut to one size on the server),
 // a preview, then hide, change, delete, or email it to the coaches who asked.
-import { computed, onMounted, reactive, ref } from 'vue'
+import { computed, onBeforeUnmount, onMounted, reactive, ref } from 'vue'
 import { api, asApiError, ensureCsrf } from '../../api/client'
 import UiButton from '../../components/ui/UiButton.vue'
 import StoreCard from '../../components/store/StoreCard.vue'
@@ -58,14 +59,20 @@ function edit(i: any) {
     ends_at: i.ends_at ? toLocal(i.ends_at) : '',
   })
   file.value = null
-  preview.value = null
+  dropPreview()
 }
 function reset() {
   editing.value = null
   Object.assign(form, blank())
   file.value = null
+  dropPreview()
+}
+// [Sprint 77 4.2] A picture's preview lets its memory go when it is replaced, cleared or the page is left.
+function dropPreview() {
+  if (preview.value) URL.revokeObjectURL(preview.value)
   preview.value = null
 }
+onBeforeUnmount(dropPreview)
 // The input shows the device's time; the server keeps UTC.
 const toLocal = (iso: string) => {
   const d = new Date(iso)
@@ -85,7 +92,7 @@ const card = computed(() => ({
       : null,
   visible: form.visible,
   sort: form.sort,
-  ends_at: form.kind === 'offer' && form.ends_at ? new Date(form.ends_at).toISOString() : null,
+  ends_at: form.kind === 'offer' ? isoOrNull(form.ends_at) : null, // [Sprint 77 4.1] never a RangeError mid-edit
   ended: false,
   image_url: preview.value ?? items.value.find((i) => i.id === editing.value)?.image_url ?? null,
   emailed_at: null,

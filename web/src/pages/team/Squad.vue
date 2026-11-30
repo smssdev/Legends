@@ -29,7 +29,8 @@ const others = ref<{ id: number; name: string }[]>([])
 const otherClub = ref<number | null>(null)
 async function loadOthers() {
   if (others.value.length || !board.league) return
-  const data = (await api.GET('/leagues/{league}/clubs', { params: { path: { league: board.league } } })).data
+  // [Sprint 77 3.1] A failure leaves the picker empty (asked again next open), not an unhandled rejection.
+  const data = (await api.GET('/leagues/{league}/clubs', { params: { path: { league: board.league } } }).catch(() => null))?.data
   others.value = (data?.clubs ?? []).filter((c) => c.id !== board.board?.club.id).map((c) => ({ id: c.id, name: c.name }))
 }
 

@@ -156,13 +156,15 @@ class HomeController extends Controller
         $by = $request->validate(['by' => ['sometimes', 'in:trophies,level,rating']])['by'] ?? 'trophies';
         $ids = DB::table('league_memberships')->whereNotNull('user_id')->whereNotNull('club_id')->distinct()->pluck('user_id')
             ->merge(DB::table('titles')->whereNotNull('user_id')->distinct()->pluck('user_id'))->unique();
-        $users = User::whereIn('id', $ids)->get(['id', 'name', 'username']);
-        $rows = $users->map(function (User $u) {
+        // [Sprint 78 3.1] The columns the row reads (verified, Google's picture), and every picture in one query.
+        $users = User::whereIn('id', $ids)->get(['id', 'name', 'username', 'account_verified_at', 'google_picture']);
+        $pictures = DB::table('user_avatars')->whereIn('user_id', $users->pluck('id'))->pluck('updated_at', 'user_id');
+        $rows = $users->map(function (User $u) use ($pictures) {
             $record = Career::record($u->id);
             $trophies = Career::trophies($u->id);
             $rating = CoachRating::of($u->id);
 
-            return ['coach' => ['id' => $u->id, 'name' => $u->name, 'username' => $u->username, 'avatar_url' => $u->avatarUrl(), 'official' => Username::official($u->username), 'verified' => $u->account_verified_at !== null],
+            return ['coach' => ['id' => $u->id, 'name' => $u->name, 'username' => $u->username, 'avatar_url' => isset($pictures[$u->id]) ? '/api/v1/users/'.$u->id.'/avatar?v='.strtotime($pictures[$u->id]) : $u->google_picture, 'official' => Username::official($u->username), 'verified' => $u->account_verified_at !== null],
                 'trophies' => $trophies, 'won' => $record['won'], 'played' => $record['played'], 'level' => Career::level($record, $trophies)['level'],
                 'rating' => ['points' => $rating['points'], 'tier' => $rating['tier']['key'], 'division' => $rating['tier']['division']]];
         })->sortBy(match ($by) {

@@ -15,6 +15,7 @@ class _OffersTab extends ConsumerWidget {
       } on ApiError catch (e) {
         if (context.mounted) showGlmToast(context, e.message, error: true);
       }
+      if (!context.mounted) return; // [Sprint 79 2.1]
       ref.invalidate(dealsProvider(leagueId));
       ref.invalidate(sellingProvider(leagueId));
     }
@@ -25,6 +26,7 @@ class _OffersTab extends ConsumerWidget {
       } on ApiError catch (e) {
         if (context.mounted) showGlmToast(context, e.message, error: true);
       }
+      if (!context.mounted) return;
       ref.invalidate(loansProvider(leagueId));
     }
 
@@ -44,7 +46,7 @@ class _OffersTab extends ConsumerWidget {
           ),
         ),
       );
-      if (sent == true) {
+      if (sent == true && context.mounted) {
         ref.invalidate(dealsProvider(leagueId));
         ref.invalidate(loansProvider(leagueId));
       }

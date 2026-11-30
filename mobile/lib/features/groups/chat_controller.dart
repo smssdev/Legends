@@ -33,6 +33,8 @@ class ChatController extends Notifier<ChatState> {
   Future<void> load() async {
     try {
       final m = await _repo.messages(group);
+      // [Sprint 79 2.1] The group closed while it loaded: nothing to keep.
+      if (!ref.mounted) return;
       // The older pages already read stay above the latest one.
       final first = m.isEmpty ? null : m.first.id;
       state = _with(messages: [...state.messages.where((x) => first != null && x.id < first), ...m]);
@@ -49,6 +51,7 @@ class ChatController extends Notifier<ChatState> {
     try {
       final first = state.messages.first.id;
       final m = [...(await _repo.messages(group, before: first)).where((x) => x.id < first)];
+      if (!ref.mounted) return;
       state = _with(messages: [...m, ...state.messages], more: m.isNotEmpty);
     } on ApiError {
       // Asked again at the next scroll.
@@ -64,17 +67,20 @@ class ChatController extends Notifier<ChatState> {
     state = _with(sending: true, keepError: false);
     try {
       await _repo.say(group, text, replyTo: replyTo);
+      if (!ref.mounted) return true;
       state = _with(sending: false, keepError: false);
       await load();
       return true;
     } on ApiError catch (e) {
-      state = _with(sending: false, error: e.message, keepError: false);
+      if (ref.mounted) state = _with(sending: false, error: e.message, keepError: false);
       return false;
     }
   }
 
   /// Something else is being sent (a voice note, a picture): the composer waits.
-  void busy(bool on) => state = _with(sending: on);
+  void busy(bool on) {
+    if (ref.mounted) state = _with(sending: on);
+  }
 }
 
 final chatControllerProvider = NotifierProvider.autoDispose.family<ChatController, ChatState, int>(ChatController.new);

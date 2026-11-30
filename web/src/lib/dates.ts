@@ -19,3 +19,14 @@ export function stamp(iso: string, now = new Date()): string {
   }).format(d)
   return `${date}${locale.value === 'en' ? ',' : '،'} ${time}`
 }
+
+/**
+ * [Sprint 77 4.1] A time the coach picked (a datetime-local field, or any date text) as the server's ISO, or null when
+ * the field is empty or not a time: `new Date('').toISOString()` throws a raw English RangeError, while null lets the
+ * server answer with its own Arabic «required» message under the field.
+ */
+export function isoOrNull(value: string | null | undefined): string | null {
+  if (!value) return null
+  const at = new Date(value)
+  return Number.isNaN(at.getTime()) ? null : at.toISOString()
+}

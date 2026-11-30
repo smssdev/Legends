@@ -136,6 +136,8 @@ extension _LiveSocial on _LiveState {
                             text.clear();
                             await _send(() => _repo.say(_id, body), quiet: true);
                             await _live.now();
+                            // [Sprint 79 2.1] The sheet may have been closed while the message went.
+                            if (!ctx.mounted) return;
                             set(() {});
                           },
                         ),
