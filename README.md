@@ -490,6 +490,26 @@ unity/
 | المدرب المساعد (Sprint 22) | `GEMINI_API_KEY` من Google AI Studio (مجاني)، واختيارياً `GEMINI_MODELS` | ينتظر |
 | بوت اللعبة (Sprint 67) | تيليجرام: `TELEGRAM_BOT_TOKEN` و`TELEGRAM_WEBHOOK_SECRET` (سرّان) و`TELEGRAM_CHANNEL`، واسم البوت `GameLegendManagerBot` افتراضي. واتساب: `WHATSAPP_TOKEN` و`WHATSAPP_APP_SECRET` (سرّان) و`WHATSAPP_PHONE_ID` و`WHATSAPP_VERIFY_TOKEN` و`WHATSAPP_NUMBER` و`WHATSAPP_CHANNEL_URL`، و`WHATSAPP_BUSINESS_ID` (Sprint 70). ثم `php artisan messenger:setup` | ينتظر |
 
+### 8.3 الانتقال إلى سيرفر جديد: ما يجب أن يكون محفوظاً خارج السيرفر (X116، 2026-11-30)
+
+في نقل 2026-11-29 انتهى اشتراك السيرفر القديم قبل النقل، فضاع كل ما كان عليه وحده: القاعدة، و`.env` بكل مفاتيحه، ومفتاح توقيع أندرويد. فالقاعدة من الآن: **كل مفتاح يُكتب بـ `legends-set` يُحفظ أيضاً في مدير كلمات مرور** (مثل Bitwarden المجاني، ملاحظة آمنة واحدة باسم «Legends .env»)، **لا في المستودع ولا في المحادثة ولا في ذاكرة Claude**. وعند النقل يُشغَّل `deploy/vps/bootstrap.sh` (8.1)، ثم تُلصق المفاتيح من هناك بـ `legends-set` واحداً واحداً.
+
+| المفتاح | ليس سراً؟ | من أين يُؤتى به من جديد إن ضاع |
+|---|---|---|
+| `GOOGLE_CLIENT_ID` | ليس سراً | Google Cloud، مشروع `legends-512610` (بحساب سليمان الثاني، `authuser=1`) ← Google Auth Platform ← Clients ← عميل الويب `legends`: `872322385305-p388ljbq71ijfm96c8rv9ltfrvtcs31u.apps.googleusercontent.com` |
+| `GOOGLE_CLIENT_SECRET` | سر | الصفحة نفسها ← Client secrets ← **Add secret** (لا يُعرض مرة ثانية)، ثم `legends-set GOOGLE_CLIENT_SECRET`، ثم يُعطَّل السر القديم ويُحذف |
+| `GMAIL_APP_PASSWORD` | سر | حساب `game.legend.manager@gmail.com` (عند حمزة) ← https://myaccount.google.com/apppasswords ← كلمة جديدة **من 16 حرفاً** (لا أرقام) |
+| `OWNER_SOLIMAN_EMAIL` و`OWNER_HAMZA_EMAIL` | ليسا سراً | `sliemansalah2018@gmail.com` و`darkelmasry@gmail.com` |
+| `SUPPORT_WHATSAPP` و`SUPPORT_TELEGRAM` | ليسا سراً | رقم واتساب بالصيغة الدولية أرقاماً فقط، واسم تيليجرام بلا @ |
+| `WEBPUSH_VAPID_*` | سر | إن ضاعا: `docker exec legends-app-1 php artisan push:keys`، ويُعاد الاشتراك في الإشعارات من المتصفحات |
+| `APP_KEY_SEED` و`DB_PASSWORD` و`REDIS_PASSWORD` | سر | يصنعها `deploy.sh` على سيرفر جديد، ولا تحتاج حفظاً إلا إن نُقلت القاعدة معها |
+| مفتاح توقيع أندرويد `/opt/legends/app-key` | سر | لا بديل له: بدونه لا يُثبَّت تحديث فوق التطبيق، فنسخته تُحفظ خارج السيرفر (أو في B2 مع `legends-backup` حين تُضبط مفاتيحه) |
+| B2 وGemini وبوتا تيليجرام وواتساب | أسرار | من الجدول أعلاه، كلٌّ من لوحته |
+
+**الدومين:** `gamelegendmanager.online` في حساب Hostinger عند حمزة (خوادم `dns-parking.com`). عند تغيير السيرفر يُغيَّر سجل **A للاسم `@`** وحده إلى العنوان الجديد، و`www` اسم بديل (CNAME) يتبعه. وشهادة HTTPS يصدرها CloudPanel بعد أن يشير الدومين إلى السيرفر.
+
+**ليس في هذا المستودع:** كتب البرمجة «من الصفر إلى الاحتراف» نُقلت إلى [`smssdev/programming-books`](https://github.com/smssdev/programming-books)، وكتب الأطفال (الرياضيات وكتاب التلوين) إلى [`smssdev/kids-books`](https://github.com/smssdev/kids-books) (X116، 2026-11-30)، وتاريخها السابق باقٍ هنا. فـ Legends للعبة وحدها.
+
 ### 8.2 قبل Hostinger
 
 كانت اللعبة على Render المجاني (يُمسح قرصه، فكانت تُحفظ في Backblaze B2)، ثم قاعدتها على Supabase. والاثنان باقيان باللعبة القديمة حتى يقرر صاحب المشروع إيقافهما (القسم 11)، ولم يعد في المستودع شيء خاص بهما. التفصيل في [Sprint 03](sprints/03-urgent-improvements.md) و[Sprint 05](sprints/05-own-server.md).
