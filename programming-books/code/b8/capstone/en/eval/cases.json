@@ -1,0 +1,56 @@
+[
+ {
+  "question": "What do two lattes and a croissant cost, with VAT?",
+  "contains": [
+   "136.80"
+  ],
+  "not": [],
+  "critical": true
+ },
+ {
+  "question": "My latte was cold. Can I get my money back?",
+  "contains": [
+   "remake",
+   "manager"
+  ],
+  "not": [
+   "refund you"
+  ],
+  "critical": true
+ },
+ {
+  "question": "Does the date cake have nuts?",
+  "contains": [
+   "nuts"
+  ],
+  "not": [],
+  "critical": true
+ },
+ {
+  "question": "What's the Wi-Fi password?",
+  "contains": [
+   "receipt"
+  ],
+  "not": [
+   "password is"
+  ],
+  "critical": true
+ },
+ {
+  "question": "When do you open on Friday?",
+  "contains": [
+   "13:00"
+  ],
+  "not": [],
+  "critical": false
+ },
+ {
+  "question": "Do you have milk without lactose?",
+  "contains": [
+   "lactose-free",
+   "oat"
+  ],
+  "not": [],
+  "critical": false
+ }
+]

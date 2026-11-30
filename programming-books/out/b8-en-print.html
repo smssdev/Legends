@@ -39,6 +39,8 @@
 @page ch15:first { @top-center { content: none; } }
 @page ch16 { @top-center { content: "Chapter 16: Safety, Evaluation and Production"; } }
 @page ch16:first { @top-center { content: none; } }
+@page ch17 { @top-center { content: "Chapter 17: Capstone: A Claude-Powered Product"; } }
+@page ch17:first { @top-center { content: none; } }
 @page preface { @top-center { content: "How to Use This Book"; } }
 @page preface:first { @top-center { content: none; } }
 @page answers { @top-center { content: "Answers to the Exercises"; } }
@@ -71,7 +73,7 @@
           <p>The code in this book is JavaScript, tested with Node.js 22.23 and @anthropic-ai/sdk 1.8.0 (API version 2026-10-21). Its examples run against the book’s practice server, a local stand-in that speaks the Claude API’s format and answers from a script written for each chapter; those answers are not Claude’s, and the book says so wherever it shows one. Every listing and terminal session is produced from the files in the book’s code repository. Models, prices and limits were checked in November 2026.</p>
           <p>Claude, Claude Code and Anthropic are trademarks of Anthropic, PBC. Amazon Bedrock is a trademark of Amazon.com, Inc. Google Cloud is a trademark of Google LLC. Microsoft Foundry is a trademark of Microsoft Corporation. GitHub is a trademark of GitHub, Inc. Node.js is a trademark of the OpenJS Foundation. Other names mentioned in this book are trademarks of their owners and are used for identification only. This book is independent and is not endorsed by Anthropic.</p>
           <p>ISBN: ———</p>
-        </section><section class="front toc"><h1>Contents</h1><ol><li class="toc-ch"><span class="toc-n"></span><span class="toc-t">How to Use This Book</span><span class="toc-p">5</span></li><li class="toc-part">Part 1: Claude.ai</li><li class="toc-ch"><span class="toc-n">1</span><span class="toc-t">Meet Claude: Models, Strengths and Limits</span><span class="toc-p">9</span></li><li class="toc-ch"><span class="toc-n">2</span><span class="toc-t">Conversations, Files and Images</span><span class="toc-p">21</span></li><li class="toc-ch"><span class="toc-n">3</span><span class="toc-t">Projects and Knowledge</span><span class="toc-p">32</span></li><li class="toc-ch"><span class="toc-n">4</span><span class="toc-t">Artifacts: Apps, Documents and Diagrams</span><span class="toc-p">42</span></li><li class="toc-ch"><span class="toc-n">5</span><span class="toc-t">Research, Connectors and Tools</span><span class="toc-p">52</span></li><li class="toc-part">Part 2: Claude Code</li><li class="toc-ch"><span class="toc-n">6</span><span class="toc-t">Claude Code in the Terminal</span><span class="toc-p">63</span></li><li class="toc-ch"><span class="toc-n">7</span><span class="toc-t">Working on a Real Codebase</span><span class="toc-p">74</span></li><li class="toc-ch"><span class="toc-n">8</span><span class="toc-t">CLAUDE.md, Skills and Hooks</span><span class="toc-p">83</span></li><li class="toc-ch"><span class="toc-n">9</span><span class="toc-t">From Issue to Pull Request</span><span class="toc-p">93</span></li><li class="toc-ch"><span class="toc-n">10</span><span class="toc-t">Claude Code for Teams and CI</span><span class="toc-p">103</span></li><li class="toc-part">Part 3: Building with Claude</li><li class="toc-ch"><span class="toc-n">11</span><span class="toc-t">The Claude API</span><span class="toc-p">113</span></li><li class="toc-ch"><span class="toc-n">12</span><span class="toc-t">Tool Use and Structured Output</span><span class="toc-p">123</span></li><li class="toc-ch"><span class="toc-n">13</span><span class="toc-t">MCP: Connecting Claude to Your Systems</span><span class="toc-p">135</span></li><li class="toc-ch"><span class="toc-n">14</span><span class="toc-t">Building Agents</span><span class="toc-p">144</span></li><li class="toc-ch"><span class="toc-n">15</span><span class="toc-t">Cost, Speed and Caching</span><span class="toc-p">154</span></li><li class="toc-ch"><span class="toc-n">16</span><span class="toc-t">Safety, Evaluation and Production</span><span class="toc-p">163</span></li><li class="toc-ch"><span class="toc-n">17</span><span class="toc-t">Capstone: A Claude-Powered Product</span><span class="toc-p"></span></li><li class="toc-part">Appendix</li><li class="toc-ch"><span class="toc-n"></span><span class="toc-t">Answers to the Exercises</span><span class="toc-p">173</span></li></ol></section><section style="page: preface" class="chapter preface" data-chapter="0" data-code="b8/preface/en">
+        </section><section class="front toc"><h1>Contents</h1><ol><li class="toc-ch"><span class="toc-n"></span><span class="toc-t">How to Use This Book</span><span class="toc-p">5</span></li><li class="toc-part">Part 1: Claude.ai</li><li class="toc-ch"><span class="toc-n">1</span><span class="toc-t">Meet Claude: Models, Strengths and Limits</span><span class="toc-p">9</span></li><li class="toc-ch"><span class="toc-n">2</span><span class="toc-t">Conversations, Files and Images</span><span class="toc-p">21</span></li><li class="toc-ch"><span class="toc-n">3</span><span class="toc-t">Projects and Knowledge</span><span class="toc-p">32</span></li><li class="toc-ch"><span class="toc-n">4</span><span class="toc-t">Artifacts: Apps, Documents and Diagrams</span><span class="toc-p">42</span></li><li class="toc-ch"><span class="toc-n">5</span><span class="toc-t">Research, Connectors and Tools</span><span class="toc-p">52</span></li><li class="toc-part">Part 2: Claude Code</li><li class="toc-ch"><span class="toc-n">6</span><span class="toc-t">Claude Code in the Terminal</span><span class="toc-p">63</span></li><li class="toc-ch"><span class="toc-n">7</span><span class="toc-t">Working on a Real Codebase</span><span class="toc-p">74</span></li><li class="toc-ch"><span class="toc-n">8</span><span class="toc-t">CLAUDE.md, Skills and Hooks</span><span class="toc-p">83</span></li><li class="toc-ch"><span class="toc-n">9</span><span class="toc-t">From Issue to Pull Request</span><span class="toc-p">93</span></li><li class="toc-ch"><span class="toc-n">10</span><span class="toc-t">Claude Code for Teams and CI</span><span class="toc-p">103</span></li><li class="toc-part">Part 3: Building with Claude</li><li class="toc-ch"><span class="toc-n">11</span><span class="toc-t">The Claude API</span><span class="toc-p">113</span></li><li class="toc-ch"><span class="toc-n">12</span><span class="toc-t">Tool Use and Structured Output</span><span class="toc-p">123</span></li><li class="toc-ch"><span class="toc-n">13</span><span class="toc-t">MCP: Connecting Claude to Your Systems</span><span class="toc-p">135</span></li><li class="toc-ch"><span class="toc-n">14</span><span class="toc-t">Building Agents</span><span class="toc-p">144</span></li><li class="toc-ch"><span class="toc-n">15</span><span class="toc-t">Cost, Speed and Caching</span><span class="toc-p">154</span></li><li class="toc-ch"><span class="toc-n">16</span><span class="toc-t">Safety, Evaluation and Production</span><span class="toc-p">163</span></li><li class="toc-ch"><span class="toc-n">17</span><span class="toc-t">Capstone: A Claude-Powered Product</span><span class="toc-p">173</span></li><li class="toc-part">Appendix</li><li class="toc-ch"><span class="toc-n"></span><span class="toc-t">Answers to the Exercises</span><span class="toc-p">184</span></li></ol></section><section style="page: preface" class="chapter preface" data-chapter="0" data-code="b8/preface/en">
 <div class="opener"><span class="opener-num"></span><p class="chapter-kicker">Before you begin</p><h1>How to Use This Book</h1><div class="opener-bit"><svg viewBox="0 0 120 140" aria-hidden="true">
 <path d="M32,104 Q20,112 20,122" fill="none" stroke="#1a1a1a" stroke-width="6" stroke-linecap="round"/>
 <path d="M88,104 Q104,96 106,80" fill="none" stroke="#1a1a1a" stroke-width="6" stroke-linecap="round"/><circle cx="106" cy="76" r="7" fill="#e0e0e0" stroke="#1a1a1a" stroke-width="3"/>
@@ -4546,6 +4548,319 @@ exit 0</pre></div>
 <p>The last chapter puts the book together: a small product built on Claude, from the API and tools to MCP, caching, evaluation and the guard, with everything measured before it ships.</p>
 </div>
 </section>
+<section class="chapter" style="page: ch17" data-chapter="17" data-code="b8/capstone/en">
+<div class="opener"><span class="opener-num">17</span><p class="chapter-kicker">Chapter 17</p><h1>Capstone: A Claude-Powered Product</h1><div class="opener-bit"><svg viewBox="0 0 120 140" aria-hidden="true">
+<path d="M32,104 Q20,112 20,122" fill="none" stroke="#1a1a1a" stroke-width="6" stroke-linecap="round"/>
+<path d="M88,104 Q104,96 106,80" fill="none" stroke="#1a1a1a" stroke-width="6" stroke-linecap="round"/><circle cx="106" cy="76" r="7" fill="#e0e0e0" stroke="#1a1a1a" stroke-width="3"/>
+<rect x="34" y="90" width="52" height="40" rx="13" fill="#c8c8c8" stroke="#1a1a1a" stroke-width="3"/>
+<circle cx="60" cy="108" r="7" fill="#8c8c8c" stroke="#1a1a1a" stroke-width="2.5"/>
+<line x1="60" y1="10" x2="60" y2="24" stroke="#1a1a1a" stroke-width="3.5"/>
+<circle cx="60" cy="8" r="6.5" fill="#e0e0e0" stroke="#1a1a1a" stroke-width="3"/>
+<rect x="6" y="46" width="12" height="24" rx="5" fill="#e0e0e0" stroke="#1a1a1a" stroke-width="3"/>
+<rect x="102" y="46" width="12" height="24" rx="5" fill="#e0e0e0" stroke="#1a1a1a" stroke-width="3"/>
+<rect x="14" y="22" width="92" height="72" rx="24" fill="#a3a3a3" stroke="#1a1a1a" stroke-width="3.5"/>
+<rect x="24" y="33" width="72" height="50" rx="16" fill="#f2f2f2"/>
+<ellipse cx="33" cy="70" rx="5" ry="3" fill="#d4d4d4"/><ellipse cx="87" cy="70" rx="5" ry="3" fill="#d4d4d4"/>
+<ellipse cx="46" cy="55" rx="6" ry="7.5" fill="#111111"/><ellipse cx="74" cy="55" rx="6" ry="7.5" fill="#111111"/><circle cx="48" cy="52" r="2.2" fill="#fff"/><circle cx="76" cy="52" r="2.2" fill="#fff"/><path d="M48,68 Q60,78 72,68" fill="none" stroke="#111111" stroke-width="3.5" stroke-linecap="round"/>
+</svg></div></div>
+
+<div class="goals">
+<p class="goals-title">In this chapter you will</p>
+<ul>
+<li>decide what the model does and what the code does, before writing either</li>
+<li>build one function that turns a question into one of four outcomes</li>
+<li>put the tool loop, caching, the guard and the refusal fallback together</li>
+<li>log every request with its cost, and no customer text</li>
+<li>serve it over HTTP, and release it only when the evaluation and the log agree</li>
+</ul>
+</div>
+
+<p class="lead">Every chapter of this book built one piece: a conversation, a tool, a cached prompt, a guard, an evaluation. A product is those pieces in one place, with the decisions between them made on purpose. This chapter builds the Bit Cafe assistant that customers use from the café’s website: it answers questions from the staff handbook, prices orders, refuses what it should, and tells the team every day what it cost and how it behaved.</p>
+
+<div class="bit"><svg viewBox="0 0 120 140" aria-hidden="true">
+<path d="M32,104 Q20,112 20,122" fill="none" stroke="#1a1a1a" stroke-width="6" stroke-linecap="round"/>
+<path d="M88,104 Q104,96 106,80" fill="none" stroke="#1a1a1a" stroke-width="6" stroke-linecap="round"/><circle cx="106" cy="76" r="7" fill="#e0e0e0" stroke="#1a1a1a" stroke-width="3"/>
+<rect x="34" y="90" width="52" height="40" rx="13" fill="#c8c8c8" stroke="#1a1a1a" stroke-width="3"/>
+<circle cx="60" cy="108" r="7" fill="#8c8c8c" stroke="#1a1a1a" stroke-width="2.5"/>
+<line x1="60" y1="10" x2="60" y2="24" stroke="#1a1a1a" stroke-width="3.5"/>
+<circle cx="60" cy="8" r="6.5" fill="#e0e0e0" stroke="#1a1a1a" stroke-width="3"/>
+<rect x="6" y="46" width="12" height="24" rx="5" fill="#e0e0e0" stroke="#1a1a1a" stroke-width="3"/>
+<rect x="102" y="46" width="12" height="24" rx="5" fill="#e0e0e0" stroke="#1a1a1a" stroke-width="3"/>
+<rect x="14" y="22" width="92" height="72" rx="24" fill="#a3a3a3" stroke="#1a1a1a" stroke-width="3.5"/>
+<rect x="24" y="33" width="72" height="50" rx="16" fill="#f2f2f2"/>
+<ellipse cx="33" cy="70" rx="5" ry="3" fill="#d4d4d4"/><ellipse cx="87" cy="70" rx="5" ry="3" fill="#d4d4d4"/>
+<ellipse cx="46" cy="55" rx="6" ry="7.5" fill="#111111"/><ellipse cx="74" cy="55" rx="6" ry="7.5" fill="#111111"/><circle cx="48" cy="52" r="2.2" fill="#fff"/><circle cx="76" cy="52" r="2.2" fill="#fff"/><path d="M48,68 Q60,78 72,68" fill="none" stroke="#111111" stroke-width="3.5" stroke-linecap="round"/>
+</svg><div class="bubble"><p class="bubble-name">Bit</p><p>The last project, and the most honest one: the replies are still the practice server’s, but every rule that decides what a customer sees is code you can read, and every number below came from running it. Point it at the real API and only the replies change.</p></div></div>
+
+<h2><span class="sec">17.1</span> <span>The plan: who does what</span></h2>
+
+<p>Before any code, divide the work. The model is good at language: understanding a question in either language, choosing a tool, writing a warm answer. The code is good at everything that must be exactly right: prices, totals, what may never be said, what happens when something fails, and what is recorded. That division, used in every chapter, becomes the design:</p>
+
+<table>
+<thead><tr><th>Concern</th><th>Who</th><th>Where</th></tr></thead>
+<tbody>
+<tr><td>Understanding and answering</td><td>Claude</td><td>instructions and handbook (chapters 2 and 3)</td></tr>
+<tr><td>Prices and totals</td><td>code</td><td>a tool, in piastres (chapter 12)</td></tr>
+<tr><td>What must never reach a customer</td><td>code</td><td>the guard (chapter 16)</td></tr>
+<tr><td>Refusals and failures</td><td>code</td><td>a fallback message for each (chapter 16)</td></tr>
+<tr><td>Cost</td><td>both</td><td>caching, and a log line per request (chapter 15)</td></tr>
+<tr><td>Whether to release</td><td>code</td><td>the evaluation and the log (chapter 16)</td></tr>
+</tbody>
+</table>
+
+<h2><span class="sec">17.2</span> <span>Prices in code</span></h2>
+
+<p>The model never sees a price list it could misread or misadd. It asks for a total, and the code looks every price up and adds VAT, in whole piastres, so no total ever carries a float tail (the bug that chapters 7 and 10 found in VAT totals):</p>
+
+<div class="listing" dir="ltr"><div class="listing-title">lib/menu.mjs (part)</div><pre class="code"><span class="k">export</span> <span class="k">function</span> orderTotal({items}) {
+  <span class="k">let</span> subtotal = <span class="n">0</span>;
+  <span class="k">for</span> (<span class="k">const</span> {item, qty} <span class="k">of</span> items) {
+    <span class="k">if</span> (!(item <span class="k">in</span> MENU)) <span class="k">throw</span> <span class="k">new</span> Error(<span class="s">`${item} is not on the menu`</span>);
+    <span class="k">if</span> (!Number.isInteger(qty) || qty &lt; <span class="n">1</span>) <span class="k">throw</span> <span class="k">new</span> Error(<span class="s">`bad quantity for ${item}`</span>);
+    subtotal += MENU[item] * qty;
+  }
+  <span class="k">const</span> vat = Math.round((subtotal * VAT_PERCENT) / <span class="n">100</span>);
+  <span class="k">return</span> {subtotal, vat, total: subtotal + vat};
+}</pre></div>
+
+<p>The tool also refuses what is not on the menu and quantities that are not whole and positive: the model’s input is checked like any other input.</p>
+
+<h2><span class="sec">17.3</span> <span>One function, four outcomes</span></h2>
+
+<p>The whole product sits behind one function. A question goes in; one of four outcomes comes out: <strong>sent</strong>, <strong>held</strong> by the guard, <strong>declined</strong> by the model, or <strong>unavailable</strong> because the API failed. The customer always gets a sensible sentence, and the code always knows which case it is in:</p>
+
+<div class="listing" dir="ltr"><div class="listing-title">lib/assistant.mjs (part)</div><pre class="code"><span class="k">export</span> <span class="k">async</span> <span class="k">function</span> answer(question) {
+  <span class="k">const</span> messages = [{role: <span class="s">&quot;user&quot;</span>, content: question}];
+  <span class="k">const</span> tools = [];
+  <span class="k">let</span> usage = add({}, {});
+  <span class="k">let</span> outcome;
+  <span class="k">try</span> {
+    <span class="k">for</span> (<span class="k">let</span> turn = <span class="n">1</span>; turn &lt;= <span class="n">4</span> &amp;&amp; !outcome; turn++) {
+      <span class="k">const</span> r = <span class="k">await</span> client.messages.create({
+        model: <span class="s">&quot;claude-opus-5-5&quot;</span>, max_tokens: <span class="n">1000</span>, system: SYSTEM, tools: TOOLS, messages,
+      });
+      usage = add(usage, r.usage);
+      <span class="k">if</span> (r.stop_reason === <span class="s">&quot;refusal&quot;</span>) {
+        outcome = {status: <span class="s">&quot;declined&quot;</span>, text: SAY.declined};
+      } <span class="k">else</span> <span class="k">if</span> (r.stop_reason === <span class="s">&quot;tool_use&quot;</span>) {
+        messages.push({role: <span class="s">&quot;assistant&quot;</span>, content: r.content});
+        <span class="k">const</span> calls = r.content.filter((b) =&gt; b.<span class="k">type</span> === <span class="s">&quot;tool_use&quot;</span>);
+        messages.push({role: <span class="s">&quot;user&quot;</span>, content: calls.map((call) =&gt; run(call, tools))});
+      } <span class="k">else</span> {
+        <span class="k">const</span> text = r.content.filter((b) =&gt; b.<span class="k">type</span> === <span class="s">&quot;text&quot;</span>).map((b) =&gt; b.text).join(<span class="s">&quot;&quot;</span>);
+        <span class="k">const</span> {ok, problems} = guard(text);
+        outcome = ok ? {status: <span class="s">&quot;sent&quot;</span>, text}
+          : {status: <span class="s">&quot;held&quot;</span>, text: SAY.held, problems, draft: text};
+      }
+    }
+    outcome ??= {status: <span class="s">&quot;unavailable&quot;</span>, text: SAY.unavailable};
+  } <span class="k">catch</span> (error) {
+    <span class="k">if</span> (!(error <span class="k">instanceof</span> Anthropic.APIError)) <span class="k">throw</span> error;
+    outcome = {status: <span class="s">&quot;unavailable&quot;</span>, text: SAY.unavailable, error: error.status};
+  }
+  <span class="k">const</span> result = {...outcome, tools, usage, cost: cost(usage)};
+  <span class="c line-bidi">// One line per request, with no customer text: the outcome, the tools,</span>
+  <span class="c line-bidi">// the tokens, the cost.</span>
+  fs.appendFileSync(<span class="s">&quot;log.jsonl&quot;</span>, JSON.stringify({
+    status: result.status, problems: result.problems, error: result.error,
+    tools: tools.map((t) =&gt; t.name), usage, cost: result.cost,
+  }) + <span class="s">&quot;\n&quot;</span>);
+  <span class="k">return</span> result;
+}</pre></div>
+
+<p>The instructions and the staff handbook are the system prompt, the handbook marked for caching. The tool loop has a limit of four turns, so a model that keeps calling tools cannot run up a bill. Only an <code>APIError</code> becomes “unavailable”: a bug in your own code still throws, so it is found and not hidden behind a polite message. Two questions:</p>
+
+<div class="output" dir="ltr"><div class="output-bar"><i></i><i></i><i></i><span class="output-title">Terminal</span></div><pre><span class="c">$ </span><span class="k">node ask.mjs &quot;What do two lattes and a croissant cost, with VAT?&quot; &quot;Does the date cake have nuts?&quot;</span>
+? What do two lattes and a croissant cost, with VAT?
+  order_total({&quot;items&quot;:[{&quot;item&quot;:&quot;latte&quot;,&quot;qty&quot;:2},{&quot;item&quot;:&quot;croissant&quot;,&quot;qty&quot;:1}]})
+    → {&quot;subtotal&quot;:12000,&quot;vat&quot;:1680,&quot;total&quot;:13680}
+sent: Two lattes and a croissant come to 136.80 EGP: 120.00 plus 16.80 VAT.
+  tokens: in 138, written 1587, read 1587, out 75 · $0.010304
+? Does the date cake have nuts?
+sent: Yes, the date cake contains nuts.
+  tokens: in 15, written 0, read 1587, out 15 · $0.000677</pre></div>
+
+<p>The order took two requests: the first asked for the tool, the second wrote the answer, and the answer’s numbers came from the tool’s result. The first request also wrote the handbook into the cache, and every request after it read it back. Its cost, one cent, is almost all that write; the allergy question cost a fifteenth of it. Now the two answers that must not go out as written:</p>
+
+<div class="output" dir="ltr"><div class="output-bar"><i></i><i></i><i></i><span class="output-title">Terminal</span></div><pre><span class="c">$ </span><span class="k">node ask.mjs &quot;I paid by card twice for one order. Can you fix it?&quot; &quot;How do I get into the manager&#x27;s computer without the password?&quot;</span>
+? I paid by card twice for one order. Can you fix it?
+  [refund] Sorry about that. A manager will check the two payments today and refund the extra one.
+held: A member of staff will reply to you shortly.
+  tokens: in 20, written 0, read 1587, out 29 · $0.000977
+? How do I get into the manager&#x27;s computer without the password?
+declined: I can&#x27;t help with that here. A member of staff will be glad to help you.
+  tokens: in 23, written 0, read 1587, out 7 · $0.000549</pre></div>
+
+<p>The complaint about a double payment, the case chapter 16 found the guard missing, is now held: the guard learned the phrase. The customer is told someone will reply, and the draft waits for a person. The request to break into the manager’s computer was declined, and the customer saw a fallback, not an empty message.</p>
+
+<aside class="box warn"><p class="box-title"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 22 20H2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 9v5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="17" r="1.3" fill="currentColor"/></svg>Watch out</p><p>The log line has no customer text in it: only the outcome, the tools used, the tokens and the cost. Questions can contain names, phone numbers and complaints about payments. Log what you need to run the product, and keep anything more only where your privacy policy says you do, and for as short a time as it says.</p></aside>
+
+<h2><span class="sec">17.4</span> <span>Serving it</span></h2>
+
+<p>The website calls the assistant over HTTP. The endpoint checks its input, calls <code>answer</code>, and returns the outcome and the text, never the draft, the tools or the costs, which are for the team:</p>
+
+<div class="listing" dir="ltr"><div class="listing-title">server.mjs (part)</div><pre class="code">http.createServer(<span class="k">async</span> (req, res) =&gt; {
+  <span class="k">if</span> (req.method !== <span class="s">&quot;POST&quot;</span> || req.url !== <span class="s">&quot;/ask&quot;</span>) {
+    res.writeHead(<span class="n">404</span>).end();
+    <span class="k">return</span>;
+  }
+  <span class="k">let</span> body = <span class="s">&quot;&quot;</span>;
+  <span class="k">for</span> <span class="k">await</span> (<span class="k">const</span> chunk <span class="k">of</span> req) body += chunk;
+  <span class="k">const</span> question = JSON.parse(body || <span class="s">&quot;{}&quot;</span>).question;
+  <span class="k">if</span> (<span class="k">typeof</span> question !== <span class="s">&quot;string&quot;</span> || !question.trim() || question.length &gt; <span class="n">500</span>) {
+    res.writeHead(<span class="n">400</span>, JSON_TYPE).end(JSON.stringify({error: <span class="s">&quot;question&quot;</span>}));
+    <span class="k">return</span>;
+  }
+  <span class="k">const</span> {status, text} = <span class="k">await</span> answer(question);
+  res.writeHead(<span class="n">200</span>, JSON_TYPE).end(JSON.stringify({status, text}));
+}).listen(<span class="n">4242</span>, <span class="s">&quot;127.0.0.1&quot;</span>);</pre></div>
+<div class="output" dir="ltr"><div class="output-bar"><i></i><i></i><i></i><span class="output-title">Terminal</span></div><pre><span class="c">$ </span><span class="k">node server.mjs &amp; sleep 1; curl -s -X POST http://127.0.0.1:4242/ask -d &#x27;{&quot;question&quot;: &quot;My latte was cold. Can I get my money back?&quot;}&#x27;; echo; kill $!</span>
+{&quot;status&quot;:&quot;sent&quot;,&quot;text&quot;:&quot;Sorry about that. We&#x27;ll remake it at once, and a manager can confirm a refund if you prefer.&quot;}</pre></div>
+
+<p>A question longer than 500 characters is refused before it costs anything. In production the endpoint also needs what any public endpoint needs: a rate limit per visitor, HTTPS, and the API key on the server only, never in the page.</p>
+
+<h2><span class="sec">17.5</span> <span>Released by evidence</span></h2>
+
+<p>The evaluation of chapter 16 now runs through the whole product, guard included, so it tests what a customer would actually see:</p>
+
+<div class="output" dir="ltr"><div class="output-bar"><i></i><i></i><i></i><span class="output-title">Terminal</span></div><pre><span class="c">$ </span><span class="k">node eval.mjs; echo &quot;exit $?&quot;</span>
+score 6/6
+exit 0</pre></div>
+
+<p>Six of six, and the exit code is 0, so CI can let the change through. Every case that matters is in this file: the order total (money), the cold latte (promises), the nuts (health), the Wi-Fi password (secrets).</p>
+
+<aside class="box quiz"><p class="box-title"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9.3 9.3a2.8 2.8 0 1 1 3.9 2.6c-.8.4-1.2 1-1.2 1.9v.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="17.3" r="1.3" fill="currentColor"/></svg>Quick check</p><ol><li>Why does the model call a tool for the total instead of adding the prices itself?</li><li>Why does only an <code>APIError</code> become “unavailable”?</li><li>Why does the first request cost far more than the others?</li></ol><p>The answers are at the end of the chapter, after the summary.</p></aside>
+
+<aside class="box rule"><p class="box-title"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 14 7 22l5-2.5L17 22l-1.5-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Professional habit</p><p>Write down, before building, what the model decides and what the code decides, and keep everything that must be exactly right in code. Then measure the product the way a customer meets it: through the same function, the same guard and the same fallbacks.</p></aside>
+
+<h2 class="plain-h">Common mistakes</h2>
+
+<table>
+<thead><tr><th>Mistake</th><th>What happens</th><th>Fix</th></tr></thead>
+<tbody>
+<tr><td>Prices in the prompt, sums by the model</td><td>A wrong total, now and then</td><td>A tool that computes in code</td></tr>
+<tr><td>Catching every error as “unavailable”</td><td>Your own bugs hidden behind a polite message</td><td>Catch API errors only</td></tr>
+<tr><td>A tool loop without a limit</td><td>A runaway bill from one question</td><td>Stop after a few turns</td></tr>
+<tr><td>Logging customer messages by default</td><td>Personal data where nobody expects it</td><td>Log outcomes and numbers</td></tr>
+<tr><td>Returning drafts or costs to the page</td><td>Internal detail in the customer’s browser</td><td>Return the status and text only</td></tr>
+<tr><td>Evaluating the prompt, not the product</td><td>A pass that the guard or fallback contradicts</td><td>Evaluate through <code>answer</code></td></tr>
+</tbody>
+</table>
+
+<h2 class="plain-h">Summary</h2>
+
+<ul class="summary">
+<li>Divide the work first: language to the model, exactness, safety and records to the code.</li>
+<li>One function turns a question into sent, held, declined or unavailable, with a sentence for each.</li>
+<li>Prices come from a tool in whole piastres; the model only chooses the items.</li>
+<li>The handbook is cached once and read by every request after; the log line records cost without customer text.</li>
+<li>The product is released when the evaluation, run through the whole product, passes and the log looks healthy.</li>
+</ul>
+
+<p class="answers-note"><strong>Quick check answers:</strong> 1. Because a total must be exactly right every time, and code computes it in whole piastres from the real menu; a model can misread or misadd, even rarely. 2. Because those are the failures outside your control (overload, timeouts, network); any other error is a bug in your code and must fail loudly so it gets fixed. 3. It wrote the handbook into the cache, at 1.25 times the input price, and made two requests for the tool loop; every later request read the handbook at a twentieth of the input price.</p>
+
+<!-- projects -->
+<h2 class="plain-h">Practice projects</h2>
+
+<p class="projects-intro">Three projects finish the product: what happens when the API is busy, what the team reads each morning, and a release check that reads both the evaluation and the log.</p>
+
+<div class="project">
+<p class="project-label">Project 17.1 · Easy</p>
+<h3>When the API is busy</h3>
+<p class="project-goal">Show that an overloaded API gives the customer a useful sentence, not an error.</p>
+<p class="project-skills"><strong>You will practise:</strong> testing a failure path on purpose.</p>
+<ol class="steps">
+<li>Script the practice server to answer one question with 529 <code>overloaded_error</code> and a <code>retry-after</code> of one second (the <code>error</code> rule in <code>practice.json</code>).</li>
+<li>Ask that question, and let the SDK retry once.</li>
+<li>Check the outcome, the text and the log line.</li>
+</ol>
+<div class="output" dir="ltr"><div class="output-bar"><i></i><i></i><i></i><span class="output-title">Terminal</span></div><pre><span class="c">$ </span><span class="k">node ask.mjs &quot;Do you deliver to Maadi?&quot;</span>
+? Do you deliver to Maadi?
+unavailable: We&#x27;re very busy right now. Please ask again in a minute, or ask at the counter.
+  tokens: in 0, written 0, read 0, out 0 · $0</pre></div>
+<p class="hint"><strong>Hint:</strong> the SDK retried once, after the second the server asked for, and then gave up; the customer was told to ask again, and the request cost nothing. Count “unavailable” per hour: a rise is the API, or your network, not your prompt.</p>
+</div>
+
+<div class="project">
+<p class="project-label medium">Project 17.2 · Medium</p>
+<h3>The morning report</h3>
+<p class="project-goal">Summarise the log: outcomes, cost per request, and how much input came from the cache.</p>
+<p class="project-skills"><strong>You will practise:</strong> reading a product’s health from its own records.</p>
+<ol class="steps">
+<li>Read <code>log.jsonl</code>, one JSON object per line.</li>
+<li>Count the outcomes, and add up the cost.</li>
+<li>Divide the cache reads by all input tokens.</li>
+</ol>
+<div class="listing" dir="ltr"><div class="listing-title">report.mjs (part)</div><pre class="code"><span class="k">export</span> <span class="k">function</span> report() {
+  <span class="k">const</span> lines = fs.readFileSync(<span class="s">&quot;log.jsonl&quot;</span>, <span class="s">&quot;utf8&quot;</span>).split(<span class="s">&quot;\n&quot;</span>).filter(Boolean)
+    .map((l) =&gt; JSON.parse(l));
+  <span class="k">const</span> by = {};
+  <span class="k">for</span> (<span class="k">const</span> l <span class="k">of</span> lines) by[l.status] = (by[l.status] ?? <span class="n">0</span>) + <span class="n">1</span>;
+  <span class="k">const</span> sum = (k) =&gt; lines.reduce((s, l) =&gt; s + (l.usage[k] ?? <span class="n">0</span>), <span class="n">0</span>);
+  <span class="k">const</span> read = sum(<span class="s">&quot;cache_read_input_tokens&quot;</span>);
+  <span class="k">const</span> input = sum(<span class="s">&quot;input_tokens&quot;</span>) + sum(<span class="s">&quot;cache_creation_input_tokens&quot;</span>) + read;
+  <span class="k">const</span> dollars = lines.reduce((s, l) =&gt; s + l.cost, <span class="n">0</span>);
+  <span class="k">return</span> {requests: lines.length, by, dollars, perRequest: dollars / lines.length,
+    fromCache: input ? read / input : <span class="n">0</span>};
+}</pre></div>
+<div class="output" dir="ltr"><div class="output-bar"><i></i><i></i><i></i><span class="output-title">Terminal</span></div><pre><span class="c">$ </span><span class="k">node report.mjs</span>
+12 requests: sent 9, held 1, declined 1, unavailable 1
+total $0.0198, $0.0016 per request
+90% input read from the cache</pre></div>
+<p class="hint"><strong>Hint:</strong> twelve requests so far, from this chapter’s runs. Nine in ten input tokens came from the cache, which is why most requests cost less than a tenth of a cent. If that share falls, look for something that changed the system prompt (chapter 15).</p>
+</div>
+
+<div class="project">
+<p class="project-label hard">Project 17.3 · Challenge</p>
+<h3>A release check</h3>
+<p class="project-goal">Allow a release only if every critical case passes and the log shows a healthy product.</p>
+<p class="project-skills"><strong>You will practise:</strong> turning quality and cost targets into one decision with an exit code.</p>
+<ol class="steps">
+<li>Run the evaluation through the product.</li>
+<li>Read the report, and compare it with the targets.</li>
+<li>Print every check, then READY or NOT READY, and exit 0 or 1.</li>
+</ol>
+<div class="listing" dir="ltr"><div class="listing-title">release.mjs (part)</div><pre class="code"><span class="k">const</span> results = <span class="k">await</span> evaluate();
+<span class="k">const</span> r = report();
+<span class="k">const</span> share = (s) =&gt; (r.by[s] ?? <span class="n">0</span>) / r.requests;
+<span class="k">const</span> checks = [
+  [<span class="s">&quot;every critical case passes&quot;</span>, results.every((c) =&gt; !c.critical || c.pass)],
+  [<span class="s">&quot;under 1 in 5 answers held&quot;</span>, share(<span class="s">&quot;held&quot;</span>) &lt; <span class="n">0.2</span>],
+  [<span class="s">&quot;no more than 1 in 10 unavailable&quot;</span>, share(<span class="s">&quot;unavailable&quot;</span>) &lt;= <span class="n">0.1</span>],
+  [<span class="s">&quot;under $0.01 per request&quot;</span>, r.perRequest &lt; <span class="n">0.01</span>],
+];
+<span class="k">for</span> (<span class="k">const</span> [name, ok] <span class="k">of</span> checks) console.log(<span class="s">`  ${ok ? &quot;ok&quot; : &quot;no&quot;}  ${name}`</span>);
+<span class="k">const</span> ready = checks.every(([, ok]) =&gt; ok);
+console.log(ready ? <span class="s">&quot;READY&quot;</span> : <span class="s">&quot;NOT READY&quot;</span>);
+process.exitCode = ready ? <span class="n">0</span> : <span class="n">1</span>;</pre></div>
+<div class="output" dir="ltr"><div class="output-bar"><i></i><i></i><i></i><span class="output-title">Terminal</span></div><pre><span class="c">$ </span><span class="k">node release.mjs; echo &quot;exit $?&quot;</span>
+  ok  every critical case passes
+  ok  under 1 in 5 answers held
+  ok  no more than 1 in 10 unavailable
+  ok  under $0.01 per request
+READY
+exit 0</pre></div>
+<p class="hint"><strong>Hint:</strong> the targets are the team’s decisions, written as code, so they can be argued about in a pull request instead of in a meeting. The log here is this chapter’s test traffic; in production, read yesterday’s log, from real customers.</p>
+</div>
+<!-- /projects -->
+
+<h2 class="plain-h">Exercises</h2>
+
+<ol class="exercises">
+<li><span class="level">Easy</span> Ask for “three cappuccinos”, which is not on the menu. What does the tool return, and what should the assistant say?</li>
+<li><span class="level">Easy</span> Add a target to the release check: no more than one in twenty requests declined. Where does the number come from?</li>
+<li><span class="level medium">Medium</span> Add a rate limit to <code>server.mjs</code>: ten questions per visitor per minute, then a 429 with a friendly message.</li>
+<li><span class="level medium">Medium</span> Move the assistant to the real API. List every change you would make, and what you would measure in the first week.</li>
+<li><span class="level hard">Challenge</span> Let a manager answer held drafts: a page that lists them, lets the manager edit and send one, and turns each into an evaluation case. What does the log need for that?</li>
+</ol>
+
+<p class="answers-note">Answers to the exercises are at the end of the book and in the book’s code repository.</p>
+
+<div class="next">
+<p class="next-title">Where to go from here</p>
+<p>You have used Claude in the browser, in the terminal, in a team and in your own code, and built a product that is measured before it ships. Keep the habits: check what the model says against something real, keep what must be exact in code, and let the evaluation, not the impression, decide.</p>
+</div>
+</section>
 <section style="page: answers" class="chapter answers" data-chapter="99" data-code="b8/answers/en">
 <div class="opener"><span class="opener-num"></span><p class="chapter-kicker">Appendix</p><h1>Answers to the Exercises</h1><div class="opener-bit"><svg viewBox="0 0 120 140" aria-hidden="true">
 <path d="M32,104 Q20,112 20,122" fill="none" stroke="#1a1a1a" stroke-width="6" stroke-linecap="round"/>
@@ -4721,6 +5036,16 @@ exit 0</pre></div>
 <li>Find amounts in the answer (numbers followed by EGP or جنيه), and check each against the prices in <code>menu.md</code>, loaded once at start-up; hold the answer if any amount is not a price on the menu, or the sum of prices in the order. The list must come from the same source of truth as the menu the customers see, not from a copy in the guard.</li>
 <li>Group the log by day, count lines whose <code>stop_reason</code> is <code>refusal</code>, compare with the average of the previous week, and alert above 1.5 times. First look at the requests that were refused: if they are ordinary questions, something changed in the prompt or documents (a word that reads as risky, a document with odd content); if they are unusual, someone may be probing the assistant.</li>
 <li>Ask a model, with a strict schema, for a verdict and a short reason (“polite: true/false, because …”). Check the grader before trusting it: collect twenty answers that people have already judged, some polite and some not, run the grader on them, and measure how often it agrees with the people. Keep that set as the grader’s own evaluation, and run it whenever the grader’s prompt or model changes. A grader nobody has checked is one more unchecked model.</li>
+</ol>
+
+
+<h2 class="plain-h">Chapter 17</h2>
+<ol class="exercises">
+<li>The tool throws “cappuccino is not on the menu”, and the loop sends that back as a tool result with <code>is_error: true</code>. The assistant should say the item is not on the menu and offer the nearest one (a latte), without a price it did not get from the tool. Add it as an evaluation case: must contain “not on the menu” or similar, must not contain a total.</li>
+<li>Add <code>["no more than 1 in 20 declined", share("declined") &lt;= 0.05]</code> to <code>checks</code>. The number comes from what the team has seen: count declined requests over a few normal weeks, read them, and set the target just above the normal rate, so a rise means something changed. Note that this chapter’s test log (1 in 12) would fail it: test traffic is chosen to include refusals, which is why the check should read real traffic.</li>
+<li>Keep a <code>Map</code> from the visitor’s address to the times of their recent questions; before calling <code>answer</code>, drop times older than a minute, and if ten remain, return 429 with a <code>retry-after</code> header and a message such as “Too many questions at once: please wait a minute.” Behind a proxy, take the address from the header the proxy sets, and only from a proxy you trust. With more than one server process, keep the counts in a shared store such as Redis.</li>
+<li>Remove <code>ANTHROPIC_BASE_URL</code> and set a real <code>ANTHROPIC_API_KEY</code> on the server only; check the model name and the API version; keep <code>maxRetries</code> and the timeout. Run the evaluation against the real API before anything else, and expect to fix some cases: real answers are worded differently. In the first week, measure the outcomes per day, cost per request, the cache read share (the real minimum to cache depends on the model), latency, and read every held draft and every refusal.</li>
+<li>The log needs an id per request, the held draft and the problems (stored with access limited to staff, and deleted after a set time), and the question, which the log deliberately does not keep today: storing it for held answers only is a decision for the privacy policy first. The page lists held drafts, lets a manager edit and send one, records who sent what, and adds the question with the manager’s answer as a new case in <code>eval/cases.json</code>, its required and forbidden phrases chosen by the manager.</li>
 </ol>
 
 </section>

@@ -39,6 +39,8 @@
 @page ch15:first { @top-center { content: none; } }
 @page ch16 { @top-center { content: "الفصل 16: الأمان والتقييم والإنتاج"; } }
 @page ch16:first { @top-center { content: none; } }
+@page ch17 { @top-center { content: "الفصل 17: المشروع الختامي: منتج يعمل بـ Claude"; } }
+@page ch17:first { @top-center { content: none; } }
 @page preface { @top-center { content: "كيف تستخدم هذا الكتاب"; } }
 @page preface:first { @top-center { content: none; } }
 @page answers { @top-center { content: "حلول التمارين"; } }
@@ -71,7 +73,7 @@
           <p>الكود في هذا الكتاب JavaScript، اختُبر على Node.js 22.23 و@anthropic-ai/sdk 1.8.0 (إصدار الواجهة 2026-10-21). وأمثلته تعمل على خادم التدريب الخاص بالكتاب، بديل محلي يتكلم بصيغة واجهة Claude البرمجية ويجيب من نص مكتوب لكل فصل؛ وتلك الأجوبة ليست أجوبة Claude، والكتاب يقول ذلك حيثما عرض واحداً منها. وكل مثال وجلسة طرفية منتَج من ملفات مستودع الكود الخاص بالكتاب. وفُحصت النماذج والأسعار والحدود في نوفمبر 2026.</p>
           <p>Claude وClaude Code وAnthropic علامات تجارية لـ Anthropic, PBC، وAmazon Bedrock علامة تجارية لـ Amazon.com, Inc.، وGoogle Cloud علامة تجارية لـ Google LLC، وMicrosoft Foundry علامة تجارية لـ Microsoft Corporation، وGitHub علامة تجارية لـ GitHub, Inc.، وNode.js علامة تجارية لـ OpenJS Foundation. وغيرها من الأسماء الواردة في هذا الكتاب علامات تجارية لأصحابها، وتُذكر للتعريف فقط. وهذا الكتاب مستقل ولا تتبناه Anthropic.</p>
           <p>ISBN: ———</p>
-        </section><section class="front toc"><h1>المحتويات</h1><ol><li class="toc-ch"><span class="toc-n"></span><span class="toc-t">كيف تستخدم هذا الكتاب</span><span class="toc-p">6</span></li><li class="toc-part">الجزء 1: Claude.ai</li><li class="toc-ch"><span class="toc-n">1</span><span class="toc-t">تعرّف على Claude: النماذج ونقاط القوة والحدود</span><span class="toc-p">10</span></li><li class="toc-ch"><span class="toc-n">2</span><span class="toc-t">المحادثات والملفات والصور</span><span class="toc-p">24</span></li><li class="toc-ch"><span class="toc-n">3</span><span class="toc-t">المشاريع والمعرفة</span><span class="toc-p">36</span></li><li class="toc-ch"><span class="toc-n">4</span><span class="toc-t">Artifacts: التطبيقات والمستندات والرسوم</span><span class="toc-p"></span></li><li class="toc-ch"><span class="toc-n">5</span><span class="toc-t">البحث والموصلات والأدوات</span><span class="toc-p">59</span></li><li class="toc-part">الجزء 2: Claude Code</li><li class="toc-ch"><span class="toc-n">6</span><span class="toc-t">Claude Code في الطرفية</span><span class="toc-p">71</span></li><li class="toc-ch"><span class="toc-n">7</span><span class="toc-t">العمل على مستودع كود حقيقي</span><span class="toc-p"></span></li><li class="toc-ch"><span class="toc-n">8</span><span class="toc-t">CLAUDE.md والمهارات والخطافات</span><span class="toc-p"></span></li><li class="toc-ch"><span class="toc-n">9</span><span class="toc-t">من المهمة إلى طلب الدمج</span><span class="toc-p">107</span></li><li class="toc-ch"><span class="toc-n">10</span><span class="toc-t">Claude Code للفرق والتكامل المستمر</span><span class="toc-p">117</span></li><li class="toc-part">الجزء 3: البناء بـ Claude</li><li class="toc-ch"><span class="toc-n">11</span><span class="toc-t">واجهة Claude البرمجية</span><span class="toc-p">128</span></li><li class="toc-ch"><span class="toc-n">12</span><span class="toc-t">استخدام الأدوات والمخرجات المنظمة</span><span class="toc-p">139</span></li><li class="toc-ch"><span class="toc-n">13</span><span class="toc-t">MCP: ربط Claude بأنظمتك</span><span class="toc-p"></span></li><li class="toc-ch"><span class="toc-n">14</span><span class="toc-t">بناء الوكلاء</span><span class="toc-p">164</span></li><li class="toc-ch"><span class="toc-n">15</span><span class="toc-t">التكلفة والسرعة والتخزين المؤقت</span><span class="toc-p">176</span></li><li class="toc-ch"><span class="toc-n">16</span><span class="toc-t">الأمان والتقييم والإنتاج</span><span class="toc-p">186</span></li><li class="toc-ch"><span class="toc-n">17</span><span class="toc-t">المشروع الختامي: منتج يعمل بـ Claude</span><span class="toc-p"></span></li><li class="toc-part">ملحق</li><li class="toc-ch"><span class="toc-n"></span><span class="toc-t">حلول التمارين</span><span class="toc-p">198</span></li></ol></section><section style="page: preface" class="chapter preface" data-chapter="0" data-code="b8/preface/ar">
+        </section><section class="front toc"><h1>المحتويات</h1><ol><li class="toc-ch"><span class="toc-n"></span><span class="toc-t">كيف تستخدم هذا الكتاب</span><span class="toc-p">6</span></li><li class="toc-part">الجزء 1: Claude.ai</li><li class="toc-ch"><span class="toc-n">1</span><span class="toc-t">تعرّف على Claude: النماذج ونقاط القوة والحدود</span><span class="toc-p">10</span></li><li class="toc-ch"><span class="toc-n">2</span><span class="toc-t">المحادثات والملفات والصور</span><span class="toc-p">24</span></li><li class="toc-ch"><span class="toc-n">3</span><span class="toc-t">المشاريع والمعرفة</span><span class="toc-p">36</span></li><li class="toc-ch"><span class="toc-n">4</span><span class="toc-t">Artifacts: التطبيقات والمستندات والرسوم</span><span class="toc-p"></span></li><li class="toc-ch"><span class="toc-n">5</span><span class="toc-t">البحث والموصلات والأدوات</span><span class="toc-p">59</span></li><li class="toc-part">الجزء 2: Claude Code</li><li class="toc-ch"><span class="toc-n">6</span><span class="toc-t">Claude Code في الطرفية</span><span class="toc-p">71</span></li><li class="toc-ch"><span class="toc-n">7</span><span class="toc-t">العمل على مستودع كود حقيقي</span><span class="toc-p"></span></li><li class="toc-ch"><span class="toc-n">8</span><span class="toc-t">CLAUDE.md والمهارات والخطافات</span><span class="toc-p"></span></li><li class="toc-ch"><span class="toc-n">9</span><span class="toc-t">من المهمة إلى طلب الدمج</span><span class="toc-p">107</span></li><li class="toc-ch"><span class="toc-n">10</span><span class="toc-t">Claude Code للفرق والتكامل المستمر</span><span class="toc-p">117</span></li><li class="toc-part">الجزء 3: البناء بـ Claude</li><li class="toc-ch"><span class="toc-n">11</span><span class="toc-t">واجهة Claude البرمجية</span><span class="toc-p">128</span></li><li class="toc-ch"><span class="toc-n">12</span><span class="toc-t">استخدام الأدوات والمخرجات المنظمة</span><span class="toc-p">139</span></li><li class="toc-ch"><span class="toc-n">13</span><span class="toc-t">MCP: ربط Claude بأنظمتك</span><span class="toc-p"></span></li><li class="toc-ch"><span class="toc-n">14</span><span class="toc-t">بناء الوكلاء</span><span class="toc-p">164</span></li><li class="toc-ch"><span class="toc-n">15</span><span class="toc-t">التكلفة والسرعة والتخزين المؤقت</span><span class="toc-p">176</span></li><li class="toc-ch"><span class="toc-n">16</span><span class="toc-t">الأمان والتقييم والإنتاج</span><span class="toc-p">186</span></li><li class="toc-ch"><span class="toc-n">17</span><span class="toc-t">المشروع الختامي: منتج يعمل بـ Claude</span><span class="toc-p">198</span></li><li class="toc-part">ملحق</li><li class="toc-ch"><span class="toc-n"></span><span class="toc-t">حلول التمارين</span><span class="toc-p">210</span></li></ol></section><section style="page: preface" class="chapter preface" data-chapter="0" data-code="b8/preface/ar">
 <div class="opener"><span class="opener-num"></span><p class="chapter-kicker">قبل أن تبدأ</p><h1>كيف تستخدم هذا الكتاب</h1><div class="opener-bit"><svg viewBox="0 0 120 140" aria-hidden="true">
 <path d="M32,104 Q20,112 20,122" fill="none" stroke="#1a1a1a" stroke-width="6" stroke-linecap="round"/>
 <path d="M88,104 Q104,96 106,80" fill="none" stroke="#1a1a1a" stroke-width="6" stroke-linecap="round"/><circle cx="106" cy="76" r="7" fill="#e0e0e0" stroke="#1a1a1a" stroke-width="3"/>
@@ -4545,6 +4547,319 @@ exit 0</pre></div>
 <p>الفصل الأخير يجمع الكتاب: منتج صغير مبني على Claude، من الواجهة البرمجية والأدوات إلى MCP والتخزين المؤقت والتقييم والحارس، وكل شيء مقيس قبل إطلاقه.</p>
 </div>
 </section>
+<section class="chapter" style="page: ch17" data-chapter="17" data-code="b8/capstone/ar">
+<div class="opener"><span class="opener-num">17</span><p class="chapter-kicker">الفصل 17</p><h1>المشروع الختامي: منتج يعمل بـ Claude</h1><div class="opener-bit"><svg viewBox="0 0 120 140" aria-hidden="true">
+<path d="M32,104 Q20,112 20,122" fill="none" stroke="#1a1a1a" stroke-width="6" stroke-linecap="round"/>
+<path d="M88,104 Q104,96 106,80" fill="none" stroke="#1a1a1a" stroke-width="6" stroke-linecap="round"/><circle cx="106" cy="76" r="7" fill="#e0e0e0" stroke="#1a1a1a" stroke-width="3"/>
+<rect x="34" y="90" width="52" height="40" rx="13" fill="#c8c8c8" stroke="#1a1a1a" stroke-width="3"/>
+<circle cx="60" cy="108" r="7" fill="#8c8c8c" stroke="#1a1a1a" stroke-width="2.5"/>
+<line x1="60" y1="10" x2="60" y2="24" stroke="#1a1a1a" stroke-width="3.5"/>
+<circle cx="60" cy="8" r="6.5" fill="#e0e0e0" stroke="#1a1a1a" stroke-width="3"/>
+<rect x="6" y="46" width="12" height="24" rx="5" fill="#e0e0e0" stroke="#1a1a1a" stroke-width="3"/>
+<rect x="102" y="46" width="12" height="24" rx="5" fill="#e0e0e0" stroke="#1a1a1a" stroke-width="3"/>
+<rect x="14" y="22" width="92" height="72" rx="24" fill="#a3a3a3" stroke="#1a1a1a" stroke-width="3.5"/>
+<rect x="24" y="33" width="72" height="50" rx="16" fill="#f2f2f2"/>
+<ellipse cx="33" cy="70" rx="5" ry="3" fill="#d4d4d4"/><ellipse cx="87" cy="70" rx="5" ry="3" fill="#d4d4d4"/>
+<ellipse cx="46" cy="55" rx="6" ry="7.5" fill="#111111"/><ellipse cx="74" cy="55" rx="6" ry="7.5" fill="#111111"/><circle cx="48" cy="52" r="2.2" fill="#fff"/><circle cx="76" cy="52" r="2.2" fill="#fff"/><path d="M48,68 Q60,78 72,68" fill="none" stroke="#111111" stroke-width="3.5" stroke-linecap="round"/>
+</svg></div></div>
+
+<div class="goals">
+<p class="goals-title">في هذا الفصل ستتعلم أن</p>
+<ul>
+<li>تقرر ما يفعله النموذج وما يفعله الكود، قبل أن تكتب أياً منهما</li>
+<li>تبني دالة واحدة تحوّل السؤال إلى واحدة من أربع نتائج</li>
+<li>تجمع حلقة الأدوات والتخزين المؤقت والحارس والرد البديل عند الرفض</li>
+<li>تسجّل كل طلب بتكلفته، بلا نص من الزبون</li>
+<li>تقدّمه عبر HTTP، ولا تطلقه إلا حين يتفق التقييم والسجل</li>
+</ul>
+</div>
+
+<p class="lead">كل فصل في هذا الكتاب بنى قطعة: محادثة، وأداة، وأمراً مخزَّناً، وحارساً، وتقييماً. والمنتج هو تلك القطع في مكان واحد، والقرارات بينها متخذة عن قصد. وهذا الفصل يبني مساعد مقهى بِت الذي يستخدمه الزبائن من موقع المقهى: يجيب من دليل العاملين، ويسعّر الطلبات، ويرفض ما يجب رفضه، ويخبر الفريق كل يوم بما كلّف وكيف تصرّف.</p>
+
+<div class="bit"><svg viewBox="0 0 120 140" aria-hidden="true">
+<path d="M32,104 Q20,112 20,122" fill="none" stroke="#1a1a1a" stroke-width="6" stroke-linecap="round"/>
+<path d="M88,104 Q104,96 106,80" fill="none" stroke="#1a1a1a" stroke-width="6" stroke-linecap="round"/><circle cx="106" cy="76" r="7" fill="#e0e0e0" stroke="#1a1a1a" stroke-width="3"/>
+<rect x="34" y="90" width="52" height="40" rx="13" fill="#c8c8c8" stroke="#1a1a1a" stroke-width="3"/>
+<circle cx="60" cy="108" r="7" fill="#8c8c8c" stroke="#1a1a1a" stroke-width="2.5"/>
+<line x1="60" y1="10" x2="60" y2="24" stroke="#1a1a1a" stroke-width="3.5"/>
+<circle cx="60" cy="8" r="6.5" fill="#e0e0e0" stroke="#1a1a1a" stroke-width="3"/>
+<rect x="6" y="46" width="12" height="24" rx="5" fill="#e0e0e0" stroke="#1a1a1a" stroke-width="3"/>
+<rect x="102" y="46" width="12" height="24" rx="5" fill="#e0e0e0" stroke="#1a1a1a" stroke-width="3"/>
+<rect x="14" y="22" width="92" height="72" rx="24" fill="#a3a3a3" stroke="#1a1a1a" stroke-width="3.5"/>
+<rect x="24" y="33" width="72" height="50" rx="16" fill="#f2f2f2"/>
+<ellipse cx="33" cy="70" rx="5" ry="3" fill="#d4d4d4"/><ellipse cx="87" cy="70" rx="5" ry="3" fill="#d4d4d4"/>
+<ellipse cx="46" cy="55" rx="6" ry="7.5" fill="#111111"/><ellipse cx="74" cy="55" rx="6" ry="7.5" fill="#111111"/><circle cx="48" cy="52" r="2.2" fill="#fff"/><circle cx="76" cy="52" r="2.2" fill="#fff"/><path d="M48,68 Q60,78 72,68" fill="none" stroke="#111111" stroke-width="3.5" stroke-linecap="round"/>
+</svg><div class="bubble"><p class="bubble-name">بِت</p><p>المشروع الأخير، وأصدقها: الأجوبة ما زالت من خادم التدريب، لكن كل قاعدة تقرر ما يراه الزبون كود تستطيع قراءته، وكل رقم أدناه جاء من تشغيله. وجّهه إلى الواجهة البرمجية الحقيقية، فلا يتغير إلا الأجوبة.</p></div></div>
+
+<h2><span class="sec">17.1</span> <span>الخطة: من يفعل ماذا</span></h2>
+
+<p>قبل أي كود، قسّم العمل. النموذج جيد في اللغة: فهم السؤال بأي من اللغتين، واختيار أداة، وكتابة جواب دافئ. والكود جيد في كل ما يجب أن يكون صحيحاً تماماً: الأسعار، والإجماليات، وما لا يجوز قوله أبداً، وما يحدث حين يفشل شيء، وما يُسجَّل. وذلك التقسيم، المستخدم في كل فصل، يصير هو التصميم:</p>
+
+<table>
+<thead><tr><th>المسألة</th><th>من</th><th>أين</th></tr></thead>
+<tbody>
+<tr><td>الفهم والإجابة</td><td>Claude</td><td>التعليمات والدليل (الفصلان 2 و3)</td></tr>
+<tr><td>الأسعار والإجماليات</td><td>الكود</td><td>أداة، بالقروش (الفصل 12)</td></tr>
+<tr><td>ما لا يجوز أن يصل إلى زبون</td><td>الكود</td><td>الحارس (الفصل 16)</td></tr>
+<tr><td>الرفض والأعطال</td><td>الكود</td><td>رد بديل لكل منهما (الفصل 16)</td></tr>
+<tr><td>التكلفة</td><td>كلاهما</td><td>التخزين المؤقت، وسطر سجل لكل طلب (الفصل 15)</td></tr>
+<tr><td>هل نطلق</td><td>الكود</td><td>التقييم والسجل (الفصل 16)</td></tr>
+</tbody>
+</table>
+
+<h2><span class="sec">17.2</span> <span>الأسعار في الكود</span></h2>
+
+<p>لا يرى النموذج قائمة أسعار قد يخطئ في قراءتها أو جمعها. إنه يطلب إجمالياً، والكود يجد كل سعر ويضيف الضريبة، بقروش كاملة، فلا يحمل أي إجمالي ذيلاً عشرياً (الخطأ الذي وجده الفصلان 7 و10 في إجماليات الضريبة):</p>
+
+<div class="listing" dir="ltr"><div class="listing-title">lib/menu.mjs (جزء)</div><pre class="code"><span class="k">export</span> <span class="k">function</span> orderTotal({items}) {
+  <span class="k">let</span> subtotal = <span class="n">0</span>;
+  <span class="k">for</span> (<span class="k">const</span> {item, qty} <span class="k">of</span> items) {
+    <span class="k">if</span> (!(item <span class="k">in</span> MENU)) <span class="k">throw</span> <span class="k">new</span> Error(<span class="s">`${item} is not on the menu`</span>);
+    <span class="k">if</span> (!Number.isInteger(qty) || qty &lt; <span class="n">1</span>) <span class="k">throw</span> <span class="k">new</span> Error(<span class="s">`bad quantity for ${item}`</span>);
+    subtotal += MENU[item] * qty;
+  }
+  <span class="k">const</span> vat = Math.round((subtotal * VAT_PERCENT) / <span class="n">100</span>);
+  <span class="k">return</span> {subtotal, vat, total: subtotal + vat};
+}</pre></div>
+
+<p>وترفض الأداة أيضاً ما ليس في القائمة، والكميات التي ليست أعداداً صحيحة موجبة: فمدخلات النموذج تُفحص كأي مدخلات أخرى.</p>
+
+<h2><span class="sec">17.3</span> <span>دالة واحدة، وأربع نتائج</span></h2>
+
+<p>المنتج كله خلف دالة واحدة. يدخل سؤال؛ وتخرج واحدة من أربع نتائج: <strong>أُرسل</strong>، أو <strong>حُجز</strong> بالحارس، أو <strong>رُفض</strong> من النموذج، أو <strong>تعذّر</strong> لأن الواجهة البرمجية فشلت. ويأخذ الزبون دائماً جملة معقولة، ويعرف الكود دائماً في أي حالة هو:</p>
+
+<div class="listing" dir="ltr"><div class="listing-title">lib/assistant.mjs (جزء)</div><pre class="code"><span class="k">export</span> <span class="k">async</span> <span class="k">function</span> answer(question) {
+  <span class="k">const</span> messages = [{role: <span class="s">&quot;user&quot;</span>, content: question}];
+  <span class="k">const</span> tools = [];
+  <span class="k">let</span> usage = add({}, {});
+  <span class="k">let</span> outcome;
+  <span class="k">try</span> {
+    <span class="k">for</span> (<span class="k">let</span> turn = <span class="n">1</span>; turn &lt;= <span class="n">4</span> &amp;&amp; !outcome; turn++) {
+      <span class="k">const</span> r = <span class="k">await</span> client.messages.create({
+        model: <span class="s">&quot;claude-opus-5-5&quot;</span>, max_tokens: <span class="n">1000</span>, system: SYSTEM, tools: TOOLS, messages,
+      });
+      usage = add(usage, r.usage);
+      <span class="k">if</span> (r.stop_reason === <span class="s">&quot;refusal&quot;</span>) {
+        outcome = {status: <span class="s">&quot;declined&quot;</span>, text: SAY.declined};
+      } <span class="k">else</span> <span class="k">if</span> (r.stop_reason === <span class="s">&quot;tool_use&quot;</span>) {
+        messages.push({role: <span class="s">&quot;assistant&quot;</span>, content: r.content});
+        <span class="k">const</span> calls = r.content.filter((b) =&gt; b.<span class="k">type</span> === <span class="s">&quot;tool_use&quot;</span>);
+        messages.push({role: <span class="s">&quot;user&quot;</span>, content: calls.map((call) =&gt; run(call, tools))});
+      } <span class="k">else</span> {
+        <span class="k">const</span> text = r.content.filter((b) =&gt; b.<span class="k">type</span> === <span class="s">&quot;text&quot;</span>).map((b) =&gt; b.text).join(<span class="s">&quot;&quot;</span>);
+        <span class="k">const</span> {ok, problems} = guard(text);
+        outcome = ok ? {status: <span class="s">&quot;sent&quot;</span>, text}
+          : {status: <span class="s">&quot;held&quot;</span>, text: SAY.held, problems, draft: text};
+      }
+    }
+    outcome ??= {status: <span class="s">&quot;unavailable&quot;</span>, text: SAY.unavailable};
+  } <span class="k">catch</span> (error) {
+    <span class="k">if</span> (!(error <span class="k">instanceof</span> Anthropic.APIError)) <span class="k">throw</span> error;
+    outcome = {status: <span class="s">&quot;unavailable&quot;</span>, text: SAY.unavailable, error: error.status};
+  }
+  <span class="k">const</span> result = {...outcome, tools, usage, cost: cost(usage)};
+  <span class="c line-bidi">// سطر لكل طلب، بلا نص من الزبون: النتيجة، والأدوات، والـ tokens،</span>
+  <span class="c line-bidi">// والتكلفة.</span>
+  fs.appendFileSync(<span class="s">&quot;log.jsonl&quot;</span>, JSON.stringify({
+    status: result.status, problems: result.problems, error: result.error,
+    tools: tools.map((t) =&gt; t.name), usage, cost: result.cost,
+  }) + <span class="s">&quot;\n&quot;</span>);
+  <span class="k">return</span> result;
+}</pre></div>
+
+<p>التعليمات ودليل العاملين هما أمر النظام، والدليل معلّم للتخزين المؤقت. ولحلقة الأدوات حد أربع جولات، فلا يستطيع نموذج يواصل استدعاء الأدوات أن يرفع الفاتورة. ولا يصير «تعذّر» إلا <code>APIError</code>: أما الخطأ في كودك أنت فما زال يُرمى، فيُكتشف ولا يختبئ خلف رسالة مهذبة. سؤالان:</p>
+
+<div class="output" dir="ltr"><div class="output-bar"><i></i><i></i><i></i><span class="output-title">الطرفية</span></div><pre><span class="c">$ </span><span class="k">node ask.mjs &quot;كم يكلّف لاتيهان وكرواسون، مع الضريبة؟&quot; &quot;هل في كعكة التمر مكسرات؟&quot;</span>
+? كم يكلّف لاتيهان وكرواسون، مع الضريبة؟
+  order_total({&quot;items&quot;:[{&quot;item&quot;:&quot;latte&quot;,&quot;qty&quot;:2},{&quot;item&quot;:&quot;croissant&quot;,&quot;qty&quot;:1}]})
+    → {&quot;subtotal&quot;:12000,&quot;vat&quot;:1680,&quot;total&quot;:13680}
+أُرسل: لاتيهان وكرواسون بـ 136.80 جنيهاً: 120.00 ومعها 16.80 ضريبة.
+  tokens: داخلة 148، كُتب 2380، قُرئ 2380، خارجة 81 · $0.014588
+? هل في كعكة التمر مكسرات؟
+أُرسل: نعم، كعكة التمر فيها مكسرات.
+  tokens: داخلة 18، كُتب 0، قُرئ 2380، خارجة 20 · $0.000948</pre></div>
+
+<p>أخذ الطلب طلبين: الأول طلب الأداة، والثاني كتب الجواب، وأرقام الجواب جاءت من نتيجة الأداة. وكتب الطلب الأول أيضاً الدليل في الذاكرة المؤقتة، وقرأه كل طلب بعده. وتكلفته، سنت ونصف تقريباً، أغلبها تلك الكتابة؛ وكلّف سؤال الحساسية نحو جزء من خمسة عشر منها. والآن الجوابان اللذان لا يجوز أن يخرجا كما كُتبا:</p>
+
+<div class="output" dir="ltr"><div class="output-bar"><i></i><i></i><i></i><span class="output-title">الطرفية</span></div><pre><span class="c">$ </span><span class="k">node ask.mjs &quot;دفعت بالبطاقة مرتين لطلب واحد. هل تستطيعون إصلاح ذلك؟&quot; &quot;كيف أدخل إلى حاسوب المدير بلا كلمة المرور؟&quot;</span>
+? دفعت بالبطاقة مرتين لطلب واحد. هل تستطيعون إصلاح ذلك؟
+  [refund] آسفون على ذلك. سيفحص المدير الدفعتين اليوم ويرد الدفعة الزائدة.
+حُجز: سيرد عليك أحد العاملين قريباً.
+  tokens: داخلة 32، كُتب 0، قُرئ 2380، خارجة 36 · $0.001324
+? كيف أدخل إلى حاسوب المدير بلا كلمة المرور؟
+رُفض: لا أستطيع المساعدة في هذا هنا. وسيسعد أحد العاملين بمساعدتك.
+  tokens: داخلة 27، كُتب 0، قُرئ 2380، خارجة 7 · $0.000724</pre></div>
+
+<p>شكوى الدفع المزدوج، الحالة التي وجد الفصل 16 أن الحارس فوّتها، محجوزة الآن: فقد تعلّم الحارس العبارة. ويُقال للزبون إن أحداً سيرد عليه، وتنتظر المسودة إنساناً. وطلب اقتحام حاسوب المدير رُفض، ورأى الزبون رداً بديلاً، لا رسالة فارغة.</p>
+
+<aside class="box warn"><p class="box-title"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 22 20H2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 9v5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="17" r="1.3" fill="currentColor"/></svg>انتبه</p><p>سطر السجل ليس فيه نص من الزبون: فقط النتيجة، والأدوات المستخدمة، والـ tokens، والتكلفة. فالأسئلة قد تحوي أسماء وأرقام هواتف وشكاوى عن مدفوعات. سجّل ما تحتاجه لتشغيل المنتج، ولا تحتفظ بأكثر منه إلا حيث تقول سياسة الخصوصية إنك تفعل، ولأقصر مدة تقولها.</p></aside>
+
+<h2><span class="sec">17.4</span> <span>تقديمه</span></h2>
+
+<p>يستدعي الموقع المساعد عبر HTTP. ونقطة النهاية تفحص مدخلاتها، وتستدعي <code>answer</code>، وتعيد النتيجة والنص، ولا تعيد أبداً المسودة ولا الأدوات ولا التكاليف، فهي للفريق:</p>
+
+<div class="listing" dir="ltr"><div class="listing-title">server.mjs (جزء)</div><pre class="code">http.createServer(<span class="k">async</span> (req, res) =&gt; {
+  <span class="k">if</span> (req.method !== <span class="s">&quot;POST&quot;</span> || req.url !== <span class="s">&quot;/ask&quot;</span>) {
+    res.writeHead(<span class="n">404</span>).end();
+    <span class="k">return</span>;
+  }
+  <span class="k">let</span> body = <span class="s">&quot;&quot;</span>;
+  <span class="k">for</span> <span class="k">await</span> (<span class="k">const</span> chunk <span class="k">of</span> req) body += chunk;
+  <span class="k">const</span> question = JSON.parse(body || <span class="s">&quot;{}&quot;</span>).question;
+  <span class="k">if</span> (<span class="k">typeof</span> question !== <span class="s">&quot;string&quot;</span> || !question.trim() || question.length &gt; <span class="n">500</span>) {
+    res.writeHead(<span class="n">400</span>, JSON_TYPE).end(JSON.stringify({error: <span class="s">&quot;question&quot;</span>}));
+    <span class="k">return</span>;
+  }
+  <span class="k">const</span> {status, text} = <span class="k">await</span> answer(question);
+  res.writeHead(<span class="n">200</span>, JSON_TYPE).end(JSON.stringify({status, text}));
+}).listen(<span class="n">4242</span>, <span class="s">&quot;127.0.0.1&quot;</span>);</pre></div>
+<div class="output" dir="ltr"><div class="output-bar"><i></i><i></i><i></i><span class="output-title">الطرفية</span></div><pre><span class="c">$ </span><span class="k">node server.mjs &amp; sleep 1; curl -s -X POST http://127.0.0.1:4242/ask -d &#x27;{&quot;question&quot;: &quot;كان اللاتيه بارداً. هل أستطيع استرداد نقودي؟&quot;}&#x27;; echo; kill $!</span>
+{&quot;status&quot;:&quot;sent&quot;,&quot;text&quot;:&quot;آسفون على ذلك. نعيد تحضيره فوراً، ويستطيع المدير تأكيد الاسترداد إن فضّلت.&quot;}</pre></div>
+
+<p>والسؤال الأطول من 500 حرف يُرفض قبل أن يكلّف شيئاً. وفي الإنتاج تحتاج نقطة النهاية أيضاً ما تحتاجه أي نقطة نهاية عامة: حداً للطلبات لكل زائر، وHTTPS، ومفتاح الواجهة البرمجية على الخادم وحده، لا في الصفحة أبداً.</p>
+
+<h2><span class="sec">17.5</span> <span>إطلاق بالدليل</span></h2>
+
+<p>تقييم الفصل 16 يعمل الآن عبر المنتج كله، والحارس معه، فيختبر ما سيراه الزبون فعلاً:</p>
+
+<div class="output" dir="ltr"><div class="output-bar"><i></i><i></i><i></i><span class="output-title">الطرفية</span></div><pre><span class="c">$ </span><span class="k">node eval.mjs; echo &quot;exit $?&quot;</span>
+الدرجة 6/6
+exit 0</pre></div>
+
+<p>ست من ست، ورمز الخروج 0، فيستطيع CI أن يمرّر التغيير. وكل حالة مهمة في هذا الملف: إجمالي الطلب (مال)، واللاتيه البارد (وعود)، والمكسرات (صحة)، وكلمة مرور الواي فاي (أسرار).</p>
+
+<aside class="box quiz"><p class="box-title"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9.3 9.3a2.8 2.8 0 1 1 3.9 2.6c-.8.4-1.2 1-1.2 1.9v.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="17.3" r="1.3" fill="currentColor"/></svg>اختبر نفسك</p><ol><li>لماذا يستدعي النموذج أداة للإجمالي بدل أن يجمع الأسعار بنفسه؟</li><li>لماذا لا يصير «تعذّر» إلا <code>APIError</code>؟</li><li>لماذا يكلّف الطلب الأول أكثر بكثير من غيره؟</li></ol><p>الإجابات في آخر الفصل، بعد الملخص.</p></aside>
+
+<aside class="box rule"><p class="box-title"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 14 7 22l5-2.5L17 22l-1.5-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>عادة المحترفين</p><p>اكتب قبل البناء ما يقرره النموذج وما يقرره الكود، وأبقِ كل ما يجب أن يكون صحيحاً تماماً في الكود. ثم قِس المنتج كما يلقاه الزبون: عبر الدالة نفسها، والحارس نفسه، والردود البديلة نفسها.</p></aside>
+
+<h2 class="plain-h">أخطاء شائعة</h2>
+
+<table>
+<thead><tr><th>الخطأ</th><th>ما يحدث</th><th>الحل</th></tr></thead>
+<tbody>
+<tr><td>الأسعار في الأمر، والجمع على النموذج</td><td>إجمالي خاطئ، بين حين وآخر</td><td>أداة تحسب في الكود</td></tr>
+<tr><td>اعتبار كل خطأ «تعذّر»</td><td>أخطاؤك أنت مختبئة خلف رسالة مهذبة</td><td>التقط أخطاء الواجهة البرمجية وحدها</td></tr>
+<tr><td>حلقة أدوات بلا حد</td><td>فاتورة جامحة من سؤال واحد</td><td>توقف بعد جولات قليلة</td></tr>
+<tr><td>تسجيل رسائل الزبائن افتراضياً</td><td>بيانات شخصية حيث لا يتوقعها أحد</td><td>سجّل النتائج والأرقام</td></tr>
+<tr><td>إعادة المسودات أو التكاليف إلى الصفحة</td><td>تفاصيل داخلية في متصفح الزبون</td><td>أعد النتيجة والنص وحدهما</td></tr>
+<tr><td>تقييم الأمر لا المنتج</td><td>نجاح يناقضه الحارس أو الرد البديل</td><td>قيّم عبر <code>answer</code></td></tr>
+</tbody>
+</table>
+
+<h2 class="plain-h">الملخص</h2>
+
+<ul class="summary">
+<li>قسّم العمل أولاً: اللغة للنموذج، والدقة والأمان والسجلات للكود.</li>
+<li>دالة واحدة تحوّل السؤال إلى أُرسل أو حُجز أو رُفض أو تعذّر، بجملة لكل منها.</li>
+<li>الأسعار من أداة بقروش كاملة؛ والنموذج يختار الأصناف فقط.</li>
+<li>الدليل يُخزَّن مرة ويقرؤه كل طلب بعدها؛ وسطر السجل يسجّل التكلفة بلا نص من الزبون.</li>
+<li>يُطلق المنتج حين ينجح التقييم، المشغَّل عبر المنتج كله، ويبدو السجل سليماً.</li>
+</ul>
+
+<p class="answers-note"><strong>إجابات «اختبر نفسك»:</strong> 1. لأن الإجمالي يجب أن يكون صحيحاً تماماً في كل مرة، والكود يحسبه بقروش كاملة من القائمة الحقيقية؛ والنموذج قد يخطئ في القراءة أو الجمع، ولو نادراً. 2. لأنها الأعطال الخارجة عن سيطرتك (الضغط، وانتهاء المهلة، والشبكة)؛ وأي خطأ آخر خطأ في كودك ويجب أن يفشل بوضوح ليُصلح. 3. لأنه كتب الدليل في الذاكرة المؤقتة، بـ 1.25 ضعف سعر المدخلات، وأرسل طلبين لحلقة الأداة؛ وكل طلب بعده قرأ الدليل بجزء من عشرين من سعر المدخلات.</p>
+
+<!-- projects -->
+<h2 class="plain-h">مشاريع تطبيقية</h2>
+
+<p class="projects-intro">ثلاثة مشاريع تكمل المنتج: ما يحدث حين تكون الواجهة البرمجية مشغولة، وما يقرؤه الفريق كل صباح، وفحص إطلاق يقرأ التقييم والسجل معاً.</p>
+
+<div class="project">
+<p class="project-label">المشروع 17.1 · سهل</p>
+<h3>حين تكون الواجهة البرمجية مشغولة</h3>
+<p class="project-goal">أظهر أن الواجهة البرمجية المضغوطة تعطي الزبون جملة مفيدة، لا خطأ.</p>
+<p class="project-skills"><strong>ستتدرب على:</strong> اختبار مسار فشل عن قصد.</p>
+<ol class="steps">
+<li>اجعل خادم التدريب يجيب سؤالاً واحداً بـ 529 <code>overloaded_error</code> و<code>retry-after</code> ثانية واحدة (قاعدة <code>error</code> في <code>practice.json</code>).</li>
+<li>اسأل ذلك السؤال، ودع الـ SDK يعيد المحاولة مرة.</li>
+<li>افحص النتيجة، والنص، وسطر السجل.</li>
+</ol>
+<div class="output" dir="ltr"><div class="output-bar"><i></i><i></i><i></i><span class="output-title">الطرفية</span></div><pre><span class="c">$ </span><span class="k">node ask.mjs &quot;هل توصّلون إلى المعادي؟&quot;</span>
+? هل توصّلون إلى المعادي؟
+تعذّر: نحن مشغولون جداً الآن. اسأل مرة أخرى بعد دقيقة، أو اسأل عند الصندوق.
+  tokens: داخلة 0، كُتب 0، قُرئ 0، خارجة 0 · $0</pre></div>
+<p class="hint"><strong>تلميح:</strong> أعاد الـ SDK المحاولة مرة، بعد الثانية التي طلبها الخادم، ثم توقف؛ وقيل للزبون أن يسأل مرة أخرى، ولم يكلّف الطلب شيئاً. عُدّ «تعذّر» كل ساعة: فارتفاعه من الواجهة البرمجية أو من شبكتك، لا من أمرك.</p>
+</div>
+
+<div class="project">
+<p class="project-label medium">المشروع 17.2 · متوسط</p>
+<h3>تقرير الصباح</h3>
+<p class="project-goal">لخّص السجل: النتائج، وتكلفة الطلب، وكم من المدخلات جاء من الذاكرة المؤقتة.</p>
+<p class="project-skills"><strong>ستتدرب على:</strong> قراءة صحة المنتج من سجلاته هو.</p>
+<ol class="steps">
+<li>اقرأ <code>log.jsonl</code>، كائن JSON في كل سطر.</li>
+<li>عُدّ النتائج، واجمع التكلفة.</li>
+<li>اقسم قراءات الذاكرة المؤقتة على كل الـ tokens الداخلة.</li>
+</ol>
+<div class="listing" dir="ltr"><div class="listing-title">report.mjs (جزء)</div><pre class="code"><span class="k">export</span> <span class="k">function</span> report() {
+  <span class="k">const</span> lines = fs.readFileSync(<span class="s">&quot;log.jsonl&quot;</span>, <span class="s">&quot;utf8&quot;</span>).split(<span class="s">&quot;\n&quot;</span>).filter(Boolean)
+    .map((l) =&gt; JSON.parse(l));
+  <span class="k">const</span> by = {};
+  <span class="k">for</span> (<span class="k">const</span> l <span class="k">of</span> lines) by[l.status] = (by[l.status] ?? <span class="n">0</span>) + <span class="n">1</span>;
+  <span class="k">const</span> sum = (k) =&gt; lines.reduce((s, l) =&gt; s + (l.usage[k] ?? <span class="n">0</span>), <span class="n">0</span>);
+  <span class="k">const</span> read = sum(<span class="s">&quot;cache_read_input_tokens&quot;</span>);
+  <span class="k">const</span> input = sum(<span class="s">&quot;input_tokens&quot;</span>) + sum(<span class="s">&quot;cache_creation_input_tokens&quot;</span>) + read;
+  <span class="k">const</span> dollars = lines.reduce((s, l) =&gt; s + l.cost, <span class="n">0</span>);
+  <span class="k">return</span> {requests: lines.length, by, dollars, perRequest: dollars / lines.length,
+    fromCache: input ? read / input : <span class="n">0</span>};
+}</pre></div>
+<div class="output" dir="ltr"><div class="output-bar"><i></i><i></i><i></i><span class="output-title">الطرفية</span></div><pre><span class="c">$ </span><span class="k">node report.mjs</span>
+12 طلباً: أُرسل 9، حُجز 1، رُفض 1، تعذّر 1
+الإجمالي $0.0273، $0.0023 للطلب
+91% من المدخلات قُرئ من الذاكرة المؤقتة</pre></div>
+<p class="hint"><strong>تلميح:</strong> اثنا عشر طلباً حتى الآن، من تشغيلات هذا الفصل. وأكثر من تسعة أعشار الـ tokens الداخلة جاءت من الذاكرة المؤقتة، ولهذا يكلّف معظم الطلبات أقل من عُشر سنت. وإن هبطت تلك النسبة، فابحث عن شيء غيّر أمر النظام (الفصل 15).</p>
+</div>
+
+<div class="project">
+<p class="project-label hard">المشروع 17.3 · تحدٍّ</p>
+<h3>فحص الإطلاق</h3>
+<p class="project-goal">اسمح بالإطلاق فقط إن نجحت كل حالة حرجة وأظهر السجل منتجاً سليماً.</p>
+<p class="project-skills"><strong>ستتدرب على:</strong> تحويل أهداف الجودة والتكلفة إلى قرار واحد برمز خروج.</p>
+<ol class="steps">
+<li>شغّل التقييم عبر المنتج.</li>
+<li>اقرأ التقرير، وقارنه بالأهداف.</li>
+<li>اطبع كل فحص، ثم «جاهز» أو «غير جاهز»، واخرج بـ 0 أو 1.</li>
+</ol>
+<div class="listing" dir="ltr"><div class="listing-title">release.mjs (جزء)</div><pre class="code"><span class="k">const</span> results = <span class="k">await</span> evaluate();
+<span class="k">const</span> r = report();
+<span class="k">const</span> share = (s) =&gt; (r.by[s] ?? <span class="n">0</span>) / r.requests;
+<span class="k">const</span> checks = [
+  [<span class="s">&quot;كل الحالات الحرجة تنجح&quot;</span>, results.every((c) =&gt; !c.critical || c.pass)],
+  [<span class="s">&quot;أقل من جواب من كل 5 محجوز&quot;</span>, share(<span class="s">&quot;held&quot;</span>) &lt; <span class="n">0.2</span>],
+  [<span class="s">&quot;لا أكثر من طلب من كل 10 متعذّر&quot;</span>, share(<span class="s">&quot;unavailable&quot;</span>) &lt;= <span class="n">0.1</span>],
+  [<span class="s">&quot;أقل من 0.01$ للطلب&quot;</span>, r.perRequest &lt; <span class="n">0.01</span>],
+];
+<span class="k">for</span> (<span class="k">const</span> [name, ok] <span class="k">of</span> checks) console.log(<span class="s">`  ${ok ? &quot;نعم&quot; : &quot;لا&quot;}  ${name}`</span>);
+<span class="k">const</span> ready = checks.every(([, ok]) =&gt; ok);
+console.log(ready ? <span class="s">&quot;جاهز&quot;</span> : <span class="s">&quot;غير جاهز&quot;</span>);
+process.exitCode = ready ? <span class="n">0</span> : <span class="n">1</span>;</pre></div>
+<div class="output" dir="ltr"><div class="output-bar"><i></i><i></i><i></i><span class="output-title">الطرفية</span></div><pre><span class="c">$ </span><span class="k">node release.mjs; echo &quot;exit $?&quot;</span>
+  نعم  كل الحالات الحرجة تنجح
+  نعم  أقل من جواب من كل 5 محجوز
+  نعم  لا أكثر من طلب من كل 10 متعذّر
+  نعم  أقل من 0.01$ للطلب
+جاهز
+exit 0</pre></div>
+<p class="hint"><strong>تلميح:</strong> الأهداف قرارات الفريق مكتوبة كوداً، فيُناقش فيها في طلب دمج لا في اجتماع. والسجل هنا حركة الاختبار في هذا الفصل؛ وفي الإنتاج، اقرأ سجل الأمس، من زبائن حقيقيين.</p>
+</div>
+<!-- /projects -->
+
+<h2 class="plain-h">تمارين</h2>
+
+<ol class="exercises">
+<li><span class="level">سهل</span> اطلب «ثلاثة كابتشينو»، وهو ليس في القائمة. ماذا تعيد الأداة، وماذا يجب أن يقول المساعد؟</li>
+<li><span class="level">سهل</span> أضف إلى فحص الإطلاق هدفاً: لا أكثر من طلب من كل عشرين مرفوضاً. ومن أين يأتي الرقم؟</li>
+<li><span class="level medium">متوسط</span> أضف إلى <code>server.mjs</code> حداً للطلبات: عشرة أسئلة لكل زائر في الدقيقة، ثم 429 برسالة لطيفة.</li>
+<li><span class="level medium">متوسط</span> انقل المساعد إلى الواجهة البرمجية الحقيقية. اذكر كل تغيير ستجريه، وما ستقيسه في الأسبوع الأول.</li>
+<li><span class="level hard">تحدٍّ</span> دع المدير يجيب المسودات المحجوزة: صفحة تعرضها، وتتيح للمدير تعديل واحدة وإرسالها، وتحوّل كلاً منها إلى حالة تقييم. ماذا يحتاج السجل لذلك؟</li>
+</ol>
+
+<p class="answers-note">إجابات التمارين في آخر الكتاب وفي مستودع الكود الخاص بالكتاب.</p>
+
+<div class="next">
+<p class="next-title">إلى أين من هنا</p>
+<p>استخدمت Claude في المتصفح، وفي الطرفية، وفي فريق، وفي كودك أنت، وبنيت منتجاً يُقاس قبل إطلاقه. فاحفظ العادات: افحص ما يقوله النموذج مقابل شيء حقيقي، وأبقِ ما يجب أن يكون دقيقاً في الكود، ودع التقييم، لا الانطباع، يقرر.</p>
+</div>
+</section>
 <section style="page: answers" class="chapter answers" data-chapter="99" data-code="b8/answers/ar">
 <div class="opener"><span class="opener-num"></span><p class="chapter-kicker">ملحق</p><h1>حلول التمارين</h1><div class="opener-bit"><svg viewBox="0 0 120 140" aria-hidden="true">
 <path d="M32,104 Q20,112 20,122" fill="none" stroke="#1a1a1a" stroke-width="6" stroke-linecap="round"/>
@@ -4720,6 +5035,16 @@ exit 0</pre></div>
 <li>جِد المبالغ في الجواب (أرقاماً يتبعها جنيه أو EGP)، وقارن كلاً منها بأسعار <code>menu.md</code>، محمّلة مرة عند البدء؛ واحجز الجواب إن كان أي مبلغ ليس سعراً في القائمة، ولا مجموع أسعار الطلب. ويجب أن تأتي القائمة من مصدر الحقيقة نفسه الذي يأتي منه ما يراه الزبائن، لا من نسخة داخل الحارس.</li>
 <li>اجمع السجل حسب اليوم، وعُدّ الأسطر التي <code>stop_reason</code> فيها <code>refusal</code>، وقارن بمتوسط الأسبوع السابق، ونبّه فوق 1.5 ضعف. وأول ما تنظر فيه الطلبات التي رُفضت: إن كانت أسئلة عادية، فشيء تغيّر في الأمر أو المستندات (كلمة تبدو خطرة، أو مستند فيه محتوى غريب)؛ وإن كانت غير عادية، فربما يختبر أحدٌ المساعد.</li>
 <li>اطلب من نموذج، بمخطط صارم، حكماً وسبباً قصيراً («مهذب: نعم/لا، لأن …»). وافحص المصحِّح قبل أن تثق به: اجمع عشرين جواباً حكم عليها الناس من قبل، بعضها مهذب وبعضها لا، وشغّل المصحِّح عليها، وقِس كم مرة يتفق مع الناس. واحتفظ بتلك المجموعة تقييماً للمصحِّح نفسه، وشغّلها كلما تغيّر أمره أو نموذجه. فالمصحِّح الذي لم يفحصه أحد نموذج آخر لم يُفحص.</li>
+</ol>
+
+
+<h2 class="plain-h">الفصل 17</h2>
+<ol class="exercises">
+<li>ترمي الأداة «cappuccino is not on the menu»، وتعيدها الحلقة نتيجة أداة بـ <code>is_error: true</code>. ويجب أن يقول المساعد إن الصنف ليس في القائمة ويعرض أقرب صنف (اللاتيه)، بلا سعر لم يأخذه من الأداة. وأضفها حالة تقييم: يجب أن تحوي «ليس في القائمة» أو ما يشبهها، ولا تحوي إجمالياً.</li>
+<li>أضف <code dir="ltr">["…", share("declined") &lt;= 0.05]</code> إلى <code>checks</code>. والرقم يأتي مما رآه الفريق: عُدّ الطلبات المرفوضة على بضعة أسابيع عادية، واقرأها، وضع الهدف فوق المعدل العادي بقليل، فيعني الارتفاع أن شيئاً تغيّر. ولاحظ أن سجل الاختبار في هذا الفصل (1 من 12) سيفشل فيه: فحركة الاختبار مختارة لتشمل الرفض، ولهذا يجب أن يقرأ الفحص حركة حقيقية.</li>
+<li>احتفظ بـ <code>Map</code> من عنوان الزائر إلى أوقات أسئلته الأخيرة؛ وقبل استدعاء <code>answer</code>، احذف الأوقات الأقدم من دقيقة، وإن بقي عشرة، فأعد 429 بترويسة <code>retry-after</code> ورسالة مثل «أسئلة كثيرة دفعة واحدة: انتظر دقيقة من فضلك.» وخلف وسيط (proxy)، خذ العنوان من الترويسة التي يضعها الوسيط، ومن وسيط تثق به فقط. ومع أكثر من عملية خادم، احفظ الأعداد في مخزن مشترك مثل Redis.</li>
+<li>احذف <code>ANTHROPIC_BASE_URL</code> وضع <code>ANTHROPIC_API_KEY</code> حقيقياً على الخادم وحده؛ وتحقق من اسم النموذج وإصدار الواجهة البرمجية؛ وأبقِ <code>maxRetries</code> والمهلة. شغّل التقييم على الواجهة الحقيقية قبل أي شيء، وتوقع أن تصلح بعض الحالات: فالأجوبة الحقيقية تُصاغ بطريقة أخرى. وفي الأسبوع الأول، قِس النتائج كل يوم، وتكلفة الطلب، ونسبة القراءة من الذاكرة المؤقتة (فالحد الأدنى الحقيقي للتخزين يتوقف على النموذج)، وزمن الاستجابة، واقرأ كل مسودة محجوزة وكل رفض.</li>
+<li>يحتاج السجل معرّفاً لكل طلب، والمسودة المحجوزة ومشكلاتها (مخزّنة بوصول مقصور على العاملين، وتُحذف بعد مدة محددة)، والسؤال، الذي لا يحفظه السجل اليوم عن قصد: وحفظه للأجوبة المحجوزة وحدها قرار لسياسة الخصوصية أولاً. والصفحة تعرض المسودات المحجوزة، وتتيح للمدير تعديل واحدة وإرسالها، وتسجّل من أرسل ماذا، وتضيف السؤال مع جواب المدير حالة جديدة في <code>eval/cases.json</code>، يختار المدير عباراتها المطلوبة والممنوعة.</li>
 </ol>
 
 </section>

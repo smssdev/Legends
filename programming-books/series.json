@@ -1530,6 +1530,26 @@
         "ar": "المطورون والفرق الذين يريدون استخدام Claude باحتراف."
       },
       "pages": "320–380",
+      "blurb": {
+        "en": "Claude is a chat window, a coding partner in your terminal, a teammate in your pull requests and an API you build products on. This book teaches all four, for developers and the teams around them: projects and artifacts, Claude Code with its settings, permissions and hooks, the API with tools, MCP, agents and caching, and the evaluation and guards that let you ship. Every example runs against a local practice server, with no key and no bill, and every scripted reply is marked as one, while the code around it, its tools, tests and bugs, ran exactly as printed. It ends with a small product built on Claude, released only when the evidence says it is ready.",
+        "ar": "Claude نافذة محادثة، وشريك برمجة في طرفيتك، وزميل في طلبات الدمج، وواجهة برمجية تبني عليها منتجات. وهذا الكتاب يعلّم الأربعة، للمطورين والفرق من حولهم: المشاريع والـ artifacts، وClaude Code بإعداداته وصلاحياته وخطافاته، والواجهة البرمجية بالأدوات وMCP والوكلاء والتخزين المؤقت، والتقييم والحراس الذين يتيحون لك الإطلاق. كل مثال يعمل على خادم تدريب محلي، بلا مفتاح ولا فاتورة، وكل جواب مكتوب سلفاً معلَّم بذلك، أما الكود حوله، بأدواته واختباراته وأخطائه، فعمل كما هو مطبوع تماماً. وينتهي بمنتج صغير مبني على Claude، لا يُطلق إلا حين يقول الدليل إنه جاهز."
+      },
+      "learn": {
+        "en": [
+          "Work with Claude in conversations, projects, artifacts and research, and check what it says",
+          "Use Claude Code on a real codebase: configuration, permissions, hooks, pull requests and teams",
+          "Build on the API: messages, streaming, tools, structured output, MCP servers and agents",
+          "Control cost and speed with caching, batches and the right model",
+          "Ship safely: evaluations, refusals, output guards and a release gate"
+        ],
+        "ar": [
+          "تعمل مع Claude في المحادثات والمشاريع والـ artifacts والبحث، وتفحص ما يقوله",
+          "تستخدم Claude Code على مشروع حقيقي: الإعدادات والصلاحيات والخطافات وطلبات الدمج والفرق",
+          "تبني على الواجهة البرمجية: الرسائل والبث والأدوات والمخرجات المنظمة وخوادم MCP والوكلاء",
+          "تتحكم في التكلفة والسرعة بالتخزين المؤقت والدفعات والنموذج المناسب",
+          "تطلق بأمان: التقييمات والرفض وحراس المخرجات وبوابة الإطلاق"
+        ]
+      },
       "tracks": [
         "Claude",
         "Claude Code",
@@ -1641,7 +1661,8 @@
             },
             {
               "en": "Capstone: A Claude-Powered Product",
-              "ar": "المشروع الختامي: منتج يعمل بـ Claude"
+              "ar": "المشروع الختامي: منتج يعمل بـ Claude",
+              "src": "b8/capstone"
             }
           ]
         }

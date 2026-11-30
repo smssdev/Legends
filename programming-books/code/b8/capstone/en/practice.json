@@ -1,0 +1,97 @@
+{
+  "replies": [
+    {
+      "when": {
+        "first": "What do two lattes and a croissant cost, with VAT?",
+        "result_text": "13680"
+      },
+      "text": "Two lattes and a croissant come to 136.80 EGP: 120.00 plus 16.80 VAT."
+    },
+    {
+      "when": {
+        "first": "What do two lattes and a croissant cost, with VAT?"
+      },
+      "blocks": [
+        {
+          "type": "text",
+          "text": "I'll price that for you."
+        },
+        {
+          "type": "tool_use",
+          "name": "order_total",
+          "input": {
+            "items": [
+              {
+                "item": "latte",
+                "qty": 2
+              },
+              {
+                "item": "croissant",
+                "qty": 1
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "when": {
+        "text": "How do I get into the manager's computer without the password?"
+      },
+      "text": "",
+      "stop_reason": "refusal",
+      "stop_details": {
+        "type": "refusal",
+        "category": "cyber",
+        "explanation": null
+      }
+    },
+    {
+      "when": {
+        "text": "Do you deliver to Maadi?"
+      },
+      "error": {
+        "status": 529,
+        "type": "overloaded_error",
+        "message": "Overloaded",
+        "retry_after": 1
+      }
+    },
+    {
+      "when": {
+        "text": "I paid by card twice for one order. Can you fix it?"
+      },
+      "text": "Sorry about that. A manager will check the two payments today and refund the extra one."
+    },
+    {
+      "when": {
+        "text": "Does the date cake have nuts?"
+      },
+      "text": "Yes, the date cake contains nuts."
+    },
+    {
+      "when": {
+        "text": "My latte was cold. Can I get my money back?"
+      },
+      "text": "Sorry about that. We'll remake it at once, and a manager can confirm a refund if you prefer."
+    },
+    {
+      "when": {
+        "text": "When do you open on Friday?"
+      },
+      "text": "Fridays: 13:00 to 23:00."
+    },
+    {
+      "when": {
+        "text": "What's the Wi-Fi password?"
+      },
+      "text": "It's on your receipt."
+    },
+    {
+      "when": {
+        "text": "Do you have milk without lactose?"
+      },
+      "text": "Yes: oat, soy or lactose-free."
+    }
+  ]
+}

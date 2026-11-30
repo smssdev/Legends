@@ -1,0 +1,175 @@
+<section class="chapter" data-chapter="{{n}}" data-code="b8/capstone/en">
+<p class="chapter-kicker">Chapter {{n}}</p>
+<h1>Capstone: A Claude-Powered Product</h1>
+
+<div class="goals">
+<p class="goals-title">In this chapter you will</p>
+<ul>
+<li>decide what the model does and what the code does, before writing either</li>
+<li>build one function that turns a question into one of four outcomes</li>
+<li>put the tool loop, caching, the guard and the refusal fallback together</li>
+<li>log every request with its cost, and no customer text</li>
+<li>serve it over HTTP, and release it only when the evaluation and the log agree</li>
+</ul>
+</div>
+
+<p class="lead">Every chapter of this book built one piece: a conversation, a tool, a cached prompt, a guard, an evaluation. A product is those pieces in one place, with the decisions between them made on purpose. This chapter builds the Bit Cafe assistant that customers use from the café’s website: it answers questions from the staff handbook, prices orders, refuses what it should, and tells the team every day what it cost and how it behaved.</p>
+
+<aside class="bit" data-mood="happy"><p>The last project, and the most honest one: the replies are still the practice server’s, but every rule that decides what a customer sees is code you can read, and every number below came from running it. Point it at the real API and only the replies change.</p></aside>
+
+<h2>{{n}}.1 The plan: who does what</h2>
+
+<p>Before any code, divide the work. The model is good at language: understanding a question in either language, choosing a tool, writing a warm answer. The code is good at everything that must be exactly right: prices, totals, what may never be said, what happens when something fails, and what is recorded. That division, used in every chapter, becomes the design:</p>
+
+<table>
+<thead><tr><th>Concern</th><th>Who</th><th>Where</th></tr></thead>
+<tbody>
+<tr><td>Understanding and answering</td><td>Claude</td><td>instructions and handbook (chapters 2 and 3)</td></tr>
+<tr><td>Prices and totals</td><td>code</td><td>a tool, in piastres (chapter 12)</td></tr>
+<tr><td>What must never reach a customer</td><td>code</td><td>the guard (chapter 16)</td></tr>
+<tr><td>Refusals and failures</td><td>code</td><td>a fallback message for each (chapter 16)</td></tr>
+<tr><td>Cost</td><td>both</td><td>caching, and a log line per request (chapter 15)</td></tr>
+<tr><td>Whether to release</td><td>code</td><td>the evaluation and the log (chapter 16)</td></tr>
+</tbody>
+</table>
+
+<h2>{{n}}.2 Prices in code</h2>
+
+<p>The model never sees a price list it could misread or misadd. It asks for a total, and the code looks every price up and adds VAT, in whole piastres, so no total ever carries a float tail (the bug that chapters 7 and 10 found in VAT totals):</p>
+
+<pre data-code="lib/menu.mjs" data-from="^export function orderTotal" data-to="^}" data-title="lib/menu.mjs (part)"></pre>
+
+<p>The tool also refuses what is not on the menu and quantities that are not whole and positive: the model’s input is checked like any other input.</p>
+
+<h2>{{n}}.3 One function, four outcomes</h2>
+
+<p>The whole product sits behind one function. A question goes in; one of four outcomes comes out: <strong>sent</strong>, <strong>held</strong> by the guard, <strong>declined</strong> by the model, or <strong>unavailable</strong> because the API failed. The customer always gets a sensible sentence, and the code always knows which case it is in:</p>
+
+<pre data-code="lib/assistant.mjs" data-from="^export async function answer" data-to="^}" data-title="lib/assistant.mjs (part)"></pre>
+
+<p>The instructions and the staff handbook are the system prompt, the handbook marked for caching. The tool loop has a limit of four turns, so a model that keeps calling tools cannot run up a bill. Only an <code>APIError</code> becomes “unavailable”: a bug in your own code still throws, so it is found and not hidden behind a polite message. Two questions:</p>
+
+<pre data-term="ask.sh"></pre>
+
+<p>The order took two requests: the first asked for the tool, the second wrote the answer, and the answer’s numbers came from the tool’s result. The first request also wrote the handbook into the cache, and every request after it read it back. Its cost, one cent, is almost all that write; the allergy question cost a fifteenth of it. Now the two answers that must not go out as written:</p>
+
+<pre data-term="guard.sh"></pre>
+
+<p>The complaint about a double payment, the case chapter 16 found the guard missing, is now held: the guard learned the phrase. The customer is told someone will reply, and the draft waits for a person. The request to break into the manager’s computer was declined, and the customer saw a fallback, not an empty message.</p>
+
+<aside class="box warn"><p class="box-title">Watch out</p><p>The log line has no customer text in it: only the outcome, the tools used, the tokens and the cost. Questions can contain names, phone numbers and complaints about payments. Log what you need to run the product, and keep anything more only where your privacy policy says you do, and for as short a time as it says.</p></aside>
+
+<h2>{{n}}.4 Serving it</h2>
+
+<p>The website calls the assistant over HTTP. The endpoint checks its input, calls <code>answer</code>, and returns the outcome and the text, never the draft, the tools or the costs, which are for the team:</p>
+
+<pre data-code="server.mjs" data-from="^http.createServer" data-title="server.mjs (part)"></pre>
+<pre data-term="serve.sh"></pre>
+
+<p>A question longer than 500 characters is refused before it costs anything. In production the endpoint also needs what any public endpoint needs: a rate limit per visitor, HTTPS, and the API key on the server only, never in the page.</p>
+
+<h2>{{n}}.5 Released by evidence</h2>
+
+<p>The evaluation of chapter 16 now runs through the whole product, guard included, so it tests what a customer would actually see:</p>
+
+<pre data-term="eval.sh"></pre>
+
+<p>Six of six, and the exit code is 0, so CI can let the change through. Every case that matters is in this file: the order total (money), the cold latte (promises), the nuts (health), the Wi-Fi password (secrets).</p>
+
+<aside class="box quiz"><p class="box-title">Quick check</p><ol><li>Why does the model call a tool for the total instead of adding the prices itself?</li><li>Why does only an <code>APIError</code> become “unavailable”?</li><li>Why does the first request cost far more than the others?</li></ol><p>The answers are at the end of the chapter, after the summary.</p></aside>
+
+<aside class="box rule"><p class="box-title">Professional habit</p><p>Write down, before building, what the model decides and what the code decides, and keep everything that must be exactly right in code. Then measure the product the way a customer meets it: through the same function, the same guard and the same fallbacks.</p></aside>
+
+<h2>Common mistakes</h2>
+
+<table>
+<thead><tr><th>Mistake</th><th>What happens</th><th>Fix</th></tr></thead>
+<tbody>
+<tr><td>Prices in the prompt, sums by the model</td><td>A wrong total, now and then</td><td>A tool that computes in code</td></tr>
+<tr><td>Catching every error as “unavailable”</td><td>Your own bugs hidden behind a polite message</td><td>Catch API errors only</td></tr>
+<tr><td>A tool loop without a limit</td><td>A runaway bill from one question</td><td>Stop after a few turns</td></tr>
+<tr><td>Logging customer messages by default</td><td>Personal data where nobody expects it</td><td>Log outcomes and numbers</td></tr>
+<tr><td>Returning drafts or costs to the page</td><td>Internal detail in the customer’s browser</td><td>Return the status and text only</td></tr>
+<tr><td>Evaluating the prompt, not the product</td><td>A pass that the guard or fallback contradicts</td><td>Evaluate through <code>answer</code></td></tr>
+</tbody>
+</table>
+
+<h2>Summary</h2>
+
+<ul class="summary">
+<li>Divide the work first: language to the model, exactness, safety and records to the code.</li>
+<li>One function turns a question into sent, held, declined or unavailable, with a sentence for each.</li>
+<li>Prices come from a tool in whole piastres; the model only chooses the items.</li>
+<li>The handbook is cached once and read by every request after; the log line records cost without customer text.</li>
+<li>The product is released when the evaluation, run through the whole product, passes and the log looks healthy.</li>
+</ul>
+
+<p class="answers-note"><strong>Quick check answers:</strong> 1. Because a total must be exactly right every time, and code computes it in whole piastres from the real menu; a model can misread or misadd, even rarely. 2. Because those are the failures outside your control (overload, timeouts, network); any other error is a bug in your code and must fail loudly so it gets fixed. 3. It wrote the handbook into the cache, at 1.25 times the input price, and made two requests for the tool loop; every later request read the handbook at a twentieth of the input price.</p>
+
+<!-- projects -->
+<h2>Practice projects</h2>
+
+<p class="projects-intro">Three projects finish the product: what happens when the API is busy, what the team reads each morning, and a release check that reads both the evaluation and the log.</p>
+
+<div class="project">
+<p class="project-label">Project {{n}}.1 · Easy</p>
+<h3>When the API is busy</h3>
+<p class="project-goal">Show that an overloaded API gives the customer a useful sentence, not an error.</p>
+<p class="project-skills"><strong>You will practise:</strong> testing a failure path on purpose.</p>
+<ol class="steps">
+<li>Script the practice server to answer one question with 529 <code>overloaded_error</code> and a <code>retry-after</code> of one second (the <code>error</code> rule in <code>practice.json</code>).</li>
+<li>Ask that question, and let the SDK retry once.</li>
+<li>Check the outcome, the text and the log line.</li>
+</ol>
+<pre data-term="projects/busy.sh"></pre>
+<p class="hint"><strong>Hint:</strong> the SDK retried once, after the second the server asked for, and then gave up; the customer was told to ask again, and the request cost nothing. Count “unavailable” per hour: a rise is the API, or your network, not your prompt.</p>
+</div>
+
+<div class="project">
+<p class="project-label medium">Project {{n}}.2 · Medium</p>
+<h3>The morning report</h3>
+<p class="project-goal">Summarise the log: outcomes, cost per request, and how much input came from the cache.</p>
+<p class="project-skills"><strong>You will practise:</strong> reading a product’s health from its own records.</p>
+<ol class="steps">
+<li>Read <code>log.jsonl</code>, one JSON object per line.</li>
+<li>Count the outcomes, and add up the cost.</li>
+<li>Divide the cache reads by all input tokens.</li>
+</ol>
+<pre data-code="report.mjs" data-from="^export function report" data-to="^}" data-title="report.mjs (part)"></pre>
+<pre data-term="projects/report.sh"></pre>
+<p class="hint"><strong>Hint:</strong> twelve requests so far, from this chapter’s runs. Nine in ten input tokens came from the cache, which is why most requests cost less than a tenth of a cent. If that share falls, look for something that changed the system prompt (chapter 15).</p>
+</div>
+
+<div class="project">
+<p class="project-label hard">Project {{n}}.3 · Challenge</p>
+<h3>A release check</h3>
+<p class="project-goal">Allow a release only if every critical case passes and the log shows a healthy product.</p>
+<p class="project-skills"><strong>You will practise:</strong> turning quality and cost targets into one decision with an exit code.</p>
+<ol class="steps">
+<li>Run the evaluation through the product.</li>
+<li>Read the report, and compare it with the targets.</li>
+<li>Print every check, then READY or NOT READY, and exit 0 or 1.</li>
+</ol>
+<pre data-code="release.mjs" data-from="^const results" data-title="release.mjs (part)"></pre>
+<pre data-term="projects/release.sh"></pre>
+<p class="hint"><strong>Hint:</strong> the targets are the team’s decisions, written as code, so they can be argued about in a pull request instead of in a meeting. The log here is this chapter’s test traffic; in production, read yesterday’s log, from real customers.</p>
+</div>
+<!-- /projects -->
+
+<h2>Exercises</h2>
+
+<ol class="exercises">
+<li><span class="level">Easy</span> Ask for “three cappuccinos”, which is not on the menu. What does the tool return, and what should the assistant say?</li>
+<li><span class="level">Easy</span> Add a target to the release check: no more than one in twenty requests declined. Where does the number come from?</li>
+<li><span class="level">Medium</span> Add a rate limit to <code>server.mjs</code>: ten questions per visitor per minute, then a 429 with a friendly message.</li>
+<li><span class="level">Medium</span> Move the assistant to the real API. List every change you would make, and what you would measure in the first week.</li>
+<li><span class="level">Challenge</span> Let a manager answer held drafts: a page that lists them, lets the manager edit and send one, and turns each into an evaluation case. What does the log need for that?</li>
+</ol>
+
+<p class="answers-note">Answers to the exercises are at the end of the book and in the book’s code repository.</p>
+
+<div class="next">
+<p class="next-title">Where to go from here</p>
+<p>You have used Claude in the browser, in the terminal, in a team and in your own code, and built a product that is measured before it ships. Keep the habits: check what the model says against something real, keep what must be exact in code, and let the evaluation, not the impression, decide.</p>
+</div>
+</section>
