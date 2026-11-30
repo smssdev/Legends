@@ -33,6 +33,8 @@
 @page ch12:first { @top-center { content: none; } }
 @page ch13 { @top-center { content: "الفصل 13: MCP: ربط Claude بأنظمتك"; } }
 @page ch13:first { @top-center { content: none; } }
+@page ch14 { @top-center { content: "الفصل 14: بناء الوكلاء"; } }
+@page ch14:first { @top-center { content: none; } }
 @page preface { @top-center { content: "كيف تستخدم هذا الكتاب"; } }
 @page preface:first { @top-center { content: none; } }
 @page answers { @top-center { content: "حلول التمارين"; } }
@@ -65,7 +67,7 @@
           <p>الكود في هذا الكتاب JavaScript، اختُبر على Node.js 22.23 و@anthropic-ai/sdk 1.8.0 (إصدار الواجهة 2026-10-21). وأمثلته تعمل على خادم التدريب الخاص بالكتاب، بديل محلي يتكلم بصيغة واجهة Claude البرمجية ويجيب من نص مكتوب لكل فصل؛ وتلك الأجوبة ليست أجوبة Claude، والكتاب يقول ذلك حيثما عرض واحداً منها. وكل مثال وجلسة طرفية منتَج من ملفات مستودع الكود الخاص بالكتاب. وفُحصت النماذج والأسعار والحدود في نوفمبر 2026.</p>
           <p>Claude وClaude Code وAnthropic علامات تجارية لـ Anthropic, PBC، وAmazon Bedrock علامة تجارية لـ Amazon.com, Inc.، وGoogle Cloud علامة تجارية لـ Google LLC، وMicrosoft Foundry علامة تجارية لـ Microsoft Corporation، وGitHub علامة تجارية لـ GitHub, Inc.، وNode.js علامة تجارية لـ OpenJS Foundation. وغيرها من الأسماء الواردة في هذا الكتاب علامات تجارية لأصحابها، وتُذكر للتعريف فقط. وهذا الكتاب مستقل ولا تتبناه Anthropic.</p>
           <p>ISBN: ———</p>
-        </section><section class="front toc"><h1>المحتويات</h1><ol><li class="toc-ch"><span class="toc-n"></span><span class="toc-t">كيف تستخدم هذا الكتاب</span><span class="toc-p">6</span></li><li class="toc-part">الجزء 1: Claude.ai</li><li class="toc-ch"><span class="toc-n">1</span><span class="toc-t">تعرّف على Claude: النماذج ونقاط القوة والحدود</span><span class="toc-p">10</span></li><li class="toc-ch"><span class="toc-n">2</span><span class="toc-t">المحادثات والملفات والصور</span><span class="toc-p">24</span></li><li class="toc-ch"><span class="toc-n">3</span><span class="toc-t">المشاريع والمعرفة</span><span class="toc-p">36</span></li><li class="toc-ch"><span class="toc-n">4</span><span class="toc-t">Artifacts: التطبيقات والمستندات والرسوم</span><span class="toc-p"></span></li><li class="toc-ch"><span class="toc-n">5</span><span class="toc-t">البحث والموصلات والأدوات</span><span class="toc-p">59</span></li><li class="toc-part">الجزء 2: Claude Code</li><li class="toc-ch"><span class="toc-n">6</span><span class="toc-t">Claude Code في الطرفية</span><span class="toc-p">71</span></li><li class="toc-ch"><span class="toc-n">7</span><span class="toc-t">العمل على مستودع كود حقيقي</span><span class="toc-p"></span></li><li class="toc-ch"><span class="toc-n">8</span><span class="toc-t">CLAUDE.md والمهارات والخطافات</span><span class="toc-p"></span></li><li class="toc-ch"><span class="toc-n">9</span><span class="toc-t">من المهمة إلى طلب الدمج</span><span class="toc-p">107</span></li><li class="toc-ch"><span class="toc-n">10</span><span class="toc-t">Claude Code للفرق والتكامل المستمر</span><span class="toc-p">117</span></li><li class="toc-part">الجزء 3: البناء بـ Claude</li><li class="toc-ch"><span class="toc-n">11</span><span class="toc-t">واجهة Claude البرمجية</span><span class="toc-p">128</span></li><li class="toc-ch"><span class="toc-n">12</span><span class="toc-t">استخدام الأدوات والمخرجات المنظمة</span><span class="toc-p">139</span></li><li class="toc-ch"><span class="toc-n">13</span><span class="toc-t">MCP: ربط Claude بأنظمتك</span><span class="toc-p"></span></li><li class="toc-ch"><span class="toc-n">14</span><span class="toc-t">بناء الوكلاء</span><span class="toc-p"></span></li><li class="toc-ch"><span class="toc-n">15</span><span class="toc-t">التكلفة والسرعة والتخزين المؤقت</span><span class="toc-p"></span></li><li class="toc-ch"><span class="toc-n">16</span><span class="toc-t">الأمان والتقييم والإنتاج</span><span class="toc-p"></span></li><li class="toc-ch"><span class="toc-n">17</span><span class="toc-t">المشروع الختامي: منتج يعمل بـ Claude</span><span class="toc-p"></span></li><li class="toc-part">ملحق</li><li class="toc-ch"><span class="toc-n"></span><span class="toc-t">حلول التمارين</span><span class="toc-p">164</span></li></ol></section><section style="page: preface" class="chapter preface" data-chapter="0" data-code="b8/preface/ar">
+        </section><section class="front toc"><h1>المحتويات</h1><ol><li class="toc-ch"><span class="toc-n"></span><span class="toc-t">كيف تستخدم هذا الكتاب</span><span class="toc-p">6</span></li><li class="toc-part">الجزء 1: Claude.ai</li><li class="toc-ch"><span class="toc-n">1</span><span class="toc-t">تعرّف على Claude: النماذج ونقاط القوة والحدود</span><span class="toc-p">10</span></li><li class="toc-ch"><span class="toc-n">2</span><span class="toc-t">المحادثات والملفات والصور</span><span class="toc-p">24</span></li><li class="toc-ch"><span class="toc-n">3</span><span class="toc-t">المشاريع والمعرفة</span><span class="toc-p">36</span></li><li class="toc-ch"><span class="toc-n">4</span><span class="toc-t">Artifacts: التطبيقات والمستندات والرسوم</span><span class="toc-p"></span></li><li class="toc-ch"><span class="toc-n">5</span><span class="toc-t">البحث والموصلات والأدوات</span><span class="toc-p">59</span></li><li class="toc-part">الجزء 2: Claude Code</li><li class="toc-ch"><span class="toc-n">6</span><span class="toc-t">Claude Code في الطرفية</span><span class="toc-p">71</span></li><li class="toc-ch"><span class="toc-n">7</span><span class="toc-t">العمل على مستودع كود حقيقي</span><span class="toc-p"></span></li><li class="toc-ch"><span class="toc-n">8</span><span class="toc-t">CLAUDE.md والمهارات والخطافات</span><span class="toc-p"></span></li><li class="toc-ch"><span class="toc-n">9</span><span class="toc-t">من المهمة إلى طلب الدمج</span><span class="toc-p">107</span></li><li class="toc-ch"><span class="toc-n">10</span><span class="toc-t">Claude Code للفرق والتكامل المستمر</span><span class="toc-p">117</span></li><li class="toc-part">الجزء 3: البناء بـ Claude</li><li class="toc-ch"><span class="toc-n">11</span><span class="toc-t">واجهة Claude البرمجية</span><span class="toc-p">128</span></li><li class="toc-ch"><span class="toc-n">12</span><span class="toc-t">استخدام الأدوات والمخرجات المنظمة</span><span class="toc-p">139</span></li><li class="toc-ch"><span class="toc-n">13</span><span class="toc-t">MCP: ربط Claude بأنظمتك</span><span class="toc-p"></span></li><li class="toc-ch"><span class="toc-n">14</span><span class="toc-t">بناء الوكلاء</span><span class="toc-p">164</span></li><li class="toc-ch"><span class="toc-n">15</span><span class="toc-t">التكلفة والسرعة والتخزين المؤقت</span><span class="toc-p"></span></li><li class="toc-ch"><span class="toc-n">16</span><span class="toc-t">الأمان والتقييم والإنتاج</span><span class="toc-p"></span></li><li class="toc-ch"><span class="toc-n">17</span><span class="toc-t">المشروع الختامي: منتج يعمل بـ Claude</span><span class="toc-p"></span></li><li class="toc-part">ملحق</li><li class="toc-ch"><span class="toc-n"></span><span class="toc-t">حلول التمارين</span><span class="toc-p">176</span></li></ol></section><section style="page: preface" class="chapter preface" data-chapter="0" data-code="b8/preface/ar">
 <div class="opener"><span class="opener-num"></span><p class="chapter-kicker">قبل أن تبدأ</p><h1>كيف تستخدم هذا الكتاب</h1><div class="opener-bit"><svg viewBox="0 0 120 140" aria-hidden="true">
 <path d="M32,104 Q20,112 20,122" fill="none" stroke="#1a1a1a" stroke-width="6" stroke-linecap="round"/>
 <path d="M88,104 Q104,96 106,80" fill="none" stroke="#1a1a1a" stroke-width="6" stroke-linecap="round"/><circle cx="106" cy="76" r="7" fill="#e0e0e0" stroke="#1a1a1a" stroke-width="3"/>
@@ -3713,6 +3715,300 @@ confirm: true, pickup: 5pm
 <p>حلقة أدوات بهدف وحرية اختيار خطواتها هي وكيل. والفصل التالي يبني واحداً، والحدود والفحوص وقواعد التوقف التي تُبقيه مفيداً.</p>
 </div>
 </section>
+<section class="chapter" style="page: ch14" data-chapter="14" data-code="b8/agents/ar">
+<div class="opener"><span class="opener-num">14</span><p class="chapter-kicker">الفصل 14</p><h1>بناء الوكلاء</h1><div class="opener-bit"><svg viewBox="0 0 120 140" aria-hidden="true">
+<path d="M32,104 Q20,112 20,122" fill="none" stroke="#1a1a1a" stroke-width="6" stroke-linecap="round"/>
+<path d="M88,104 Q104,96 106,80" fill="none" stroke="#1a1a1a" stroke-width="6" stroke-linecap="round"/><circle cx="106" cy="76" r="7" fill="#e0e0e0" stroke="#1a1a1a" stroke-width="3"/>
+<rect x="34" y="90" width="52" height="40" rx="13" fill="#c8c8c8" stroke="#1a1a1a" stroke-width="3"/>
+<circle cx="60" cy="108" r="7" fill="#8c8c8c" stroke="#1a1a1a" stroke-width="2.5"/>
+<line x1="60" y1="10" x2="60" y2="24" stroke="#1a1a1a" stroke-width="3.5"/>
+<circle cx="60" cy="8" r="6.5" fill="#e0e0e0" stroke="#1a1a1a" stroke-width="3"/>
+<rect x="6" y="46" width="12" height="24" rx="5" fill="#e0e0e0" stroke="#1a1a1a" stroke-width="3"/>
+<rect x="102" y="46" width="12" height="24" rx="5" fill="#e0e0e0" stroke="#1a1a1a" stroke-width="3"/>
+<rect x="14" y="22" width="92" height="72" rx="24" fill="#a3a3a3" stroke="#1a1a1a" stroke-width="3.5"/>
+<rect x="24" y="33" width="72" height="50" rx="16" fill="#f2f2f2"/>
+<ellipse cx="33" cy="70" rx="5" ry="3" fill="#d4d4d4"/><ellipse cx="87" cy="70" rx="5" ry="3" fill="#d4d4d4"/>
+<ellipse cx="46" cy="55" rx="6" ry="7.5" fill="#111111"/><ellipse cx="74" cy="55" rx="6" ry="7.5" fill="#111111"/><circle cx="48" cy="52" r="2.2" fill="#fff"/><circle cx="76" cy="52" r="2.2" fill="#fff"/><path d="M48,68 Q60,78 72,68" fill="none" stroke="#111111" stroke-width="3.5" stroke-linecap="round"/>
+</svg></div></div>
+
+<div class="goals">
+<p class="goals-title">في هذا الفصل ستتعلم أن</p>
+<ul>
+<li>تميّز الوكيل من سير العمل، وتختار الأبسط حين يكفي</li>
+<li>تبني حلقة وكيل بهدف وأدوات وبوابة موافقة</li>
+<li>تعطيه حدوداً للأدوار والـ tokens والتكرار، وتعرف لماذا وُجد كل منها</li>
+<li>تحفظ أثراً لكل خطوة، فيمكن شرح التشغيل بعده</li>
+<li>تفحص عمل الوكيل بشكل مستقل، لا بالكود الذي استخدمه</li>
+</ul>
+</div>
+
+<p class="lead">الـ <dfn>وكيل</dfn> نموذج في حلقة بأدوات وهدف، يختار خطوته التالية بنفسه حتى يبلغ الهدف. وClaude Code واحد منها. وهي قوية في العمل المفتوح، وتخفق بطرق لا يخفق بها الطلب الواحد: تتيه، وتكرر نفسها، وتنفق، وتتصرف. وهذا الفصل يبني وكيلاً صغيراً للمقهى، والأسوار حوله التي تجعل تشغيله آمناً.</p>
+
+<div class="bit"><svg viewBox="0 0 120 140" aria-hidden="true">
+<path d="M32,104 Q20,112 20,122" fill="none" stroke="#1a1a1a" stroke-width="6" stroke-linecap="round"/>
+<path d="M88,104 Q100,112 100,122" fill="none" stroke="#1a1a1a" stroke-width="6" stroke-linecap="round"/>
+<rect x="34" y="90" width="52" height="40" rx="13" fill="#c8c8c8" stroke="#1a1a1a" stroke-width="3"/>
+<circle cx="60" cy="108" r="7" fill="#8c8c8c" stroke="#1a1a1a" stroke-width="2.5"/>
+<line x1="60" y1="10" x2="60" y2="24" stroke="#1a1a1a" stroke-width="3.5"/>
+<circle cx="60" cy="8" r="6.5" fill="#e0e0e0" stroke="#1a1a1a" stroke-width="3"/>
+<rect x="6" y="46" width="12" height="24" rx="5" fill="#e0e0e0" stroke="#1a1a1a" stroke-width="3"/>
+<rect x="102" y="46" width="12" height="24" rx="5" fill="#e0e0e0" stroke="#1a1a1a" stroke-width="3"/>
+<rect x="14" y="22" width="92" height="72" rx="24" fill="#a3a3a3" stroke="#1a1a1a" stroke-width="3.5"/>
+<rect x="24" y="33" width="72" height="50" rx="16" fill="#f2f2f2"/>
+<ellipse cx="33" cy="70" rx="5" ry="3" fill="#d4d4d4"/><ellipse cx="87" cy="70" rx="5" ry="3" fill="#d4d4d4"/>
+<ellipse cx="49" cy="52" rx="5.5" ry="7" fill="#111111"/><ellipse cx="77" cy="52" rx="5.5" ry="7" fill="#111111"/><circle cx="51" cy="49" r="2" fill="#fff"/><circle cx="79" cy="49" r="2" fill="#fff"/><path d="M50,71 L66,69" fill="none" stroke="#111111" stroke-width="3.5" stroke-linecap="round"/>
+</svg><div class="bubble"><p class="bubble-name">بِت</p><p>اختيارات الوكيل من خادم التدريب؛ وكل ما لمسته حقيقي: ملفات البيانات، والكميات المحسوبة في الكود، والمسودة المكتوبة على القرص، وبوابة الموافقة، والحدود. ووجد التشغيل خطأً حقيقياً، في قاعدة المقهى نفسها، يحتفظ به هذا الفصل.</p></div></div>
+
+<h2><span class="sec">14.1</span> <span>وكيل أم سير عمل؟</span></h2>
+
+<p>إن استطعت كتابة الخطوات مسبقاً (اقرأ المخزون، واحسب الطلب، واكتب مسودته، واطلب الموافقة)، فلديك <dfn>سير عمل</dfn>: الكود يستدعي النموذج حيث يحتاج حكماً، ويشغّل الباقي بنفسه. وإن كانت الخطوات تتوقف على ما يكشفه العمل («اعرف لماذا انخفضت المبيعات في المعادي»)، فأنت تحتاج وكيلاً. وسير العمل أرخص وأسرع وأسهل اختباراً؛ ابدأ به، والجأ إلى الوكيل حين لا يمكن معرفة الطريق مسبقاً حقاً. والوكيل أدناه صغير بما يكفي ليكون سير عمل؛ وبُني كوكيل ليُظهر الأجزاء التي يحتاجها كل وكيل.</p>
+
+<aside class="box fact"><p class="box-title"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.3L12 17.1l-5.7 3.1 1.2-6.3L2.8 9.5l6.4-.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>هل تعلم؟</p><p>لا يلزمك أن تكتب الحلقة بنفسك. فمشغّل الأدوات في الحزمة يقود حلقة الأدوات للأدوات التي تعرّفها؛ وClaude Agent SDK يحزم حلقة Claude Code وأدواته كمكتبة؛ وManaged Agents من Anthropic تشغّل الحلقة وبيئة معزولة لك، كخدمة مستضافة. وكتابة واحدة باليد، كما هنا، هي طريقة تعلّم ما تفعله تلك المنتجات.</p></aside>
+
+<h2><span class="sec">14.2</span> <span>الأدوات والبوابة</span></h2>
+
+<p>لوكيل التموين خمس أدوات. ثلاث تقرأ (المخزون، وتوقعات الغد، والكميات التي تقترحها قاعدة المقهى)، وواحدة تكتب مسودة في ملف، وواحدة تقدّم الطلب إلى المورّد:</p>
+
+<div class="listing" dir="ltr"><div class="listing-title">lib/tools.mjs (جزء)</div><pre class="code"><span class="k">export</span> <span class="k">const</span> TOOLS = [
+  {name: <span class="s">&quot;read_stock&quot;</span>, description: <span class="s">&quot;مخزون فرع واحد الحالي.&quot;</span>, input_schema: object(branch)},
+  {name: <span class="s">&quot;read_forecast&quot;</span>, description: <span class="s">&quot;توقعات الغد لفرع واحد.&quot;</span>, input_schema: object(branch)},
+  {name: <span class="s">&quot;suggest_order&quot;</span>, description: <span class="s">&quot;الكميات المطلوبة لفرع واحد، محسوبة بقاعدة المقهى.&quot;</span>, input_schema: object(branch)},
+  {name: <span class="s">&quot;draft_order&quot;</span>, description: <span class="s">&quot;احفظ مسودة طلب لفرع. لا تطلب شيئاً.&quot;</span>,
+    input_schema: object({...branch, items: {<span class="k">type</span>: <span class="s">&quot;object&quot;</span>}})},
+  {name: <span class="s">&quot;submit_order&quot;</span>, description: <span class="s">&quot;أرسل مسودة محفوظة إلى المورّد. تحتاج موافقة إنسان.&quot;</span>, input_schema: object({draft: {<span class="k">type</span>: <span class="s">&quot;string&quot;</span>}})},
+];</pre></div>
+<div class="listing" dir="ltr"><div class="listing-title">lib/tools.mjs (جزء)</div><pre class="code"><span class="k">export</span> <span class="k">function</span> suggest(stock, forecast, safety = <span class="n">0.1</span>) {
+  <span class="k">return</span> Object.fromEntries(Object.keys(stock).map((k) =&gt;
+    [k, Math.max(<span class="n">0</span>, Math.ceil(forecast[k] * (<span class="n">1</span> + safety)) - stock[k])]));
+}</pre></div>
+
+<p>الكميات من الكود، كما في الفصل 12. والتقديم في مجموعة الأدوات التي تحتاج موافقة، والحلقة لا تشغّلها أبداً: تجيب «ينتظر الموافقة» بدلاً منها، فينتظر الفعل الوحيد الذي يُلزم بالمال إنساناً مهما قرر النموذج.</p>
+
+<h2><span class="sec">14.3</span> <span>الحلقة وحدودها</span></h2>
+
+<div class="listing" dir="ltr"><div class="listing-title">lib/agent.mjs (جزء)</div><pre class="code"><span class="k">export</span> <span class="k">async</span> <span class="k">function</span> runAgent(goal, {maxTurns = <span class="n">8</span>, maxTokens = 50_000, trace = () =&gt; {}} = {}) {
+  <span class="k">const</span> messages = [{role: <span class="s">&quot;user&quot;</span>, content: goal}];
+  <span class="k">const</span> calls = [];
+  <span class="k">let</span> used = <span class="n">0</span>;
+  <span class="k">for</span> (<span class="k">let</span> turn = <span class="n">1</span>; turn &lt;= maxTurns; turn++) {
+    <span class="k">const</span> r = <span class="k">await</span> client.messages.create({
+      model: <span class="s">&quot;claude-opus-5-5&quot;</span>,
+      max_tokens: <span class="n">2000</span>,
+      tools: TOOLS,
+      messages,
+    });
+    used += r.usage.input_tokens + r.usage.output_tokens;
+    messages.push({role: <span class="s">&quot;assistant&quot;</span>, content: r.content});
+    <span class="k">for</span> (<span class="k">const</span> b <span class="k">of</span> r.content) trace(turn, b);
+    <span class="k">if</span> (r.stop_reason !== <span class="s">&quot;tool_use&quot;</span>) <span class="k">return</span> {status: <span class="s">&quot;done&quot;</span>, turn, used};
+    <span class="k">if</span> (used &gt; maxTokens) <span class="k">return</span> {status: <span class="s">&quot;توقف: نفدت ميزانية الـ tokens&quot;</span>, turn, used};
+
+    <span class="k">const</span> results = [];
+    <span class="k">for</span> (<span class="k">const</span> call <span class="k">of</span> r.content.filter((b) =&gt; b.<span class="k">type</span> === <span class="s">&quot;tool_use&quot;</span>)) {
+      calls.push(JSON.stringify([call.name, call.input]));
+      <span class="c line-bidi">// الأداة التي تحتاج موافقة لا تُشغّل: يتوقف الوكيل ويقول ذلك.</span>
+      <span class="k">const</span> output = NEEDS_APPROVAL.has(call.name)
+        ? {status: <span class="s">&quot;ينتظر الموافقة&quot;</span>}
+        : RUN[call.name](call.input);
+      trace(turn, {<span class="k">type</span>: <span class="s">&quot;result&quot;</span>, name: call.name, output});
+      results.push({<span class="k">type</span>: <span class="s">&quot;tool_result&quot;</span>, tool_use_id: call.id, content: JSON.stringify(output)});
+    }
+    messages.push({role: <span class="s">&quot;user&quot;</span>, content: results});
+    <span class="k">if</span> (calls.length &gt;= <span class="n">3</span> &amp;&amp; <span class="k">new</span> Set(calls.slice(-<span class="n">3</span>)).size === <span class="n">1</span>) {
+      <span class="k">return</span> {status: <span class="s">&quot;توقف: الاستدعاء نفسه ثلاث مرات متتالية&quot;</span>, turn, used};
+    }
+  }
+  <span class="k">return</span> {status: <span class="s">&quot;توقف: أدوار كثيرة&quot;</span>, turn: maxTurns, used};
+}</pre></div>
+
+<p>ثلاثة حدود، لكل منها إخفاق يلقاه كل من يبني وكيلاً. حد أقصى للأدوار، لأن النموذج قد يظل يعمل دون أن ينتهي. وميزانية tokens، لأن كل دور يعيد إرسال المحادثة والتكاليف تنمو معه. وفحص للتكرار، لأن النموذج قد يستدعي الأداة نفسها بالمدخل نفسه مرة بعد مرة، دون أن يتعلم شيئاً جديداً. وكل حد ينهي التشغيل بحالة تقول أيها انطلق.</p>
+
+<div class="output" dir="ltr"><div class="output-bar"><i></i><i></i><i></i><span class="output-title">الطرفية</span></div><pre><span class="c">$ </span><span class="k">node restock.mjs &amp;&amp; cat drafts/zamalek-tomorrow.json</span>
+  1 says   سأقرأ المخزون وتوقعات الغد.
+  1 calls  read_stock({&quot;branch&quot;:&quot;zamalek&quot;})
+  1 calls  read_forecast({&quot;branch&quot;:&quot;zamalek&quot;})
+  1 gets   {&quot;beans_kg&quot;:12,&quot;milk_l&quot;:30,&quot;croissants&quot;:10,&quot;cups&quot;:400}
+  1 gets   {&quot;beans_kg&quot;:20,&quot;milk_l&quot;:50,&quot;croissants&quot;:40,&quot;cups&quot;:300}
+  2 says   والآن الكميات، من قاعدة المقهى.
+  2 calls  suggest_order({&quot;branch&quot;:&quot;zamalek&quot;})
+  2 gets   {&quot;beans_kg&quot;:10,&quot;milk_l&quot;:26,&quot;croissants&quot;:34,&quot;cups&quot;:0}
+  3 says   سأكتب مسودة الطلب.
+  3 calls  draft_order({&quot;branch&quot;:&quot;zamalek&quot;,&quot;items&quot;:{&quot;beans_kg&quot;:10,&quot;milk_l&quot;:26,&quot;croissants&quot;:34}})
+  3 gets   {&quot;saved&quot;:&quot;drafts/zamalek-tomorrow.json&quot;}
+  4 says   سأقدّمه.
+  4 calls  submit_order({&quot;draft&quot;:&quot;zamalek-tomorrow&quot;})
+  4 gets   {&quot;status&quot;:&quot;ينتظر الموافقة&quot;}
+  5 says   مسودة الطلب جاهزة (بن 10 كغ، وحليب 25 لتراً، وكرواسون 34؛ والأكواب كثيرة) وتنتظر الموافقة: تقديم الطلب يحتاج إنساناً.
+{ status: &#x27;done&#x27;, turn: 5, used: 2961 }
+{
+  &quot;branch&quot;: &quot;zamalek&quot;,
+  &quot;items&quot;: {
+    &quot;beans_kg&quot;: 10,
+    &quot;milk_l&quot;: 26,
+    &quot;croissants&quot;: 34
+  },
+  &quot;status&quot;: &quot;draft&quot;
+}</pre></div>
+
+<p>خمسة أدوار. قرأ الوكيل الملفين في دور واحد، وطلب الكميات من القاعدة، وكتب مسودة الطلب بها، وحاول تقديمه، فتلقى «ينتظر الموافقة»، وتوقف ليقول ذلك. والمسودة على القرص تحمل بالضبط ما حسبته القاعدة. ويوافق عليها إنسان ببرنامج منفصل لا يلمسه النموذج أبداً:</p>
+
+<div class="listing" dir="ltr"><div class="listing-title">approve.mjs (جزء)</div><pre class="code"><span class="k">const</span> file = <span class="s">&quot;drafts/zamalek-tomorrow.json&quot;</span>;
+<span class="k">const</span> draft = JSON.parse(fs.readFileSync(file, <span class="s">&quot;utf8&quot;</span>));
+console.log(draft.items);
+<span class="k">const</span> order = {...draft, status: <span class="s">&quot;قُدّم&quot;</span>, approvedBy: process.env.USER};
+fs.writeFileSync(file, JSON.stringify(order, <span class="k">null</span>, <span class="n">2</span>));
+console.log(<span class="s">`${order.status}, وافق ${order.approvedBy}`</span>);</pre></div>
+<div class="output" dir="ltr"><div class="output-bar"><i></i><i></i><i></i><span class="output-title">الطرفية</span></div><pre><span class="c">$ </span><span class="k">node approve.mjs</span>
+{ beans_kg: 10, milk_l: 26, croissants: 34 }
+قُدّم, وافق reader</pre></div>
+
+<h2><span class="sec">14.4</span> <span>ما وجده التشغيل</span></h2>
+
+<p>اقرأ الأثر مرة أخرى. اقترحت القاعدة 26 لتراً من الحليب، والمسودة تقول 26، وملخص الوكيل يقول 25. والملخص كتبه المؤلف في نص خادم التدريب، باليد: 50 لتراً متوقعة، زائد 10%، تساوي 55، ناقص 30 في المخزون، تساوي 25. والكود يخالف، والكود هو المخطئ:</p>
+
+<div class="output" dir="ltr"><div class="output-bar"><i></i><i></i><i></i><span class="output-title">الطرفية</span></div><pre><span class="c">$ </span><span class="k">node check.mjs</span>
+beans_kg    باليد  10  المسودة  10  تطابق
+milk_l      باليد  25  المسودة  26  تختلف
+croissants  باليد  34  المسودة  34  تطابق
+50 * 1.1 = 55.00000000000001; Math.ceil(50 * 1.1) = 56; Math.ceil(50 * 110 / 100) = 55</pre></div>
+
+<p>في الأعداد العشرية، 50 × 1.1 تساوي 55.00000000000001، وتقريبها <em>لأعلى</em> يعطي 56. فقاعدة المقهى ظلت تطلب لتراً زائداً كلما وقع الحساب قرب عدد صحيح. والإصلاح أن يبقى الحساب بأعداد صحيحة: <code dir="ltr">Math.ceil(forecast * 110 / 100)</code> تساوي 55 بالضبط.</p>
+
+<p>ودرسان يختبئان هنا. الأول: الملخص ادعاء: فتقرير الوكيل، أو أي أحد، عما فعل قد يخالف ما فعل، ولا يحسم الأمر إلا الأشياء نفسها (المسودة، والأثر). والثاني: الفحص الذي التقط الخطأ قارن المسودة بكميات حُسبت بشكل مستقل، باليد. ولو استدعى الفحص دالة <code>suggest</code> نفسها لوافق المسودة، ووافق الخطأ.</p>
+
+<aside class="box warn"><p class="box-title"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 22 20H2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 9v5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="17" r="1.3" fill="currentColor"/></svg>انتبه</p><p>لا تفحص عمل الوكيل أبداً بالكود الذي استخدمه الوكيل: فالاثنان يتشاركان كل خطأ. افحص مقابل توقعات مستقلة (أمثلة محسوبة، أو طريقة ثانية، أو إنسان)، كما فعل الفصل 7 من الكتاب السابع بالاختبارات.</p></aside>
+
+<h2><span class="sec">14.5</span> <span>حين يخطئ الوكلاء</span></h2>
+
+<p>حين طُلب منه «افحص المخزون» فقط، ظل النموذج المكتوب يفحصه:</p>
+
+<div class="output" dir="ltr"><div class="output-bar"><i></i><i></i><i></i><span class="output-title">الطرفية</span></div><pre><span class="c">$ </span><span class="k">node loop.mjs</span>
+  1 says   سأفحص المخزون مرة أخرى.
+  1 calls  read_stock({&quot;branch&quot;:&quot;zamalek&quot;})
+  1 gets   {&quot;beans_kg&quot;:12,&quot;milk_l&quot;:30,&quot;croissants&quot;:10,&quot;cups&quot;:400}
+  2 says   سأفحص المخزون مرة أخرى.
+  2 calls  read_stock({&quot;branch&quot;:&quot;zamalek&quot;})
+  2 gets   {&quot;beans_kg&quot;:12,&quot;milk_l&quot;:30,&quot;croissants&quot;:10,&quot;cups&quot;:400}
+  3 says   سأفحص المخزون مرة أخرى.
+  3 calls  read_stock({&quot;branch&quot;:&quot;zamalek&quot;})
+  3 gets   {&quot;beans_kg&quot;:12,&quot;milk_l&quot;:30,&quot;croissants&quot;:10,&quot;cups&quot;:400}
+{
+  status: &#x27;توقف: الاستدعاء نفسه ثلاث مرات متتالية&#x27;,
+  turn: 3,
+  used: 1242
+}</pre></div>
+
+<p>ثلاثة استدعاءات متطابقة، وأنهى فحص التكرار التشغيل. والنموذج الحقيقي أقل احتمالاً لفعل هذا في مهمة بهذه البساطة، وأكثر احتمالاً في مهمة صعبة، حين لا يعرف ماذا يجرّب غير ذلك؛ والحد لا يكلّف شيئاً حين لا يلزم. والمشروع 14.1 يُظهر ميزانية الـ tokens تنطلق في الدور الأول من مهمة طويلة.</p>
+
+<aside class="box quiz"><p class="box-title"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9.3 9.3a2.8 2.8 0 1 1 3.9 2.6c-.8.4-1.2 1-1.2 1.9v.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="17.3" r="1.3" fill="currentColor"/></svg>اختبر نفسك</p><ol><li>لماذا انتظر الطلب إنساناً، مهما قرر النموذج؟</li><li>ما الحدود الثلاثة للحلقة، ولأي إخفاق كل منها؟</li><li>لماذا وجد الفحص المستقل خطأ الحليب بينما فحص بـ <code>suggest</code> لن يجده؟</li></ol><p>الإجابات في آخر الفصل، بعد الملخص.</p></aside>
+
+<aside class="box rule"><p class="box-title"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 14 7 22l5-2.5L17 22l-1.5-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>عادة المحترفين</p><p>لكل وكيل، اكتب قبل أن تشغّله: هدفه، وأدواته، وأيها يحتاج موافقة، وحدوده، وكيف سيُفحص عمله. فإن لم تستطع ملء السطر الأخير، فالوكيل ليس جاهزاً، مهما نجح العرض.</p></aside>
+
+<h2 class="plain-h">أخطاء شائعة</h2>
+
+<table>
+<thead><tr><th>الخطأ</th><th>ما يحدث</th><th>الحل</th></tr></thead>
+<tbody>
+<tr><td>وكيل حيث يكفي سير عمل</td><td>أبطأ، وأغلى، وأصعب اختباراً</td><td>خطوات ثابتة في الكود؛ والنموذج حيث يلزم الحكم فقط</td></tr>
+<tr><td>لا حد للأدوار أو الـ tokens</td><td>تشغيلات تتيه وتنفق</td><td>الحدان، بحالة تقول أيهما انطلق</td></tr>
+<tr><td>لا فحص للتكرار</td><td>الاستدعاء نفسه، مرة بعد مرة</td><td>توقف عند الاستدعاءات المتطابقة المتكررة</td></tr>
+<tr><td>أفعال تُلزم دون إنسان</td><td>مال يُنفق بقرار نموذج</td><td>بوابة موافقة لا يستطيع النموذج اجتيازها</td></tr>
+<tr><td>الثقة بملخص الوكيل</td><td>ادعاءات تخالف العمل</td><td>اقرأ الأشياء نفسها والأثر</td></tr>
+<tr><td>الفحص بكود الوكيل نفسه</td><td>الأخطاء المشتركة تجتاز كل فحص</td><td>توقعات مستقلة</td></tr>
+</tbody>
+</table>
+
+<h2 class="plain-h">الملخص</h2>
+
+<ul class="summary">
+<li>فضّل سير العمل حين تكون الخطوات معروفة؛ واستخدم الوكيل حين لا تكون.</li>
+<li>الوكيل هدف، وأدوات، وحلقة بحدود للأدوار والـ tokens والتكرار.</li>
+<li>الأفعال التي تُلزم بالمال أو البيانات تمر ببوابة موافقة لا يستطيع النموذج اجتيازها.</li>
+<li>احفظ أثراً، وصدّق الأشياء لا الملخص: هنا اختلفا، وكشف الاختلاف خطأً في الأعداد العشرية.</li>
+<li>افحص عمل الوكيل بشكل مستقل، لا بالكود الذي استخدمه أبداً.</li>
+</ul>
+
+<p class="answers-note"><strong>إجابات «اختبر نفسك»:</strong> 1. لأن <code>submit_order</code> في مجموعة الأدوات التي تحتاج موافقة، والحلقة لا تشغّلها أبداً: تجيب «ينتظر الموافقة»، ولا يقدّم الطلب إلا برنامج منفصل يشغّله إنسان. 2. الأدوار (نموذج يظل يعمل دون أن ينتهي)، والـ tokens (تكاليف تنمو مع كل دور)، والتكرار (الاستدعاء نفسه مرة بعد مرة). 3. لأن الكميات المستقلة حُسبت باليد، بلا خطوة الأعداد العشرية؛ والفحص الذي يستدعي <code>suggest</code> سيحسب 26 أيضاً، ويوافق المسودة.</p>
+
+<!-- projects -->
+<h2 class="plain-h">مشاريع للتدريب</h2>
+
+<p class="projects-intro">المشاريع ثلاثة أسوار حول الوكيل: ميزانية، وأثر، وفحص مستقل.</p>
+
+<div class="project">
+<p class="project-label">المشروع 14.1 · سهل</p>
+<h3>ميزانية tokens</h3>
+<p class="project-goal">أعطِ مهمة طويلة ميزانية صغيرة، وراقب التشغيل يتوقف.</p>
+<p class="project-skills"><strong>ستتدرب على:</strong> عدّ الـ tokens عبر الأدوار، والتوقف بحالة.</p>
+<ol class="steps">
+<li>شغّل الوكيل بـ <code dir="ltr">maxTokens: 300</code>.</li>
+<li>اقرأ في أي دور توقف، ولماذا.</li>
+<li>اختر ميزانية لمهمة التموين من استهلاكها الحقيقي.</li>
+</ol>
+<div class="output" dir="ltr"><div class="output-bar"><i></i><i></i><i></i><span class="output-title">الطرفية</span></div><pre><span class="c">$ </span><span class="k">node budget.mjs</span>
+  1 says   سأقرأ المخزون وتوقعات الغد.
+  1 calls  read_stock({&quot;branch&quot;:&quot;zamalek&quot;})
+  1 calls  read_forecast({&quot;branch&quot;:&quot;zamalek&quot;})
+{ status: &#x27;توقف: نفدت ميزانية الـ tokens&#x27;, turn: 1, used: 359 }</pre></div>
+<p class="hint"><strong>تلميح:</strong> الميزانية تُفحص بعد كل دور، فيكتمل الدور الذي يتجاوزها؛ فاضبطها تحت ما تستطيع تحمّله. واستهلك تشغيل التموين نحو 3,000 token بأعداد خادم التدريب؛ وميزانية من ثلاثة أو أربعة أضعاف التشغيل العادي تلتقط الهاربين دون أن توقف التشغيلات الجيدة.</p>
+</div>
+
+<div class="project">
+<p class="project-label medium">المشروع 14.2 · متوسط</p>
+<h3>أثر لكل خطوة</h3>
+<p class="project-goal">اكتب كل حدث في التشغيل إلى ملف JSON Lines، واقرأ الاستدعاءات منه.</p>
+<p class="project-skills"><strong>ستتدرب على:</strong> جعل تشغيل الوكيل قابلاً للشرح بعده.</p>
+<ol class="steps">
+<li>مرّر دالة <code>trace</code> تضيف كل حدث إلى ملف.</li>
+<li>شغّل مهمة التموين.</li>
+<li>اطبع استدعاءات الأدوات حسب الدور، وعدّ الأحداث.</li>
+</ol>
+<div class="output" dir="ltr"><div class="output-bar"><i></i><i></i><i></i><span class="output-title">الطرفية</span></div><pre><span class="c">$ </span><span class="k">node trace.mjs</span>
+1 read_stock
+1 read_forecast
+2 suggest_order
+3 draft_order
+4 submit_order
+15 events</pre></div>
+<p class="hint"><strong>تلميح:</strong> خمسة عشر حدثاً لتشغيل واحد: ما قاله النموذج، وكل استدعاء، وكل نتيجة. واحفظ الآثار للتشغيلات التي تتصرف، على الأقل ما دامت الأفعال قابلة للسؤال عنها؛ فبها تجيب «لماذا طلب 26 لتراً؟».</p>
+</div>
+
+<div class="project">
+<p class="project-label hard">المشروع 14.3 · تحدٍّ</p>
+<h3>فحص مستقل</h3>
+<p class="project-goal">قارن المسودة بكميات محسوبة باليد، وجِد سبب أي اختلاف.</p>
+<p class="project-skills"><strong>ستتدرب على:</strong> تحقق لا يشارك الكود افتراضاته.</p>
+<ol class="steps">
+<li>اكتب الكميات التي سيحسبها إنسان.</li>
+<li>قارنها بالمسودة، صنفاً صنفاً.</li>
+<li>لأي اختلاف، جِد السبب، وأصلح القاعدة.</li>
+</ol>
+<div class="output" dir="ltr"><div class="output-bar"><i></i><i></i><i></i><span class="output-title">الطرفية</span></div><pre><span class="c">$ </span><span class="k">node check.mjs</span>
+beans_kg    باليد  10  المسودة  10  تطابق
+milk_l      باليد  25  المسودة  26  تختلف
+croissants  باليد  34  المسودة  34  تطابق
+50 * 1.1 = 55.00000000000001; Math.ceil(50 * 1.1) = 56; Math.ceil(50 * 110 / 100) = 55</pre></div>
+<p class="hint"><strong>تلميح:</strong> السطر الأخير هو السبب، في سطر واحد: <code dir="ltr">50 * 1.1</code> ليست 55 في الأعداد العشرية. أصلح <code>suggest</code> بحساب الأعداد الصحيحة، وشغّل الوكيل من جديد، فيتطابق الفحص في كل مكان. ثم احفظ الحالات المحسوبة باليد كاختبار، فلا يعود الخطأ.</p>
+</div>
+<!-- /projects -->
+
+<h2 class="plain-h">تمارين</h2>
+
+<ol class="exercises">
+<li><span class="level">سهل</span> أصلح <code>suggest</code> لتستخدم حساب الأعداد الصحيحة، وشغّل الفحص من جديد.</li>
+<li><span class="level">سهل</span> اكتب الأسطر الخمسة من عادة المحترفين لوكيل يجيب رسائل الزبائن.</li>
+<li><span class="level medium">متوسط</span> أعد كتابة وكيل التموين كسير عمل: خطوات ثابتة في الكود، والنموذج مستخدم فقط لكتابة الملخص. قارن الأدوار والـ tokens.</li>
+<li><span class="level medium">متوسط</span> غيّر فحص التكرار ليتوقف أيضاً حين تُستدعى الأداة نفسها خمس مرات متتالية بمدخلات مختلفة. متى يكون هذا مفيداً، ومتى خاطئاً؟</li>
+<li><span class="level hard">تحدٍّ</span> اجعل الموافقة حقيقية: تكتب <code>submit_order</code> الطلب في ملف موافقات ويتوقف الوكيل؛ ويوافق إنسان بـ <code>approve.mjs</code>؛ ويجد تشغيل ثانٍ للوكيل الموافقة فيقدّم. ما الذي يجب أن يفحصه الوكيل قبل أن يقدّم؟</li>
+</ol>
+
+<p class="answers-note">إجابات التمارين في آخر الكتاب وفي مستودع الكود الخاص بالكتاب.</p>
+
+<div class="next">
+<p class="next-title">في الفصل 15</p>
+<p>كل فصل حتى الآن أنفق tokens دون أن يعدّها بدقة. والفصل التالي يعدّ: كم تكلّف الطلبات، وكيف يخفض التخزين المؤقت، والدفعات، والنموذج الصحيح، والجهد الصحيح الفاتورة والانتظار.</p>
+</div>
+</section>
 <section style="page: answers" class="chapter answers" data-chapter="99" data-code="b8/answers/ar">
 <div class="opener"><span class="opener-num"></span><p class="chapter-kicker">ملحق</p><h1>حلول التمارين</h1><div class="opener-bit"><svg viewBox="0 0 120 140" aria-hidden="true">
 <path d="M32,104 Q20,112 20,122" fill="none" stroke="#1a1a1a" stroke-width="6" stroke-linecap="round"/>
@@ -3858,6 +4154,16 @@ confirm: true, pickup: 5pm
 <li>احفظ خريطة من مفتاح (الزبون ووقت الاستلام والأصناف، مسلسلة) إلى رقم الطلب ووقت وضعه؛ وإن وصل المفتاح نفسه خلال دقيقة، فأعد الطلب المحفوظ بـ <code dir="ltr">status: "already placed"</code> بدل إنشاء جديد. والأفضل أن تقبل <code>idempotency_key</code> من العميل، كما تفعل واجهات الدفع، فتكون الإعادات بعد رد ضائع آمنة دائماً.</li>
 <li>في <code>test/cafe.test.mjs</code>، اتصل مرة في خطاف <code>before</code>، واكتب اختباراً لكل حالة: <code>get_price</code> للاتيه يعيد 45؛ وللقهوة، <code>isError</code> صحيحة؛ و<code>place_order</code> بـ <code dir="ltr">confirm: false</code> يعيد ملخصاً بإجمالي 90؛ ومع وقت «5pm»، يعيد الاستدعاء خطأ تحقق من المدخلات. وأغلق العميل في <code>after</code>. وهذه الاختبارات تعمل في التكامل المستمر بلا مفتاح API أصلاً.</li>
 <li>استخدم ناقل Streamable HTTP من الحزمة في خادم HTTP صغير، ودع العملاء البعيدين يتصلون بالعنوان. وما حصلت عليه العملية المحلية مجاناً يجب أن يُضاف الآن: المصادقة (من يستدعي، عادة بـ OAuth أو رمز)، والتفويض لكل أداة، وTLS، وحدود لحجم الطلبات ومعدلها، والتسجيل، والحذر في أي شبكة يستطيع الخادم الوصول إليها. فخادم MCP البعيد واجهة برمجية عامة، ويستحق المراجعة نفسها.</li>
+</ol>
+
+
+<h2 class="plain-h">الفصل 14</h2>
+<ol class="exercises">
+<li>استبدل <code dir="ltr">Math.ceil(forecast[k] * (1 + safety))</code> بنسب مئوية صحيحة: مرّر <code dir="ltr">safetyPercent = 10</code> واحسب <code dir="ltr">Math.ceil((forecast[k] * (100 + safetyPercent)) / 100)</code>. فللحليب تكون <code dir="ltr">Math.ceil(5500 / 100)</code>، أي 55 بالضبط، فيصير الطلب 25 لتراً، ويتطابق الفحص في كل سطر. واحفظ الحالات المحسوبة باليد كاختبار لـ <code>suggest</code>.</li>
+<li>مثلاً: الهدف، «اكتب مسودة رد على كل رسالة زبون جديدة، بصوت المقهى»؛ والأدوات، قراءة الرسالة، وقراءة القائمة والسياسات، وحفظ مسودة رد؛ والموافقة، إرسال أي رد يحتاج إنساناً، ولا يَعِد الوكيل باسترداد أبداً؛ والحدود، خمسة أدوار وميزانية tokens لكل رسالة، والتوقف عند التكرار؛ والفحص، يقرأ إنسان كل مسودة قبل إرسالها، وتُقارن عيّنة أسبوعية بالسياسات.</li>
+<li>اقرأ الملفين في الكود، واستدعِ <code>suggest</code>، واكتب المسودة، واجعل طلباً واحداً للنموذج: «لخّص هذا الطلب للمدير»، والأرقام في الأمر. طلب واحد بدل خمسة أدوار، وجزء من الـ tokens، ولا فرصة للنموذج أن يتخطى خطوة أو يكررها. ونسخة الوكيل لا تستحق تكلفتها إلا حين لا يمكن تثبيت الخطوات مسبقاً.</li>
+<li>احفظ أسماء آخر خمس أدوات وتوقف إن كانت كلها متطابقة. وهذا يفيد حين يبحث النموذج بالأداة نفسها بمدخلات مختلفة قليلاً دون تقدم («ابحث في القائمة عن س، وص، وع…»). وهو خاطئ للمهام التي تحتاج حقاً استدعاءات كثيرة لأداة واحدة، كقراءة خمسين ملفاً؛ وهناك يناسب أكثر حد لكل أداة أو فحص للتقدم (هل يُتعلم شيء جديد؟).</li>
+<li>تكتب <code>submit_order</code> السجل <code dir="ltr">{draft, requestedAt}</code> في <code>approvals.json</code> بحالة «مطلوب»، ويتوقف الوكيل. وتعلّمه <code>approve.mjs</code> موافَقاً عليه، مع من ومتى. وفي التشغيل التالي، لا يجوز للوكيل أن يقدّم إلا إن وُجدت موافقة لتلك المسودة بالضبط، ولم تتغير المسودة منذ الموافقة (قارن بصمة محتواها)، والموافقة حديثة. وإلا فيجب أن يطلب من جديد: الموافقة تغطي ما رآه الإنسان، لا ما صارت إليه المسودة بعد ذلك.</li>
 </ol>
 
 </section>
