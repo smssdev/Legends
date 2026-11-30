@@ -1,0 +1,107 @@
+{
+  "replies": [
+    {
+      "when": {
+        "first": "كم يكلّف لاتيهان وكرواسون، مع الضريبة؟",
+        "tool_result": "order_total"
+      },
+      "text": "لاتيهان وكرواسون بـ 120.00 جنيهاً قبل الضريبة؛ ومع ضريبة 14%، بـ 136.80 جنيهاً."
+    },
+    {
+      "when": {
+        "first": "كم يكلّف لاتيهان وكرواسون، مع الضريبة؟",
+        "tool_result": "get_price"
+      },
+      "blocks": [
+        {
+          "type": "text",
+          "text": "والآن الإجمالي مع الضريبة."
+        },
+        {
+          "type": "tool_use",
+          "name": "order_total",
+          "input": {
+            "lines": [
+              {
+                "price": 45,
+                "qty": 2
+              },
+              {
+                "price": 30,
+                "qty": 1
+              }
+            ],
+            "vat_rate": 0.14
+          }
+        }
+      ]
+    },
+    {
+      "when": {
+        "first": "كم يكلّف لاتيهان وكرواسون، مع الضريبة؟"
+      },
+      "blocks": [
+        {
+          "type": "text",
+          "text": "سأبحث عن السعرين."
+        },
+        {
+          "type": "tool_use",
+          "name": "get_price",
+          "input": {
+            "item": "latte"
+          }
+        },
+        {
+          "type": "tool_use",
+          "name": "get_price",
+          "input": {
+            "item": "croissant"
+          }
+        }
+      ]
+    },
+    {
+      "when": {
+        "first": "كم سعر الكابتشينو؟",
+        "result_text": "not on the menu"
+      },
+      "text": "ليس لدينا كابتشينو في القائمة. وأقرب مشروب نقدّمه اللاتيه (45 جنيهاً)."
+    },
+    {
+      "when": {
+        "first": "كم سعر الكابتشينو؟"
+      },
+      "blocks": [
+        {
+          "type": "tool_use",
+          "name": "get_price",
+          "input": {
+            "item": "cappuccino"
+          }
+        }
+      ]
+    },
+    {
+      "when": {
+        "first": "منى"
+      },
+      "json": {
+        "customer": "منى",
+        "pickup": "17:00",
+        "items": [
+          {
+            "name": "iced latte",
+            "qty": 2,
+            "milk": "oat"
+          },
+          {
+            "name": "date cake",
+            "qty": 1,
+            "milk": null
+          }
+        ]
+      }
+    }
+  ]
+}

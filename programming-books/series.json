@@ -1616,7 +1616,8 @@
             },
             {
               "en": "Tool Use and Structured Output",
-              "ar": "استخدام الأدوات والمخرجات المنظمة"
+              "ar": "استخدام الأدوات والمخرجات المنظمة",
+              "src": "b8/tools"
             },
             {
               "en": "MCP: Connecting Claude to Your Systems",
