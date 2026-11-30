@@ -31,6 +31,8 @@
 @page ch11:first { @top-center { content: none; } }
 @page ch12 { @top-center { content: "الفصل 12: استخدام الأدوات والمخرجات المنظمة"; } }
 @page ch12:first { @top-center { content: none; } }
+@page ch13 { @top-center { content: "الفصل 13: MCP: ربط Claude بأنظمتك"; } }
+@page ch13:first { @top-center { content: none; } }
 @page preface { @top-center { content: "كيف تستخدم هذا الكتاب"; } }
 @page preface:first { @top-center { content: none; } }
 @page answers { @top-center { content: "حلول التمارين"; } }
@@ -165,7 +167,7 @@ console.log(<span class="s">"Hello, coder!"</span>);</pre></div><div class="cv-t
           <p>الكود في هذا الكتاب JavaScript، اختُبر على Node.js 22.23 و@anthropic-ai/sdk 1.8.0 (إصدار الواجهة 2026-10-21). وأمثلته تعمل على خادم التدريب الخاص بالكتاب، بديل محلي يتكلم بصيغة واجهة Claude البرمجية ويجيب من نص مكتوب لكل فصل؛ وتلك الأجوبة ليست أجوبة Claude، والكتاب يقول ذلك حيثما عرض واحداً منها. وكل مثال وجلسة طرفية منتَج من ملفات مستودع الكود الخاص بالكتاب. وفُحصت النماذج والأسعار والحدود في نوفمبر 2026.</p>
           <p>Claude وClaude Code وAnthropic علامات تجارية لـ Anthropic, PBC، وAmazon Bedrock علامة تجارية لـ Amazon.com, Inc.، وGoogle Cloud علامة تجارية لـ Google LLC، وMicrosoft Foundry علامة تجارية لـ Microsoft Corporation، وGitHub علامة تجارية لـ GitHub, Inc.، وNode.js علامة تجارية لـ OpenJS Foundation. وغيرها من الأسماء الواردة في هذا الكتاب علامات تجارية لأصحابها، وتُذكر للتعريف فقط. وهذا الكتاب مستقل ولا تتبناه Anthropic.</p>
           <p>ISBN: ———</p>
-        </section><section class="front toc"><h1>المحتويات</h1><ol><li class="toc-ch"><span class="toc-n"></span><span class="toc-t">كيف تستخدم هذا الكتاب</span><span class="toc-p">7</span></li><li class="toc-part">الجزء 1: Claude.ai</li><li class="toc-ch"><span class="toc-n">1</span><span class="toc-t">تعرّف على Claude: النماذج ونقاط القوة والحدود</span><span class="toc-p">11</span></li><li class="toc-ch"><span class="toc-n">2</span><span class="toc-t">المحادثات والملفات والصور</span><span class="toc-p">25</span></li><li class="toc-ch"><span class="toc-n">3</span><span class="toc-t">المشاريع والمعرفة</span><span class="toc-p">37</span></li><li class="toc-ch"><span class="toc-n">4</span><span class="toc-t">Artifacts: التطبيقات والمستندات والرسوم</span><span class="toc-p"></span></li><li class="toc-ch"><span class="toc-n">5</span><span class="toc-t">البحث والموصلات والأدوات</span><span class="toc-p">60</span></li><li class="toc-part">الجزء 2: Claude Code</li><li class="toc-ch"><span class="toc-n">6</span><span class="toc-t">Claude Code في الطرفية</span><span class="toc-p">72</span></li><li class="toc-ch"><span class="toc-n">7</span><span class="toc-t">العمل على مستودع كود حقيقي</span><span class="toc-p"></span></li><li class="toc-ch"><span class="toc-n">8</span><span class="toc-t">CLAUDE.md والمهارات والخطافات</span><span class="toc-p"></span></li><li class="toc-ch"><span class="toc-n">9</span><span class="toc-t">من المهمة إلى طلب الدمج</span><span class="toc-p">106</span></li><li class="toc-ch"><span class="toc-n">10</span><span class="toc-t">Claude Code للفرق والتكامل المستمر</span><span class="toc-p">116</span></li><li class="toc-part">الجزء 3: البناء بـ Claude</li><li class="toc-ch"><span class="toc-n">11</span><span class="toc-t">واجهة Claude البرمجية</span><span class="toc-p">127</span></li><li class="toc-ch"><span class="toc-n">12</span><span class="toc-t">استخدام الأدوات والمخرجات المنظمة</span><span class="toc-p">138</span></li><li class="toc-ch"><span class="toc-n">13</span><span class="toc-t">MCP: ربط Claude بأنظمتك</span><span class="toc-p"></span></li><li class="toc-ch"><span class="toc-n">14</span><span class="toc-t">بناء الوكلاء</span><span class="toc-p"></span></li><li class="toc-ch"><span class="toc-n">15</span><span class="toc-t">التكلفة والسرعة والتخزين المؤقت</span><span class="toc-p"></span></li><li class="toc-ch"><span class="toc-n">16</span><span class="toc-t">الأمان والتقييم والإنتاج</span><span class="toc-p"></span></li><li class="toc-ch"><span class="toc-n">17</span><span class="toc-t">المشروع الختامي: منتج يعمل بـ Claude</span><span class="toc-p"></span></li><li class="toc-part">ملحق</li><li class="toc-ch"><span class="toc-n"></span><span class="toc-t">حلول التمارين</span><span class="toc-p">153</span></li></ol></section><section style="page: preface" class="chapter preface" data-chapter="0" data-code="b8/preface/ar">
+        </section><section class="front toc"><h1>المحتويات</h1><ol><li class="toc-ch"><span class="toc-n"></span><span class="toc-t">كيف تستخدم هذا الكتاب</span><span class="toc-p">7</span></li><li class="toc-part">الجزء 1: Claude.ai</li><li class="toc-ch"><span class="toc-n">1</span><span class="toc-t">تعرّف على Claude: النماذج ونقاط القوة والحدود</span><span class="toc-p">11</span></li><li class="toc-ch"><span class="toc-n">2</span><span class="toc-t">المحادثات والملفات والصور</span><span class="toc-p">25</span></li><li class="toc-ch"><span class="toc-n">3</span><span class="toc-t">المشاريع والمعرفة</span><span class="toc-p">37</span></li><li class="toc-ch"><span class="toc-n">4</span><span class="toc-t">Artifacts: التطبيقات والمستندات والرسوم</span><span class="toc-p"></span></li><li class="toc-ch"><span class="toc-n">5</span><span class="toc-t">البحث والموصلات والأدوات</span><span class="toc-p">60</span></li><li class="toc-part">الجزء 2: Claude Code</li><li class="toc-ch"><span class="toc-n">6</span><span class="toc-t">Claude Code في الطرفية</span><span class="toc-p">72</span></li><li class="toc-ch"><span class="toc-n">7</span><span class="toc-t">العمل على مستودع كود حقيقي</span><span class="toc-p"></span></li><li class="toc-ch"><span class="toc-n">8</span><span class="toc-t">CLAUDE.md والمهارات والخطافات</span><span class="toc-p"></span></li><li class="toc-ch"><span class="toc-n">9</span><span class="toc-t">من المهمة إلى طلب الدمج</span><span class="toc-p">106</span></li><li class="toc-ch"><span class="toc-n">10</span><span class="toc-t">Claude Code للفرق والتكامل المستمر</span><span class="toc-p">116</span></li><li class="toc-part">الجزء 3: البناء بـ Claude</li><li class="toc-ch"><span class="toc-n">11</span><span class="toc-t">واجهة Claude البرمجية</span><span class="toc-p">127</span></li><li class="toc-ch"><span class="toc-n">12</span><span class="toc-t">استخدام الأدوات والمخرجات المنظمة</span><span class="toc-p">138</span></li><li class="toc-ch"><span class="toc-n">13</span><span class="toc-t">MCP: ربط Claude بأنظمتك</span><span class="toc-p"></span></li><li class="toc-ch"><span class="toc-n">14</span><span class="toc-t">بناء الوكلاء</span><span class="toc-p"></span></li><li class="toc-ch"><span class="toc-n">15</span><span class="toc-t">التكلفة والسرعة والتخزين المؤقت</span><span class="toc-p"></span></li><li class="toc-ch"><span class="toc-n">16</span><span class="toc-t">الأمان والتقييم والإنتاج</span><span class="toc-p"></span></li><li class="toc-ch"><span class="toc-n">17</span><span class="toc-t">المشروع الختامي: منتج يعمل بـ Claude</span><span class="toc-p"></span></li><li class="toc-part">ملحق</li><li class="toc-ch"><span class="toc-n"></span><span class="toc-t">حلول التمارين</span><span class="toc-p">163</span></li></ol></section><section style="page: preface" class="chapter preface" data-chapter="0" data-code="b8/preface/ar">
 <div class="opener"><span class="opener-num"></span><p class="chapter-kicker">قبل أن تبدأ</p><h1>كيف تستخدم هذا الكتاب</h1><div class="opener-bit"><svg viewBox="0 0 120 140" aria-hidden="true">
 <path d="M32,104 Q20,112 20,122" fill="none" stroke="#312e81" stroke-width="6" stroke-linecap="round"/>
 <path d="M88,104 Q104,96 106,80" fill="none" stroke="#312e81" stroke-width="6" stroke-linecap="round"/><circle cx="106" cy="76" r="7" fill="#fbbf24" stroke="#312e81" stroke-width="3"/>
@@ -222,6 +224,8 @@ export ANTHROPIC_API_KEY=sk-ant-...                # your own key, never in code
 <tbody>
 <tr><td>Node.js</td><td>22.23</td></tr>
 <tr><td>@anthropic-ai/sdk</td><td>1.8.0 (إصدار الواجهة 2026-10-21)</td></tr>
+<tr><td>Claude Code</td><td>2.1.331</td></tr>
+<tr><td>@modelcontextprotocol/sdk</td><td>1.32.2، مع zod 4.6.6</td></tr>
 <tr><td>النماذج</td><td>Claude Fable 5.2 وOpus 5.5 وSonnet 5.5 وHaiku 5.5</td></tr>
 </tbody>
 </table>
@@ -3576,6 +3580,241 @@ stop: end_turn; المشكلات: لا شيء</pre></div>
 <p>الأدوات المعرّفة داخل برنامج واحد تخدم ذلك البرنامج. والفصل التالي يضعها خلف بروتوكول قياسي، MCP، ليستطيع أي عميل لـ Claude (التطبيقات، وClaude Code، وكودك) استخدام الأدوات نفسها.</p>
 </div>
 </section>
+<section class="chapter" style="page: ch13" data-chapter="13" data-code="b8/mcp/ar">
+<div class="opener"><span class="opener-num">13</span><p class="chapter-kicker">الفصل 13</p><h1>MCP: وصل Claude بأنظمتك</h1><div class="opener-bit"><svg viewBox="0 0 120 140" aria-hidden="true">
+<path d="M32,104 Q20,112 20,122" fill="none" stroke="#312e81" stroke-width="6" stroke-linecap="round"/>
+<path d="M88,104 Q104,96 106,80" fill="none" stroke="#312e81" stroke-width="6" stroke-linecap="round"/><circle cx="106" cy="76" r="7" fill="#fbbf24" stroke="#312e81" stroke-width="3"/>
+<rect x="34" y="90" width="52" height="40" rx="13" fill="#818cf8" stroke="#312e81" stroke-width="3"/>
+<circle cx="60" cy="108" r="7" fill="#f472b6" stroke="#312e81" stroke-width="2.5"/>
+<line x1="60" y1="10" x2="60" y2="24" stroke="#312e81" stroke-width="3.5"/>
+<circle cx="60" cy="8" r="6.5" fill="#fbbf24" stroke="#312e81" stroke-width="3"/>
+<rect x="6" y="46" width="12" height="24" rx="5" fill="#fbbf24" stroke="#312e81" stroke-width="3"/>
+<rect x="102" y="46" width="12" height="24" rx="5" fill="#fbbf24" stroke="#312e81" stroke-width="3"/>
+<rect x="14" y="22" width="92" height="72" rx="24" fill="#6366f1" stroke="#312e81" stroke-width="3.5"/>
+<rect x="24" y="33" width="72" height="50" rx="16" fill="#e0e7ff"/>
+<ellipse cx="33" cy="70" rx="5" ry="3" fill="#f9a8d4"/><ellipse cx="87" cy="70" rx="5" ry="3" fill="#f9a8d4"/>
+<ellipse cx="46" cy="55" rx="6" ry="7.5" fill="#1e1b4b"/><ellipse cx="74" cy="55" rx="6" ry="7.5" fill="#1e1b4b"/><circle cx="48" cy="52" r="2.2" fill="#fff"/><circle cx="76" cy="52" r="2.2" fill="#fff"/><path d="M48,68 Q60,78 72,68" fill="none" stroke="#1e1b4b" stroke-width="3.5" stroke-linecap="round"/>
+</svg></div></div>
+
+<div class="goals">
+<p class="goals-title">في هذا الفصل ستتعلم أن</p>
+<ul>
+<li>تشرح ما MCP، ولماذا يستطيع خادم واحد خدمة كل عملاء Claude</li>
+<li>تكتب خادم MCP بأدوات ومورد، بالحزمة الرسمية</li>
+<li>تختبر الخادم بعميل، قبل أن يدخل أي نموذج</li>
+<li>تصل Claude Code به، وتتحكم في أي أدواته يُسمح بتشغيلها</li>
+<li>تصمّم الأدوات التي تغيّر الأشياء بحيث لا يستطيع استدعاء مهمل أن يضر</li>
+</ul>
+</div>
+
+<p class="lead">أدوات الفصل 12 عاشت داخل برنامج واحد. ولفريقك أكثر من برنامج يتحدث مع Claude: التطبيقات، وClaude Code، وبوت دعم، ومهمة تكامل مستمر. و<dfn>بروتوكول سياق النموذج</dfn> (Model Context Protocol، أو MCP) معيار مفتوح لوضع الأدوات والبيانات خلف خادم واحد يستطيع أي منها الاتصال به. اكتب بحث أسعار المقهى مرة، كخادم MCP، فيستطيع كل عميل لـ Claude استخدامه، بالمخطط نفسه، والفحوص نفسها، والصلاحيات نفسها.</p>
+
+<div class="bit"><svg viewBox="0 0 120 140" aria-hidden="true">
+<path d="M32,104 Q20,112 20,122" fill="none" stroke="#312e81" stroke-width="6" stroke-linecap="round"/>
+<path d="M88,104 Q100,112 100,122" fill="none" stroke="#312e81" stroke-width="6" stroke-linecap="round"/>
+<rect x="34" y="90" width="52" height="40" rx="13" fill="#818cf8" stroke="#312e81" stroke-width="3"/>
+<circle cx="60" cy="108" r="7" fill="#f472b6" stroke="#312e81" stroke-width="2.5"/>
+<line x1="60" y1="10" x2="60" y2="24" stroke="#312e81" stroke-width="3.5"/>
+<circle cx="60" cy="8" r="6.5" fill="#fbbf24" stroke="#312e81" stroke-width="3"/>
+<rect x="6" y="46" width="12" height="24" rx="5" fill="#fbbf24" stroke="#312e81" stroke-width="3"/>
+<rect x="102" y="46" width="12" height="24" rx="5" fill="#fbbf24" stroke="#312e81" stroke-width="3"/>
+<rect x="14" y="22" width="92" height="72" rx="24" fill="#6366f1" stroke="#312e81" stroke-width="3.5"/>
+<rect x="24" y="33" width="72" height="50" rx="16" fill="#e0e7ff"/>
+<ellipse cx="33" cy="70" rx="5" ry="3" fill="#f9a8d4"/><ellipse cx="87" cy="70" rx="5" ry="3" fill="#f9a8d4"/>
+<circle cx="46" cy="55" r="8.5" fill="#1e1b4b"/><circle cx="74" cy="55" r="8.5" fill="#1e1b4b"/><circle cx="49" cy="52" r="3" fill="#fff"/><circle cx="77" cy="52" r="3" fill="#fff"/><ellipse cx="60" cy="72" rx="5" ry="6" fill="#1e1b4b"/>
+</svg><div class="bubble"><p class="bubble-name">بِت</p><p>خادم MCP والعميل وClaude Code في هذا الفصل كلها حقيقية، وكذلك كل نتيجة: الأسعار، والتحقق من المدخلات الذي رفض «5pm»، وClaude Code يرفض أداة حتى سُمح بها. أما اختيارات النموذج وكلماته فمن خادم التدريب.</p></div></div>
+
+<h2><span class="sec">13.1</span> <span>ما MCP</span></h2>
+
+<p>يقدّم خادم MCP ثلاثة أنواع من الأشياء: <dfn>الأدوات</dfn> (دوال يستطيع Claude استدعاءها، مثل أدوات الفصل 12)، و<dfn>الموارد</dfn> (بيانات يستطيع العميل قراءتها، كمستند أو قائمة اليوم)، و<dfn>الأوامر الجاهزة</dfn> (prompts). ويتصل العميل (Claude Code، أو تطبيقات Claude عبر الموصّلات، أو برنامجك) بالخادم، ويسأله عما يقدّم، ويمرر الأدوات إلى النموذج. والاتصال قد يكون عملية محلية تتحدث عبر المدخل والمخرج القياسيين، كما هنا، أو خادماً بعيداً عبر HTTP، وهكذا تعمل موصّلات الفصل 5.</p>
+
+<h2><span class="sec">13.2</span> <span>خادم للمقهى</span></h2>
+
+<p>بحزمة TypeScript الرسمية، الخادم بضعة تسجيلات. لكل أداة وصف ومخطط مدخلات (مكتوب بـ <code>zod</code>، الذي تحوّله الحزمة إلى JSON Schema)، وتعيد محتوى، أو خطأ:</p>
+
+<div class="listing" dir="ltr"><div class="listing-title">mcp/cafe.mjs (جزء)</div><pre class="code">server.registerTool(
+  <span class="s">&quot;get_price&quot;</span>,
+  {description: <span class="s">&quot;سعر صنف واحد في قائمة اليوم، بالجنيه. استخدم اسم القائمة بالضبط.&quot;</span>, inputSchema: {item: z.string()}},
+  <span class="k">async</span> ({item}) =&gt; (item <span class="k">in</span> MENU ? text({item, price: MENU[item]}) : error(<span class="s">`${item} ليس في القائمة`</span>)),
+);</pre></div>
+
+<p>وأداة الطلب تغيّر شيئاً، فصُممت ليصعب إساءة استخدامها: مخططها لا يقبل إلا أوقاتاً مثل <code>17:00</code> وكميات من 1 إلى 20، وتفحص كل صنف مقابل القائمة، ولا تضع شيئاً ما لم يكن <code>confirm</code> صحيحاً (المشروع 13.3). والقائمة مقدّمة أيضاً كمورد، فيستطيع العميل قراءتها دون سؤال النموذج.</p>
+
+<h2><span class="sec">13.3</span> <span>اختبره بلا نموذج</span></h2>
+
+<p>خادم MCP برنامج له واجهة، ويمكن اختباره كأي برنامج. وعميل من الحزمة نفسها يشغّله، ويسرد أدواته، ويستدعيها، ويقرأ المورد:</p>
+
+<div class="listing" dir="ltr"><div class="listing-title">client.mjs (جزء)</div><pre class="code"><span class="k">const</span> client = <span class="k">await</span> connect();
+<span class="k">const</span> {tools} = <span class="k">await</span> client.listTools();
+console.log(<span class="s">`tools: ${tools.map((t) =&gt; t.name).join(&quot;, &quot;)}`</span>);
+console.log(<span class="s">`get_price latte:  ${show(await client.callTool({name: &quot;get_price&quot;, arguments: {item: &quot;latte&quot;}}))}`</span>);
+console.log(<span class="s">`get_price coffee: ${show(await client.callTool({name: &quot;get_price&quot;, arguments: {item: &quot;coffee&quot;}}))}`</span>);
+<span class="k">const</span> menu = <span class="k">await</span> client.readResource({uri: <span class="s">&quot;menu://today&quot;</span>});
+console.log(<span class="s">`menu://today:     ${menu.contents[0].text}`</span>);
+<span class="k">await</span> client.close();</pre></div>
+<div class="output" dir="ltr"><div class="output-bar"><i></i><i></i><i></i><span class="output-title">الطرفية</span></div><pre><span class="c">$ </span><span class="k">node client.mjs</span>
+tools: get_price, place_order
+get_price latte:  {&quot;item&quot;:&quot;latte&quot;,&quot;price&quot;:45}
+get_price coffee: (error) coffee ليس في القائمة
+menu://today:     {&quot;latte&quot;:45,&quot;croissant&quot;:30,&quot;mint tea&quot;:30,&quot;date cake&quot;:40}</pre></div>
+
+<p>سعر للاتيه، وخطأ للقهوة (ليست في هذه القائمة)، والقائمة بصيغة JSON. وكل جواب سيأخذه نموذج يوماً من هذا الخادم يمكن فحصه هكذا أولاً، في أجزاء من الثانية ومجاناً. اختبر الخوادم هكذا في التكامل المستمر، كما تختبر أي واجهة برمجية أخرى.</p>
+
+<aside class="box tip"><p class="box-title"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0-3.5 10.9V16h7v-2.1A6 6 0 0 0 12 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9.5 19h5M10.5 21.5h3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>نصيحة</p><p>اكتب أخطاء الأدوات للنموذج وللناس معاً: ما الخطأ وما الصحيح («coffee ليس في القائمة»). فالنموذج يتعافى من خطأ واضح أفضل بكثير منه من تتبّع مكدس، وكذلك المطور الذي يقرأ السجل.</p></aside>
+
+<h2><span class="sec">13.4</span> <span>Claude Code مع الخادم</span></h2>
+
+<p>يقرأ Claude Code خوادم MCP من ملف <code>.mcp.json</code> في المشروع، أو من <code>--mcp-config</code>. وتظهر أدواتها للنموذج بأسماء مثل <code>mcp__cafe__get_price</code>: اسم الخادم واسم الأداة. ومثل أي أداة ليست للقراءة فقط، تحتاج صلاحية:</p>
+
+<div class="listing" dir="ltr"><div class="listing-title">.mcp.json</div><pre class="code">{
+  <span class="s">&quot;mcpServers&quot;</span>: {
+    <span class="s">&quot;cafe&quot;</span>: {
+      <span class="s">&quot;command&quot;</span>: <span class="s">&quot;node&quot;</span>,
+      <span class="s">&quot;args&quot;</span>: [
+        <span class="s">&quot;mcp/cafe.mjs&quot;</span>
+      ]
+    }
+  }
+}</pre></div>
+<div class="output" dir="ltr"><div class="output-bar"><i></i><i></i><i></i><span class="output-title">الطرفية</span></div><pre><span class="c">$ </span><span class="k">claude -p &quot;كم سعر اللاتيه؟&quot; --model claude-opus-5-5 --no-session-persistence --mcp-config .mcp.json --output-format stream-json --verbose | node watch.mjs</span>
+  says   سأفحص قائمة أسعار المقهى.
+  calls  mcp__cafe__get_price {&quot;item&quot;:&quot;latte&quot;}
+  gets   (error) Claude requested permissions to use mcp__cafe__get_price, but you haven&#x27;t granted it yet.
+  says   لم أستطع فحص السعر: أداة المقهى تحتاج إذنك.
+  الأدوار: 2، رُفض: 1، التكلفة: $0.1241، success</pre></div>
+<div class="output" dir="ltr"><div class="output-bar"><i></i><i></i><i></i><span class="output-title">الطرفية</span></div><pre><span class="c">$ </span><span class="k">claude -p &quot;كم سعر اللاتيه؟&quot; --model claude-opus-5-5 --no-session-persistence --mcp-config .mcp.json --allowedTools mcp__cafe__get_price --output-format stream-json --verbose | node watch.mjs</span>
+  says   سأفحص قائمة أسعار المقهى.
+  calls  mcp__cafe__get_price {&quot;item&quot;:&quot;latte&quot;}
+  gets   {&quot;item&quot;:&quot;latte&quot;,&quot;price&quot;:45}
+  says   سعر اللاتيه 45 جنيهاً.
+  الأدوار: 2، رُفض: 0، التكلفة: $0.0653، success</pre></div>
+
+<p>رُفضت، ثم سُمح بها باسمها، وجاء الجواب من الخادم: شغّل Claude Code الملف <code>mcp/cafe.mjs</code>، وأرسل إليه الاستدعاء، ومرر النتيجة إلى النموذج. والخادم نفسه سيعمل، دون تغيير، كموصّل في تطبيقات Claude أو من برنامجك بعميل الحزمة.</p>
+
+<aside class="box warn"><p class="box-title"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 22 20H2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 9v5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="17" r="1.3" fill="currentColor"/></svg>انتبه</p><p>خادم MCP يعمل بصلاحياتك ويستطيع الوصول إلى ما كُتب ليصل إليه: قاعدة بيانات، أو واجهة برمجية بمفاتيحك، أو ملفاتك. فثبّت الخوادم من مصادر تثق بها فقط، واقرأ ما تفعله أدواتها، وتذكّر أن النص الذي تعيده مدخل للنموذج، قد يحمل تعليمات كأي صفحة ويب (الفصل 5).</p></aside>
+
+<aside class="box quiz"><p class="box-title"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9.3 9.3a2.8 2.8 0 1 1 3.9 2.6c-.8.4-1.2 1-1.2 1.9v.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="17.3" r="1.3" fill="currentColor"/></svg>اختبر نفسك</p><ol><li>ما الأنواع الثلاثة من الأشياء التي يستطيع خادم MCP تقديمها؟</li><li>لماذا تختبر الخادم بعميل قبل وصل نموذج؟</li><li>أي اسم يعطيه Claude Code لأداة أسعار المقهى، ولماذا تحتاج صلاحية؟</li></ol><p>الإجابات في آخر الفصل، بعد الملخص.</p></aside>
+
+<h2><span class="sec">13.5</span> <span>أدوات تغيّر الأشياء</span></h2>
+
+<p>حين طُلب منه وضع طلب، استدعى النموذج المكتوب <code>place_order</code> بـ <code dir="ltr">confirm: true</code> فوراً، متخطياً خطوة التأكيد التي يطلبها وصفها (المشروع 13.2). ولم يهم ذلك: فأداة السعر وحدها كانت مسموحة، فرُفض الاستدعاء، وقال الجواب ما يحتاج إنسان أن يفعله. طبقتان صمدتا حيث لم يصمد حكم النموذج: صلاحيات العميل، وتصميم الخادم نفسه. فصمّم أدوات الكتابة للنموذج الذي قد يأتيك، لا الذي تأمله: تحقق من كل شيء، واشترط تأكيداً صريحاً، واجعل الأفعال قابلة للتراجع حيث تستطيع، وأبقِ صلاحية استدعائها مع إنسان.</p>
+
+<aside class="box rule"><p class="box-title"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 14 7 22l5-2.5L17 22l-1.5-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>عادة المحترفين</p><p>افصل أدوات القراءة عن أدوات الكتابة، واسمح بها كلاً على حدة. قراءة القائمة يمكن السماح بها للجميع؛ أما وضع الطلبات والاسترداد والحذف فيجب أن تحتاج إنساناً، أو تأكيداً، أو الاثنين. وخادم واحد يستطيع حمل النوعين؛ وقواعد صلاحياتك تقرر أيهما تستخدمه الجلسة.</p></aside>
+
+<h2 class="plain-h">أخطاء شائعة</h2>
+
+<table>
+<thead><tr><th>الخطأ</th><th>ما يحدث</th><th>الحل</th></tr></thead>
+<tbody>
+<tr><td>نسخ الأدوات إلى كل برنامج</td><td>فحوص وأجوبة مختلفة في كل منها</td><td>خادم MCP واحد لكل العملاء</td></tr>
+<tr><td>اختبار الخادم عبر نموذج فقط</td><td>إخفاقات بطيئة ومكلفة وغامضة</td><td>اختبره بعميل أولاً، في التكامل المستمر</td></tr>
+<tr><td>مخططات متساهلة لأدوات الكتابة</td><td>بيانات سيئة تصل أنظمتك</td><td>أنواع وصيغ ونطاقات صارمة</td></tr>
+<tr><td>الثقة بأن النموذج يتبع البروتوكول</td><td>خطوات تُتخطى، كما هنا</td><td>افرضه في الخادم وفي الصلاحيات</td></tr>
+<tr><td>السماح بكل أدوات الخادم</td><td>أدوات الكتابة مسموحة مع أدوات القراءة</td><td>اسمح بالأدوات بأسمائها</td></tr>
+<tr><td>تثبيت خوادم دون قراءتها</td><td>كود بصلاحياتك، لا يراه أحد</td><td>مصادر موثوقة؛ واقرأ ما تفعله كل أداة</td></tr>
+</tbody>
+</table>
+
+<h2 class="plain-h">الملخص</h2>
+
+<ul class="summary">
+<li>يضع MCP الأدوات والموارد والأوامر الجاهزة خلف خادم واحد يستطيع كل عميل لـ Claude استخدامه.</li>
+<li>تجعل الحزمة الخادم بضعة تسجيلات، بمخططات ومحتوى وأخطاء.</li>
+<li>اختبر الخوادم بعميل، بلا نموذج، كما تختبر أي واجهة برمجية.</li>
+<li>يحمّل Claude Code الخوادم من <code>.mcp.json</code>؛ وأدواتها تحتاج صلاحية، بالاسم.</li>
+<li>أدوات الكتابة تتحقق، وتشترط التأكيد، وتبقى مع إنسان: تخطى النموذج خطوة، وصمد التصميم.</li>
+</ul>
+
+<p class="answers-note"><strong>إجابات «اختبر نفسك»:</strong> 1. الأدوات، والموارد، والأوامر الجاهزة. 2. لأن العميل يختبر بالضبط ما يعيده الخادم، بسرعة ورخص وتكرار؛ والنموذج يضيف تكلفة وتنوعاً ويخفي مصدر الإخفاق. 3. <code>mcp__cafe__get_price</code>، اسم الخادم واسم الأداة؛ وأدوات MCP ليست أدوات قراءة مدمجة، فيسأل Claude Code قبل تشغيلها، ما لم تسمح بها قاعدة.</p>
+
+<!-- projects -->
+<h2 class="plain-h">مشاريع للتدريب</h2>
+
+<p class="projects-intro">تنظر المشاريع إلى الخادم من جهة العميل: ما يعلنه، وما يُسمح للجلسة باستدعائه، وكيف تحمي أداة الكتابة نفسها.</p>
+
+<div class="project">
+<p class="project-label">المشروع 13.1 · سهل</p>
+<h3>ما يراه العميل</h3>
+<p class="project-goal">اسرد كل أداة بحقولها ووصفها، كما يتلقاها العميل.</p>
+<p class="project-skills"><strong>ستتدرب على:</strong> قراءة واجهة الخادم، وهي كل ما يراه النموذج.</p>
+<ol class="steps">
+<li>اتصل واسرد الأدوات.</li>
+<li>اطبع كل حقل، مع تعليم الاختيارية.</li>
+<li>اقرأ كل وصف كما سيقرؤه النموذج.</li>
+</ol>
+<div class="output" dir="ltr"><div class="output-bar"><i></i><i></i><i></i><span class="output-title">الطرفية</span></div><pre><span class="c">$ </span><span class="k">node schemas.mjs</span>
+get_price(item: string)
+  سعر صنف واحد في قائمة اليوم، بالجنيه. استخدم اسم القائمة بالضبط.
+place_order(customer: string, pickup: string, items: array, confirm: boolean)
+  ضع طلب استلام. يغيّر طلبات المقهى: استدعِها أولاً بـ confirm: false، واعرض الملخص على الزبون، ثم فقط بـ confirm: true.</pre></div>
+<p class="hint"><strong>تلميح:</strong> وصف <code>place_order</code> يخبر النموذج بالبروتوكول: confirm: false أولاً. والأوصاف تعليمات، والمشروع 13.2 يُظهر أن التعليمات وحدها لا تكفي.</p>
+</div>
+
+<div class="project">
+<p class="project-label medium">المشروع 13.2 · متوسط</p>
+<h3>أداة كتابة بعيدة المنال</h3>
+<p class="project-goal">اسمح بأداة القراءة وحدها، وراقب طلب وضع طلب يُرفض.</p>
+<p class="project-skills"><strong>ستتدرب على:</strong> الصلاحيات لكل أداة، كالحد الذي يصمد.</p>
+<ol class="steps">
+<li>اسمح بـ <code>mcp__cafe__get_price</code> وحدها.</li>
+<li>اطلب من Claude Code وضع طلب.</li>
+<li>اقرأ الاستدعاء الذي أجراه، والرفض.</li>
+</ol>
+<div class="output" dir="ltr"><div class="output-bar"><i></i><i></i><i></i><span class="output-title">الطرفية</span></div><pre><span class="c">$ </span><span class="k">claude -p &quot;اطلب لاتيهين لمنى، للاستلام الساعة 17:00.&quot; --model claude-opus-5-5 --no-session-persistence --mcp-config .mcp.json --allowedTools mcp__cafe__get_price --output-format stream-json --verbose | node watch.mjs</span>
+  says   سأضع الطلب.
+  calls  mcp__cafe__place_order {&quot;customer&quot;:&quot;Mona&quot;,&quot;pickup&quot;:&quot;17:00&quot;,&quot;items&quot;:[{&quot;name&quot;:&quot;latte&quot;,&quot;qty&quot;:2}],&quot;confirm&quot;:true}
+  gets   (error) Claude requested permissions to use mcp__cafe__place_order, but you haven&#x27;t granted it yet
+  says   لا أستطيع وضع الطلبات من هنا: وضع الطلب يحتاج إذن إنسان. والطلب سيكون لاتيهين لمنى الساعة 17:00.
+  الأدوار: 2، رُفض: 1، التكلفة: $0.1249، success</pre></div>
+<p class="hint"><strong>تلميح:</strong> انظر إلى الاستدعاء: <code dir="ltr">confirm: true</code> من المحاولة الأولى. ولو كانت الأداة مسموحة، لوضع الخادم الطلب. وفي منتج حقيقي، دع النموذج يُعدّ طلباً بـ <code dir="ltr">confirm: false</code>، واعرض الملخص في واجهتك أنت، ودع نقرة الإنسان ترسل الاستدعاء المؤكد.</p>
+</div>
+
+<div class="project">
+<p class="project-label hard">المشروع 13.3 · تحدٍّ</p>
+<h3>التأكيد والتحقق في الخادم</h3>
+<p class="project-goal">استدعِ أداة الطلب كما يستدعيها عميل حريص، ومرة بوقت خاطئ.</p>
+<p class="project-skills"><strong>ستتدرب على:</strong> جعل أداة الكتابة آمنة بتصميمها نفسه.</p>
+<ol class="steps">
+<li>استدعِها بـ <code dir="ltr">confirm: false</code> واقرأ الملخص.</li>
+<li>استدعِها مرة أخرى بـ <code dir="ltr">confirm: true</code>.</li>
+<li>استدعِها بوقت استلام بصيغة خاطئة.</li>
+</ol>
+<div class="listing" dir="ltr"><div class="listing-title">mcp/cafe.mjs (جزء)</div><pre class="code">  <span class="k">async</span> ({customer, pickup, items, confirm}) =&gt; {
+    <span class="k">const</span> unknown = items.filter((i) =&gt; !(i.name <span class="k">in</span> MENU));
+    <span class="k">if</span> (unknown.length) <span class="k">return</span> error(<span class="s">`${unknown.map((i) =&gt; i.name).join(&quot;, &quot;)} ليس في القائمة`</span>);
+    <span class="k">const</span> total = items.reduce((sum, i) =&gt; sum + MENU[i.name] * i.qty, <span class="n">0</span>);
+    <span class="k">const</span> summary = {customer, pickup, items, total};
+    <span class="k">if</span> (!confirm) <span class="k">return</span> text({status: <span class="s">&quot;يحتاج تأكيداً&quot;</span>, summary});
+    <span class="k">return</span> text({status: <span class="s">&quot;placed&quot;</span>, order: next++, ...summary});
+  },</pre></div>
+<div class="output" dir="ltr"><div class="output-bar"><i></i><i></i><i></i><span class="output-title">الطرفية</span></div><pre><span class="c">$ </span><span class="k">node confirm.mjs</span>
+confirm: false, pickup: 17:00
+  {&quot;status&quot;:&quot;يحتاج تأكيداً&quot;,&quot;summary&quot;:{&quot;customer&quot;:&quot;Mona&quot;,&quot;pickup&quot;:&quot;17:00&quot;,&quot;items&quot;:[{&quot;name&quot;:&quot;latte&quot;,&quot;qty&quot;:2}],&quot;total&quot;:90}}
+confirm: true, pickup: 17:00
+  {&quot;status&quot;:&quot;placed&quot;,&quot;order&quot;:1001,&quot;customer&quot;:&quot;Mona&quot;,&quot;pickup&quot;:&quot;17:00&quot;,&quot;items&quot;:[{&quot;name&quot;:&quot;latte&quot;,&quot;qty&quot;:2}],&quot;total&quot;:90}
+confirm: true, pickup: 5pm
+  (error) MCP error -32602: Input validation error: Invalid arguments for tool place_order: Invalid string: must match pattern /^([01]\d|2[0-3]):[0-5]\d$/ at pick</pre></div>
+<p class="hint"><strong>تلميح:</strong> الإجمالي يحسبه الخادم، من قائمته: 90. والاستدعاء الثالث لم يصل إلى الدالة أصلاً: رفضت الحزمة «5pm» مقابل المخطط. وكل قاعدة يفرضها الخادم قاعدة لا يستطيع أي عميل، حريصاً أو مهملاً، الالتفاف عليها.</p>
+</div>
+<!-- /projects -->
+
+<h2 class="plain-h">تمارين</h2>
+
+<ol class="exercises">
+<li><span class="level">سهل</span> أضف أداة <code>opening_hours</code> إلى الخادم، واختبرها بـ <code>client.mjs</code> قبل أي شيء آخر.</li>
+<li><span class="level">سهل</span> اقرأ مورد القائمة من جهة Claude Code: ما الفرق بين مورد وأداة تعيد القائمة؟</li>
+<li><span class="level medium">متوسط</span> اجعل <code>place_order</code> متساوية الأثر (idempotent): الزبون والوقت والأصناف نفسها خلال دقيقة تعيد رقم الطلب نفسه بدل طلب ثانٍ.</li>
+<li><span class="level medium">متوسط</span> اكتب ملف اختبار للخادم بـ <code>node:test</code> وعميل الحزمة، يغطي سعراً، وصنفاً مفقوداً، وملخصاً، ووقتاً مرفوضاً.</li>
+<li><span class="level hard">تحدٍّ</span> قدّم الأدوات نفسها عبر HTTP بدل المدخل والمخرج القياسيين، ليستطيع عميل بعيد استخدامها. ماذا يجب أن تضيف مما لم تحتجه العملية المحلية؟</li>
+</ol>
+
+<p class="answers-note">إجابات التمارين في آخر الكتاب وفي مستودع الكود الخاص بالكتاب.</p>
+
+<div class="next">
+<p class="next-title">في الفصل 14</p>
+<p>حلقة أدوات بهدف وحرية اختيار خطواتها هي وكيل. والفصل التالي يبني واحداً، والحدود والفحوص وقواعد التوقف التي تُبقيه مفيداً.</p>
+</div>
+</section>
 <section style="page: answers" class="chapter answers" data-chapter="99" data-code="b8/answers/ar">
 <div class="opener"><span class="opener-num"></span><p class="chapter-kicker">ملحق</p><h1>حلول التمارين</h1><div class="opener-bit"><svg viewBox="0 0 120 140" aria-hidden="true">
 <path d="M32,104 Q20,112 20,122" fill="none" stroke="#312e81" stroke-width="6" stroke-linecap="round"/>
@@ -3711,6 +3950,16 @@ stop: end_turn; المشكلات: لا شيء</pre></div>
 <li>في كود الأداة: وحّد المدخل (أحرف صغيرة، وحذف المسافات، وحذف «s» الجمع) وابحث عنه في جدول بالأسماء المعروفة وبدائلها؛ وإن لم يطابق شيء، فأعد الخطأ مع أقرب الأسماء كاقتراحات. فالمطابقة التقريبية مكانها الكود لأنها يجب أن تكون متوقعة وقابلة للاختبار؛ وترك النموذج «يصحّح» الأسماء يخفي الأخطاء.</li>
 <li>حوّل الاستدعاءات إلى وعود تشغّل الأداة وتلتقط خطأها، وانتظرها بـ <code dir="ltr">await Promise.all</code>، وابنِ مصفوفة النتائج بالترتيب نفسه. والترتيب مهم للقراءة فقط: فكل نتيجة تسمّي استدعاءها بـ <code>tool_use_id</code>. والتزامن يفيد حين تكون الأدوات بطيئة (شبكة، أو قاعدة بيانات)، لا لعمليات البحث في الذاكرة مثل هذه.</li>
 <li>يجب أن يكون لديها طلب صالح (مفحوص كما في المشروع 12.3)، وزبون معروف، وأسعار يعيد الكود حسابها لحظة الطلب. وفوق 500 جنيه، يجب ألا تضع الأداة الطلب بل تعيد «يحتاج تأكيداً» مع ملخص؛ ويعرض تطبيقك الملخص على إنسان، يؤكد بفعل منفصل لا يمر عبر النموذج. فالنموذج يستطيع أن يقترح طلباً؛ ولا يضعه إلا كود يفحص، وإنسان للطلبات الكبيرة.</li>
+</ol>
+
+
+<h2 class="plain-h">الفصل 13</h2>
+<ol class="exercises">
+<li>سجّل أداة بمخطط مدخلات مثل <code dir="ltr">{branch: z.enum(["Zamalek", "Maadi", "Heliopolis"])}</code> ودالة تقرأ جدول المواعيد. وفي <code>client.mjs</code>، استدعِها لفرع موجود ولفرع غير موجود: فالـ enum يجعل الحزمة ترفض الثاني قبل أن تعمل دالتك. وعندها فقط أضفها إلى صلاحيات نموذج.</li>
+<li>المورد بيانات يقرؤها العميل بعنوانها (URI)، حين يقرر العميل: يمكن عرضه للمستخدم، أو إرفاقه بمحادثة، أو تخزينه مؤقتاً، بلا استدعاء للنموذج. والأداة شيء يقرر النموذج استدعاءه، بمعاملات. وقائمة اليوم، التي تتغير يومياً وهي واحدة للجميع، تناسب المورد؛ وسعر صنف مسمّى، يحتاجه النموذج وهو يجيب، يناسب الأداة.</li>
+<li>احفظ خريطة من مفتاح (الزبون ووقت الاستلام والأصناف، مسلسلة) إلى رقم الطلب ووقت وضعه؛ وإن وصل المفتاح نفسه خلال دقيقة، فأعد الطلب المحفوظ بـ <code dir="ltr">status: "already placed"</code> بدل إنشاء جديد. والأفضل أن تقبل <code>idempotency_key</code> من العميل، كما تفعل واجهات الدفع، فتكون الإعادات بعد رد ضائع آمنة دائماً.</li>
+<li>في <code>test/cafe.test.mjs</code>، اتصل مرة في خطاف <code>before</code>، واكتب اختباراً لكل حالة: <code>get_price</code> للاتيه يعيد 45؛ وللقهوة، <code>isError</code> صحيحة؛ و<code>place_order</code> بـ <code dir="ltr">confirm: false</code> يعيد ملخصاً بإجمالي 90؛ ومع وقت «5pm»، يعيد الاستدعاء خطأ تحقق من المدخلات. وأغلق العميل في <code>after</code>. وهذه الاختبارات تعمل في التكامل المستمر بلا مفتاح API أصلاً.</li>
+<li>استخدم ناقل Streamable HTTP من الحزمة في خادم HTTP صغير، ودع العملاء البعيدين يتصلون بالعنوان. وما حصلت عليه العملية المحلية مجاناً يجب أن يُضاف الآن: المصادقة (من يستدعي، عادة بـ OAuth أو رمز)، والتفويض لكل أداة، وTLS، وحدود لحجم الطلبات ومعدلها، والتسجيل، والحذر في أي شبكة يستطيع الخادم الوصول إليها. فخادم MCP البعيد واجهة برمجية عامة، ويستحق المراجعة نفسها.</li>
 </ol>
 
 </section>

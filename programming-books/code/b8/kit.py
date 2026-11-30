@@ -24,6 +24,7 @@ HOME, Session, fill, write = b5kit.HOME, b5kit.Session, b5kit.fill, b5kit.write
 HERE = Path(__file__).parent
 WORK = HOME / "b8-work"
 SDK = "@anthropic-ai/sdk@1.8.0"
+PACKAGES = ["@modelcontextprotocol/sdk@1.32.2", "zod@4.6.6"]  # MCP, from Chapter 13
 PORT = 4141
 _env = b5kit.env
 
@@ -91,8 +92,7 @@ def deps(extra=()):
     `npm install playwright` and `npx playwright install chromium` instead."""
     base = WORK / "_deps"
     link = "playwright" in extra
-    extra = [x for x in extra if x != "playwright"]
-    wanted = [SDK, *extra]
+    wanted = [SDK, *PACKAGES]  # the same set for every chapter, so no chapter undoes another's install
     stamp = base / "installed.txt"
     if not stamp.exists() or stamp.read_text().split() != wanted:
         base.mkdir(parents=True, exist_ok=True)
