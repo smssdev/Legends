@@ -1,1 +1,0 @@
-enum OrderStatus { pending, ready }

@@ -1,7 +1,0 @@
-vendor
-node_modules
-.env
-tests
-storage/logs/*
-storage/framework/*/*
-database/database.sqlite
