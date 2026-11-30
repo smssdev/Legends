@@ -35,6 +35,8 @@
 @page ch13:first { @top-center { content: none; } }
 @page ch14 { @top-center { content: "Chapter 14: Building Agents"; } }
 @page ch14:first { @top-center { content: none; } }
+@page ch15 { @top-center { content: "Chapter 15: Cost, Speed and Caching"; } }
+@page ch15:first { @top-center { content: none; } }
 @page preface { @top-center { content: "How to Use This Book"; } }
 @page preface:first { @top-center { content: none; } }
 @page answers { @top-center { content: "Answers to the Exercises"; } }
@@ -169,7 +171,7 @@ console.log(<span class="s">"Hello, coder!"</span>);</pre></div><div class="cv-t
           <p>The code in this book is JavaScript, tested with Node.js 22.23 and @anthropic-ai/sdk 1.8.0 (API version 2026-10-21). Its examples run against the book’s practice server, a local stand-in that speaks the Claude API’s format and answers from a script written for each chapter; those answers are not Claude’s, and the book says so wherever it shows one. Every listing and terminal session is produced from the files in the book’s code repository. Models, prices and limits were checked in November 2026.</p>
           <p>Claude, Claude Code and Anthropic are trademarks of Anthropic, PBC. Amazon Bedrock is a trademark of Amazon.com, Inc. Google Cloud is a trademark of Google LLC. Microsoft Foundry is a trademark of Microsoft Corporation. GitHub is a trademark of GitHub, Inc. Node.js is a trademark of the OpenJS Foundation. Other names mentioned in this book are trademarks of their owners and are used for identification only. This book is independent and is not endorsed by Anthropic.</p>
           <p>ISBN: ———</p>
-        </section><section class="front toc"><h1>Contents</h1><ol><li class="toc-ch"><span class="toc-n"></span><span class="toc-t">How to Use This Book</span><span class="toc-p">6</span></li><li class="toc-part">Part 1: Claude.ai</li><li class="toc-ch"><span class="toc-n">1</span><span class="toc-t">Meet Claude: Models, Strengths and Limits</span><span class="toc-p">10</span></li><li class="toc-ch"><span class="toc-n">2</span><span class="toc-t">Conversations, Files and Images</span><span class="toc-p">22</span></li><li class="toc-ch"><span class="toc-n">3</span><span class="toc-t">Projects and Knowledge</span><span class="toc-p">33</span></li><li class="toc-ch"><span class="toc-n">4</span><span class="toc-t">Artifacts: Apps, Documents and Diagrams</span><span class="toc-p">43</span></li><li class="toc-ch"><span class="toc-n">5</span><span class="toc-t">Research, Connectors and Tools</span><span class="toc-p">53</span></li><li class="toc-part">Part 2: Claude Code</li><li class="toc-ch"><span class="toc-n">6</span><span class="toc-t">Claude Code in the Terminal</span><span class="toc-p">64</span></li><li class="toc-ch"><span class="toc-n">7</span><span class="toc-t">Working on a Real Codebase</span><span class="toc-p">75</span></li><li class="toc-ch"><span class="toc-n">8</span><span class="toc-t">CLAUDE.md, Skills and Hooks</span><span class="toc-p">84</span></li><li class="toc-ch"><span class="toc-n">9</span><span class="toc-t">From Issue to Pull Request</span><span class="toc-p">94</span></li><li class="toc-ch"><span class="toc-n">10</span><span class="toc-t">Claude Code for Teams and CI</span><span class="toc-p">104</span></li><li class="toc-part">Part 3: Building with Claude</li><li class="toc-ch"><span class="toc-n">11</span><span class="toc-t">The Claude API</span><span class="toc-p">113</span></li><li class="toc-ch"><span class="toc-n">12</span><span class="toc-t">Tool Use and Structured Output</span><span class="toc-p">123</span></li><li class="toc-ch"><span class="toc-n">13</span><span class="toc-t">MCP: Connecting Claude to Your Systems</span><span class="toc-p">135</span></li><li class="toc-ch"><span class="toc-n">14</span><span class="toc-t">Building Agents</span><span class="toc-p">144</span></li><li class="toc-ch"><span class="toc-n">15</span><span class="toc-t">Cost, Speed and Caching</span><span class="toc-p"></span></li><li class="toc-ch"><span class="toc-n">16</span><span class="toc-t">Safety, Evaluation and Production</span><span class="toc-p"></span></li><li class="toc-ch"><span class="toc-n">17</span><span class="toc-t">Capstone: A Claude-Powered Product</span><span class="toc-p"></span></li><li class="toc-part">Appendix</li><li class="toc-ch"><span class="toc-n"></span><span class="toc-t">Answers to the Exercises</span><span class="toc-p">154</span></li></ol></section><section style="page: preface" class="chapter preface" data-chapter="0" data-code="b8/preface/en">
+        </section><section class="front toc"><h1>Contents</h1><ol><li class="toc-ch"><span class="toc-n"></span><span class="toc-t">How to Use This Book</span><span class="toc-p">6</span></li><li class="toc-part">Part 1: Claude.ai</li><li class="toc-ch"><span class="toc-n">1</span><span class="toc-t">Meet Claude: Models, Strengths and Limits</span><span class="toc-p">10</span></li><li class="toc-ch"><span class="toc-n">2</span><span class="toc-t">Conversations, Files and Images</span><span class="toc-p">22</span></li><li class="toc-ch"><span class="toc-n">3</span><span class="toc-t">Projects and Knowledge</span><span class="toc-p">33</span></li><li class="toc-ch"><span class="toc-n">4</span><span class="toc-t">Artifacts: Apps, Documents and Diagrams</span><span class="toc-p">43</span></li><li class="toc-ch"><span class="toc-n">5</span><span class="toc-t">Research, Connectors and Tools</span><span class="toc-p">53</span></li><li class="toc-part">Part 2: Claude Code</li><li class="toc-ch"><span class="toc-n">6</span><span class="toc-t">Claude Code in the Terminal</span><span class="toc-p">64</span></li><li class="toc-ch"><span class="toc-n">7</span><span class="toc-t">Working on a Real Codebase</span><span class="toc-p">75</span></li><li class="toc-ch"><span class="toc-n">8</span><span class="toc-t">CLAUDE.md, Skills and Hooks</span><span class="toc-p">84</span></li><li class="toc-ch"><span class="toc-n">9</span><span class="toc-t">From Issue to Pull Request</span><span class="toc-p">94</span></li><li class="toc-ch"><span class="toc-n">10</span><span class="toc-t">Claude Code for Teams and CI</span><span class="toc-p">104</span></li><li class="toc-part">Part 3: Building with Claude</li><li class="toc-ch"><span class="toc-n">11</span><span class="toc-t">The Claude API</span><span class="toc-p">113</span></li><li class="toc-ch"><span class="toc-n">12</span><span class="toc-t">Tool Use and Structured Output</span><span class="toc-p">123</span></li><li class="toc-ch"><span class="toc-n">13</span><span class="toc-t">MCP: Connecting Claude to Your Systems</span><span class="toc-p">135</span></li><li class="toc-ch"><span class="toc-n">14</span><span class="toc-t">Building Agents</span><span class="toc-p">144</span></li><li class="toc-ch"><span class="toc-n">15</span><span class="toc-t">Cost, Speed and Caching</span><span class="toc-p">154</span></li><li class="toc-ch"><span class="toc-n">16</span><span class="toc-t">Safety, Evaluation and Production</span><span class="toc-p"></span></li><li class="toc-ch"><span class="toc-n">17</span><span class="toc-t">Capstone: A Claude-Powered Product</span><span class="toc-p"></span></li><li class="toc-part">Appendix</li><li class="toc-ch"><span class="toc-n"></span><span class="toc-t">Answers to the Exercises</span><span class="toc-p">162</span></li></ol></section><section style="page: preface" class="chapter preface" data-chapter="0" data-code="b8/preface/en">
 <div class="opener"><span class="opener-num"></span><p class="chapter-kicker">Before you begin</p><h1>How to Use This Book</h1><div class="opener-bit"><svg viewBox="0 0 120 140" aria-hidden="true">
 <path d="M32,104 Q20,112 20,122" fill="none" stroke="#312e81" stroke-width="6" stroke-linecap="round"/>
 <path d="M88,104 Q104,96 106,80" fill="none" stroke="#312e81" stroke-width="6" stroke-linecap="round"/><circle cx="106" cy="76" r="7" fill="#fbbf24" stroke="#312e81" stroke-width="3"/>
@@ -4112,6 +4114,248 @@ croissants  by hand  34  draft  34  matches
 <p>Every chapter so far has spent tokens without counting them closely. The next chapter counts: what requests cost, and how caching, batching, the right model and the right effort cut the bill and the wait.</p>
 </div>
 </section>
+<section class="chapter" style="page: ch15" data-chapter="15" data-code="b8/cost/en">
+<div class="opener"><span class="opener-num">15</span><p class="chapter-kicker">Chapter 15</p><h1>Cost, Speed and Caching</h1><div class="opener-bit"><svg viewBox="0 0 120 140" aria-hidden="true">
+<path d="M32,104 Q20,112 20,122" fill="none" stroke="#312e81" stroke-width="6" stroke-linecap="round"/>
+<path d="M88,104 Q104,96 106,80" fill="none" stroke="#312e81" stroke-width="6" stroke-linecap="round"/><circle cx="106" cy="76" r="7" fill="#fbbf24" stroke="#312e81" stroke-width="3"/>
+<rect x="34" y="90" width="52" height="40" rx="13" fill="#818cf8" stroke="#312e81" stroke-width="3"/>
+<circle cx="60" cy="108" r="7" fill="#f472b6" stroke="#312e81" stroke-width="2.5"/>
+<line x1="60" y1="10" x2="60" y2="24" stroke="#312e81" stroke-width="3.5"/>
+<circle cx="60" cy="8" r="6.5" fill="#fbbf24" stroke="#312e81" stroke-width="3"/>
+<rect x="6" y="46" width="12" height="24" rx="5" fill="#fbbf24" stroke="#312e81" stroke-width="3"/>
+<rect x="102" y="46" width="12" height="24" rx="5" fill="#fbbf24" stroke="#312e81" stroke-width="3"/>
+<rect x="14" y="22" width="92" height="72" rx="24" fill="#6366f1" stroke="#312e81" stroke-width="3.5"/>
+<rect x="24" y="33" width="72" height="50" rx="16" fill="#e0e7ff"/>
+<ellipse cx="33" cy="70" rx="5" ry="3" fill="#f9a8d4"/><ellipse cx="87" cy="70" rx="5" ry="3" fill="#f9a8d4"/>
+<ellipse cx="46" cy="55" rx="6" ry="7.5" fill="#1e1b4b"/><ellipse cx="74" cy="55" rx="6" ry="7.5" fill="#1e1b4b"/><circle cx="48" cy="52" r="2.2" fill="#fff"/><circle cx="76" cy="52" r="2.2" fill="#fff"/><path d="M48,68 Q60,78 72,68" fill="none" stroke="#1e1b4b" stroke-width="3.5" stroke-linecap="round"/>
+</svg></div></div>
+
+<div class="goals">
+<p class="goals-title">In this chapter you will learn to</p>
+<ul>
+<li>read a request’s cost from its usage, token kind by token kind</li>
+<li>cache a long, stable prompt, and check that the cache works</li>
+<li>find and fix the silent invalidators that make caching cost more than nothing</li>
+<li>send work that can wait to the Batches API at half the price</li>
+<li>choose the other levers in order: model, effort, length, and speed</li>
+</ul>
+</div>
+
+<p class="lead">A feature that costs a cent a request is cheap until it runs a hundred thousand times a day. Most of what a Claude application costs is decided by a few choices: how much the model must read on every request, how much it writes, which model reads it, and whether the same text is paid for again and again. This chapter measures the biggest of those choices, prompt caching, and shows how easy it is to break without noticing.</p>
+
+<div class="bit"><svg viewBox="0 0 120 140" aria-hidden="true">
+<path d="M32,104 Q20,112 20,122" fill="none" stroke="#312e81" stroke-width="6" stroke-linecap="round"/>
+<path d="M88,104 Q100,112 100,122" fill="none" stroke="#312e81" stroke-width="6" stroke-linecap="round"/>
+<rect x="34" y="90" width="52" height="40" rx="13" fill="#818cf8" stroke="#312e81" stroke-width="3"/>
+<circle cx="60" cy="108" r="7" fill="#f472b6" stroke="#312e81" stroke-width="2.5"/>
+<line x1="60" y1="10" x2="60" y2="24" stroke="#312e81" stroke-width="3.5"/>
+<circle cx="60" cy="8" r="6.5" fill="#fbbf24" stroke="#312e81" stroke-width="3"/>
+<rect x="6" y="46" width="12" height="24" rx="5" fill="#fbbf24" stroke="#312e81" stroke-width="3"/>
+<rect x="102" y="46" width="12" height="24" rx="5" fill="#fbbf24" stroke="#312e81" stroke-width="3"/>
+<rect x="14" y="22" width="92" height="72" rx="24" fill="#6366f1" stroke="#312e81" stroke-width="3.5"/>
+<rect x="24" y="33" width="72" height="50" rx="16" fill="#e0e7ff"/>
+<ellipse cx="33" cy="70" rx="5" ry="3" fill="#f9a8d4"/><ellipse cx="87" cy="70" rx="5" ry="3" fill="#f9a8d4"/>
+<ellipse cx="49" cy="52" rx="5.5" ry="7" fill="#1e1b4b"/><ellipse cx="77" cy="52" rx="5.5" ry="7" fill="#1e1b4b"/><circle cx="51" cy="49" r="2" fill="#fff"/><circle cx="79" cy="49" r="2" fill="#fff"/><path d="M50,71 L66,69" fill="none" stroke="#1e1b4b" stroke-width="3.5" stroke-linecap="round"/>
+</svg><div class="bubble"><p class="bubble-name">Bit</p><p>The token counts and the cache in this chapter come from the practice server’s accounting, which works like the API’s and counts tokens approximately; the prices are Claude Opus 5.5’s published ones. With the real API the numbers differ a little and the conclusions do not.</p></div></div>
+
+<h2><span class="sec">15.1</span> <span>Where the money goes</span></h2>
+
+<p>Every response’s <code>usage</code> splits the input into three kinds, each with its own price, plus the output:</p>
+
+<div class="listing" dir="ltr"><div class="listing-title">lib/cost.mjs (part)</div><pre class="code"><span class="k">const</span> P = {input: <span class="n">4</span>, write: <span class="n">5</span>, read: <span class="n">0.2</span>, output: <span class="n">20</span>};
+<span class="k">export</span> <span class="k">function</span> dollars(u) {
+  <span class="k">const</span> t = u.input_tokens * P.input + (u.cache_creation_input_tokens ?? <span class="n">0</span>) * P.write +
+    (u.cache_read_input_tokens ?? <span class="n">0</span>) * P.read + u.output_tokens * P.output;
+  <span class="k">return</span> t / 1_000_000;
+}</pre></div>
+
+<p>Output costs five times input, so long answers are expensive; but in most applications the input is many times longer than the output, and it is resent on every request: the instructions, the documents, the conversation so far. That repeated input is what caching is for.</p>
+
+<h2><span class="sec">15.2</span> <span>Caching a long prompt</span></h2>
+
+<p>The café’s staff assistant sends a handbook of 72 rules as its system prompt, about 1,400 tokens, on every question. Marked with <code>cache_control</code>, it is written to the cache once and read back after that:</p>
+
+<div class="listing" dir="ltr"><div class="listing-title">lib/cost.mjs (part)</div><pre class="code"><span class="k">export</span> <span class="k">async</span> <span class="k">function</span> ask(question, {system = HANDBOOK, after = <span class="s">&quot;&quot;</span>, cache = <span class="k">true</span>} = {}) {
+  <span class="k">const</span> blocks = [{<span class="k">type</span>: <span class="s">&quot;text&quot;</span>, text: system, ...(cache ? {cache_control: {<span class="k">type</span>: <span class="s">&quot;ephemeral&quot;</span>}} : {})}];
+  <span class="k">if</span> (after) blocks.push({<span class="k">type</span>: <span class="s">&quot;text&quot;</span>, text: after});
+  <span class="k">const</span> r = <span class="k">await</span> client.messages.create({
+    model: <span class="s">&quot;claude-opus-5-5&quot;</span>,
+    max_tokens: <span class="n">500</span>,
+    system: blocks,
+    messages: [{role: <span class="s">&quot;user&quot;</span>, content: question}],
+  });
+  <span class="k">return</span> r.usage;
+}</pre></div>
+<div class="output" dir="ltr"><div class="output-bar"><i></i><i></i><i></i><span class="output-title">Terminal</span></div><pre><span class="c">$ </span><span class="k">node cache.mjs</span>
+request 1: written 1405, read 0, new 17, $0.00769
+request 2: written 0, read 1405, new 17, $0.00095
+request 3: written 0, read 1405, new 17, $0.00095</pre></div>
+
+<p>The first request wrote 1,405 tokens to the cache, at 1.25 times the input price; every request after it read them back, at a twentieth of the input price on this model. From the second request on, each costs about an eighth of the first. The cache lasts five minutes by default and is refreshed every time it is read, so a steady stream of questions keeps it warm.</p>
+
+<h2><span class="sec">15.3</span> <span>The silent invalidator</span></h2>
+
+<p>Caching matches the prompt byte for byte, from the start. Change anything before the cache marker, and the whole prefix is new. A common way to do it without noticing is to put the time at the top of the system prompt:</p>
+
+<div class="listing" dir="ltr"><div class="listing-title">stamp.mjs (part)</div><pre class="code"><span class="k">for</span> (<span class="k">let</span> i = <span class="n">1</span>; i &lt;= <span class="n">3</span>; i++) {
+  <span class="k">const</span> system = <span class="s">`Now: ${new Date().toISOString()}\n${HANDBOOK}`</span>;
+  console.log(line(i, <span class="k">await</span> ask(<span class="s">&quot;Can I promise this customer a refund?&quot;</span>, {system})));
+  <span class="k">await</span> <span class="k">new</span> Promise((r) =&gt; setTimeout(r, <span class="n">5</span>));
+}</pre></div>
+<div class="output" dir="ltr"><div class="output-bar"><i></i><i></i><i></i><span class="output-title">Terminal</span></div><pre><span class="c">$ </span><span class="k">node stamp.mjs</span>
+request 1: written 1413, read 0, new 17, $0.00773
+request 2: written 1413, read 0, new 17, $0.00773
+request 3: written 1413, read 0, new 17, $0.00773</pre></div>
+
+<p>Every request wrote the cache again and none read it: each paid the 25% premium for a cache write that would never be used, which is worse than not caching at all. Nothing failed and no error was raised. The only sign is in <code>usage</code>: <code>cache_read_input_tokens</code> stays at zero.</p>
+
+<p>The fix is to keep everything that changes after the cached part: here, a second system block after the handbook. The handbook’s bytes stay identical, and the cache is read even on the first of these requests, because the earlier run had already written it:</p>
+
+<div class="listing" dir="ltr"><div class="listing-title">fixed.mjs (part)</div><pre class="code"><span class="k">for</span> (<span class="k">let</span> i = <span class="n">1</span>; i &lt;= <span class="n">3</span>; i++) {
+  <span class="k">const</span> after = <span class="s">`Now: ${new Date().toISOString()}`</span>;
+  console.log(line(i, <span class="k">await</span> ask(<span class="s">&quot;Can I promise this customer a refund?&quot;</span>, {after})));
+  <span class="k">await</span> <span class="k">new</span> Promise((r) =&gt; setTimeout(r, <span class="n">5</span>));
+}</pre></div>
+<div class="output" dir="ltr"><div class="output-bar"><i></i><i></i><i></i><span class="output-title">Terminal</span></div><pre><span class="c">$ </span><span class="k">node fixed.mjs</span>
+request 1: written 0, read 1405, new 31, $0.00101
+request 2: written 0, read 1405, new 31, $0.00101
+request 3: written 0, read 1405, new 31, $0.00101</pre></div>
+
+<aside class="box warn"><p class="box-title"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 22 20H2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 9v5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="17" r="1.3" fill="currentColor"/></svg>Watch out</p><p>The usual invalidators: a date or time in the system prompt, a request id or user name before the cache marker, documents loaded in a different order, a list of tools that varies between requests, and JSON whose keys are not sorted. Put stable content first (tools, system, documents) and everything that varies after the last marker.</p></aside>
+
+<h2><span class="sec">15.4</span> <span>Ten requests, three ways</span></h2>
+
+<div class="output" dir="ltr"><div class="output-bar"><i></i><i></i><i></i><span class="output-title">Terminal</span></div><pre><span class="c">$ </span><span class="k">node compare.mjs</span>
+no caching                     $0.0625  (100%)
+cached                         $0.0095  (15%)
+cache broken by a timestamp    $0.0772  (123%)</pre></div>
+
+<p>With the cache working, ten questions cost 15% of what they cost without it; with a timestamp in the wrong place, they cost 123%, more than no caching at all. The difference between the second and third lines is one line of code, which is why the professional habit below exists.</p>
+
+<aside class="box quiz"><p class="box-title"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9.3 9.3a2.8 2.8 0 1 1 3.9 2.6c-.8.4-1.2 1-1.2 1.9v.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="17.3" r="1.3" fill="currentColor"/></svg>Quick check</p><ol><li>Why did the broken cache cost more than no cache at all?</li><li>Where should a timestamp go in a cached request?</li><li>How can a program tell that its cache is working?</li></ol><p>The answers are at the end of the chapter, after the summary.</p></aside>
+
+<h2><span class="sec">15.5</span> <span>The other levers</span></h2>
+
+<p>After caching, in roughly the order to try them:</p>
+<ul>
+<li><strong>Batches.</strong> Work that can wait up to a day (nightly summaries, translations, evaluations) goes to the Message Batches API at half the price (Project 15.3).</li>
+<li><strong>Effort.</strong> Lower effort means less thinking and fewer tokens; simple tasks often lose nothing at <code>low</code>. Measure on real examples before lowering it for a whole feature.</li>
+<li><strong>The model.</strong> A smaller model for a well-defined task can cost a fraction (Chapter 1), if your evaluation says the quality holds (Chapter 16). Each model has its own cache, so switching models also starts the cache again.</li>
+<li><strong>Length.</strong> Ask for the length you need; send the documents the question needs, not all of them (Book 7, Chapter 14).</li>
+<li><strong>Speed.</strong> Stream so users see the start at once (Chapter 11); caching also makes long prompts faster to read. Some models offer a fast mode at a higher price for when speed matters more than cost.</li>
+</ul>
+
+<aside class="box rule"><p class="box-title"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 14 7 22l5-2.5L17 22l-1.5-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Professional habit</p><p>Log the four token counts of every request and add up the cost per feature every day. Alert when a feature’s cache reads drop to zero, or its cost per request jumps: both usually mean someone changed a prompt, and the bill will say so a month later.</p></aside>
+
+<h2 class="plain-h">Common mistakes</h2>
+
+<table>
+<thead><tr><th>Mistake</th><th>What happens</th><th>Fix</th></tr></thead>
+<tbody>
+<tr><td>No caching on long, repeated prompts</td><td>The same text paid for every time</td><td><code>cache_control</code> on the stable part</td></tr>
+<tr><td>Changing text before the cache marker</td><td>A write on every request, no reads</td><td>Stable first; variable after the marker</td></tr>
+<tr><td>Assuming the cache works</td><td>A silent failure for months</td><td>Watch <code>cache_read_input_tokens</code></td></tr>
+<tr><td>A prompt below the minimum size</td><td>Nothing cached, with no error</td><td>Check the model’s minimum; measure</td></tr>
+<tr><td>Interactive prices for work that can wait</td><td>Twice the cost</td><td>Batches for anything that can wait a day</td></tr>
+<tr><td>Cutting cost before measuring quality</td><td>A cheaper feature that fails</td><td>Evaluate, then cut</td></tr>
+</tbody>
+</table>
+
+<h2 class="plain-h">Summary</h2>
+
+<ul class="summary">
+<li>Cost is four token counts times four prices; repeated input is usually the largest part.</li>
+<li>Cache the long, stable part of the prompt: here, later requests cost about an eighth of the first.</li>
+<li>Any change before the cache marker breaks it silently; a timestamp at the top cost 123% of no caching.</li>
+<li>Put variable content after the marker, and watch the cache reads in every response.</li>
+<li>Then batches, effort, the model and length, each measured against quality.</li>
+</ul>
+
+<p class="answers-note"><strong>Quick check answers:</strong> 1. Because every request paid the cache write price, 1.25 times the input price, and no request ever read what was written. 2. After the cached part: in a later system block, or in the user’s message. 3. By reading <code>usage.cache_read_input_tokens</code>: after the first request with the same prefix, it should be about the size of the cached part, not zero.</p>
+
+<!-- projects -->
+<h2 class="plain-h">Practice projects</h2>
+
+<p class="projects-intro">The projects are three tools for keeping costs in view: a cost line per request, a check for invalidators, and a batch plan.</p>
+
+<div class="project">
+<p class="project-label">Project 15.1 · Easy</p>
+<h3>A cost line for every request</h3>
+<p class="project-goal">Log the tokens of each kind and the cost of every request, as JSON lines.</p>
+<p class="project-skills"><strong>You will practise:</strong> turning <code>usage</code> into money.</p>
+<ol class="steps">
+<li>Read the four token counts from <code>usage</code>.</li>
+<li>Compute the cost with the model’s prices.</li>
+<li>Write one JSON line per request.</li>
+</ol>
+<div class="output" dir="ltr"><div class="output-bar"><i></i><i></i><i></i><span class="output-title">Terminal</span></div><pre><span class="c">$ </span><span class="k">node log.mjs</span>
+{&quot;request&quot;:1,&quot;input&quot;:17,&quot;written&quot;:0,&quot;read&quot;:1405,&quot;output&quot;:30,&quot;usd&quot;:0.00095}
+{&quot;request&quot;:2,&quot;input&quot;:17,&quot;written&quot;:0,&quot;read&quot;:1405,&quot;output&quot;:30,&quot;usd&quot;:0.00095}
+{&quot;request&quot;:3,&quot;input&quot;:17,&quot;written&quot;:0,&quot;read&quot;:1405,&quot;output&quot;:30,&quot;usd&quot;:0.00095}</pre></div>
+<p class="hint"><strong>Hint:</strong> the cached handbook was already warm from earlier runs, so all three requests read it. Add the feature’s name and the model to each line, and a day of these lines answers “what does this feature cost?” without waiting for the invoice.</p>
+</div>
+
+<div class="project">
+<p class="project-label medium">Project 15.2 · Medium</p>
+<h3>Find the invalidator</h3>
+<p class="project-goal">Compare two requests that should share a prefix, and show where they first differ.</p>
+<p class="project-skills"><strong>You will practise:</strong> debugging caching from the bytes.</p>
+<ol class="steps">
+<li>Serialise the system prompts of two requests.</li>
+<li>Find the first character where they differ.</li>
+<li>Print a little of each, from that point.</li>
+</ol>
+<div class="listing" dir="ltr"><div class="listing-title">diff.mjs (part)</div><pre class="code"><span class="k">export</span> <span class="k">function</span> firstDifference(a, b) {
+  <span class="k">const</span> x = JSON.stringify(a);
+  <span class="k">const</span> y = JSON.stringify(b);
+  <span class="k">let</span> i = <span class="n">0</span>;
+  <span class="k">while</span> (i &lt; x.length &amp;&amp; x[i] === y[i]) i++;
+  <span class="k">return</span> i === x.length &amp;&amp; i === y.length ? <span class="k">null</span> : {at: i, a: x.slice(i, i + <span class="n">30</span>), b: y.slice(i, i + <span class="n">30</span>)};
+}</pre></div>
+<div class="output" dir="ltr"><div class="output-bar"><i></i><i></i><i></i><span class="output-title">Terminal</span></div><pre><span class="c">$ </span><span class="k">node diff.mjs</span>
+first difference at character 51:
+  1Z\nRule 1: Greet every custom
+  7Z\nRule 1: Greet every custom</pre></div>
+<p class="hint"><strong>Hint:</strong> character 51, inside the timestamp, long before the handbook: everything after it is a new prefix. Run this on two logged requests whenever cache reads fall, and the culprit is usually visible in the first difference.</p>
+</div>
+
+<div class="project">
+<p class="project-label hard">Project 15.3 · Challenge</p>
+<h3>A batch plan</h3>
+<p class="project-goal">Price a day of work, and move what can wait to the Batches API at half price.</p>
+<p class="project-skills"><strong>You will practise:</strong> separating interactive work from work that can wait.</p>
+<ol class="steps">
+<li>List each job with its volume, tokens and whether it can wait a day.</li>
+<li>Price each one now, and with batches where it can wait.</li>
+<li>Print the daily and monthly saving.</li>
+</ol>
+<div class="output" dir="ltr"><div class="output-bar"><i></i><i></i><i></i><span class="output-title">Terminal</span></div><pre><span class="c">$ </span><span class="k">node batch.mjs</span>
+customer chat                  $ 20.00/day  -&gt;  $ 20.00 
+nightly ticket summaries       $ 10.80/day  -&gt;  $  5.40 (batch)
+menu translations              $  0.96/day  -&gt;  $  0.48 (batch)
+review of complaints           $  2.20/day  -&gt;  $  1.10 (batch)
+now $33.96/day, batch $26.98/day, saving $209/month</pre></div>
+<p class="hint"><strong>Hint:</strong> the customer chat cannot wait and stays at full price; the nightly summaries alone save more than five dollars a day. Batches and caching combine: a batch of requests that share a long prefix can use the cache too.</p>
+</div>
+<!-- /projects -->
+
+<h2 class="plain-h">Exercises</h2>
+
+<ol class="exercises">
+<li><span class="level">Easy</span> Make the handbook shorter than the practice server’s cache minimum and run <code>cache.mjs</code>. What happens, and what is the real minimum for the model you use?</li>
+<li><span class="level">Easy</span> Compute when caching pays for itself: after how many requests does a cached prompt cost less than an uncached one, on this model?</li>
+<li><span class="level medium">Medium</span> Add the user’s name to the system prompt, before the handbook, and measure. Then move it, and measure again.</li>
+<li><span class="level medium">Medium</span> Write an alert that reads a day of cost lines and reports any feature whose cache reads fell to zero.</li>
+<li><span class="level hard">Challenge</span> Estimate the monthly cost of your own feature idea: requests per day, tokens in and out, the share that can be cached, and the share that can wait. Which lever saves the most?</li>
+</ol>
+
+<p class="answers-note">Answers to the exercises are at the end of the book and in the book’s code repository.</p>
+
+<div class="next">
+<p class="next-title">Coming up in Chapter 16</p>
+<p>Every saving in this chapter assumed the cheaper version was still good enough. The next chapter is about knowing: evaluating a Claude feature, handling refusals, and running it safely in production.</p>
+</div>
+</section>
 <section style="page: answers" class="chapter answers" data-chapter="99" data-code="b8/answers/en">
 <div class="opener"><span class="opener-num"></span><p class="chapter-kicker">Appendix</p><h1>Answers to the Exercises</h1><div class="opener-bit"><svg viewBox="0 0 120 140" aria-hidden="true">
 <path d="M32,104 Q20,112 20,122" fill="none" stroke="#312e81" stroke-width="6" stroke-linecap="round"/>
@@ -4267,6 +4511,16 @@ croissants  by hand  34  draft  34  matches
 <li>Read both files in code, call <code>suggest</code>, write the draft, and make one model request: “summarise this order for the manager”, with the numbers in the prompt. One request instead of five turns, a fraction of the tokens, and no chance of the model skipping or repeating a step. The agent version earns its cost only when the steps cannot be fixed in advance.</li>
 <li>Keep the last five tool names and stop if they are all the same. It helps when a model searches the same tool with slightly different inputs without making progress (“search the menu for x, y, z…”). It is wrong for tasks that really need many calls to one tool, such as reading fifty files; there, a limit per tool or a progress check (is anything new being learned?) fits better.</li>
 <li><code>submit_order</code> writes <code>{draft, requestedAt}</code> to <code>approvals.json</code> with status “requested”, and the agent stops. <code>approve.mjs</code> marks it approved, with who and when. On the next run, the agent may submit only if an approval exists for that exact draft, the draft has not changed since it was approved (compare a hash of its contents), and the approval is recent. Otherwise it must ask again: an approval covers what the person saw, not whatever the draft became later.</li>
+</ol>
+
+
+<h2 class="plain-h">Chapter 15</h2>
+<ol class="exercises">
+<li>Below 1,024 tokens the practice server caches nothing: every request shows zero written and zero read, with no error, as Chapter 3 found. The real minimum depends on the model, from 512 to 4,096 tokens; check the model’s documentation, and confirm with <code>cache_read_input_tokens</code>.</li>
+<li>For a prefix of N tokens on Claude Opus 5.5: uncached, each request pays 4N; cached, the first pays 5N (the write) and every later one 0.2N. After two requests, cached costs 5.2N against 8N uncached, so caching pays for itself from the second request, as long as the second arrives before the cache expires.</li>
+<li>With the name before the handbook, every user has a different prefix: each user’s first request writes a new cache entry, and only that user’s next requests within five minutes read it. Move the name after the cache marker (a second system block or the user message) and all users share one cached handbook.</li>
+<li>Group the day’s lines by feature; for each, sum <code>read</code> and <code>written</code>. Report features with writes but no reads (a cache that never hits), and features whose reads dropped compared with the day before. Send the report where the team will see it, with the request ids of an example so someone can compare two prefixes with Project 15.2.</li>
+<li>For example, “summaries of support tickets”: 3,000 a day, 2,500 tokens in (2,000 of them a shared instruction block), 300 out, no one waiting. Caching the instructions cuts the input cost of the shared part to a twentieth after the first request; running it as a nightly batch halves everything. Here batching saves the most, and the two combine. Write the estimate down before building, and compare it with the real cost lines after a week.</li>
 </ol>
 
 </section>

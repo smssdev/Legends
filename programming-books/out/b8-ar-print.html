@@ -35,6 +35,8 @@
 @page ch13:first { @top-center { content: none; } }
 @page ch14 { @top-center { content: "الفصل 14: بناء الوكلاء"; } }
 @page ch14:first { @top-center { content: none; } }
+@page ch15 { @top-center { content: "الفصل 15: التكلفة والسرعة والتخزين المؤقت"; } }
+@page ch15:first { @top-center { content: none; } }
 @page preface { @top-center { content: "كيف تستخدم هذا الكتاب"; } }
 @page preface:first { @top-center { content: none; } }
 @page answers { @top-center { content: "حلول التمارين"; } }
@@ -67,7 +69,7 @@
           <p>الكود في هذا الكتاب JavaScript، اختُبر على Node.js 22.23 و@anthropic-ai/sdk 1.8.0 (إصدار الواجهة 2026-10-21). وأمثلته تعمل على خادم التدريب الخاص بالكتاب، بديل محلي يتكلم بصيغة واجهة Claude البرمجية ويجيب من نص مكتوب لكل فصل؛ وتلك الأجوبة ليست أجوبة Claude، والكتاب يقول ذلك حيثما عرض واحداً منها. وكل مثال وجلسة طرفية منتَج من ملفات مستودع الكود الخاص بالكتاب. وفُحصت النماذج والأسعار والحدود في نوفمبر 2026.</p>
           <p>Claude وClaude Code وAnthropic علامات تجارية لـ Anthropic, PBC، وAmazon Bedrock علامة تجارية لـ Amazon.com, Inc.، وGoogle Cloud علامة تجارية لـ Google LLC، وMicrosoft Foundry علامة تجارية لـ Microsoft Corporation، وGitHub علامة تجارية لـ GitHub, Inc.، وNode.js علامة تجارية لـ OpenJS Foundation. وغيرها من الأسماء الواردة في هذا الكتاب علامات تجارية لأصحابها، وتُذكر للتعريف فقط. وهذا الكتاب مستقل ولا تتبناه Anthropic.</p>
           <p>ISBN: ———</p>
-        </section><section class="front toc"><h1>المحتويات</h1><ol><li class="toc-ch"><span class="toc-n"></span><span class="toc-t">كيف تستخدم هذا الكتاب</span><span class="toc-p">6</span></li><li class="toc-part">الجزء 1: Claude.ai</li><li class="toc-ch"><span class="toc-n">1</span><span class="toc-t">تعرّف على Claude: النماذج ونقاط القوة والحدود</span><span class="toc-p">10</span></li><li class="toc-ch"><span class="toc-n">2</span><span class="toc-t">المحادثات والملفات والصور</span><span class="toc-p">24</span></li><li class="toc-ch"><span class="toc-n">3</span><span class="toc-t">المشاريع والمعرفة</span><span class="toc-p">36</span></li><li class="toc-ch"><span class="toc-n">4</span><span class="toc-t">Artifacts: التطبيقات والمستندات والرسوم</span><span class="toc-p"></span></li><li class="toc-ch"><span class="toc-n">5</span><span class="toc-t">البحث والموصلات والأدوات</span><span class="toc-p">59</span></li><li class="toc-part">الجزء 2: Claude Code</li><li class="toc-ch"><span class="toc-n">6</span><span class="toc-t">Claude Code في الطرفية</span><span class="toc-p">71</span></li><li class="toc-ch"><span class="toc-n">7</span><span class="toc-t">العمل على مستودع كود حقيقي</span><span class="toc-p"></span></li><li class="toc-ch"><span class="toc-n">8</span><span class="toc-t">CLAUDE.md والمهارات والخطافات</span><span class="toc-p"></span></li><li class="toc-ch"><span class="toc-n">9</span><span class="toc-t">من المهمة إلى طلب الدمج</span><span class="toc-p">107</span></li><li class="toc-ch"><span class="toc-n">10</span><span class="toc-t">Claude Code للفرق والتكامل المستمر</span><span class="toc-p">117</span></li><li class="toc-part">الجزء 3: البناء بـ Claude</li><li class="toc-ch"><span class="toc-n">11</span><span class="toc-t">واجهة Claude البرمجية</span><span class="toc-p">128</span></li><li class="toc-ch"><span class="toc-n">12</span><span class="toc-t">استخدام الأدوات والمخرجات المنظمة</span><span class="toc-p">139</span></li><li class="toc-ch"><span class="toc-n">13</span><span class="toc-t">MCP: ربط Claude بأنظمتك</span><span class="toc-p"></span></li><li class="toc-ch"><span class="toc-n">14</span><span class="toc-t">بناء الوكلاء</span><span class="toc-p">164</span></li><li class="toc-ch"><span class="toc-n">15</span><span class="toc-t">التكلفة والسرعة والتخزين المؤقت</span><span class="toc-p"></span></li><li class="toc-ch"><span class="toc-n">16</span><span class="toc-t">الأمان والتقييم والإنتاج</span><span class="toc-p"></span></li><li class="toc-ch"><span class="toc-n">17</span><span class="toc-t">المشروع الختامي: منتج يعمل بـ Claude</span><span class="toc-p"></span></li><li class="toc-part">ملحق</li><li class="toc-ch"><span class="toc-n"></span><span class="toc-t">حلول التمارين</span><span class="toc-p">176</span></li></ol></section><section style="page: preface" class="chapter preface" data-chapter="0" data-code="b8/preface/ar">
+        </section><section class="front toc"><h1>المحتويات</h1><ol><li class="toc-ch"><span class="toc-n"></span><span class="toc-t">كيف تستخدم هذا الكتاب</span><span class="toc-p">6</span></li><li class="toc-part">الجزء 1: Claude.ai</li><li class="toc-ch"><span class="toc-n">1</span><span class="toc-t">تعرّف على Claude: النماذج ونقاط القوة والحدود</span><span class="toc-p">10</span></li><li class="toc-ch"><span class="toc-n">2</span><span class="toc-t">المحادثات والملفات والصور</span><span class="toc-p">24</span></li><li class="toc-ch"><span class="toc-n">3</span><span class="toc-t">المشاريع والمعرفة</span><span class="toc-p">36</span></li><li class="toc-ch"><span class="toc-n">4</span><span class="toc-t">Artifacts: التطبيقات والمستندات والرسوم</span><span class="toc-p"></span></li><li class="toc-ch"><span class="toc-n">5</span><span class="toc-t">البحث والموصلات والأدوات</span><span class="toc-p">59</span></li><li class="toc-part">الجزء 2: Claude Code</li><li class="toc-ch"><span class="toc-n">6</span><span class="toc-t">Claude Code في الطرفية</span><span class="toc-p">71</span></li><li class="toc-ch"><span class="toc-n">7</span><span class="toc-t">العمل على مستودع كود حقيقي</span><span class="toc-p"></span></li><li class="toc-ch"><span class="toc-n">8</span><span class="toc-t">CLAUDE.md والمهارات والخطافات</span><span class="toc-p"></span></li><li class="toc-ch"><span class="toc-n">9</span><span class="toc-t">من المهمة إلى طلب الدمج</span><span class="toc-p">107</span></li><li class="toc-ch"><span class="toc-n">10</span><span class="toc-t">Claude Code للفرق والتكامل المستمر</span><span class="toc-p">117</span></li><li class="toc-part">الجزء 3: البناء بـ Claude</li><li class="toc-ch"><span class="toc-n">11</span><span class="toc-t">واجهة Claude البرمجية</span><span class="toc-p">128</span></li><li class="toc-ch"><span class="toc-n">12</span><span class="toc-t">استخدام الأدوات والمخرجات المنظمة</span><span class="toc-p">139</span></li><li class="toc-ch"><span class="toc-n">13</span><span class="toc-t">MCP: ربط Claude بأنظمتك</span><span class="toc-p"></span></li><li class="toc-ch"><span class="toc-n">14</span><span class="toc-t">بناء الوكلاء</span><span class="toc-p">164</span></li><li class="toc-ch"><span class="toc-n">15</span><span class="toc-t">التكلفة والسرعة والتخزين المؤقت</span><span class="toc-p">176</span></li><li class="toc-ch"><span class="toc-n">16</span><span class="toc-t">الأمان والتقييم والإنتاج</span><span class="toc-p"></span></li><li class="toc-ch"><span class="toc-n">17</span><span class="toc-t">المشروع الختامي: منتج يعمل بـ Claude</span><span class="toc-p"></span></li><li class="toc-part">ملحق</li><li class="toc-ch"><span class="toc-n"></span><span class="toc-t">حلول التمارين</span><span class="toc-p">186</span></li></ol></section><section style="page: preface" class="chapter preface" data-chapter="0" data-code="b8/preface/ar">
 <div class="opener"><span class="opener-num"></span><p class="chapter-kicker">قبل أن تبدأ</p><h1>كيف تستخدم هذا الكتاب</h1><div class="opener-bit"><svg viewBox="0 0 120 140" aria-hidden="true">
 <path d="M32,104 Q20,112 20,122" fill="none" stroke="#1a1a1a" stroke-width="6" stroke-linecap="round"/>
 <path d="M88,104 Q104,96 106,80" fill="none" stroke="#1a1a1a" stroke-width="6" stroke-linecap="round"/><circle cx="106" cy="76" r="7" fill="#e0e0e0" stroke="#1a1a1a" stroke-width="3"/>
@@ -4009,6 +4011,248 @@ croissants  باليد  34  المسودة  34  تطابق
 <p>كل فصل حتى الآن أنفق tokens دون أن يعدّها بدقة. والفصل التالي يعدّ: كم تكلّف الطلبات، وكيف يخفض التخزين المؤقت، والدفعات، والنموذج الصحيح، والجهد الصحيح الفاتورة والانتظار.</p>
 </div>
 </section>
+<section class="chapter" style="page: ch15" data-chapter="15" data-code="b8/cost/ar">
+<div class="opener"><span class="opener-num">15</span><p class="chapter-kicker">الفصل 15</p><h1>التكلفة والسرعة والتخزين المؤقت</h1><div class="opener-bit"><svg viewBox="0 0 120 140" aria-hidden="true">
+<path d="M32,104 Q20,112 20,122" fill="none" stroke="#1a1a1a" stroke-width="6" stroke-linecap="round"/>
+<path d="M88,104 Q104,96 106,80" fill="none" stroke="#1a1a1a" stroke-width="6" stroke-linecap="round"/><circle cx="106" cy="76" r="7" fill="#e0e0e0" stroke="#1a1a1a" stroke-width="3"/>
+<rect x="34" y="90" width="52" height="40" rx="13" fill="#c8c8c8" stroke="#1a1a1a" stroke-width="3"/>
+<circle cx="60" cy="108" r="7" fill="#8c8c8c" stroke="#1a1a1a" stroke-width="2.5"/>
+<line x1="60" y1="10" x2="60" y2="24" stroke="#1a1a1a" stroke-width="3.5"/>
+<circle cx="60" cy="8" r="6.5" fill="#e0e0e0" stroke="#1a1a1a" stroke-width="3"/>
+<rect x="6" y="46" width="12" height="24" rx="5" fill="#e0e0e0" stroke="#1a1a1a" stroke-width="3"/>
+<rect x="102" y="46" width="12" height="24" rx="5" fill="#e0e0e0" stroke="#1a1a1a" stroke-width="3"/>
+<rect x="14" y="22" width="92" height="72" rx="24" fill="#a3a3a3" stroke="#1a1a1a" stroke-width="3.5"/>
+<rect x="24" y="33" width="72" height="50" rx="16" fill="#f2f2f2"/>
+<ellipse cx="33" cy="70" rx="5" ry="3" fill="#d4d4d4"/><ellipse cx="87" cy="70" rx="5" ry="3" fill="#d4d4d4"/>
+<ellipse cx="46" cy="55" rx="6" ry="7.5" fill="#111111"/><ellipse cx="74" cy="55" rx="6" ry="7.5" fill="#111111"/><circle cx="48" cy="52" r="2.2" fill="#fff"/><circle cx="76" cy="52" r="2.2" fill="#fff"/><path d="M48,68 Q60,78 72,68" fill="none" stroke="#111111" stroke-width="3.5" stroke-linecap="round"/>
+</svg></div></div>
+
+<div class="goals">
+<p class="goals-title">في هذا الفصل ستتعلم أن</p>
+<ul>
+<li>تقرأ تكلفة الطلب من استهلاكه، نوعاً نوعاً من الـ tokens</li>
+<li>تخزّن أمراً طويلاً ثابتاً مؤقتاً، وتفحص أن التخزين يعمل</li>
+<li>تجد وتصلح المبطلات الصامتة التي تجعل التخزين المؤقت يكلّف أكثر من لا شيء</li>
+<li>ترسل العمل الذي يستطيع الانتظار إلى واجهة Batches بنصف السعر</li>
+<li>تختار الروافع الأخرى بالترتيب: النموذج، والجهد، والطول، والسرعة</li>
+</ul>
+</div>
+
+<p class="lead">الميزة التي تكلّف سنتاً للطلب رخيصة حتى تعمل مئة ألف مرة في اليوم. ومعظم ما يكلّفه تطبيق Claude تقرره بضعة اختيارات: كم يجب أن يقرأ النموذج في كل طلب، وكم يكتب، وأي نموذج يقرأ، وهل يُدفع ثمن النص نفسه مرة بعد مرة. وهذا الفصل يقيس أكبر تلك الاختيارات، التخزين المؤقت للأوامر، ويُريك كم يسهل كسره دون أن تلاحظ.</p>
+
+<div class="bit"><svg viewBox="0 0 120 140" aria-hidden="true">
+<path d="M32,104 Q20,112 20,122" fill="none" stroke="#1a1a1a" stroke-width="6" stroke-linecap="round"/>
+<path d="M88,104 Q100,112 100,122" fill="none" stroke="#1a1a1a" stroke-width="6" stroke-linecap="round"/>
+<rect x="34" y="90" width="52" height="40" rx="13" fill="#c8c8c8" stroke="#1a1a1a" stroke-width="3"/>
+<circle cx="60" cy="108" r="7" fill="#8c8c8c" stroke="#1a1a1a" stroke-width="2.5"/>
+<line x1="60" y1="10" x2="60" y2="24" stroke="#1a1a1a" stroke-width="3.5"/>
+<circle cx="60" cy="8" r="6.5" fill="#e0e0e0" stroke="#1a1a1a" stroke-width="3"/>
+<rect x="6" y="46" width="12" height="24" rx="5" fill="#e0e0e0" stroke="#1a1a1a" stroke-width="3"/>
+<rect x="102" y="46" width="12" height="24" rx="5" fill="#e0e0e0" stroke="#1a1a1a" stroke-width="3"/>
+<rect x="14" y="22" width="92" height="72" rx="24" fill="#a3a3a3" stroke="#1a1a1a" stroke-width="3.5"/>
+<rect x="24" y="33" width="72" height="50" rx="16" fill="#f2f2f2"/>
+<ellipse cx="33" cy="70" rx="5" ry="3" fill="#d4d4d4"/><ellipse cx="87" cy="70" rx="5" ry="3" fill="#d4d4d4"/>
+<ellipse cx="49" cy="52" rx="5.5" ry="7" fill="#111111"/><ellipse cx="77" cy="52" rx="5.5" ry="7" fill="#111111"/><circle cx="51" cy="49" r="2" fill="#fff"/><circle cx="79" cy="49" r="2" fill="#fff"/><path d="M50,71 L66,69" fill="none" stroke="#111111" stroke-width="3.5" stroke-linecap="round"/>
+</svg><div class="bubble"><p class="bubble-name">بِت</p><p>أعداد الـ tokens والذاكرة المؤقتة في هذا الفصل من حساب خادم التدريب، الذي يعمل كحساب الواجهة البرمجية ويعدّ الـ tokens تقريبياً؛ والأسعار هي المنشورة لـ Claude Opus 5.5. ومع الواجهة الحقيقية تختلف الأرقام قليلاً ولا تختلف النتائج.</p></div></div>
+
+<h2><span class="sec">15.1</span> <span>أين يذهب المال</span></h2>
+
+<p>يقسم <code>usage</code> في كل رد المدخلات إلى ثلاثة أنواع، لكل منها سعر، مع المخرجات:</p>
+
+<div class="listing" dir="ltr"><div class="listing-title">lib/cost.mjs (جزء)</div><pre class="code"><span class="k">const</span> P = {input: <span class="n">4</span>, write: <span class="n">5</span>, read: <span class="n">0.2</span>, output: <span class="n">20</span>};
+<span class="k">export</span> <span class="k">function</span> dollars(u) {
+  <span class="k">const</span> t = u.input_tokens * P.input + (u.cache_creation_input_tokens ?? <span class="n">0</span>) * P.write +
+    (u.cache_read_input_tokens ?? <span class="n">0</span>) * P.read + u.output_tokens * P.output;
+  <span class="k">return</span> t / 1_000_000;
+}</pre></div>
+
+<p>المخرجات تكلّف خمسة أضعاف المدخلات، فالأجوبة الطويلة غالية؛ لكن المدخلات في معظم التطبيقات أطول من المخرجات بأضعاف، وتُعاد في كل طلب: التعليمات، والمستندات، والمحادثة حتى الآن. وتلك المدخلات المتكررة هي ما وُجد التخزين المؤقت من أجله.</p>
+
+<h2><span class="sec">15.2</span> <span>تخزين أمر طويل مؤقتاً</span></h2>
+
+<p>يرسل مساعد العاملين في المقهى دليلاً من 72 قاعدة كأمر نظام، نحو 2,150 token بالعربية، مع كل سؤال. ومعلّماً بـ <code>cache_control</code>، يُكتب في الذاكرة المؤقتة مرة ويُقرأ بعد ذلك:</p>
+
+<div class="listing" dir="ltr"><div class="listing-title">lib/cost.mjs (جزء)</div><pre class="code"><span class="k">export</span> <span class="k">async</span> <span class="k">function</span> ask(question, {system = HANDBOOK, after = <span class="s">&quot;&quot;</span>, cache = <span class="k">true</span>} = {}) {
+  <span class="k">const</span> blocks = [{<span class="k">type</span>: <span class="s">&quot;text&quot;</span>, text: system, ...(cache ? {cache_control: {<span class="k">type</span>: <span class="s">&quot;ephemeral&quot;</span>}} : {})}];
+  <span class="k">if</span> (after) blocks.push({<span class="k">type</span>: <span class="s">&quot;text&quot;</span>, text: after});
+  <span class="k">const</span> r = <span class="k">await</span> client.messages.create({
+    model: <span class="s">&quot;claude-opus-5-5&quot;</span>,
+    max_tokens: <span class="n">500</span>,
+    system: blocks,
+    messages: [{role: <span class="s">&quot;user&quot;</span>, content: question}],
+  });
+  <span class="k">return</span> r.usage;
+}</pre></div>
+<div class="output" dir="ltr"><div class="output-bar"><i></i><i></i><i></i><span class="output-title">الطرفية</span></div><pre><span class="c">$ </span><span class="k">node cache.mjs</span>
+الطلب 1: كُتب 2151، قُرئ 0، جديد 25، $0.01163
+الطلب 2: كُتب 0، قُرئ 2151، جديد 25، $0.00131
+الطلب 3: كُتب 0، قُرئ 2151، جديد 25، $0.00131</pre></div>
+
+<p>كتب الطلب الأول 2,151 token في الذاكرة المؤقتة، بـ 1.25 ضعف سعر المدخلات؛ وقرأها كل طلب بعده، بجزء من عشرين من سعر المدخلات على هذا النموذج. ومن الطلب الثاني، يكلّف كل طلب نحو تُسع الأول. وتدوم الذاكرة المؤقتة خمس دقائق افتراضياً وتتجدد مع كل قراءة، فتيار ثابت من الأسئلة يُبقيها دافئة.</p>
+
+<h2><span class="sec">15.3</span> <span>المُبطِل الصامت</span></h2>
+
+<p>التخزين المؤقت يطابق الأمر بايتاً بايتاً، من البداية. فغيّر أي شيء قبل علامة الذاكرة المؤقتة، تصير البادئة كلها جديدة. وطريقة شائعة لفعل ذلك دون انتباه أن تضع الوقت في أعلى أمر النظام:</p>
+
+<div class="listing" dir="ltr"><div class="listing-title">stamp.mjs (جزء)</div><pre class="code"><span class="k">for</span> (<span class="k">let</span> i = <span class="n">1</span>; i &lt;= <span class="n">3</span>; i++) {
+  <span class="k">const</span> system = <span class="s">`Now: ${new Date().toISOString()}\n${HANDBOOK}`</span>;
+  console.log(line(i, <span class="k">await</span> ask(<span class="s">&quot;هل أستطيع أن أعِد هذا الزبون باسترداد؟&quot;</span>, {system})));
+  <span class="k">await</span> <span class="k">new</span> Promise((r) =&gt; setTimeout(r, <span class="n">5</span>));
+}</pre></div>
+<div class="output" dir="ltr"><div class="output-bar"><i></i><i></i><i></i><span class="output-title">الطرفية</span></div><pre><span class="c">$ </span><span class="k">node stamp.mjs</span>
+الطلب 1: كُتب 2159، قُرئ 0، جديد 24، $0.01167
+الطلب 2: كُتب 2159، قُرئ 0، جديد 24، $0.01167
+الطلب 3: كُتب 2159، قُرئ 0، جديد 24، $0.01167</pre></div>
+
+<p>كتب كل طلب الذاكرة المؤقتة من جديد ولم يقرأها أي منها: دفع كل منها علاوة 25% لكتابة لن تُستخدم أبداً، وهذا أسوأ من عدم التخزين أصلاً. لم يفشل شيء ولم يُرفع أي خطأ. والعلامة الوحيدة في <code>usage</code>: يبقى <code>cache_read_input_tokens</code> صفراً.</p>
+
+<p>والإصلاح أن يبقى كل ما يتغير بعد الجزء المخزَّن: هنا، كتلة نظام ثانية بعد الدليل. فتبقى بايتات الدليل متطابقة، وتُقرأ الذاكرة المؤقتة حتى في أول هذه الطلبات، لأن التشغيل السابق كتبها:</p>
+
+<div class="listing" dir="ltr"><div class="listing-title">fixed.mjs (جزء)</div><pre class="code"><span class="k">for</span> (<span class="k">let</span> i = <span class="n">1</span>; i &lt;= <span class="n">3</span>; i++) {
+  <span class="k">const</span> after = <span class="s">`Now: ${new Date().toISOString()}`</span>;
+  console.log(line(i, <span class="k">await</span> ask(<span class="s">&quot;هل أستطيع أن أعِد هذا الزبون باسترداد؟&quot;</span>, {after})));
+  <span class="k">await</span> <span class="k">new</span> Promise((r) =&gt; setTimeout(r, <span class="n">5</span>));
+}</pre></div>
+<div class="output" dir="ltr"><div class="output-bar"><i></i><i></i><i></i><span class="output-title">الطرفية</span></div><pre><span class="c">$ </span><span class="k">node fixed.mjs</span>
+الطلب 1: كُتب 0، قُرئ 2151، جديد 38، $0.00136
+الطلب 2: كُتب 0، قُرئ 2151، جديد 38، $0.00136
+الطلب 3: كُتب 0، قُرئ 2151، جديد 38، $0.00136</pre></div>
+
+<aside class="box warn"><p class="box-title"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 22 20H2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 9v5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="17" r="1.3" fill="currentColor"/></svg>انتبه</p><p>المبطلات المعتادة: تاريخ أو وقت في أمر النظام، أو معرّف طلب أو اسم مستخدم قبل علامة الذاكرة المؤقتة، أو مستندات تُحمّل بترتيب مختلف، أو قائمة أدوات تتغير بين الطلبات، أو JSON مفاتيحه غير مرتبة. ضع المحتوى الثابت أولاً (الأدوات، والنظام، والمستندات) وكل ما يتغير بعد آخر علامة.</p></aside>
+
+<h2><span class="sec">15.4</span> <span>عشرة طلبات، بثلاث طرق</span></h2>
+
+<div class="output" dir="ltr"><div class="output-bar"><i></i><i></i><i></i><span class="output-title">الطرفية</span></div><pre><span class="c">$ </span><span class="k">node compare.mjs</span>
+بلا تخزين مؤقت                 $0.0944  (100%)
+مخزَّن مؤقتاً                  $0.0131  (14%)
+تخزين مكسور بطابع زمني         $0.1166  (123%)</pre></div>
+
+<p>والذاكرة المؤقتة تعمل، كلّفت عشرة أسئلة 14% مما تكلّفه بدونها؛ ومع طابع زمني في المكان الخطأ، كلّفت 123%، أكثر من عدم التخزين أصلاً. والفرق بين السطرين الثاني والثالث سطر واحد من الكود، ولهذا وُجدت عادة المحترفين أدناه.</p>
+
+<aside class="box quiz"><p class="box-title"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9.3 9.3a2.8 2.8 0 1 1 3.9 2.6c-.8.4-1.2 1-1.2 1.9v.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="17.3" r="1.3" fill="currentColor"/></svg>اختبر نفسك</p><ol><li>لماذا كلّفت الذاكرة المؤقتة المكسورة أكثر من عدم التخزين أصلاً؟</li><li>أين يجب أن يوضع الطابع الزمني في طلب مخزَّن مؤقتاً؟</li><li>كيف يعرف البرنامج أن ذاكرته المؤقتة تعمل؟</li></ol><p>الإجابات في آخر الفصل، بعد الملخص.</p></aside>
+
+<h2><span class="sec">15.5</span> <span>الروافع الأخرى</span></h2>
+
+<p>بعد التخزين المؤقت، بترتيب تقريبي للتجربة:</p>
+<ul>
+<li><strong>الدفعات.</strong> العمل الذي يستطيع الانتظار حتى يوم (ملخصات ليلية، وترجمات، وتقييمات) يذهب إلى واجهة Message Batches بنصف السعر (المشروع 15.3).</li>
+<li><strong>الجهد.</strong> الجهد الأقل يعني تفكيراً أقل وtokens أقل؛ والمهام البسيطة غالباً لا تخسر شيئاً عند <code>low</code>. قِس على أمثلة حقيقية قبل خفضه لميزة كاملة.</li>
+<li><strong>النموذج.</strong> نموذج أصغر لمهمة محددة جيداً قد يكلّف جزءاً (الفصل 1)، إن قال تقييمك إن الجودة تصمد (الفصل 16). ولكل نموذج ذاكرته المؤقتة، فتبديل النموذج يبدأ الذاكرة المؤقتة من جديد أيضاً.</li>
+<li><strong>الطول.</strong> اطلب الطول الذي تحتاجه؛ وأرسل المستندات التي يحتاجها السؤال، لا كلها (الكتاب السابع، الفصل 14).</li>
+<li><strong>السرعة.</strong> ابثّ ليرى المستخدمون البداية فوراً (الفصل 11)؛ والتخزين المؤقت يجعل قراءة الأوامر الطويلة أسرع أيضاً. وبعض النماذج تقدّم وضعاً سريعاً بسعر أعلى حين تهم السرعة أكثر من التكلفة.</li>
+</ul>
+
+<aside class="box rule"><p class="box-title"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 14 7 22l5-2.5L17 22l-1.5-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>عادة المحترفين</p><p>سجّل أعداد الـ tokens الأربعة لكل طلب واجمع التكلفة لكل ميزة كل يوم. ونبّه حين تهبط قراءات الذاكرة المؤقتة لميزة إلى الصفر، أو تقفز تكلفتها للطلب: فكلاهما يعني عادة أن أحداً غيّر أمراً، وستقول الفاتورة ذلك بعد شهر.</p></aside>
+
+<h2 class="plain-h">أخطاء شائعة</h2>
+
+<table>
+<thead><tr><th>الخطأ</th><th>ما يحدث</th><th>الحل</th></tr></thead>
+<tbody>
+<tr><td>لا تخزين مؤقت لأوامر طويلة متكررة</td><td>يُدفع ثمن النص نفسه كل مرة</td><td><code>cache_control</code> على الجزء الثابت</td></tr>
+<tr><td>تغيير نص قبل علامة الذاكرة المؤقتة</td><td>كتابة مع كل طلب، بلا قراءات</td><td>الثابت أولاً؛ والمتغير بعد العلامة</td></tr>
+<tr><td>افتراض أن الذاكرة المؤقتة تعمل</td><td>إخفاق صامت لشهور</td><td>راقب <code>cache_read_input_tokens</code></td></tr>
+<tr><td>أمر أقل من الحد الأدنى</td><td>لا شيء يُخزَّن، بلا خطأ</td><td>افحص حد النموذج الأدنى؛ وقِس</td></tr>
+<tr><td>أسعار تفاعلية لعمل يستطيع الانتظار</td><td>ضعف التكلفة</td><td>الدفعات لكل ما يستطيع الانتظار يوماً</td></tr>
+<tr><td>خفض التكلفة قبل قياس الجودة</td><td>ميزة أرخص تفشل</td><td>قيّم، ثم اخفض</td></tr>
+</tbody>
+</table>
+
+<h2 class="plain-h">الملخص</h2>
+
+<ul class="summary">
+<li>التكلفة أربعة أعداد tokens مضروبة في أربعة أسعار؛ والمدخلات المتكررة أكبر جزء عادة.</li>
+<li>خزّن الجزء الطويل الثابت من الأمر مؤقتاً: هنا، كلّفت الطلبات اللاحقة نحو تُسع الأول.</li>
+<li>أي تغيير قبل علامة الذاكرة المؤقتة يكسرها بصمت؛ وطابع زمني في الأعلى كلّف 123% من عدم التخزين.</li>
+<li>ضع المحتوى المتغير بعد العلامة، وراقب قراءات الذاكرة المؤقتة في كل رد.</li>
+<li>ثم الدفعات، والجهد، والنموذج، والطول، وكل منها مقيس مقابل الجودة.</li>
+</ul>
+
+<p class="answers-note"><strong>إجابات «اختبر نفسك»:</strong> 1. لأن كل طلب دفع سعر الكتابة في الذاكرة المؤقتة، 1.25 ضعف سعر المدخلات، ولم يقرأ أي طلب ما كُتب. 2. بعد الجزء المخزَّن: في كتلة نظام لاحقة، أو في رسالة المستخدم. 3. بقراءة <code dir="ltr">usage.cache_read_input_tokens</code>: بعد أول طلب بالبادئة نفسها، يجب أن يكون نحو حجم الجزء المخزَّن، لا صفراً.</p>
+
+<!-- projects -->
+<h2 class="plain-h">مشاريع للتدريب</h2>
+
+<p class="projects-intro">المشاريع ثلاث أدوات لإبقاء التكاليف في النظر: سطر تكلفة لكل طلب، وفحص للمبطلات، وخطة دفعات.</p>
+
+<div class="project">
+<p class="project-label">المشروع 15.1 · سهل</p>
+<h3>سطر تكلفة لكل طلب</h3>
+<p class="project-goal">سجّل الـ tokens من كل نوع وتكلفة كل طلب، أسطر JSON.</p>
+<p class="project-skills"><strong>ستتدرب على:</strong> تحويل <code>usage</code> إلى مال.</p>
+<ol class="steps">
+<li>اقرأ أعداد الـ tokens الأربعة من <code>usage</code>.</li>
+<li>احسب التكلفة بأسعار النموذج.</li>
+<li>اكتب سطر JSON لكل طلب.</li>
+</ol>
+<div class="output" dir="ltr"><div class="output-bar"><i></i><i></i><i></i><span class="output-title">الطرفية</span></div><pre><span class="c">$ </span><span class="k">node log.mjs</span>
+{&quot;request&quot;:1,&quot;input&quot;:25,&quot;written&quot;:0,&quot;read&quot;:2151,&quot;output&quot;:39,&quot;usd&quot;:0.00131}
+{&quot;request&quot;:2,&quot;input&quot;:25,&quot;written&quot;:0,&quot;read&quot;:2151,&quot;output&quot;:39,&quot;usd&quot;:0.00131}
+{&quot;request&quot;:3,&quot;input&quot;:25,&quot;written&quot;:0,&quot;read&quot;:2151,&quot;output&quot;:39,&quot;usd&quot;:0.00131}</pre></div>
+<p class="hint"><strong>تلميح:</strong> كان الدليل المخزَّن دافئاً من تشغيلات سابقة، فقرأته الطلبات الثلاثة. وأضف اسم الميزة والنموذج إلى كل سطر، فيجيب يوم من هذه الأسطر عن «كم تكلّف هذه الميزة؟» دون انتظار الفاتورة.</p>
+</div>
+
+<div class="project">
+<p class="project-label medium">المشروع 15.2 · متوسط</p>
+<h3>جِد المُبطِل</h3>
+<p class="project-goal">قارن طلبين يجب أن يتشاركا بادئة، وأظهر أين يختلفان أول مرة.</p>
+<p class="project-skills"><strong>ستتدرب على:</strong> تتبّع أخطاء التخزين المؤقت من البايتات.</p>
+<ol class="steps">
+<li>سلسِل أمري النظام لطلبين.</li>
+<li>جِد أول حرف يختلفان فيه.</li>
+<li>اطبع قليلاً من كل منهما، من تلك النقطة.</li>
+</ol>
+<div class="listing" dir="ltr"><div class="listing-title">diff.mjs (جزء)</div><pre class="code"><span class="k">export</span> <span class="k">function</span> firstDifference(a, b) {
+  <span class="k">const</span> x = JSON.stringify(a);
+  <span class="k">const</span> y = JSON.stringify(b);
+  <span class="k">let</span> i = <span class="n">0</span>;
+  <span class="k">while</span> (i &lt; x.length &amp;&amp; x[i] === y[i]) i++;
+  <span class="k">return</span> i === x.length &amp;&amp; i === y.length ? <span class="k">null</span> : {at: i, a: x.slice(i, i + <span class="n">30</span>), b: y.slice(i, i + <span class="n">30</span>)};
+}</pre></div>
+<div class="output" dir="ltr"><div class="output-bar"><i></i><i></i><i></i><span class="output-title">الطرفية</span></div><pre><span class="c">$ </span><span class="k">node diff.mjs</span>
+أول اختلاف عند الحرف 51:
+  1Z\nالقاعدة 1: رحّب بكل زبون خ
+  7Z\nالقاعدة 1: رحّب بكل زبون خ</pre></div>
+<p class="hint"><strong>تلميح:</strong> داخل الطابع الزمني، قبل الدليل بكثير: كل ما بعده بادئة جديدة. شغّل هذا على طلبين مسجّلين كلما هبطت قراءات الذاكرة المؤقتة، فيظهر الفاعل عادة في أول اختلاف.</p>
+</div>
+
+<div class="project">
+<p class="project-label hard">المشروع 15.3 · تحدٍّ</p>
+<h3>خطة دفعات</h3>
+<p class="project-goal">سعّر يوماً من العمل، وانقل ما يستطيع الانتظار إلى واجهة Batches بنصف السعر.</p>
+<p class="project-skills"><strong>ستتدرب على:</strong> فصل العمل التفاعلي عن العمل الذي يستطيع الانتظار.</p>
+<ol class="steps">
+<li>اسرد كل مهمة بحجمها، والـ tokens، وهل تستطيع الانتظار يوماً.</li>
+<li>سعّر كلاً منها الآن، وبالدفعات حيث تستطيع الانتظار.</li>
+<li>اطبع التوفير اليومي والشهري.</li>
+</ol>
+<div class="output" dir="ltr"><div class="output-bar"><i></i><i></i><i></i><span class="output-title">الطرفية</span></div><pre><span class="c">$ </span><span class="k">node batch.mjs</span>
+customer chat                  $ 20.00/day  -&gt;  $ 20.00 
+nightly ticket summaries       $ 10.80/day  -&gt;  $  5.40 (دفعة)
+menu translations              $  0.96/day  -&gt;  $  0.48 (دفعة)
+review of complaints           $  2.20/day  -&gt;  $  1.10 (دفعة)
+الآن $33.96/day, دفعة $26.98/day, التوفير $209/month</pre></div>
+<p class="hint"><strong>تلميح:</strong> محادثة الزبائن لا تستطيع الانتظار فتبقى بالسعر الكامل؛ والملخصات الليلية وحدها توفّر أكثر من خمسة دولارات يومياً. والدفعات والتخزين المؤقت يجتمعان: دفعة من طلبات تتشارك بادئة طويلة تستطيع استخدام الذاكرة المؤقتة أيضاً.</p>
+</div>
+<!-- /projects -->
+
+<h2 class="plain-h">تمارين</h2>
+
+<ol class="exercises">
+<li><span class="level">سهل</span> اجعل الدليل أقصر من الحد الأدنى للتخزين في خادم التدريب وشغّل <code>cache.mjs</code>. ماذا يحدث، وما الحد الأدنى الحقيقي للنموذج الذي تستخدمه؟</li>
+<li><span class="level">سهل</span> احسب متى يسترد التخزين المؤقت تكلفته: بعد كم طلب يكلّف الأمر المخزَّن أقل من غير المخزَّن، على هذا النموذج؟</li>
+<li><span class="level medium">متوسط</span> أضف اسم المستخدم إلى أمر النظام، قبل الدليل، وقِس. ثم انقله، وقِس من جديد.</li>
+<li><span class="level medium">متوسط</span> اكتب تنبيهاً يقرأ يوماً من أسطر التكلفة ويبلّغ عن أي ميزة هبطت قراءات ذاكرتها المؤقتة إلى الصفر.</li>
+<li><span class="level hard">تحدٍّ</span> قدّر التكلفة الشهرية لفكرة ميزة من عندك: الطلبات في اليوم، والـ tokens الداخلة والخارجة، والنسبة التي يمكن تخزينها، والنسبة التي تستطيع الانتظار. أي رافعة توفّر أكثر؟</li>
+</ol>
+
+<p class="answers-note">إجابات التمارين في آخر الكتاب وفي مستودع الكود الخاص بالكتاب.</p>
+
+<div class="next">
+<p class="next-title">في الفصل 16</p>
+<p>كل توفير في هذا الفصل افترض أن النسخة الأرخص ما زالت جيدة بما يكفي. والفصل التالي عن المعرفة: تقييم ميزة Claude، والتعامل مع الرفض، وتشغيلها بأمان في بيئة الإنتاج.</p>
+</div>
+</section>
 <section style="page: answers" class="chapter answers" data-chapter="99" data-code="b8/answers/ar">
 <div class="opener"><span class="opener-num"></span><p class="chapter-kicker">ملحق</p><h1>حلول التمارين</h1><div class="opener-bit"><svg viewBox="0 0 120 140" aria-hidden="true">
 <path d="M32,104 Q20,112 20,122" fill="none" stroke="#1a1a1a" stroke-width="6" stroke-linecap="round"/>
@@ -4164,6 +4408,16 @@ croissants  باليد  34  المسودة  34  تطابق
 <li>اقرأ الملفين في الكود، واستدعِ <code>suggest</code>، واكتب المسودة، واجعل طلباً واحداً للنموذج: «لخّص هذا الطلب للمدير»، والأرقام في الأمر. طلب واحد بدل خمسة أدوار، وجزء من الـ tokens، ولا فرصة للنموذج أن يتخطى خطوة أو يكررها. ونسخة الوكيل لا تستحق تكلفتها إلا حين لا يمكن تثبيت الخطوات مسبقاً.</li>
 <li>احفظ أسماء آخر خمس أدوات وتوقف إن كانت كلها متطابقة. وهذا يفيد حين يبحث النموذج بالأداة نفسها بمدخلات مختلفة قليلاً دون تقدم («ابحث في القائمة عن س، وص، وع…»). وهو خاطئ للمهام التي تحتاج حقاً استدعاءات كثيرة لأداة واحدة، كقراءة خمسين ملفاً؛ وهناك يناسب أكثر حد لكل أداة أو فحص للتقدم (هل يُتعلم شيء جديد؟).</li>
 <li>تكتب <code>submit_order</code> السجل <code dir="ltr">{draft, requestedAt}</code> في <code>approvals.json</code> بحالة «مطلوب»، ويتوقف الوكيل. وتعلّمه <code>approve.mjs</code> موافَقاً عليه، مع من ومتى. وفي التشغيل التالي، لا يجوز للوكيل أن يقدّم إلا إن وُجدت موافقة لتلك المسودة بالضبط، ولم تتغير المسودة منذ الموافقة (قارن بصمة محتواها)، والموافقة حديثة. وإلا فيجب أن يطلب من جديد: الموافقة تغطي ما رآه الإنسان، لا ما صارت إليه المسودة بعد ذلك.</li>
+</ol>
+
+
+<h2 class="plain-h">الفصل 15</h2>
+<ol class="exercises">
+<li>تحت 1,024 token لا يخزّن خادم التدريب شيئاً: كل طلب يُظهر صفراً مكتوباً وصفراً مقروءاً، بلا خطأ، كما وجد الفصل 3. والحد الأدنى الحقيقي يتوقف على النموذج، من 512 إلى 4,096 token؛ افحص توثيق النموذج، وتأكد بـ <code>cache_read_input_tokens</code>.</li>
+<li>لبادئة من N token على Claude Opus 5.5: بلا تخزين، يدفع كل طلب 4N؛ وبالتخزين، يدفع الأول 5N (الكتابة) وكل طلب بعده 0.2N. وبعد طلبين، يكلّف المخزَّن 5.2N مقابل 8N لغير المخزَّن، فيسترد التخزين تكلفته من الطلب الثاني، ما دام الثاني يصل قبل أن تنتهي الذاكرة المؤقتة.</li>
+<li>والاسم قبل الدليل، يكون لكل مستخدم بادئة مختلفة: أول طلب لكل مستخدم يكتب إدخالاً جديداً في الذاكرة المؤقتة، ولا يقرؤه إلا طلبات ذلك المستخدم التالية خلال خمس دقائق. انقل الاسم بعد علامة الذاكرة المؤقتة (كتلة نظام ثانية أو رسالة المستخدم) فيتشارك كل المستخدمين دليلاً مخزّناً واحداً.</li>
+<li>اجمع أسطر اليوم حسب الميزة؛ ولكل منها، اجمع <code>read</code> و<code>written</code>. وأبلغ عن الميزات التي فيها كتابات بلا قراءات (ذاكرة مؤقتة لا تُصاب أبداً)، والميزات التي هبطت قراءاتها مقارنة باليوم السابق. وأرسل التقرير حيث سيراه الفريق، مع معرّفات طلبات مثال ليقارن أحدهم بادئتين بالمشروع 15.2.</li>
+<li>مثلاً، «ملخصات تذاكر الدعم»: 3,000 يومياً، و2,500 token داخلة (منها 2,000 كتلة تعليمات مشتركة)، و300 خارجة، ولا أحد ينتظر. تخزين التعليمات يخفض تكلفة الجزء المشترك إلى جزء من عشرين بعد أول طلب؛ وتشغيلها دفعة ليلية ينصّف كل شيء. وهنا توفّر الدفعات أكثر، والاثنان يجتمعان. اكتب التقدير قبل البناء، وقارنه بأسطر التكلفة الحقيقية بعد أسبوع.</li>
 </ol>
 
 </section>
