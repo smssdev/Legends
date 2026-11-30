@@ -1636,7 +1636,8 @@
             },
             {
               "en": "Safety, Evaluation and Production",
-              "ar": "الأمان والتقييم والإنتاج"
+              "ar": "الأمان والتقييم والإنتاج",
+              "src": "b8/production"
             },
             {
               "en": "Capstone: A Claude-Powered Product",

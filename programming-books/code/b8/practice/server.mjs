@@ -239,7 +239,7 @@ function build(body, content, stop, out, rule = {}) {
     content,
     stop_reason: stop,
     stop_sequence: null,
-    stop_details: null,
+    stop_details: rule.stop_details ?? null,
     usage: {...caching(body), output_tokens: out, ...(rule.usage ?? {})},
   };
 }
