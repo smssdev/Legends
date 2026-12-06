@@ -76,7 +76,7 @@
 
 ## فرع العمل (2026-12-06)
 
-- **كل العمل والدمج على `restructure/app-website`،** والنشر على السيرفر منه (`legends-deploy` و`Deploy-GLM.cmd` و`legends-app`، و`LEGENDS_BRANCH` يغيّره). **و`main` محمي:** لا رفع ولا دمج عليه إلا بـ PR يراجعه صاحب المشروع.
+- **كل العمل والدمج على `restructure/app-website`.** **و`main` محمي:** لا رفع ولا دمج عليه إلا بـ PR من `restructure/app-website` يراجعه صاحب المشروع. **والنشر على السيرفر من `main` وحده** (`legends-deploy` و`Deploy-GLM.cmd` و`Deploy-Hamza.cmd` و`legends-app`، و`LEGENDS_BRANCH` يغيّره)، فلا يصل السيرفر إلا ما راجعه.
 
 ## بنية المجلدات المنفصلة
 

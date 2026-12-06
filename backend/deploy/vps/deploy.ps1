@@ -1,15 +1,15 @@
 # One click from Suliman's Windows PC to our server (README.md section 8). Double-click backend\deploy\vps\Deploy-GLM.cmd,
 # or from the repository's root:
 #
-#   powershell -ExecutionPolicy Bypass -File backend\deploy\vps\deploy.ps1           the latest working branch from GitHub, then the server
+#   powershell -ExecutionPolicy Bypass -File backend\deploy\vps\deploy.ps1           the latest main from GitHub, then the server
 #   powershell -ExecutionPolicy Bypass -File backend\deploy\vps\deploy.ps1 -Force    even with a match live (it restarts the game)
 #
 # What it does, in order, and it stops at the first problem:
 #   1. Checks Git for Windows (its sh, ssh and tar) and the server's key (%USERPROFILE%\.ssh\legends_vps).
 #   2. Changes here not committed (Unity work, a test): it lists them and asks to put them aside (git stash), safe and
 #      brought back after with `git stash pop`. New files git does not track are left alone: they are not deployed.
-#   3. Takes the latest of the working branch ($Branch below, restructure/app-website since 2026-12-06) from GitHub
-#      (git pull, fast-forward only). main changes only through the owner's review.
+#   3. Takes the latest main ($Branch below) from GitHub (git pull, fast-forward only). The work is done on
+#      restructure/app-website; main changes only through a pull request the owner reviews, so only that reaches the server.
 #   4. Runs backend\deploy\vps\deploy.sh: "safe to deploy" (no match live or within 30 minutes), the disk, the code over SSH,
 #      the image rebuilt, the game restarted. The database stays in its volume, never touched.
 #   5. Asks the site's health and says whether the game answers.
@@ -17,7 +17,7 @@
 param([switch]$Force)
 $ErrorActionPreference = 'Stop'
 $Root = (Resolve-Path (Join-Path $PSScriptRoot '..\..\..')).Path
-$Branch = 'restructure/app-website'   # the branch the server is deployed from (main is protected, by review only)
+$Branch = 'main'   # the server is deployed from main only (protected: by the owner's review)
 $Site = 'https://gamelegendmanager.online'   # [X77] the game's own domain (nesr.site retired, 2026-11-02)
 Set-Location $Root
 

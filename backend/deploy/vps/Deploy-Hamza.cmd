@@ -1,6 +1,6 @@
 @echo off
 rem Double-click: Hamza's deploy (README.md section 8). His own key (%USERPROFILE%\.ssh\glm_deploy) opens only
-rem legends-deploy on the server (command= in authorized_keys): the latest restructure/app-website, refused while a
+rem legends-deploy on the server (command= in authorized_keys): the latest main, refused while a
 rem match is live or starts within 30 minutes. Nothing else on the server is reachable with it.
 set KEY=%USERPROFILE%\.ssh\glm_deploy
 if not exist "%KEY%" (
