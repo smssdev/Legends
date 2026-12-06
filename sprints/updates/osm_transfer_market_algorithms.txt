@@ -1,0 +1,615 @@
+================================================================================
+الدليل الهندسي والعملي الشامل لخوارزميات سوق الانتقالات بنظام "المدرب الأفضل (OSM)"
+================================================================================
+الإصدار المرجعي المفحوص من العميل: com.gamebasics.osm v4.4.0.2 (versionCode 4010723)
+تاريخ الإعداد: 2026-12-02
+
+[ملاحظة منهجية مهمة جداً قبل البدء بالتنفيذ]
+تنقسم هذه الوثيقة بوضوح تام إلى نوعين من المواصفات:
+1) [مؤكد من كود OSM APK]: المعادلات، الشروط، الأسماء، الـ Enums، الحقول، وهياكل الـ REST API
+   المستخرجة مباشرةً من ملفات تطبيق Android (classes2.dex و classes3.dex).
+2) [تصميم مرجعي للخادم - Server Reference Design]: الخوارزميات التي تعمل داخل سيرفرات
+   Gamebasics (مثل: احتمال شراء بوتات الذكاء الاصطناعي للاعبين، تقييم البوت للعروض، ضخ
+   اللاعبين الأجانب، وجدولة المحاكاة). هذه الأجزاء غير موجودة في ملفات الـ APK لأنها سرية
+   على الخادم (Server-Authoritative)، وقد تمت صياغتها لك هنا بصورة عملية كاملة (Pseudocode)
+   تطابق السلوك الفعلي للعبة حتى تتمكن من برمجتها في خادم لعبتك مباشرة.
+
+================================================================================
+القسم 1: نماذج البيانات والإعدادات الأساسية (Data Models & Dynamic Configs)
+================================================================================
+
+نظام OSM مرن جداً لأنه لا يثبّت معظم الأرقام داخل التطبيق، بل يحفظها في جداول إعدادات على
+الخادم ويُحمّلها العميل ديناميكياً لتعديل التوازن أو إطلاق الأحداث دون تحديث التطبيق.
+
+1.1 إعدادات الدوري (LeagueSetting) [مؤكد من كود OSM APK: Lif6]
+--------------------------------------------------------------------------------
+- IsTransfersAllowed (Boolean):
+  تفعيل أو إيقاف سوق الانتقالات في الدوري بالكامل. عند false تُمنع الإضافة للقائمة وتقديم العروض.
+- IsBossCoinCompletionAllowed (Boolean):
+  السماح بتكملة نقص أموال النادي (Club Funds) تلقائياً باستخدام عملات البوس (Boss Coins).
+- BoostTimersAllowed (Boolean):
+  السماح بتسريع المؤقتات (مثل الكشاف أو التدريب أو الملاعب) بعملات البوس.
+
+1.2 إعدادات اللعبة العامة (GameSetting) [مؤكد من كود OSM APK: Lpr4 / Lqr4]
+--------------------------------------------------------------------------------
+كل سجل يحمل الحقول التالية (من بنية Lqr4):
+  - id: Long (معرّف الإعداد؛ يُرسل لبعض نقاط النهاية مثل الكشاف)
+  - name: String
+  - value: Long (القيمة الرقمية الفعلية)
+  - variation: Int
+  - category: Enum (Lor4)
+  - increment: Int
+
+أهم المفاتيح الخاصة بسوق الانتقالات والكشاف:
+  - MaxSalePercentage (قيمة معتادة في الدوريات القياسية: 250 أي 2.5x من قيمة اللاعب)
+  - MaxPlayersOnTransferlist (المذكور في نصوص المساعدة: 4 لاعبين معاً)
+  - SaleTransferLabelRatio (نسبة مئوية: يُعرض وسام Sale إذا كان السعر < ratio/100 من القيمة)
+  - NewTransferLabelExpirationTime (مدة بقاء وسام New بالدقائق من وقت الإدراج)
+  - QuickSellPricePercentage (نسبة عائد البيع الفوري من قيمة اللاعب)
+  - MinPriceMultiplier ("ScoutMinPriceMultiplier")
+  - MaxPriceMultiplier ("ScoutMaxPriceMultiplier")
+  - ScoutInstructionTimer ("TimerScoutInstruction": مدة ذهاب الكشاف)
+  - ScoutedPlayerTimer ("TimerScoutPlayer": مدة صلاحية بقاء لاعبي الكشاف للشراء)
+
+1.3 منتجات ورسوم عملات البوس (BossCoinProduct / Lbp0) [مؤكد من كود OSM APK]
+--------------------------------------------------------------------------------
+يُحفظ كل رسم كمنتج بـ (productId, name/sku, baseCost, ...):
+  - TransferFee                  : الرسم الأساسي لشراء لاعب عادي أو عرض خاص.
+  - ForeignLegendTransferFee     : رسم شراء لاعب Legend من فريق أجنبي.
+  - ForeignInFormTransferFee     : رسم شراء لاعب InForm من فريق أجنبي.
+  - ScoutFee                     : رسم شراء لاعب عادي من الكشاف (أجنبي).
+  - BoostedPlayerScoutFee        : رسم شراء لاعب معزز/قوي من الكشاف (PrimaryStat >= 100).
+  - ScoutBoostCost               : تكلفة إنهاء رحلة الكشاف فوراً.
+  - QuickSellFee                 : رسم عملات البوس لتنفيذ البيع الفوري (Quick Sell).
+  - BossCoinConversionRateTransfer: معامل تحويل النقد إلى عملات بوس عند الشراء من القائمة/العرض الخاص.
+  - BossCoinConversionRateScout  : معامل تحويل النقد إلى عملات بوس عند شراء لاعب الكشاف.
+
+1.4 التعدادات والكيانات الأساسية (Enums & Entities) [مؤكد من كود OSM APK]
+--------------------------------------------------------------------------------
+- TransferType (Lnac):
+    TransferList = 0
+    SpecialOffer = 1
+    Scout        = 2
+    QuickSell    = 3
+    CashBuy      = 4
+
+- CardRarity (Lcv8):
+    Normal    = 0
+    Legend    = 1
+    InForm    = 2
+    Evolution = 3
+
+- CountdownTimer (Lfy1) و TimerType (Ley1):
+    تتضمن: Unknown(0), ForwardTraining(1), MidfielderTraining(2), DefenderTraining(3),
+    GoalKeeperTraining(4), StadiumCapacityExpanding(5), StadiumPitchExpanding(6),
+    StadiumTrainingExpanding(7), SpySpying(8), Scout(9), DoctorTreating(10),
+    LawyerAppealing(11), ScoutDeadlineCounting(12), TemporaryOfferCounting(13),
+    NextMatch(14), BcBonusCounting(15), NextRound(16), UniversalTrainer(17),
+    UniversalTraining(18), DailyLogin(19).
+    حقول CountdownTimer: id, leagueId, teamId, title, type, currentTimestamp,
+    finishedTimestamp, boosted, claimed, expiredTextResId.
+
+- Player (Lgv8):
+    id (Long), mainId (UUID), name, fullName, position (Lg09),
+    statAtt (Int), statDef (Int), statOvr (Int), age (Int),
+    teamId (Int), leagueId (Long), fitness, morale, goals, status (Lzu8),
+    value (Long - حقل r), rarity (Lcv8 - حقل D).
+
+- TransferPlayer (Loac):
+    id (Long), type (Lnac), price (Long - السعر الحالي المعروض),
+    transferPrice (Long), countdownTimerId (Long), playerId (Long),
+    teamId (Int), leagueId (Long), boosted (Int), leagueTypeId (Long),
+    variableFee (Int - رسوم بوس كوينز إضافية متغيرة لكل بطاقة),
+    timeStampForSale (Long - طابع الإدراج بالثواني Unix Epoch),
+    countdownTimer (Lfy1?), player (Player), team (Team: id, foreignTeam:bool, budget:long, manager).
+
+- SpecialOffer (Laza / Ltya):
+    offeredPlayer / transferPlayer, currentPlayer / targetContext,
+    originalBossCoinsPrice (Int), originalClubFundsPrice (Int), countdownTimer.
+
+- MarketEvents (Ltr3):
+    TransferMadness, ScoutEvent, TransferListLegends, TransferListInForm,
+    ExtremeProgression, SuperStaff, TopFacilities, AllOut, ...
+
+1.5 دالة التقييم الأساسي للاعب وشرط BoostedPlayerScoutFee [مؤكد من كود OSM APK: Lr5e.s و Lr5e.O]
+--------------------------------------------------------------------------------
+يحدد التطبيق "التقييم الأساسي" (PrimaryStat) بناءً على مركز اللاعب (Lg09 عبر Lqx8):
+  - إذا كان مهاجماً (حالة 1): يرجع statAtt
+  - إذا كان مدافعاً أو حارساً (حالتا 3 و 4): يرجع statDef
+  - إذا كان لاعب وسط أو بدون مركز (حالتا 2 و 5): يرجع statOvr
+
+شرط BoostedPlayerScoutFee (دالة Lr5e.O):
+  function isBoostedPlayer(player): boolean
+      return getPrimaryStat(player) >= 100
+
+================================================================================
+القسم 2: خوارزمية عرض اللاعب للبيع وتسعيره (Listing & Pricing Slider)
+================================================================================
+
+2.1 حساب نطاق شريط التسعير (العميل والخادم) [مؤكد من كود OSM APK: OwnPlayerDialogImpl & LargePlayerCardView]
+--------------------------------------------------------------------------------
+عندما يختار المدرب لاعباً من تشكيلته لعرضه في القائمة:
+
+الثوابت والمدخلات:
+  - playerValue       = player.value (Long)
+  - maxSalePercentage = gameSettings["MaxSalePercentage"].value (Long، مثلاً 250)
+  - currentListedPrice = transferPlayer?.price (Long أو null إن لم يكن معروضاً)
+
+خطوة 1: حساب الحد الأدنى والأقصى للسعر:
+  minPrice = (playerValue * 75L) / 100L + 1L       // 75% من قيمة اللاعب + 1
+  maxPrice = (playerValue * maxSalePercentage) / 100L
+
+  (ملاحظة تنفيذية مهمة: في حال كانت playerValue صغيرة جداً أو maxSalePercentage <= 75،
+   أضف حراسة في الكود: maxPrice = max(maxPrice, minPrice))
+
+خطوة 2: ضبط شريط التمرير (SeekBar / Slider):
+  maxProgress = max(1, (int)(maxSalePercentage - 75L))
+  seekBar.max = maxProgress
+
+  // تحديد الموضع الابتدائي للشريط:
+  if (currentListedPrice == null || currentListedPrice == 0L):
+      initialProgress = min(25, maxProgress)   // يبدأ عند 100% من قيمة اللاعب (75 + 25 = 100)
+  else:
+      // طريقة OwnPlayerDialogImpl.c0:
+      initialProgress = clamp((int)((currentListedPrice * 100L) / playerValue) - 75, 0, maxProgress)
+      // (أو طريقة LargePlayerCardView.setupSeekBar: (currentListedPrice - minPrice) / step)
+
+خطوة 3: تحويل موضع المؤشر (progress) إلى السعر الفعلي:
+  fraction = (double) progress / (double) maxProgress
+  rawPrice = minPrice + (long)((maxPrice - minPrice) * fraction)
+  finalPrice = clamp(rawPrice, minPrice, maxPrice)
+
+2.2 شروط التحقق عند الإضافة للقائمة (Server & Client Validation)
+--------------------------------------------------------------------------------
+[مؤكد من كود OSM APK]:
+  1) IsTransfersAllowed == true في إعدادات الدوري.
+  2) عدد لاعبي فريقك الحاليين على TransferList < MaxPlayersOnTransferlist (الافتراضي: 4)،
+     وذلك عند الإضافة لأول مرة (أما تعديل سعر لاعب مدرج أصلاً فلا يستهلك خانة جديدة).
+
+[إلزامي على الخادم في لعبتك - Server Validation]:
+  3) اللاعب ينتمي فعلياً إلى teamId في leagueId، ولا يوجد في حالة محظورة (اختياري: مع التحقق
+     أن الحد الأدنى لعدد لاعبي التشكيلة/القائمة المتبقي بعد البيع لا يقل عن الحد الأدنى لقوانين لعبتك).
+  4) التحقق الصارم على الخادم أن: minPrice <= requestedPrice <= maxPrice
+     (لا تثق أبداً بالسعر القادم من العميل دون إعادة حساب minPrice و maxPrice على السيرفر!).
+  5) حفظ timeStampForSale = currentServerEpochSeconds (أو تحديث السعر فقط إذا كان مدرجاً بالفعل؛
+     ملاحظة: يمكن للخادم تحديث السعر دون إعادة ضبط timeStampForSale أو إعادة ضبطه حسب تصميمك).
+
+2.3 سحب اللاعب من القائمة (Remove from Transfer List) [مؤكد من كود OSM APK]
+--------------------------------------------------------------------------------
+- Endpoint: DELETE /api/v1/leagues/{leagueId}/teams/{teamId}/transferplayers/{transferPlayerId}
+- على الخادم: التحقق من أن السجل يتبع teamId، حذفه من transfer_players (أو تغيير حالته)،
+  وتحرير الخانة فوراً.
+
+================================================================================
+القسم 3: خوارزمية شارات السوق (Sale & New Badges Algorithm)
+================================================================================
+[مؤكد من كود OSM APK: Lhv8.onBindViewHolder & Lkv8]
+
+عند عرض أي بطاقة لاعب في قائمة الانتقالات:
+
+المدخلات:
+  - listedPrice = transferPlayer.price (Long)
+  - playerValue = player.value (Long)
+  - timeStampForSale = transferPlayer.timeStampForSale (Long بالثواني)
+  - currentTimeSec = serverTimeSeconds() (Long بالثواني)
+  - newExpMinutes = gameSettings["NewTransferLabelExpirationTime"].value (Long بالدقائق)
+  - saleRatioPct = gameSettings["SaleTransferLabelRatio"].value (Long نسبة مئوية)
+
+المعادلات المنطقية:
+  isSale = (playerValue > 0) && (((float)listedPrice / (float)playerValue) < ((float)saleRatioPct / 100.0f))
+  isNew  = (timeStampForSale + (newExpMinutes * 60L)) > currentTimeSec
+
+أولوية العرض (Mutual Exclusion):
+  if (isSale):
+      showBadge(SALE)
+      hideBadge(NEW)       // شارة Sale لها أولوية مطلقة وتحجب New حتى لو كان اللاعب جديداً
+  else if (isNew):
+      showBadge(NEW)
+      hideBadge(SALE)
+  else:
+      hideBadge(SALE)
+      hideBadge(NEW)
+
+================================================================================
+القسم 4: خوارزمية البيع الفوري (Quick Sell Algorithm)
+================================================================================
+
+4.1 حساب عائد البيع الفوري ورسومه [مؤكد من كود OSM APK مع تنبيه برمجي هام]
+--------------------------------------------------------------------------------
+[مؤكد من كود OSM APK]:
+  - يستخدم العميل منتج الرسوم SKU = "QuickSellFee" للحصول على productId وتكلفة عملات البوس.
+  - يستدعي الخادم عبر:
+    POST /api/v1/leagues/{leagueId}/teams/{teamId}/players/{playerId}/quicksell
+    Body: productId
+
+[تحذير برمجي هام من فحص البايت كود Ldl8.h]:
+  في دالة Ldl8.h داخل APK، كُتب الحساب المحلي للعرض بالترتيب التالي:
+    (QuickSellPricePercentage / 100L) * player.value
+  ولأن القسمة في Java/Kotlin بين أعداد صحيحة (Long division) تسبق الضرب هنا، فإن أي قيمة
+  لـ QuickSellPricePercentage أصغر من 100 (مثلاً 80 أو 100) ستعطي 0 إذا لم تكن >= 100 أو عشرياً!
+  في لعبتك، نفّذ المعادلة الصحيحة دائماً بالضرب قبل القسمة:
+    quickSellPayout = (player.value * quickSellPercentage) / 100L
+    // (وغالباً quickSellPercentage = 100 أي قيمة اللاعب الكاملة)
+
+4.2 التنفيذ الذري على الخادم (Server Atomic QuickSell Flow) [تصميم مرجعي للخادم]
+--------------------------------------------------------------------------------
+  BEGIN TRANSACTION:
+    1) قفل صف الفريق واللاعب (SELECT ... FOR UPDATE).
+    2) التحقق أن اللاعب يتبع فريق المستخدم وفي نفس الدوري، وأن IsTransfersAllowed == true (أو حسب القاعدة).
+    3) التحقق أن المستخدم يملك عملات بوس كافية لرسوم QuickSellFee (product.baseCost).
+    4) حذف اللاعب من قائمة الانتقالات (إن كان مدرجاً) وإلغاء/رفض أي عروض معلّقة مرتبطة به.
+    5) إزالة اللاعب من تشكيلة الفريق (أو نقله لقائمة الأحرار/الحذف حسب تصميم لعبتك).
+    6) إضافة quickSellPayout إلى team.budget، وخصم product.baseCost من user.bossCoins.
+    7) تسجيل صف جديد في سجل الانتقالات (transfers_history) من نوع TransferType.QuickSell.
+  COMMIT TRANSACTION.
+
+================================================================================
+القسم 5: خوارزمية الشراء وحساب الرسوم وتحويل العملات (Buy & Shortfall Conversion)
+================================================================================
+[مؤكد من كود OSM APK: Lx5.invokeSuspend, Lsv0.u, Lff5.x, Lov0.invokeSuspend, Lwc4]
+
+5.1 اختيار منتج الرسوم المناسب (Select Boss Coin Fee SKU)
+--------------------------------------------------------------------------------
+عند محاولة شراء عنصر transferPlayer (من نوع Loac):
+
+  function resolveFeeProductName(transferPlayer): String
+      type   = transferPlayer.type        // TransferList | Scout | SpecialOffer ...
+      player = transferPlayer.player
+      team   = transferPlayer.team        // النادي البائع
+
+      if (team.foreignTeam == true && type != TransferType.SpecialOffer):
+          if (type == TransferType.Scout):
+              if (getPrimaryStat(player) >= 100):
+                  return "BoostedPlayerScoutFee"
+              else:
+                  return "ScoutFee"
+          else:
+              // شراء من قائمة الانتقالات لفريق أجنبي (players from abroad)
+              switch (player.rarity):
+                  case CardRarity.Normal: return "TransferFee"
+                  case CardRarity.Legend: return "ForeignLegendTransferFee"
+                  case CardRarity.InForm: return "ForeignInFormTransferFee"
+                  default:                return "TransferFee" // في APK يعيد "" لغير المذكور، الأفضل ضبط افتراضي آمن
+      else:
+          // لاعب من مدرب/فريق داخل نفس الدوري أو عرض خاص
+          return "TransferFee"
+
+5.2 حساب إجمالي التكلفة (أموال النادي + عملات البوس)
+--------------------------------------------------------------------------------
+  // 1) تكلفة أموال النادي:
+  clubFundsCost = transferPlayer.price
+
+  // 2) تكلفة عملات البوس الأساسية + المتغيرة:
+  feeProduct = getBossCoinProduct(resolveFeeProductName(transferPlayer))
+  if (transferPlayer.type == TransferType.SpecialOffer):
+      baseAndVarBossCoins = feeProduct.baseCost + specialOffer.originalBossCoinsPrice
+  else:
+      baseAndVarBossCoins = feeProduct.baseCost + transferPlayer.variableFee
+
+5.3 معادلة استكمال نقص أموال النادي بعملات البوس (Currency Shortfall Conversion)
+--------------------------------------------------------------------------------
+تسمح اللعبة بالشراء حتى لو لم يكتمل رصيد أموال النادي، عبر تحويل الفارق إلى Boss Coins:
+
+  shortfall = clubFundsCost - buyerTeam.budget
+
+  if (shortfall > 0):
+      if (!leagueSettings.IsBossCoinCompletionAllowed):
+          REJECT("رصيد النادي غير كافٍ وإكمال العملات معطّل في هذا الدوري")
+
+      // اختيار معدل التحويل حسب المصدر (دالة Lsv0.u):
+      rateKey = (transferPlayer.type == TransferType.Scout)
+                  ? "BossCoinConversionRateScout"
+                  : "BossCoinConversionRateTransfer"
+
+      conversionRate = getBossCoinProduct(rateKey).rate  // Float (كم Club Funds يساوي 1 Boss Coin)
+
+      // معادلة Lff5.x الدقيقة في APK:
+      extraBossCoins = (int) Math.ceil((double)((float)shortfall / conversionRate))
+      clubFundsToDeduct = buyerTeam.budget   // يتم تصفير ميزانية النادي
+  else:
+      extraBossCoins = 0
+      clubFundsToDeduct = clubFundsCost
+
+  totalBossCoinsToDeduct = baseAndVarBossCoins + extraBossCoins
+
+  if (user.bossCoins < totalBossCoinsToDeduct):
+      REJECT("عملات البوس غير كافية -> توجيه المستخدم للمتجر")
+
+5.4 تسلسل التحقق والشراء وحل التزامن (Concurrency / Race Condition)
+--------------------------------------------------------------------------------
+[مؤكد من كود OSM APK]:
+  1) لغير SpecialOffer، ينفذ العميل تحققاً مسبقاً عبر:
+     POST /api/v1/leagues/{leagueId}/teams/{teamId}/transferplayers/{transferPlayerId}/validatetransfer
+     (يتأكد السيرفر أن اللاعب ما زال في القائمة ولم يشتره شخص آخر قبل لحظات).
+  2) عند تأكيد المستخدم، يُرسل:
+     PUT /api/v1/leagues/{leagueId}/teams/{teamId}/transferplayers/{transferPlayerId}/buy
+     Body: productId = feeProduct.id
+
+[إلزامي على الخادم في لعبتك - Atomic Buy Transaction]:
+  لتفادي شراء نفس اللاعب من مدربين اثنين في نفس اللحظة:
+  BEGIN TRANSACTION:
+    1) SELECT * FROM transfer_players WHERE id = :tpId FOR UPDATE;
+       (إذا غير موجود أو isSold = true -> أرجع خطأ 409 Conflict "تم شراء اللاعب مسبقاً").
+    2) قفل صف الفريق المشتري والمستخدم (FOR UPDATE) + صف الفريق البائع إن كان في نفس الدوري.
+    3) التحقق من عدم شراء لاعبك الخاص، ومن عدم تجاوز الحد الأقصى لقائمة فريقك (إن وُجد حد).
+    4) إعادة حساب clubFundsToDeduct و totalBossCoinsToDeduct على الخادم بالكامل
+       (لا تعتمد أبداً على الأرقام المحسوبة في الهاتف).
+    5) خصم clubFundsToDeduct من buyerTeam.budget و totalBossCoinsToDeduct من user.bossCoins.
+    6) إذا كان البائع فريقاً بشرياً في نفس الدوري (ليس فريقاً أجنبياً من النظام):
+       أضف clubFundsCost (سعر البيع) إلى sellerTeam.budget (تأكد هل يُطبق في لعبتك ضريبة أو 100% صافي؛
+       في OSM الظاهر في السلايدر والنص أن البائع يقبض سعر البيع في رصيد النادي).
+    7) نقل اللاعب: تحديث player.teamId = buyerTeam.id (وإعادة ضبط lineup/training/specialists إن وجد).
+    8) حذف سجل transfer_players وإلغاء أي عروض معلّقة على اللاعب، وتحديث حالة SpecialOffer/Scout.
+    9) تسجيل السجل في جدول transfers_history للعرض في تبويب "الانتقالات" (Transfers).
+  COMMIT TRANSACTION.
+  إرسال إشعار للطرفين (PlayerSold للبائع).
+
+================================================================================
+القسم 6: خوارزمية العروض والمفاوضات (Offers & Negotiations Algorithm)
+================================================================================
+
+6.1 تقديم العرض ونطاقه [مؤكد من كود OSM APK: OfferPlayerDialogImpl & Lsf8 & OfferApiService]
+--------------------------------------------------------------------------------
+- يشترط تفعيل IsTransfersAllowed.
+- يستخدم نفس معادلة الشريط الخاصة بسوق الانتقالات:
+  * minOffer = (player.value * 75L) / 100L + 1L
+  * maxOffer = (player.value * MaxSalePercentage) / 100L
+  * defaultProgress = 25 (أي 100% من القيمة).
+- يُرسل عبر: POST /api/v1/leagues/{leagueId}/teams/{teamId}/offers (playerId, price).
+
+6.2 دورة حياة التفاوض والحالات [مؤكد من كود OSM APK: Lei9, Lig8.j, Lg48, Lng8]
+--------------------------------------------------------------------------------
+أوضاع الإشعارات/الحالات المسجلة في التطبيق:
+  - ضد فريق ذكاء اصطناعي:
+    OfferIncomingCpu, OfferNegotiationCpu, OfferAcceptedCpu, OfferRejectedCpu, OfferAcceptedCpuSold
+  - ضد مدرب بشري:
+    OfferIncomingHuman, OfferNegotiationHuman, OfferAcceptedHuman, OfferRejectedHuman, OfferAcceptedHumanSold
+
+الإجراءات ونقاط النهاية:
+  1) عرض مضاد (Counter-Offer):
+     POST /offers/{id}/counter (Body: price) — يُسمح به ضمن [minOffer, maxOffer]، وينقل الدور للطرف الآخر.
+  2) قبول العرض (Accept):
+     PUT /offers/{id}/accept
+     فحوصات العميل/الخادم (من Lig8.j):
+       - التحقق أن الطرف القابل هو صاحب الدور المستحق (أو مالك اللاعب / الطرف المتلقي للعرض).
+       - التحقق أن ميزانية الفريق المشتري تغطي مبلغ العرض (budget >= offerPrice).
+       - عند القبول النهائي: يُنفذ نقل اللاعب والرصيد بنفس Transaction الشراء في القسم 5.4،
+         ويُعلَّم العرض كـ Sold وتُرفض تلقائياً أي عروض أخرى معلقة على نفس اللاعب.
+  3) رفض العرض (Reject): PUT /offers/{id}/reject
+  4) حذف/إلغاء التفاوض (Delete/Stop): DELETE /offers/{id}
+
+6.3 منطق رد فريق الذكاء الاصطناعي على العروض [تصميم مرجعي للخادم]
+--------------------------------------------------------------------------------
+إذا قدم المستخدم عرضاً لشراء لاعب من فريق يديره الكمبيوتر (CPU) داخل الدوري:
+  function evaluateCpuOffer(offerPrice, player, cpuTeam):
+      ratio = (double) offerPrice / (double) player.value
+      // مثال مرجعي عملي متوازن:
+      // حماية التشكيلة الأساسية إذا قل عدد اللاعبين في مركز معين عن الحد الأدنى
+      if (cpuTeam.countPlayersInPosition(player.position) <= MIN_REQ_IN_POS):
+          return REJECT
+
+      // كلما اقترب العرض من السقف أو تجاوز قيمة اللاعب بوضوح زادت فرصة القبول
+      targetMultiplier = 1.40 + randomUniform(-0.15, +0.30)  // بين 1.25x و 1.70x مثلاً
+      targetPrice = clamp(player.value * targetMultiplier, minOffer, maxOffer)
+
+      if (ratio >= targetMultiplier):
+          return ACCEPT
+      else if (ratio >= 1.00 && offer.roundCount < 3):
+          // عرض مضاد بين السعر المطلوب والسعر المقدم
+          counterPrice = (long)((offerPrice + targetPrice) / 2)
+          return COUNTER(clamp(counterPrice, minOffer, maxOffer))
+      else if (ratio < 0.90):
+          return REJECT
+      else:
+          return COUNTER(targetPrice)
+
+================================================================================
+القسم 7: خوارزمية الكشاف والعروض الخاصة (Scout & Special Offer)
+================================================================================
+
+7.1 آلية الكشاف (Scout System) [مؤكد من كود OSM APK: ScoutInstructionApiService, Lsd1, Lt9a]
+--------------------------------------------------------------------------------
+1) إرسال الكشاف:
+   POST /api/v1/leagues/{leagueId}/teams/{teamId}/scoutinstructions
+   الحقول: position, age, specificPosition, quality, leagueTypeId, nationalityId, timerGameSettingId.
+   يُنشئ الخادم مؤقت CountdownTimer من نوع Scout (أو يرتبط بمدة ScoutInstructionTimer).
+
+2) تسريع الكشاف (اختياري):
+   PUT /.../boostscout
+   الحقول: productId (من "ScoutBoostCost"), TimerGameSettingId, MinPriceGameSettingId, MaxPriceGameSettingId.
+   يخصم عملات البوس وينهي finishedTimestamp فوراً.
+
+3) استلام النتائج (Claim Scout):
+   PUT /.../claimscout
+   الحقول: TimerGameSettingId (من Lpr4.l), MinPriceGameSettingId (Lpr4.A), MaxPriceGameSettingId (Lpr4.B).
+   يعيد الخادم قائمة من كائنات TransferPlayer (عادةً 3 لاعبين) من نوع TransferType.Scout،
+   وتحمل معها مؤقت صلاحية CountdownTimer من نوع ScoutDeadlineCounting (Lpr4.l = TimerScoutPlayer)
+   يظهر على البطاقة كعد تنازلي حتى تختفي العروض إن لم يشترِ المدرب أحداً منها.
+
+4) تكلفة الشراء من الكشاف:
+   تُطبق خوارزمية القسم 5 كاملةً:
+     - الرسوم: "BoostedPlayerScoutFee" إذا كان getPrimaryStat(player) >= 100، وإلا "ScoutFee"
+       + transferPlayer.variableFee.
+     - إكمال النقص: يستخدم "BossCoinConversionRateScout".
+
+7.2 توليد لاعبي الكشاف وتسعيرهم على الخادم [تصميم مرجعي للخادم]
+--------------------------------------------------------------------------------
+  function generateScoutPlayers(filters, minPriceMultSetting, maxPriceMultSetting):
+      candidates = queryWorldPlayerTemplatesMatching(
+          position = filters.position,
+          specificPosition = filters.specificPosition,
+          ageRange = resolveAgeBracket(filters.age),
+          ratingRange = resolveQualityBracket(filters.quality),
+          leagueType = filters.leagueTypeId,
+          nationality = filters.nationalityId,
+          excludeAlreadyInLeague = true
+      )
+      picked = weightedRandomSample(candidates, count = 3)
+      results = []
+      for p in picked:
+          // تسعير الكشاف بين MinPriceMultiplier و MaxPriceMultiplier (بالمئة غالباً)
+          multPct = randomUniform(minPriceMultSetting.value, maxPriceMultSetting.value)
+          scoutPrice = (p.value * multPct) / 100L
+          // رسوم بوس إضافية متغيرة إن وجدت حسب القوة/الندرة أو 0
+          varFee = computeVariableBossCoinFee(p)
+          results.add(TransferPlayer(
+              type = TransferType.Scout,
+              price = scoutPrice,
+              variableFee = varFee,
+              team = ForeignTeam(foreignTeam = true),
+              countdownTimer = Timer(type = ScoutDeadlineCounting, duration = ScoutedPlayerTimer)
+          ))
+      return results
+
+7.3 العروض الخاصة (Special Offers) [مؤكد من كود OSM APK: SpecialOfferApiService, Laza, Ltya, Lwc4]
+--------------------------------------------------------------------------------
+- يُجلب عبر: GET /api/v1/leagues/{leagueId}/teams/{teamId}/specialoffer
+- يحوي: اللاعب المعروض (مع سعر منخفض أو مميز) + originalClubFundsPrice + originalBossCoinsPrice
+  + مؤقت TemporaryOfferCounting.
+- عند الشراء:
+  * تكلفة أموال النادي = price (أو originalClubFundsPrice بحسب الحزمة).
+  * رسوم عملات البوس = BossCoinProduct("TransferFee").baseCost + originalBossCoinsPrice (+ extraBossCoins إذا احتاج تكملة عبر BossCoinConversionRateTransfer).
+
+================================================================================
+القسم 8: محرك محاكاة السوق وضخ اللاعبين الجدد على الخادم (Simulation Engine)
+================================================================================
+[ملاحظة صريحة: هذا القسم بالكامل "تصميم مرجعي للخادم" يحاكي سلوك سيرفرات OSM الموثق،
+ لأن منطق المحاكاة السيرفري غير مضمّن في ملفات الـ APK]
+
+8.1 متى يعمل محرك المحاكاة؟ (Transfer Simulation Windows)
+--------------------------------------------------------------------------------
+- يعمل Cron Job دوري على الخادم خلال نوافذ النشاط (في OSM المعتاد تقريباً كل ساعتين، بنحو
+  8–9 دورات يومياً)، مع **إيقاف مؤقت (Blackout Window)** قبل وأثناء محاكاة مباريات الجولة اليومية
+  (مثلاً قبل المباراة بـ 30–60 دقيقة وحتى انتهاء محاكاة الجولة) لمنع تضارب الانتقالات مع
+  حساب التشكيلات أثناء المباريات.
+- الشراء المباشر من قِبل المدربين البشر يظل متاحاً 24/7 عبر `PUT .../buy`.
+
+8.2 خوارزمية شراء أندية الذكاء الاصطناعي للاعبين المعروضين (AI Buyer Simulation)
+--------------------------------------------------------------------------------
+لماذا يُباع اللاعب الرخيص بسرعة والغالي ببطء؟ لأن الدالة الاحتمالية تعتمد على نسبة السعر
+والسعر المطلق وتقدم الموسم:
+
+  function runTransferListSalesCycle(league):
+      if (!league.settings.IsTransfersAllowed) return;
+      if (isInMatchSimulationBlackout(league)) return;
+
+      activeListings = db.getTransferListPlayers(league.id, excludeForeignEnginePlayers = true)
+      seasonProgress = (double) league.currentRound / (double) league.totalRounds // 0.0 -> 1.0
+      eventBoost     = league.hasActiveEvent("TransferMadness") ? 1.8 : 1.0
+
+      for listing in activeListings:
+          ratio = (double) listing.price / (double) listing.player.value  // غالباً بين 0.75 و 2.50
+
+          // 1) عامل السعر النسبي: كلما انخفضت النسبة زاد الاحتمال (يطابق hel_lisline2)
+          // عند 1.0x مثلاً أعلى بكثير من 2.5x
+          priceRatioFactor = clamp(Math.pow(1.65 / ratio, 2.2), 0.05, 1.5)
+
+          // 2) عامل السعر المطلق (اللاعب الغالي جداً يندر شراؤه بأقصى سعر بسرعة):
+          // مثلاً مع قيمة مرجعية 15 مليون؛ اللاعبون تحت 10-15M يسهل بيعهم حتى بـ 2.5x
+          absoluteValueFactor = 1.0 / (1.0 + Math.pow(listing.price / 20_000_000.0, 1.4))
+
+          // 3) عامل تقدم الموسم (في وسط وآخر الموسم يزداد التضخم وميزانيات السوق):
+          seasonFactor = 0.70 + (0.60 * seasonProgress)
+
+          // الاحتمال النهائي في هذه الدورة (بمعامل معايرة baseProb، مثلاً 0.14):
+          sellProbability = clamp(0.14 * priceRatioFactor * absoluteValueFactor * seasonFactor * eventBoost,
+                                  0.01, 0.85)
+
+          if (random01() < sellProbability):
+              // شراء من فريق خارجي افتراضي (abroad) أو فريق CPU في الدوري
+              executeAtomicSystemPurchase(listing)
+          else:
+              // (اختياري مثل سلوك OSM المذكور في المصادر): تخفيض طفيف تدريجي للاعبي النظام أو تنبيه المدرب
+              // ملاحظة: للاعبي البشر الأفضل ترك السعر كما هو أو تخفيض طفيف فقط للاعبي المحرك الأجانب
+              if (listing.team.foreignTeam):
+                  decayPriceSlightly(listing)
+
+8.3 خوارزمية تجديد قائمة الانتقالات وضخ لاعبين جدد من الخارج (Market Injection)
+--------------------------------------------------------------------------------
+تعمل هذه الخطوة في نفس دورة الساعتين (أو عند نقص المعروض في القائمة):
+
+  function refreshForeignMarketPlayers(league):
+      currentForeign = db.getForeignListings(league.id)
+      // إزالة اللاعبين الأجانب القدامى جداً الذين لم يشترهم أحد (مثلاً بعد 6-12 ساعة)
+      for tp in currentForeign:
+          if (now() - tp.timeStampForSale > MAX_FOREIGN_LISTING_AGE):
+              db.removeTransferPlayer(tp.id)
+
+      targetForeignCount = league.hasActiveEvent("TransferMadness") ? 20 : 12
+      needed = max(0, targetForeignCount - db.countForeignListings(league.id))
+
+      for i in 1..needed:
+          // مراعاة توازن المراكز (حراس، دفاع، وسط، هجوم) ومستوى الدوري
+          rarity = pickRarity(
+              legendsEnabled = league.hasActiveEvent("TransferListLegends"),
+              inFormEnabled  = league.hasActiveEvent("TransferListInForm")
+          )
+          newPlayer = generateForeignPlayerForLeague(league, rarity)
+          // تسعير اللاعب الأجنبي (مثلاً 1.1x .. 1.6x، وأحياناً أقل من SaleTransferLabelRatio ليظهر بشارة Sale!)
+          priceRatio = randomChoiceWithSaleChance(saleChance = 0.20, saleRatio = league.saleLabelRatio)
+          listedPrice = (long)(newPlayer.value * priceRatio)
+
+          db.insertTransferPlayer(
+              type = TransferType.TransferList,
+              player = newPlayer,
+              price = listedPrice,
+              variableFee = (rarity != Normal ? computeSpecialFee(rarity) : 0),
+              timeStampForSale = now(), // يفعل شارة New لمدة NewTransferLabelExpirationTime دقيقة!
+              team = ForeignClub(foreignTeam = true)
+          )
+
+8.4 نظام مكافحة الغش ومنع نقل الأموال بين الأصدقاء (Anti-Cheat / Collusion Guard)
+--------------------------------------------------------------------------------
+[تصميم مرجعي للخادم مهم لأي لعبة متعددة اللاعبين]:
+عند شراء مدرب بشري للاعب من مدرب بشري آخر داخل نفس الدوري:
+  1) افحص الفارق عن القيمة السوقية (هل اشترى لاعب ضعيف بأقصى سعر 2.5x أو باع نجم بأقل سعر 0.75x بين نفس المديرين أو نفس IP/Device؟).
+  2) امنع تكرار الصفقات المباشرة بين نفس المدربين أو أرسل تحذيراً/رفضاً تلقائياً عند تجاوز حد الشبهة (Fraud Score).
+
+================================================================================
+القسم 9: ملخص نقاط النهاية (REST API Endpoints Summary)
+================================================================================
+[جميع المسارات التالية مؤكدة من @Retrofit Annotations داخل com.gamebasics.osm.apk]
+
+1. قائمة الانتقالات والبيع والشراء:
+   - GET    /api/v1/leagues/{leagueId}/teams/{teamId}/transferplayers
+   - PUT    /api/v1/leagues/{leagueId}/teams/{teamId}/players/sell              (Fields: playerId, price)
+   - DELETE /api/v1/leagues/{leagueId}/teams/{teamId}/transferplayers/{transferPlayerId}
+   - POST   /api/v1/leagues/{leagueId}/teams/{teamId}/transferplayers/{transferPlayerId}/validatetransfer
+   - PUT    /api/v1/leagues/{leagueId}/teams/{teamId}/transferplayers/{transferPlayerId}/buy  (Field: productId)
+   - GET    /api/v1/leagues/{leagueId}/transfers/                               (Queries: limit, offset)
+   - POST   /api/v1/leagues/{leagueId}/teams/{teamId}/players/{playerId}/quicksell (Field: productId)
+
+2. العروض والمفاوضات:
+   - GET    /api/v1/leagues/{leagueId}/teams/{teamId}/offers
+   - POST   /api/v1/leagues/{leagueId}/teams/{teamId}/offers                    (Fields: playerId, price)
+   - POST   /api/v1/leagues/{leagueId}/teams/{teamId}/offers/{id}/counter       (Field: price)
+   - PUT    /api/v1/leagues/{leagueId}/teams/{teamId}/offers/{id}/accept
+   - PUT    /api/v1/leagues/{leagueId}/teams/{teamId}/offers/{id}/reject
+   - DELETE /api/v1/leagues/{leagueId}/teams/{teamId}/offers/{id}
+
+3. الكشاف:
+   - GET    /api/v1/leagues/{leagueId}/teams/{teamId}/scoutinstructions
+   - POST   /api/v1/leagues/{leagueId}/teams/{teamId}/scoutinstructions         (Fields: position, age, specificPosition, quality, leagueTypeId, nationalityId, timerGameSettingId)
+   - POST   /api/v1/leagues/{leagueId}/teams/{teamId}/scoutinstructions/consumereward (Field: RewardId)
+   - PUT    /api/v1/leagues/{leagueId}/teams/{teamId}/claimscout                (Fields: TimerGameSettingId, MinPriceGameSettingId, MaxPriceGameSettingId)
+   - PUT    /api/v1/leagues/{leagueId}/teams/{teamId}/boostscout                (Fields: productId, TimerGameSettingId, MinPriceGameSettingId, MaxPriceGameSettingId)
+
+4. العروض الخاصة:
+   - GET    /api/v1/leagues/{leagueId}/teams/{teamId}/specialoffer
+
+================================================================================
+القسم 10: خارطة التنفيذ العملي خطوة بخطوة في لعبتك (Implementation Checklist)
+================================================================================
+1) أنشئ جداول الإعدادات الديناميكية (GameSettings, LeagueSettings, BossCoinProducts)
+   ولا تثبت الأرقام في الكود حتى تتحكم باقتصاد لعبتك وتطلق أحداثاً لاحقاً بدون تحديث.
+2) ابنِ خدمة التسعير المشتركة (PricingService): min = 75% + 1، max = MaxSalePercentage%
+   واستخدمها في شاشة البيع + العروض + التحقق على السيرفر.
+3) نفّذ الشراء والبيع الفوري داخل Database Transactions مع Pessimistic Row Locking (FOR UPDATE)
+   وأعد حساب كل المبالغ والرسوم والتحويل (Math.ceil) على الخادم بالكامل.
+4) أضف شارات الواجهة (Sale أولاً ثم New بالثواني مقارنة بوقت الخادم الموحد).
+5) فعّل نظام المفاوضات والعروض (حماية دور الإرسال، فحص السيولة، رفض العروض المتضاربة عند البيع).
+6) نفّذ الكشاف والعروض الخاصة بمؤقتات صالحة على الخادم (CountdownTimer) مع حساب BoostedPlayerScoutFee
+   للمستويات العالية (PrimaryStat >= 100).
+7) شغّل Worker/Cron مجدول لمحاكاة السوق كل ساعتين (بيع ذكاء اصطناعي احتمالي + حقن لاعبين أجانب)
+   مع إيقافه وقت محاكاة المباريات، وأضف قواعد كشف التلاعب بين اللاعبين البشر.
+================================================================================
