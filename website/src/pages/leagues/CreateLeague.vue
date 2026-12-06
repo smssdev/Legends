@@ -544,8 +544,8 @@ const field = (name: string) => error.value?.field(name) ?? ''
                 >
                 <UiSlider v-model="startingBudget" :min="1000000" :max="10000000" :step="500000" label="ميزانية البداية" />
                 <span class="flex justify-between text-xs text-text-muted"
-                  ><span>{{ $t('مليون') }}</span
-                  ><span>{{ $t('10 ملايين') }}</span></span
+                  ><span>{{ $t('1م') }}</span
+                  ><span>{{ $t('10م') }}</span></span
                 >
               </label>
             </div>

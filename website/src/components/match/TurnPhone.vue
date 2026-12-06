@@ -12,26 +12,12 @@ import UiButton from '../ui/UiButton.vue'
 const props = withDefaults(defineProps<{ game?: boolean }>(), { game: false })
 
 const query = '(orientation: portrait) and (pointer: coarse) and (max-width: 820px)'
-// [Sprint 55 W4, the plan's decision 3] Sideways is the game's way, but on the site whoever wants carries on upright:
-// the frame then lays its dock along the bottom (AppShell). Remembered on this device.
-// [Sprint 65 W8] The match too (WCAG 1.3.4: whoever holds the phone upright on a stand still plays): its own choice,
-// remembered apart, since the broadcast is drawn for the side and is smaller upright.
-const UPRIGHT = props.game ? 'upright' : 'upright.match'
-const chose = ref(
-  (() => {
-    try {
-      return storage.get(UPRIGHT) === '1'
-    } catch {
-      return false
-    }
-  })(),
-)
-function stayUpright() {
-  chose.value = true
-  try {
-    storage.set(UPRIGHT, '1')
-  } catch {}
-}
+// [Sprint 80 L1, the owner's decision 2026-12-06] Sideways only: no «carry on upright» any more, on the game's screens,
+// the sign-in pages and the match alike. The choice once remembered (glm.upright, glm.upright.match) is forgotten.
+try {
+  storage.remove('upright')
+  storage.remove('upright.match')
+} catch {}
 const upright = ref(false)
 const lockable = ref(
   typeof screen !== 'undefined' &&
@@ -76,7 +62,7 @@ onBeforeUnmount(() => {
 
 <template>
   <div
-    v-if="upright && !chose"
+    v-if="upright"
     class="turn fixed inset-0 z-[60] grid place-items-center p-6 text-center"
     role="dialog"
     aria-modal="true"
@@ -89,7 +75,6 @@ onBeforeUnmount(() => {
         props.game ? $t('اللعبة تُلعب بالعرض. أدر الجوال وتكمل فوراً.') : $t('المباراة تُلعب بالعرض. أدر الجوال وتبدأ فوراً.')
       }}</span>
       <UiButton v-if="lockable" @click="turn">{{ props.game ? $t('العب بالعرض وملء الشاشة') : $t('شاهد بالعرض وملء الشاشة') }}</UiButton>
-      <UiButton variant="quiet" size="sm" @click="stayUpright">{{ props.game ? $t('تابع عمودياً') : $t('شاهد عمودياً') }}</UiButton>
     </div>
   </div>
 </template>
