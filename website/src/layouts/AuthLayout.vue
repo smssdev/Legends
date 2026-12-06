@@ -12,20 +12,20 @@ import { emblemSrc } from '../lib/i18n'
 
 <template>
   <div>
-    <div class="grid min-h-dvh md:grid-cols-2">
+    <div class="auth-grid grid min-h-dvh md:grid-cols-2">
       <aside class="auth-art theme-night relative hidden overflow-hidden md:flex md:flex-col md:justify-center md:gap-6 md:p-14">
         <AppImage
           :src="emblemSrc"
           alt="Game Legend Manager"
-          class="relative size-48 drop-shadow-[0_10px_30px_rgba(245,184,46,0.35)]"
+          class="auth-emblem relative size-48 drop-shadow-[0_10px_30px_rgba(245,184,46,0.35)]"
           :size="192"
           eager
         />
-        <h2 class="relative font-display text-5xl font-extrabold leading-tight">
+        <h2 class="auth-title relative font-display text-5xl font-extrabold leading-tight">
           {{ $t('دوريك. فريقك.') }}<br /><span class="text-gold">{{ $t('أسطورتك.') }}</span>
         </h2>
-        <p class="relative text-lg text-text-soft">{{ $t('درّب ناديك المفضل ضد أصحابك، وعِش كل مباراة لحظة بلحظة.') }}</p>
-        <ul class="relative flex flex-col gap-3 text-text-soft">
+        <p class="auth-more relative text-lg text-text-soft">{{ $t('درّب ناديك المفضل ضد أصحابك، وعِش كل مباراة لحظة بلحظة.') }}</p>
+        <ul class="auth-more relative flex flex-col gap-3 text-text-soft">
           <li class="flex items-center gap-3">
             <span class="flex size-9 items-center justify-center rounded-full bg-brand text-on-gold shadow-md"
               ><Icon name="target" :size="18" class="inline-block align-[-3px]" /></span
@@ -43,11 +43,11 @@ import { emblemSrc } from '../lib/i18n'
           </li>
         </ul>
       </aside>
-      <main class="relative flex flex-col justify-center overflow-hidden px-4 py-8 md:px-14">
+      <main class="auth-main relative flex flex-col justify-center overflow-hidden px-4 py-8 md:px-14">
         <!-- On the phone the stadium tops the form. -->
         <div class="auth-top pointer-events-none absolute inset-x-0 top-0 h-72 md:hidden" aria-hidden="true" />
         <div class="auth-panel relative mx-auto flex w-full max-w-md flex-col gap-5 rounded-2xl p-5 md:p-7">
-          <RouterLink to="/" class="flex items-center gap-3 md:hidden">
+          <RouterLink to="/" class="auth-brand flex items-center gap-3 md:hidden">
             <BrandMark />
           </RouterLink>
           <RouterView />
@@ -82,6 +82,49 @@ import { emblemSrc } from '../lib/i18n'
     linear-gradient(180deg, transparent 40%, var(--color-bg)),
     radial-gradient(ellipse 90% 70% at 50% 20%, color-mix(in srgb, var(--color-brand) 40%, transparent), transparent 70%),
     url('/art/stadium-blur-900.webp') center top / cover no-repeat;
+}
+/* [Sprint 80 R1] A phone on its side (the game is sideways only): the brand a narrow column beside the form, the
+   form compact and scrolled inside its own column, so the screen never scrolls as a whole. */
+@media (orientation: landscape) and (max-height: 520px) {
+  .auth-grid {
+    grid-template-columns: minmax(0, 34%) minmax(0, 1fr);
+    height: 100dvh;
+    min-height: 0;
+  }
+  .auth-art {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: var(--space-md);
+    padding: var(--space-lg);
+    text-align: center;
+  }
+  .auth-emblem {
+    width: 6.5rem;
+    height: 6.5rem;
+  }
+  .auth-title {
+    font-size: var(--text-headline, 1.5rem);
+  }
+  .auth-more,
+  .auth-top,
+  .auth-brand {
+    display: none;
+  }
+  .auth-main {
+    justify-content: flex-start;
+    overflow-y: auto;
+    padding: var(--space-md) var(--space-lg);
+  }
+  .auth-panel {
+    gap: var(--space-md);
+    padding: var(--space-lg);
+    max-width: 30rem;
+  }
+  .auth-panel :deep(h1) {
+    font-size: 1.5rem;
+  }
 }
 .auth-panel {
   background: color-mix(in srgb, var(--color-panel) 85%, transparent);

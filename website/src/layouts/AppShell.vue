@@ -8,7 +8,7 @@ import Icon from '../components/Icon.vue'
 // - The bar (ShellBar), 42px: the screen's name, the next match's countdown, the coins and the club's money, the
 //   messages and the account (a dot when it is not verified).
 // - The screen in what is left, scrolling inside itself (the frame never moves), the footer at its end.
-// - Held upright on a phone (the coach chose «تابع عمودياً», TurnPhone): the same dock along the bottom.
+// - Sideways only (Sprint 80 L1): held upright a phone is covered by TurnPhone, so the dock never moves to the bottom.
 // Signed out (the landing, the sign-in) only a slim bar with the brand and the two doors.
 import { storage } from '../lib/storage'
 import { computed, onBeforeUnmount, ref, watch } from 'vue'
@@ -727,38 +727,6 @@ html.light .dock-item.is-active {
   }
   .shell-page.is-fit {
     padding-bottom: var(--space-lg);
-  }
-}
-
-/* [Sprint 55 W4] Held upright on a phone (the coach chose to follow upright): the same dock, along the bottom. */
-@media (orientation: portrait) and (max-width: 820px) {
-  .shell {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: var(--bar-h) minmax(0, 1fr) auto;
-  }
-  .shell-dock {
-    grid-row: 3;
-    flex-direction: row;
-    gap: 0;
-    padding: 2px 2px max(2px, env(safe-area-inset-bottom));
-    overflow-x: auto;
-    overflow-y: hidden;
-    border-inline-end: 0;
-    border-top: 1px solid color-mix(in srgb, var(--color-text) 8%, transparent);
-  }
-  .shell-dock > .flex-1 {
-    display: none;
-  }
-  .dock-crest {
-    display: none;
-  }
-  .dock-item {
-    flex: 1 0 3.5rem;
-  }
-  .dock-item.is-active::before {
-    inset: auto 10px -2px;
-    width: auto;
-    height: 3px;
   }
 }
 

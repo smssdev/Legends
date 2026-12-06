@@ -231,7 +231,7 @@ const status = computed(() => (!bot.ai ? 'guide' : bot.limited || bot.remaining 
             rows="1"
             maxlength="500"
             class="bot-input"
-            dir="auto"
+            :dir="draft ? 'auto' : undefined"
             :disabled="!!bot.closing"
             :placeholder="$t('اكتب سؤالك...')"
             :aria-label="$t('اكتب سؤالك...')"
@@ -296,15 +296,6 @@ const status = computed(() => (!bot.ai ? 'guide' : bot.limited || bot.remaining 
 }
 .bot-root.docked .bot-panel {
   height: min(36rem, calc(100dvh - var(--bar-h, 42px) - 1rem));
-}
-@media (orientation: portrait) and (max-width: 820px) {
-  .bot-root.docked {
-    inset-inline-start: 0.5rem;
-    bottom: calc(4.25rem + env(safe-area-inset-bottom));
-  }
-  .bot-root.docked .bot-panel {
-    height: min(36rem, calc(100dvh - 7rem));
-  }
 }
 @media (min-width: 768px) {
   .bot-root.raised {
@@ -552,6 +543,8 @@ const status = computed(() => (!bot.ai ? 'guide' : bot.limited || bot.remaining 
 .bot-ask {
   position: relative;
   display: flex;
+  align-items: flex-end;
+  gap: 0.5rem;
   padding: 0.6rem 0.75rem;
   border-top: 1px solid color-mix(in srgb, var(--color-text) 10%, transparent);
   background: var(--color-panel);
@@ -562,17 +555,15 @@ const status = computed(() => (!bot.ai ? 'guide' : bot.limited || bot.remaining 
   max-height: 8rem;
   resize: none;
   padding: 0.6rem 0.75rem;
-  padding-inline-end: 3.25rem;
   border-radius: 0.75rem;
   font: inherit;
   color: var(--color-text);
   background: var(--color-surface-sunk);
 }
-/* [X61] The send button inside the field, at its end, so it never covers what is typed. */
+/* [X61, Sprint 80 R2] The send button beside the field, never over it: an empty field with dir="auto" reads left to
+   right, so a button laid inside it covered the Arabic hint (the owner's screenshot). */
 .bot-send {
-  position: absolute;
-  bottom: 0.6rem;
-  inset-inline-end: 0.75rem;
+  flex: none;
   width: 2.75rem;
   height: 2.75rem;
   border-radius: 0.75rem;
