@@ -61,7 +61,7 @@ class ClubLogo
 
     private static function file(): string
     {
-        return base_path('../data/names/club_logos.csv');
+        return base_path('data/names/club_logos.csv');
     }
 
     private static function version(): string

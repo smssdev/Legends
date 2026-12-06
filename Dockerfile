@@ -1,34 +1,22 @@
 # One image with the whole game: the Laravel API, the built Vue app and the imported club data. Run on our server
-# beside its PostgreSQL (deploy/vps/compose.yml), or anywhere to try it: docker build -t legends . && docker run -p
+# beside its PostgreSQL (backend/deploy/vps/compose.yml), or anywhere to try it: docker build -t legends . && docker run -p
 # 8000:8000 legends (without DATABASE_URL the game lives in the image's SQLite file and is wiped on restart).
 
 FROM node:22-alpine AS web
-WORKDIR /app
-COPY docs/design ./docs/design
-COPY web/package.json web/package-lock.json ./web/
-RUN cd web && npm ci
-COPY web ./web
-# The commentator's line table, shared with the server [Sprint 35].
-COPY backend/resources/commentary/voice.json ./backend/resources/commentary/voice.json
-# [Sprint 57, fixed in Sprint 66] The minute's story words (App\Simulator\MomentStory): scripts/i18n.mjs checks each has
-# its English, and scripts/story-words.mjs writes them for the app. Missing here, every image build stopped there.
-COPY backend/app/Simulator/MomentStory.php ./backend/app/Simulator/MomentStory.php
-# The Arabic names of the leagues, clubs and players [X40]: the names dictionary the build writes.
-COPY data/names ./data/names
-COPY data/arab/arab_players.csv ./data/arab/arab_players.csv
-# The RenderFrame golden vectors, checked before the build [Sprint 21 E8.4].
-COPY docs/api/frame-golden.json ./docs/api/frame-golden.json
-# [Sprint 09 G1] The director's golden vectors, shared with Unity: plan.test.ts (npm test, before the build) checks them.
-COPY docs/api/director-golden.json ./docs/api/director-golden.json
-# [X111] and the recorded match it plans every minute of (plan.test.ts).
-COPY docs/api/samples/liverpool-arsenal-48213.json ./docs/api/samples/liverpool-arsenal-48213.json
-# [Sprint 63, fixed in Sprint 66] The icons' one source: scripts/icons.mjs checks the site's icons come from it.
-COPY brand/icons ./brand/icons
-# [Sprint 39 B3] The site's address (PUBLIC_URL on the server, deploy/vps/compose.yml) goes into the canonical links, the
-# sitemap and the cards; gamelegendmanager.online when built without it (X77).
+WORKDIR /app/website
+COPY website/package.json website/package-lock.json ./
+RUN npm ci
+COPY website/index.html website/tsconfig*.json website/vite.config.ts website/vitest.config.ts website/eslint.config.js website/.prettierrc.json website/.prettierignore ./
+COPY website/spec ./spec
+COPY website/brand/icons ./brand/icons
+COPY website/public ./public
+COPY website/scripts ./scripts
+COPY website/src ./src
+# [Sprint 39 B3] The site's address (PUBLIC_URL on the server, backend/deploy/vps/compose.yml) goes into the canonical links,
+# the sitemap and the cards; gamelegendmanager.online when built without it (X77).
 ARG PUBLIC_URL=https://gamelegendmanager.online
 ENV VITE_SITE_URL=$PUBLIC_URL
-RUN cd web && npm run build
+RUN npm run build
 
 FROM composer:2 AS vendor
 WORKDIR /app/backend
@@ -54,11 +42,8 @@ RUN { echo 'opcache.enable=1'; echo 'opcache.enable_cli=1'; echo 'opcache.memory
       > "$PHP_INI_DIR/conf.d/zz-legends-speed.ini"
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 COPY backend ./
-COPY data /app/data
-# [Sprint 71 N6] The app's version in this code (the admin panel says when the app players download is older).
-COPY mobile/pubspec.yaml /app/mobile/pubspec.yaml
 COPY --from=vendor /app/backend/vendor ./vendor
-COPY --from=web /app/web/dist ./public-web
+COPY --from=web /app/website/dist ./public-web
 RUN composer dump-autoload --optimize --no-dev \
  && cp -r public-web/. public/ && rm -rf public-web \
  && rm -rf public/downloads && ln -s ../storage/app/downloads/bundled public/downloads && mkdir -p storage/app/downloads \
@@ -87,10 +72,10 @@ RUN composer dump-autoload --optimize --no-dev \
 
 # The start script: the public address, sign-in, email and Google from the run-time variables, the configuration
 # cached then (not here, before they are known), and the queue, scheduler, live matches and Reverb.
-COPY deploy/docker/start.sh /app/start.sh
-COPY deploy/docker/router.php /app/backend/router.php
-COPY deploy/docker/Caddyfile /etc/caddy/Caddyfile
-COPY deploy/docker/caddy-headers.php /app/caddy-headers.php
+COPY backend/deploy/docker/start.sh /app/start.sh
+COPY backend/deploy/docker/router.php /app/backend/router.php
+COPY backend/deploy/docker/Caddyfile /etc/caddy/Caddyfile
+COPY backend/deploy/docker/caddy-headers.php /app/caddy-headers.php
 # [Sprint 52 B5] One image, several services (deploy/vps/compose.yml): ROLE says which (web, queue, scheduler,
 # matches, reverb). Caddy keeps its own files where www-data may write.
 ENV PORT=8000 ROLE=web XDG_DATA_HOME=/data XDG_CONFIG_HOME=/config

@@ -165,13 +165,17 @@ class AppReleases
     }
 
     /**
-     * [Sprint 71 N6] The app's version in the code this server was built from (mobile/pubspec.yaml, copied into the
-     * image), so the panel can say when the app offered is older than the code. Null when the file is not there.
+     * [Sprint 71 N6] The app's version configured on the server (APP_CODE_VERSION or APP_PUBSPEC), so the panel can say
+     * when the app offered is older than the latest release. Null when not configured.
      */
     public static function codeVersion(): ?string
     {
+        $configured = config('game.app.code_version');
+        if (is_string($configured) && trim($configured) !== '') {
+            return self::plain($configured);
+        }
         $file = (string) config('game.app.pubspec');
-        if (! is_file($file) || ! preg_match('/^version:\s*([0-9][0-9A-Za-z.+\-]*)/m', (string) file_get_contents($file), $m)) {
+        if ($file === '' || ! is_file($file) || ! preg_match('/^version:\s*([0-9][0-9A-Za-z.+\-]*)/m', (string) file_get_contents($file), $m)) {
             return null;
         }
 

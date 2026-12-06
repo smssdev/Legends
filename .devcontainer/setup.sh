@@ -7,7 +7,9 @@ composer install --no-interaction --prefer-dist --no-progress
 php artisan key:generate --force
 php artisan migrate --force
 php artisan data:import
-composer build-web
+npm --prefix ../website ci
+npm --prefix ../website run build
+php artisan web:publish
 git rev-parse HEAD > storage/.built-commit
 echo
 echo "Ready: the simulator is at port 8000, path /sim"

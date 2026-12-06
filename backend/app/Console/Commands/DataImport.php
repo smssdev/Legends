@@ -24,8 +24,8 @@ class DataImport extends Command
 {
     protected $signature = 'data:import
         {--data-version=2026 : Version label stored on every row}
-        {--path= : Folder with the CSV files (default: ../data/ea-fc26)}
-        {--arab= : Folder with the Arab leagues file (default: ../data/arab)}
+        {--path= : Folder with the CSV files (default: data/ea-fc26)}
+        {--arab= : Folder with the Arab leagues file (default: data/arab)}
         {--add : Only add the clubs that are not there yet, never replace or remove}';
 
     protected $description = 'Import real clubs and players (with attributes) from the EA FC 26 files';
@@ -51,10 +51,10 @@ class DataImport extends Command
     {
         $this->valuation = PlayerValuation::fromConfig();
         $version = (string) $this->option('data-version');
-        $path = $this->option('path') ?: base_path('../data/ea-fc26');
+        $path = $this->option('path') ?: base_path('data/ea-fc26');
 
         // The Arab file next to the EA files by default; a given --path (the tests' fixtures) reads only what it names.
-        $arab = $this->option('arab') ?: ($this->option('path') ? '' : base_path('../data/arab'));
+        $arab = $this->option('arab') ?: ($this->option('path') ? '' : base_path('data/arab'));
         $files = ["$path/ea_fc26_outfield.csv", "$path/ea_fc26_goalkeepers.csv"];
         if ($arab !== '' && is_file("$arab/arab_players.csv")) {
             $files[] = "$arab/arab_players.csv";

@@ -12,10 +12,10 @@ use Tests\TestCase;
  */
 class WebRouterTest extends TestCase
 {
-    /** The app's own list (web/public/app-routes.json), as the server reads it. */
+    /** The known routes fixture (tests/Fixtures/app-routes.json), as the server reads it. */
     private function routes(): array
     {
-        return json_decode((string) file_get_contents(base_path('../web/public/app-routes.json')), true)['paths'];
+        return json_decode((string) file_get_contents(base_path('tests/Fixtures/app-routes.json')), true)['paths'];
     }
 
     public function test_the_apps_pages_are_known_and_others_are_not(): void
@@ -46,8 +46,8 @@ class WebRouterTest extends TestCase
         mkdir($root.'/app/Support', 0777, true);
         copy(app_path('Http/Security/SecurityPolicy.php'), $root.'/app/Http/Security/SecurityPolicy.php');
         copy(app_path('Support/AppPages.php'), $root.'/app/Support/AppPages.php');
-        copy(base_path('../deploy/docker/router.php'), $root.'/router.php');
-        copy(base_path('../web/public/app-routes.json'), $root.'/public/app-routes.json');
+        copy(base_path('deploy/docker/router.php'), $root.'/router.php');
+        copy(base_path('tests/Fixtures/app-routes.json'), $root.'/public/app-routes.json');
         $page = fn (string $lang, string $title) => "<!doctype html><html lang=\"{$lang}\"><head><title>{$title}</title><meta name=\"robots\" content=\"index, follow\" /></head><body></body></html>";
         file_put_contents($root.'/public/index.html', $page('ar', 'الرئيسية'));
         file_put_contents($root.'/public/index.en.html', $page('en', 'Home'));
@@ -55,7 +55,8 @@ class WebRouterTest extends TestCase
         file_put_contents($root.'/public/register/index.en.html', $page('en', 'Create an account'));
 
         $port = 19000 + random_int(0, 999);
-        $server = proc_open([PHP_BINARY, '-S', "127.0.0.1:{$port}", '-t', $root.'/public', $root.'/router.php'], [['pipe', 'r'], ['file', '/dev/null', 'w'], ['file', '/dev/null', 'w']], $pipes);
+        $null = PHP_OS_FAMILY === 'Windows' ? 'NUL' : '/dev/null';
+        $server = proc_open([PHP_BINARY, '-S', "127.0.0.1:{$port}", '-t', $root.'/public', $root.'/router.php'], [['pipe', 'r'], ['file', $null, 'w'], ['file', $null, 'w']], $pipes);
         $get = function (string $path) use ($port): array {
             $body = @file_get_contents("http://127.0.0.1:{$port}{$path}", false, stream_context_create(['http' => ['ignore_errors' => true]]));
 

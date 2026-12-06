@@ -1,0 +1,53 @@
+{
+ "slug": "substitutions-and-fatigue",
+ "date": "2026-12-03",
+ "topic": "match",
+ "title": {
+  "ar": "إدارة اللياقة والتبديلات الخمسة: فن تغيير مجرى المباراة",
+  "en": "Managing fatigue and your five substitutions: timing the decisive changes"
+ },
+ "summary": {
+  "ar": "كيف تؤثر اللياقة على قوة اللاعب أثناء المباراة، ومتى تجري التبديلات الخمسة دون أن تترك فريقك مكشوفاً.",
+  "en": "How stamina drain degrades match performance and how to deploy all five substitutions to flip momentum without losing shape."
+ },
+ "body": {
+  "ar": [
+   "يبدأ كثير من المدربين مبارياتهم بتشكيلة قوية ثم يخسرون في الدقائق العشرين الأخيرة لأنهم يتعاملون مع التبديلات كإجراء ثانوي. الحقيقة أن اللاعب المتعب يفقد جزءاً ملموساً من فاعليته الدفاعية والهجومية، والخصم الذي يقرأ هذا الهبوط يخطف النتيجة في الثلث الأخير.",
+   "## كيف تنخفض اللياقة داخل الملعب",
+   "كل دقيقة لعب تستنزف طاقة اللاعبين، لكن معدل الاستنزاف لا يكون متساوياً في كل الخطوط ولا مع كل الخطط. الضغط العالي والإيقاع السريع يضاعفان فقدان اللياقة خصوصاً لدى لاعبي الوسط والأجنحة الذين يقطعون أكبر مسافة في الهجوم والعودة للدفاع.",
+   "كما أن دخول لاعب للمباراة ولياقته الابتدائية منخفضة بسبب تراكم الجولات يجعله يصل إلى مرحلة الإرهاق منذ بداية الشوط الثاني، فتتأخر ردة فعله في الالتحامات وتقل دقة تمريراته.",
+   "## القواعد الذهبية للتبديلات",
+   "تمنحك اللعبة خمسة تبديلات في المباراة، والذكاء ليس في استهلاكها دفعة واحدة بل في استثمارها لحل مشكلة واضحة على أرض الملعب:",
+   "- إذا كان لديك لاعب يحمل بطاقة صفراء وحكم المباراة صارم، فالأولوية لإخراجه عند الاستراحة أو مطلع الشوط الثاني قبل الطرد.",
+   "- لاعبو خط الوسط والأطراف هم الأكثر تعرضاً لهبوط اللياقة؛ تجديد طاقتهم بين الدقيقتين ستين وسبعين يعيد توازن الاستحواذ فوراً.",
+   "- عندما تتأخر في النتيجة في آخر عشرين دقيقة، أدخل لاعباً هجومياً نشيطاً بدل لاعب متعب في الدفاع أو الوسط مع رفع الأسلوب الهجومي.",
+   "- لا تُخرج قلب دفاع مستقراً دون سبب بدني أو إنذار؛ التغييرات العشوائية في الخط الخلفي قد تربك الانسجام في أخطر وقت.",
+   "## التوافق بين دكة البدلاء والتشكيلة",
+   "التبديل الناجح يبدأ قبل المباراة أثناء ترتيب المقاعد السبعة على الدكة. لا تضع خمسة مهاجمين وتترك دكتك بلا ظهير أو لاعب وسط دفاعي؛ لأن إصابة مبكرة أو طرداً سيجبرك على وضع لاعب خارج مركزه، وحينها يخسر جزءاً من قوته الفعلية.",
+   "احتفظ على الأقل بحارس احتياطي ومدافع ولاعب وسط ومهاجم بلياقة كاملة، بحيث تغطي كل طارئ في أي خط دون ارتباك.",
+   "## التبديل بالتوازي مع الأوامر السريعة",
+   "إدخال مهاجم إضافي وأنت تلعب بأسلوب دفاعي وإيقاع بطيء لن يعطي ثماره المتوقعة. اربط التبديل بتعديل تكتيكي واضح: إذا أدخلت مهاجماً سريعاً ارفع الإيقاع أو حول الخطة للمرتدة إن كنت تدافع، وإذا أدخلت لاعب وسط دفاعياً لحماية التقدم فاخفض الإيقاع والضغط ليستهلك خصمك وقته دون فرص.",
+   "ولا تنسَ بعد صافرة النهاية مراجعة مستويات لياقة التشكيلة قبل الجولة التالية: اللاعب الذي لعب تسعين دقيقة بضغط عالٍ قد يحتاج إلى راحة في التدوير ليعود بكامل قوته في المواجهة الأصعب.",
+   "الفريق الذي يملك خمس أوراق رابحة جاهزة في الشوط الثاني يفوز بنصف مبارياته بعد الدقيقة السبعين."
+  ],
+  "en": [
+   "Too many managers send out a strong starting eleven and lose in the final twenty minutes simply because they treat substitutions as an afterthought. Fatigued players lose sharpness in duels, passing and finishing, and an alert rival punishes that drop late on.",
+   "## How stamina drains across ninety minutes",
+   "Every minute wears players down, yet not every line burns energy at the same speed. High pressing and rapid tempo accelerate fatigue dramatically, especially among midfielders and wide players shuttling constantly between attack and recovery.",
+   "Sending a player out with low starting fitness from congested fixtures almost guarantees they hit empty early in the second half, leaving gaps opponents walk right through.",
+   "## Practical rules for your five substitutions",
+   "You control five substitutions per match, and the skill lies in using each change to solve a real problem on the pitch:",
+   "- Whenever a starter sits on a yellow card under a strict referee, subbing them off at half-time or early in the second half prevents a game-changing red card.",
+   "- Midfielders and wide threats carry the heaviest physical load; refreshing them between the sixtieth and seventieth minutes restores ball recovery and energy immediately.",
+   "- When chasing a goal inside the final twenty minutes, bring on a fresh forward for a tiring defensive or deeper player alongside an attacking shift.",
+   "- Avoid replacing settled centre-backs without injury, fatigue or booking pressure so late-match defensive cohesion holds firm.",
+   "## Building a bench ready for every scenario",
+   "Smart in-game management begins before kick-off when naming your bench. Never pack five forwards onto the bench without defensive or midfield cover; an early injury or red card would force a player out of position, costing real effective strength.",
+   "Carry a backup goalkeeper, defender, midfielder and forward with full stamina so every tactical shift has a natural fit.",
+   "## Pairing fresh legs with live quick orders",
+   "Bringing on an extra striker while staying ultra-defensive on slow tempo rarely pays off. Connect every substitution to matching instructions: speed up play when chasing, or lower pressing and tempo alongside a defensive midfielder to lock down a lead.",
+   "After the final whistle, inspect remaining fitness levels before the next round so tired starters rotate out cleanly ahead of bigger tests.",
+   "Matches tight at the hour mark are won by the manager who owns the last thirty minutes from the bench."
+  ]
+ }
+}

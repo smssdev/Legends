@@ -33,7 +33,7 @@ class NoWallClockTest extends TestCase
             if ($file->getExtension() !== 'php') {
                 continue;
             }
-            $rel = substr($file->getPathname(), strlen($root));
+            $rel = str_replace('\\', '/', substr($file->getPathname(), strlen($root)));
             if (in_array($rel, self::ALLOWED, true)) {
                 continue;
             }

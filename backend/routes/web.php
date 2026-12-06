@@ -55,6 +55,7 @@ Route::controller(PublicPagesController::class)->middleware('throttle:120,1')->g
     Route::get('/articles/{slug}', 'show')->where('slug', '[a-z0-9-]{1,80}');
     Route::get('/about', 'show');
     Route::get('/contact', 'show');
+    Route::get('/guide', 'show');
     Route::get('/guide/{section}', 'show')->where('section', '[a-z]{1,20}');
     Route::get('/news', 'show');
     Route::get('/news/{league}', 'show')->whereNumber('league');

@@ -46,7 +46,7 @@ class SecurityHeadersTest extends TestCase
         mkdir($root.'/app/Support', 0777, true);
         copy(app_path('Http/Security/SecurityPolicy.php'), $root.'/app/Http/Security/SecurityPolicy.php');
         copy(app_path('Support/AppPages.php'), $root.'/app/Support/AppPages.php');
-        copy(base_path('../deploy/docker/router.php'), $root.'/router.php');
+        copy(base_path('deploy/docker/router.php'), $root.'/router.php');
         $theme = "try { document.documentElement.classList.add('x') } catch (e) {}";
         file_put_contents($root.'/public/index.html', "<!doctype html><html><head><script>{$theme}</script><script type=\"application/ld+json\">{}</script></head><body></body></html>");
         file_put_contents($root.'/public/app.js', 'console.log(1)');
@@ -56,7 +56,8 @@ class SecurityHeadersTest extends TestCase
         file_put_contents($root.'/public/assets/index-abc123.js', 'console.log(2)');
 
         $port = 18000 + random_int(0, 999);
-        $server = proc_open([PHP_BINARY, '-S', "127.0.0.1:{$port}", '-t', $root.'/public', $root.'/router.php'], [['pipe', 'r'], ['file', '/dev/null', 'w'], ['file', '/dev/null', 'w']], $pipes);
+        $null = PHP_OS_FAMILY === 'Windows' ? 'NUL' : '/dev/null';
+        $server = proc_open([PHP_BINARY, '-S', "127.0.0.1:{$port}", '-t', $root.'/public', $root.'/router.php'], [['pipe', 'r'], ['file', $null, 'w'], ['file', $null, 'w']], $pipes);
         try {
             $headers = null;
             for ($i = 0; $i < 50 && $headers === null; $i++) {

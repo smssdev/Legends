@@ -1,0 +1,55 @@
+{
+ "slug": "goalkeeping-and-clean-sheets",
+ "date": "2026-12-03",
+ "topic": "squad",
+ "title": {
+  "ar": "حراسة المرمى والصلابة الدفاعية: كيف تحمي نظافة شباكك",
+  "en": "Goalkeeping and clean sheets: building a defence that holds under pressure"
+ },
+ "summary": {
+  "ar": "لماذا لا يكفي حارس مرمى قوي وحده لمنع الأهداف، وكيف تجمع بين جودة الحارس وخط الدفاع والانضباط التكتيكي للخروج بشباك نظيفة.",
+  "en": "Why an elite goalkeeper alone cannot keep clean sheets, and how keeper selection, defensive shape and tactical discipline work together."
+ },
+ "body": {
+  "ar": [
+   "كثير من المدربين ينفقون نصف ميزانية السوق على حارس مرمى بتقييم مرتفع، ثم يستغربون استقبال أهداف سهلة في كل جولة. الحقيقة أن حراسة المرمى في كرة القدم الحديثة — وفي محرك محاكاة المدرب الأسطورة — هي خط الدفاع الأخير وليست بديلاً عن الدفاع كله.",
+   "## متى يصنع الحارس الفارق فعلاً",
+   "تبرز قيمة الحارس الحقيقية في اللحظات التي تتكسر فيها خطوطك أو تنجح فيها تسديدة بعيدة من الخصم. الحارس ذو التقييم المرتفع يقلل نسبة تحول التسديدات داخل المنطقة وخارجها إلى أهداف، خصوصاً أمام الفرق التي تعتمد على التسديد من بعيد أو الكرات الثابتة.",
+   "لكن إذا سمح خط دفاعك بعشر فرص محققة في المباراة بسبب ضغط مبالغ فيه أو خط دفاعي مفتوح، فإن أفضل حارس في الدوري سيستقبل أهدافاً لا محالة. الحارس الممتاز ينقذك من هدفين في مباراة متقاربة، لا من سيل هجمات مفتوحة طوال تسعين دقيقة.",
+   "## أهمية الحارس الثاني والحد الأدنى للمركز",
+   "لا ينزل أي فريق عن حارسين في قائمته، وهذا الشرط يحميك في لحظات غير متوقعة: طرد الحارس الأساسي ببطاقة حمراء مباشرة، أو إصابته قبل جولة مزدحمة، أو هبوط لياقته الحاد.",
+   "وجود حارس بديل بمستوى قريب ولو بفارق بسيط يضمن عدم انهيار تقييم الفريق بالكامل إذا غاب الأساسي. وكقاعدة عملية، إذا اضطررت لوضع لاعب ميدان في مركز الحراسة فسيخسر الفريق جزءاً كبيراً من كفاءته الدفاعية، وهو خطأ يكلف نقاطاً غالية.",
+   "## التنسيق بين الحارس وخط الدفاع",
+   "- مع اللعب بأسلوب دفاعي وتمركز منخفض تقل المساحات خلف المدافعين فتصل معظم التسديدات من زوايا أضيق يسهل على الحارس التعامل معها.",
+   "- مع خطة مصيدة التسلل يزداد اعتمادك على سرعة وتقارب مستوى قلوب الدفاع؛ لأن كسر المصيدة يضع المهاجم منفرداً أمام الحارس في أصعب موقف ممكن.",
+   "- اختيار مراقبة المنطقة أمام الفرق متعددة المهاجمين يمنع سحب المدافعين إلى الأطراف ويُبقي عمق المنطقة مغلقاً أمام الحارس.",
+   "- مدرب حراس المرمى في الجهاز الفني يرفع فائدة جلسات تدريب الحارس الشاب بشكل ملحوظ مقارنة بتدريب بلا متخصص.",
+   "## التعامل مع الأخطاء والمخالفات قرب المنطقة",
+   "كثير من الأهداف التي تهز شباكك لا تأتي من لعب مفتوح بل من ركلة حرة على حدود المنطقة أو ركلة جزاء تسبب فيها تدخل متهور. حين تلعب بتدخل خشن أمام حكم صارم تمنح خصمك فرصاً مجانية لا ذنب لحارسك فيها.",
+   "اختر قوة الالتحام بوعي في المباريات التي تطمح فيها للخروج بشباك نظيفة، وامنح تنفيذ الركلات والأدوار القيادية للاعبيك الأكثر خبرة واتزاناً.",
+   "## بناء خط دفاعي متوازن بميزانية ذكية",
+   "بدلاً من صرف كل رصيدك على حارس خارق وإهمال قلبي الدفاع، وزّع الاستثمار بحيث يكون الحارس وقلوب الدفاع الثلاثة أو الأربعة في مستوى متقارب. هذا التوازن يرفع قوة خط الدفاع الجماعية ويرفع فرصك في حصد نقاط الحفاظ على الشباك، وهي النقاط التي تصنع فارق المركز الأول في نهاية الموسم.",
+   "تذكّر أن كل هدف لا تستقبله يعني نقطة مضمونة على الأقل قبل أن يسجل هجومك هدف الفوز."
+  ],
+  "en": [
+   "Many managers spend half of their transfer budget on a high-rated goalkeeper and then wonder why goals keep going in every round. The truth in football — and in the Game Legend Manager match engine — is that the goalkeeper is your final layer of security, never a replacement for defending as a unit.",
+   "## When the goalkeeper makes the decisive difference",
+   "A top goalkeeper shines when your midfield screen breaks or the opponent strikes from range. Higher goalkeeper quality lowers the conversion rate on both close-range chances and speculative efforts, especially against teams relying on long shots or set pieces.",
+   "Yet if high pressing and an open back line allow ten clear chances in ninety minutes, even the best keeper in the division will concede. An elite goalkeeper turns a narrow draw into a victory by saving one or two tough shots, rather than rescuing complete tactical chaos.",
+   "## Why the backup keeper matters",
+   "Every squad keeps at least two goalkeepers, and that floor protects you in sudden emergencies: a direct red card, an injury before a double round, or an unexpected dip in match fitness.",
+   "Holding a reliable second keeper close in rating prevents a sudden defensive collapse when your starter sits out. As a strict rule, placing an outfield player in goal drops defensive effectiveness dramatically and costs points you cannot recover.",
+   "## Connecting the keeper with your back four",
+   "- A deeper, more compact defensive style narrows shooting angles and gives your goalkeeper clearer sightlines on incoming shots.",
+   "- When activating the offside trap, you rely heavily on defenders staying aligned and quick; one mistimed step leaves a forward one-on-one with your keeper.",
+   "- Zonal marking against three-forward formations prevents defenders from being dragged out wide, protecting the central corridor in front of goal.",
+   "- Assigning a specialist goalkeeper coach on your staff noticeably accelerates development for a young prospect in training.",
+   "## Avoiding needless fouls near the box",
+   "Many conceded goals begin not in open play, but from a direct free kick at the edge of the area or a penalty caused by reckless tackling. Choosing aggressive tackling under a strict referee hands opponents cheap scoring opportunities your keeper can rarely stop.",
+   "Match tackling intensity to the referee profile whenever a clean sheet is your main objective, especially away against direct rivals.",
+   "## Investing wisely across the defensive spine",
+   "Instead of blowing your entire budget on one star keeper behind weak defenders, balance spending so your goalkeeper and central defenders grow together at a comparable tier. Balanced quality lifts collective defensive solidity and builds clean-sheet momentum throughout the campaign.",
+   "Remember that every goal kept out secures at least a point before your forwards even find the net."
+  ]
+ }
+}

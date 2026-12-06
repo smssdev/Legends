@@ -74,23 +74,33 @@
 7. **قبل أي تعديل على المحرك:** `sim:balance` و`sim:knobs` و`sim:matrix`، ولا تدمج لو خرجت الأرقام عن أهدافها. **وبعده:** رفع `engine.version` ثم `php artisan sim:golden --write`.
 8. **النشر على السيرفر** بموافقة صاحب المشروع، حين تقول لوحة الإدارة «آمن للنشر» (لا مباراة مباشرة).
 
+## بنية المجلدات المنفصلة
+
+المشروع مفصول بالكامل إلى ثلاثة مجلدات مستقلة لا يقرأ أو يكتب أيٌّ منها في مجلد الآخر أثناء البناء أو الفحص:
+
+- **`app/` (التطبيق):** تطبيق Flutter مستقل تماماً (`lib/` و`test/` و`assets/` و`android/` و`ios/` و`spec/` و`tool/` و`deploy/`). يبني ويفحص من داخله (`spec/openapi.yaml`، `spec/tokens.json`، `spec/nav.json`، `spec/frame-golden.json`، `tool/brand/icons/*.svg`، `tool/icons.dart`، `tool/emoji.dart`، `tool/ship_apk.sh`، `deploy/app.sh`).
+- **`website/` (الموقع):** واجهة Vue ومواردها وأدواتها وUnity WebGL مستقلة تماماً (`src/` و`public/` و`e2e/` و`scripts/` و`spec/` و`brand/` و`design/` و`docs/` و`tools/` و`unity/`).
+- **`backend/` (الخادم والبيانات):** خادم Laravel والمحرك والبيانات والنشر مستقل (`app/` و`data/` و`docs/api/` و`deploy/docker/` و`deploy/vps/` و`tools/data/`).
+
 ## الأوامر
 
 - **من `backend/`:**
   - `composer setup` أول مرة.
-  - `composer dev`: الـ API على 8000، والطابور، والمجدول، وReverb على 8080، و`matches:run`، والويب على 5173.
+  - `composer dev`: الـ API على 8000، والطابور، والمجدول، وReverb على 8080، و`matches:run`.
   - `composer test`، و`composer fresh`، و`vendor/bin/pint`.
   - `php artisan clock:travel +8h` (و`-30m` و`+2d` و`reset` و`--status`)، للتطوير فقط.
-- **من `web/`:**
+- **من `website/`:**
   - `npm run dev`.
-  - `npm run build`: يولّد `src/styles/tokens.css` من `docs/design/tokens.json`.
-  - `npm run api`: بعد أي تغيير في `docs/api/openapi.yaml`، وCI يفشل إن لم يكن محدّثاً.
-- **السيرفر:** سبع خدمات (`README.md` 8.1)، وسجل كل واحدة `docker logs legends-<الخدمة>-1`. ونقرة مزدوجة على `deploy\vps\Deploy-GLM.cmd` على جهاز سليمان للنشر (آخر `main` من GitHub، ويرفض وحده إن كانت مباراة حية، ثم يفحص الصحة)، أو `sh deploy/vps/deploy.sh` من جذر المستودع، أو `legends-deploy` على السيرفر نفسه (Web console في hPanel)، والسجلات `ssh -i ~/.ssh/legends_vps root@189.105.39.120 docker logs --tail 50 legends-app-1`.
+  - `npm run build`: يولّد `src/styles/tokens.css` من `spec/tokens.json`.
+  - `npm run api`: بعد أي تغيير في `spec/openapi.yaml`، وCI يفشل إن لم يكن محدّثاً.
+- **من `app/`:**
+  - `dart run tool/tokens.dart` و`dart run tool/nav.dart` و`dart run tool/api.dart` و`dart run tool/icons.dart --check` و`dart run tool/design.dart` و`dart run tool/arabic.dart` و`dart run tool/emoji.dart` و`flutter analyze` و`flutter test`.
+- **السيرفر:** سبع خدمات (`README.md` 8.1)، وسجل كل واحدة `docker logs legends-<الخدمة>-1`. ونقرة مزدوجة على `backend\deploy\vps\Deploy-GLM.cmd` على جهاز سليمان للنشر (آخر `main` من GitHub، ويرفض وحده إن كانت مباراة حية، ثم يفحص الصحة)، أو `sh backend/deploy/vps/deploy.sh` من جذر المستودع، أو `legends-deploy` على السيرفر نفسه (Web console في hPanel)، والسجلات `ssh -i ~/.ssh/legends_vps root@189.105.39.120 docker logs --tail 50 legends-app-1`. وبناء التطبيق على السيرفر في `app/deploy/app.sh`.
 - **ملاحظات التشغيل:**
   - `.env` يحتاج متغيرات Reverb من `.env.example`، وبـ `BROADCAST_CONNECTION=log` يعمل كل شيء إلا البث.
   - PHP 8.4 مستحسن. على 8.3 تفتح المعاملات بـ `BEGIN IMMEDIATE` عبر `App\Database\ImmediatePdo` (اختبار `ImmediateTransactionTest`).
   - لا يُنسخ كود من مستودع `smssdev/coach`.
-- **Unity (على جهاز سليمان):** `unity/build.ps1 install | setup | demo | capture | test | webgl | android`، و`python3 tools/unity/crowd_textures.py` لخامات الجمهور.
+- **Unity (على جهاز سليمان):** `website/unity/build.ps1 install | setup | demo | capture | test | webgl | android`، و`python3 tools/unity/crowd_textures.py` (من `website/`) لخامات الجمهور.
 - **باقي الأوامر:** `README.md` الملحق ب.
 
 ## القواعد الثابتة

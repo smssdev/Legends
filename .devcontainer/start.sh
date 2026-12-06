@@ -19,7 +19,7 @@ if [ "$(cat "$stamp" 2>/dev/null)" != "$(git rev-parse HEAD)" ]; then
   echo "Updating the game to $(git log -1 --format='%h %s')"
   composer install --no-interaction --prefer-dist --no-progress --quiet
   php artisan migrate --force
-  composer build-web
+  npm --prefix ../website ci && npm --prefix ../website run build && php artisan web:publish
   git rev-parse HEAD > "$stamp"
 fi
 php artisan config:clear --quiet || true

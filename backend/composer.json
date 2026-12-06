@@ -45,20 +45,19 @@
             "composer install",
             "@php -r \"file_exists('.env') || copy('.env.example', '.env');\"",
             "@php artisan key:generate",
-            "@php artisan migrate --force",
-            "npm --prefix ../web install"
+            "@php artisan migrate --force"
         ],
         "dev": [
             "Composer\\Config::disableProcessTimeout",
-            "npx concurrently -c \"#93c5fd,#c4b5fd,#fdba74,#86efac,#fde047,#f9a8d4\" \"php artisan serve\" \"php artisan queue:listen --tries=1 --timeout=0\" \"php artisan schedule:work\" \"php artisan reverb:start\" \"php artisan matches:run\" \"npm --prefix ../web run dev\" --names=api,queue,schedule,reverb,matches,web --kill-others"
+            "npx concurrently -c \"#93c5fd,#c4b5fd,#fdba74,#86efac,#fde047\" \"php artisan serve\" \"php artisan queue:listen --tries=1 --timeout=0\" \"php artisan schedule:work\" \"php artisan reverb:start\" \"php artisan matches:run\" --names=api,queue,schedule,reverb,matches --kill-others"
         ],
         "test": [
             "@php artisan config:clear --ansi",
             "@php artisan test"
         ],
         "build-web": [
-            "npm --prefix ../web ci",
-            "npm --prefix ../web run build",
+            "npm --prefix ../website ci",
+            "npm --prefix ../website run build",
             "@php artisan web:publish"
         ],
         "serve-built": [

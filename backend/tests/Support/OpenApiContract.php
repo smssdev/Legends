@@ -16,7 +16,7 @@ final class OpenApiContract
 
     public static function spec(): array
     {
-        return self::$spec ??= Yaml::parseFile(__DIR__.'/../../../docs/api/openapi.yaml');
+        return self::$spec ??= Yaml::parseFile(__DIR__.'/../../docs/api/openapi.yaml');
     }
 
     /** The paths the contract documents for this method. */

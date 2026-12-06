@@ -30,7 +30,7 @@ class PublicContentTest extends TestCase
     public function test_every_article_is_whole_in_both_languages(): void
     {
         $all = Articles::raw();
-        $this->assertGreaterThanOrEqual(12, count($all));
+        $this->assertGreaterThanOrEqual(18, count($all));
         $sections = ['start', 'club', 'squad', 'tactics', 'training', 'market', 'stadium', 'match', 'league'];
         foreach ($all as $slug => $a) {
             $this->assertMatchesRegularExpression('/^[a-z0-9-]{3,80}$/', $slug);
@@ -90,7 +90,9 @@ class PublicContentTest extends TestCase
         $this->get('/articles')->assertOk()->assertSee($a['title']['ar']);
         $this->get('/about')->assertOk()->assertSee('من نحن');
         $this->get('/contact')->assertOk()->assertSee('تواصل معنا');
-        $this->get('/guide/tactics')->assertOk()->assertSee('<h1>التكتيك</h1>', false);
+        $this->get('/guide')->assertOk()->assertSee('طريقة اللعب')->assertSee('التكتيك')->assertSee('glm-ssr');
+        $this->get('/guide/tactics')->assertOk()->assertSee('<h1>التكتيك</h1>', false)->assertSee('glm-ssr');
+        $this->get('/news')->assertOk()->assertSee('noindex');
         $this->get('/guide/nothing')->assertNotFound()->assertSee('noindex');
         $this->get('/articles/no-such-article')->assertNotFound();
 
@@ -98,6 +100,7 @@ class PublicContentTest extends TestCase
         $this->assertStringContainsString(PublicPages::url("/articles/{$slug}", 'ar'), $map);
         $this->assertStringContainsString(PublicPages::url('/guide/tactics', 'ar'), $map);
         $this->assertStringContainsString(PublicPages::url('/contact', 'en'), $map);
+        $this->assertStringNotContainsString(PublicPages::url('/news', 'ar'), $map);
     }
 
     /** The built index.html carries the home page's words in #app (web/scripts/seo.mjs): the page's own replace them. */

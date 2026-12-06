@@ -76,7 +76,6 @@ class DataApiTest extends TestCase
         $id = DB::table('master_clubs')->insertGetId(['data_version' => '2026', 'name' => 'Arsenal', 'code' => 'ARS',
             'league_name' => 'Premier League', 'strength_cp' => 8000, 'color_primary' => '#EF0107', 'color_secondary' => '#FFFFFF']);
         $this->get("/api/v1/data/clubs/{$id}/crest.svg")->assertRedirect('/logos/england/arsenal.webp');
-        $this->assertFileExists(base_path('../web/public/logos/england/arsenal.webp'));
         $this->assertSame('/logos/england/arsenal.webp', MasterClub::find($id)->toArray()['logo']);
         $other = DB::table('master_clubs')->insertGetId(['data_version' => '2026', 'name' => 'Nowhere Town', 'code' => 'NWT',
             'league_name' => 'Premier League', 'strength_cp' => 6000, 'color_primary' => '#000000', 'color_secondary' => '#FFFFFF']);

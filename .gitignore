@@ -3,17 +3,17 @@ __pycache__/
 
 .claude/worktrees/
 
-# MakeHuman base mesh and targets for tools/unity/art/people.py (downloaded, not ours to keep)
-tools/unity/art/makehuman/
+# MakeHuman base mesh and targets for website/tools/unity/art/people.py (downloaded, not ours to keep)
+website/tools/unity/art/makehuman/
 # the rough people from people.py: Sprint 3 makes the real ones in Assets/Legends/Players/
-unity/Assets/Legends/Art/People/
+website/unity/Assets/Legends/Art/People/
 
-# MPFB2 and MakeHuman CC0 asset packs for tools/unity/players (downloaded by setup_blender.py, not ours to keep)
-tools/unity/players/downloads/
+# MPFB2 and MakeHuman CC0 asset packs for website/tools/unity/players (downloaded by setup_blender.py, not ours to keep)
+website/tools/unity/players/downloads/
 
 # [Sprint 52 B7] The Android app lives on the server (the downloads volume), never in the repository.
-web/public/downloads/
+website/public/downloads/
 
-# [Sprint 11] A Unity web build copied for local trials (unity/build.ps1 webgl, then web/public/unity/<build>/): the server keeps its own (deploy/vps/unity.sh)
-web/public/unity/
+# [Sprint 11] A Unity web build copied for local trials (website/unity/build.ps1 webgl, then website/public/unity/<build>/): the server keeps its own (backend/deploy/vps/unity.sh)
+website/public/unity/
 backend/public/unity/

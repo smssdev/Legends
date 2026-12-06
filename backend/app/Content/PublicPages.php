@@ -30,7 +30,8 @@ class PublicPages
             return ['title' => $t('مقالات المدرب الأسطورة: التكتيك والتدريب وإدارة النادي', 'Game Legend Manager articles: tactics, training and running a club'),
                 'description' => $t('مقالات أصلية عن إدارة فرق كرة القدم: التشكيلة والتكتيك والتدريب والسوق والمالية، وكيف تعمل في لعبة المدرب الأسطورة.',
                     'Original articles on running a football team: the lineup, tactics, training, the market and the money, and how each works in Game Legend Manager.'),
-                'body' => '<h1>'.e($t('المقالات', 'Articles')).'</h1>'.implode('', array_map(fn ($a) => '<article><h2><a href="'.self::href('/articles/'.$a['slug'], $l).'">'.e($a['title']).'</a></h2><p>'.e($a['summary']).'</p></article>', $list))];
+                'body' => '<h1>'.e($t('المقالات', 'Articles')).'</h1>'.implode('', array_map(fn ($a) => '<article><h2><a href="'.self::href('/articles/'.$a['slug'], $l).'">'.e($a['title']).'</a></h2><p>'.e($a['summary']).'</p></article>', $list)),
+                'ssr' => ['path' => $path, 'lang' => $l, 'data' => ['articles' => $list]]];
         }
         if (preg_match('#^/articles/([a-z0-9-]{1,80})$#', $path, $m)) {
             $a = Articles::find($m[1], $l);
@@ -41,6 +42,7 @@ class PublicPages
             return ['title' => $a['title'].$brand, 'description' => $a['summary'], 'type' => 'article',
                 'body' => '<article><h1>'.e($a['title']).'</h1><p><time datetime="'.e($a['date']).'">'.e($a['date']).'</time></p>'.self::blocks($a['body']).'</article>'
                     .self::links(array_map(fn ($r) => ['/articles/'.$r['slug'], $r['title']], $a['related']), $t('اقرأ أيضاً', 'Read also'), $l),
+                'ssr' => ['path' => $path, 'lang' => $l, 'data' => ['article' => $a]],
                 'ld' => ['@context' => 'https://schema.org', '@type' => 'Article', 'headline' => $a['title'], 'description' => $a['summary'],
                     'datePublished' => $a['date'], 'inLanguage' => $l, 'author' => ['@type' => 'Organization', 'name' => 'Game Legend Manager'],
                     'publisher' => ['@type' => 'Organization', 'name' => 'Game Legend Manager', 'logo' => ['@type' => 'ImageObject', 'url' => url('/icon-512.png')]],
@@ -51,7 +53,28 @@ class PublicPages
             $channels = implode('', array_map(fn ($c) => '<li><a href="'.e($c['url']).'" rel="nofollow">'.e($c['value']).'</a></li>', $p['channels'] ?? []));
 
             return ['title' => $p['title'].$brand, 'description' => $p['summary'],
-                'body' => '<h1>'.e($p['title']).'</h1><p>'.e($p['summary']).'</p>'.self::blocks($p['body']).($channels ? '<ul>'.$channels.'</ul>' : '')];
+                'body' => '<h1>'.e($p['title']).'</h1><p>'.e($p['summary']).'</p>'.self::blocks($p['body']).($channels ? '<ul>'.$channels.'</ul>' : ''),
+                'ssr' => ['path' => $path, 'lang' => $l, 'data' => ['page' => $p]]];
+        }
+        if ($path === '/guide') {
+            $sections = PublicGuide::sections($l);
+            $body = '<h1>'.e($t('طريقة اللعب: دليل Game Legend Manager الكامل', 'How to play: the complete Game Legend Manager guide')).'</h1>';
+            $body .= '<p>'.e($t('دليل المدرب الأسطورة كاملاً: كيف تبني ناديك، وتختار تكتيكك، وتدرّب لاعبيك، وتدير السوق والملعب والمالية، وتعيش المباراة مباشرة.',
+                'The complete Game Legend Manager guide: how to build your club, choose your tactics, train your players, run the market, stadium and money, and live every match.')).'</p>';
+            $body .= self::links(array_map(fn ($o) => ['/guide/'.$o['id'], $o['title']], $sections), $t('أقسام الدليل', 'Guide sections'), $l);
+            foreach ($sections as $s) {
+                $body .= '<section><h2><a href="'.self::href('/guide/'.$s['id'], $l).'">'.e($s['title']).'</a></h2>';
+                foreach ($s['topics'] as $x) {
+                    $body .= '<article><h3>'.e($x['q']).'</h3>'.implode('', array_map(fn ($p) => '<p>'.e($p).'</p>', array_filter(explode("\n", $x['a'])))).'</article>';
+                }
+                $body .= '</section>';
+            }
+
+            return ['title' => $t('طريقة اللعب: دليل Game Legend Manager الكامل', 'How to play: the complete Game Legend Manager guide'),
+                'description' => $t('دليل المدرب الأسطورة كاملاً: كيف تبني ناديك، وتختار تكتيكك، وتدرّب لاعبيك، وتدير السوق والملعب والمالية، وتعيش المباراة مباشرة.',
+                    'The complete Game Legend Manager guide: how to build your club, choose your tactics, train your players, run the market, stadium and money, and live every match.'),
+                'body' => $body,
+                'ssr' => ['path' => '/guide', 'lang' => $l, 'data' => ['sections' => $sections]]];
         }
         if (preg_match('#^/guide/([a-z]{1,20})$#', $path, $m)) {
             $sections = PublicGuide::sections($l);
@@ -64,7 +87,8 @@ class PublicPages
             return ['title' => $t("طريقة اللعب: {$s['title']}", "How to play: {$s['title']}").$brand,
                 'description' => mb_substr(trim(preg_replace('/\s+/u', ' ', $s['topics'][0]['a'])), 0, 155),
                 'body' => '<h1>'.e($s['title']).'</h1>'.$topics
-                    .self::links(array_map(fn ($o) => ['/guide/'.$o['id'], $o['title']], array_filter($sections, fn ($o) => $o['id'] !== $s['id'])), $t('أقسام الدليل', 'The guide'), $l)];
+                    .self::links(array_map(fn ($o) => ['/guide/'.$o['id'], $o['title']], array_filter($sections, fn ($o) => $o['id'] !== $s['id'])), $t('أقسام الدليل', 'The guide'), $l),
+                'ssr' => ['path' => $path, 'lang' => $l, 'data' => ['sections' => $sections]]];
         }
         if ($path === '/news') {
             $list = PublicNewspaper::list();
@@ -72,9 +96,11 @@ class PublicPages
             return ['title' => $t('صحف الدوريات: أخبار دوريات المدرب الأسطورة', 'League newspapers: the news of Game Legend Manager leagues'),
                 'description' => $t('صحف الدوريات التي فتحها أصحابها للجميع: نتائج كل جولة وأبرز قصصها وفريق الأسبوع ومقالات المدربين.',
                     'The league newspapers their owners opened to everyone: each round\'s results, its big stories, the team of the week and the coaches\' articles.'),
+                'noindex' => $list === [],
                 'body' => '<h1>'.e($t('صحف الدوريات', 'League newspapers')).'</h1>'
                     .($list ? '<ul>'.implode('', array_map(fn ($n) => '<li><a href="'.self::href('/news/'.$n['id'], $l).'">'.e($n['name']).'</a> · '.e($n['template']).'</li>', $list)).'</ul>'
-                        : '<p>'.e($t('لا صحيفة مفتوحة بعد.', 'No newspaper is open yet.')).'</p>')];
+                        : '<p>'.e($t('لا صحيفة مفتوحة بعد.', 'No newspaper is open yet.')).'</p>'),
+                'ssr' => ['path' => $path, 'lang' => $l, 'data' => ['newspapers' => $list]]];
         }
         if (preg_match('#^/news/(\d{1,10})$#', $path, $m)) {
             $league = League::find((int) $m[1]);
@@ -86,7 +112,8 @@ class PublicPages
             return ['title' => $t("صحيفة {$league->name}", "{$league->name}'s newspaper").$brand,
                 'description' => $t("أخبار دوري {$league->name} على {$league->template}: نتائج الجولات وقصصها وفريق الأسبوع ومقالات المدربين.",
                     "The news of {$league->name} on {$league->template}: the rounds' results and stories, the team of the week and the coaches' articles."),
-                'body' => '<h1>'.e($t("صحيفة {$league->name}", "{$league->name}'s newspaper")).'</h1>'.self::paper($paper, $t)];
+                'body' => '<h1>'.e($t("صحيفة {$league->name}", "{$league->name}'s newspaper")).'</h1>'.self::paper($paper, $t),
+                'ssr' => ['path' => $path, 'lang' => $l, 'data' => $paper]];
         }
 
         return null;
@@ -110,10 +137,17 @@ class PublicPages
         // The build leaves #app empty, or with the home page's own words (scripts/seo.mjs writes them into the root
         // index.html): either way they give way to this page's.
         $body = '<div id="app"><main class="seo-static seo-read">'.$page['body'].'</main></div>';
-        $html = preg_replace_callback('#<div id="app">(?:<main class="seo-static">.*?</main>)?</div>#s', fn () => $body, $html, 1) ?? $html;
+        $html = preg_replace_callback('#<div id="app">(?:<main class="seo-static[^"]*">.*?</main>)?</div>#s', fn () => $body, $html, 1) ?? $html;
+        if (! empty($page['ssr'])) {
+            $ssr = '<script id="glm-ssr" type="application/json">'.json_encode($page['ssr'], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG).'</script>';
+            $html = str_contains($html, '</body>') ? str_replace('</body>', $ssr."\n  </body>", $html) : $html.$ssr;
+        }
         if ($client = AdSense::client()) {
-            $html = str_replace('</head>', '<meta name="google-adsense-account" content="'.$client.'" />'
-                .'<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client='.$client.'" crossorigin="anonymous"></script></head>', $html);
+            $meta = str_contains($html, 'name="google-adsense-account"') ? '' : '<meta name="google-adsense-account" content="'.$client.'" />';
+            $script = str_contains($html, 'adsbygoogle.js') ? '' : '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client='.$client.'" crossorigin="anonymous"></script>';
+            if ($meta !== '' || $script !== '') {
+                $html = str_replace('</head>', $meta.$script.'</head>', $html);
+            }
         }
 
         return $html;
@@ -209,10 +243,12 @@ class PublicPages
     /** The content sitemap: the articles, the guide's sections, the about and contact pages and the open newspapers. */
     public static function sitemap(): string
     {
-        $paths = array_merge(['/articles', '/about', '/contact', '/news'],
+        $newspapers = PublicNewspaper::list(500);
+        $paths = array_merge(['/articles', '/about', '/contact'],
+            $newspapers !== [] ? ['/news'] : [],
             array_map(fn ($a) => '/articles/'.$a['slug'], Articles::index('ar')),
             array_map(fn ($s) => '/guide/'.$s['id'], PublicGuide::sections('ar')),
-            array_map(fn ($n) => '/news/'.$n['id'], PublicNewspaper::list(500)));
+            array_map(fn ($n) => '/news/'.$n['id'], $newspapers));
         $urls = implode("\n", array_map(fn ($p) => '  <url>'."\n".'    <loc>'.e(self::url($p, 'ar')).'</loc>'."\n"
             .'    <xhtml:link rel="alternate" hreflang="ar" href="'.e(self::url($p, 'ar')).'" />'."\n"
             .'    <xhtml:link rel="alternate" hreflang="en" href="'.e(self::url($p, 'en')).'" />'."\n".'  </url>', $paths));

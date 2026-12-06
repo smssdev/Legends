@@ -1,0 +1,36 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Generated from spec/tokens.json
+src/styles/tokens.css
+
+# The names dictionary, written before dev and build (scripts/names.mjs) [X40].
+public/names/
+
+# [Sprint 30 G8] Playwright
+test-results
+playwright-report
+e2e/out/
+coverage/

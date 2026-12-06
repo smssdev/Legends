@@ -66,7 +66,7 @@ class SimGolden extends Command
         // golden vectors (docs/api/director-golden.json).
         $ticks = array_map(fn (array $tick) => MomentStory::attach($tick, $seed), $sim->advance($match, 200));
         $sample = ['match' => $view, 'ticks' => $ticks, 'report' => $sim->report($match->fresh())];
-        file_put_contents(base_path('../docs/api/samples/'.strtolower("$home-$away-$seed").'.json'), json_encode($sample, JSON_UNESCAPED_UNICODE)."\n");
+        file_put_contents(base_path('docs/api/samples/'.strtolower("$home-$away-$seed").'.json'), json_encode($sample, JSON_UNESCAPED_UNICODE)."\n");
         SimMatch::whereKey($match->id)->delete();
     }
 
@@ -98,6 +98,6 @@ class SimGolden extends Command
             SimMatch::whereKey($match->id)->delete();
         }
         ksort($taken);
-        file_put_contents(base_path('../docs/api/samples/scenes.json'), json_encode(['scenes' => array_values($taken)], JSON_UNESCAPED_UNICODE)."\n");
+        file_put_contents(base_path('docs/api/samples/scenes.json'), json_encode(['scenes' => array_values($taken)], JSON_UNESCAPED_UNICODE)."\n");
     }
 }

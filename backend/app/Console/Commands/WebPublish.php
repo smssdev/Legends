@@ -5,10 +5,10 @@ namespace App\Console\Commands;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\File;
 
-/** Copies the built Vue app (web/dist) into public/ so `php artisan serve` serves it. */
+/** Copies the built Vue app (../website/dist) into public/ so `php artisan serve` serves it. */
 class WebPublish extends Command
 {
-    protected $signature = 'web:publish {--from=../web/dist}';
+    protected $signature = 'web:publish {--from=../website/dist}';
 
     protected $description = 'Copy the built web app into public/';
 
