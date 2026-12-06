@@ -156,8 +156,7 @@ if (! $laravel && in_array($_SERVER['REQUEST_METHOD'], ['GET', 'HEAD'], true) &&
     $found = ! is_array($routes) || AppPages::known($uri, $routes);
     // [X57] With the owner's AdSense account set (ADSENSE_CLIENT), every page carries Google's code in its head, as
     // AdSense asks to check the site; the Vue app (src/lib/adsense.ts) finds it there and places the units.
-    $envClient = getenv('ADSENSE_CLIENT');
-    $client = trim((string) ($envClient === false ? 'ca-pub-3803730964219444' : $envClient));
+    $client = trim((string) getenv('ADSENSE_CLIENT'));
     $adsense = preg_match('/^ca-pub-\d{10,20}$/', $client) === 1;
     if ($adsense || ! $found) {
         $html = (string) file_get_contents($page);
