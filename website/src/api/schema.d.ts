@@ -15570,6 +15570,16 @@ export interface components {
                 /** @description No injured or suspended starter */
                 ready: boolean;
             };
+            /** @description [Sprint 80 B2] Ready for the next match, 0 to 100: the eleven fit, their fitness, the tactics against the sheet, a sheet of his own, the training in use */
+            readiness: {
+                score: number;
+                parts: {
+                    /** @enum {string} */
+                    key: "lineup" | "fitness" | "tactics" | "own" | "training";
+                    score: number;
+                    max: number;
+                }[];
+            };
             standings: {
                 position: number | null;
                 teams: number;

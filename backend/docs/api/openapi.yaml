@@ -6323,7 +6323,7 @@ components:
         topic: { type: string, description: The guide's topic for more }
     ClubBoard:
       type: object
-      required: [club, money, match, lineup, standings, board, timers, pending, missed]
+      required: [club, money, match, lineup, readiness, standings, board, timers, pending, missed]
       properties:
         club: { type: object, required: [id, name, code, crest_url], properties: { id: { type: integer }, name: { type: string }, code: { type: string }, crest_url: { type: string } } }
         money: { type: object, required: [cash, coins], properties: { cash: { type: integer }, coins: { type: integer } } }
@@ -6342,6 +6342,13 @@ components:
             club: { type: object, required: [id, name, code, strength_cp, crest_url, form], properties: { id: { type: integer }, name: { type: string }, code: { type: string }, strength_cp: { type: integer }, crest_url: { type: string }, form: { type: array, items: { type: string, enum: [W, D, L] } }, coach: { type: [string, 'null'] }, formation: { type: [string, 'null'], description: After the lock only }, tactics: { type: [object, 'null'], additionalProperties: true, description: 'After the lock, the public four only' } } }
             opponent: { type: object, required: [id, name, code, strength_cp, crest_url, form], properties: { id: { type: integer }, name: { type: string }, code: { type: string }, strength_cp: { type: integer }, crest_url: { type: string }, form: { type: array, items: { type: string, enum: [W, D, L] } }, coach: { type: [string, 'null'] }, formation: { type: [string, 'null'], description: After the lock only }, tactics: { type: [object, 'null'], additionalProperties: true, description: 'After the lock, the public four only' } } }
         lineup: { type: object, required: [formation, auto, ready], properties: { formation: { type: string }, auto: { type: boolean }, ready: { type: boolean, description: No injured or suspended starter } } }
+        readiness:
+          type: object
+          description: '[Sprint 80 B2] Ready for the next match, 0 to 100: the eleven fit, their fitness, the tactics against the sheet, a sheet of his own, the training in use'
+          required: [score, parts]
+          properties:
+            score: { type: integer, minimum: 0, maximum: 100 }
+            parts: { type: array, items: { type: object, required: [key, score, max], properties: { key: { type: string, enum: [lineup, fitness, tactics, own, training] }, score: { type: integer }, max: { type: integer } } } }
         standings:
           type: object
           required: [position, teams, played, top]

@@ -18,6 +18,7 @@ import Explain from '../../components/ui/Explain.vue'
 import { boardState } from '../../lib/boardState'
 import { countdown, useNow } from '../../lib/clock'
 import { REFEREE } from '../../lib/format'
+import { t } from '../../lib/i18n'
 import { useAuth } from '../../stores/auth'
 import { useBoard } from '../../stores/board'
 import { useSlot } from '../../stores/slot'
@@ -59,6 +60,20 @@ const MOOD: Record<string, [string, string, string]> = {
 }
 const leagueId = computed(() => store.league)
 const waiting = computed(() => b.value?.pending.length ?? 0)
+// [Sprint 80 B2] The readiness score's label: the number and the parts still short of their share.
+const READY_PARTS: Record<string, string> = {
+  lineup: 'لاعبون غير جاهزين في التشكيلة',
+  fitness: 'لياقة الأساسيين',
+  tactics: 'تحذيرات التكتيك',
+  own: 'التشكيلة من اختيار المساعد',
+  training: 'خانات تدريب فارغة',
+}
+const readinessLabel = computed(() => {
+  const r = b.value?.readiness
+  if (!r) return ''
+  const short = r.parts.filter((p) => p.score < p.max).map((p) => t(READY_PARTS[p.key] ?? p.key))
+  return `${t('الجاهزية للمباراة')} ${r.score}%` + (short.length ? ` · ${short.join('، ')}` : '')
+})
 </script>
 
 <template>
@@ -145,6 +160,18 @@ const waiting = computed(() => b.value?.pending.length ?? 0)
                   · {{ $t('اختارها المساعد') }}</template
                 ></span
               ></span
+            >
+            <span
+              v-if="b.readiness"
+              class="shrink-0 font-numbers text-caption font-bold"
+              :class="b.readiness.score >= 80 ? 'text-success' : b.readiness.score >= 50 ? 'text-text-soft' : 'text-danger'"
+              role="meter"
+              :aria-label="readinessLabel"
+              :title="readinessLabel"
+              :aria-valuenow="b.readiness.score"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              >{{ b.readiness.score }}%</span
             >
             <span :class="b.lineup.ready ? 'text-success' : 'text-danger'" aria-hidden="true"
               ><Icon v-if="b.lineup.ready" name="check" :size="16" /><template v-else>!</template></span
