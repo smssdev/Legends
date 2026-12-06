@@ -131,6 +131,9 @@ class TeamSheet
     {
         $formations = self::formations($club);
         $saved = DB::table('lineups')->where('club_id', $club->id)->first();
+        if ($saved) {
+            $saved->formation = FormationBook::current($saved->formation);   // [Sprint 80 T1] an old name, its nearest
+        }
         if (! $saved || ! isset($formations[$saved->formation])) {
             return self::best($club) + ['auto' => true];
         }

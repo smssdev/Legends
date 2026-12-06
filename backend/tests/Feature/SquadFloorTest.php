@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Economy\Contracts;
 use App\Market\SquadFloor;
 use App\Models\User;
 use App\Support\GameClock;
@@ -92,5 +93,27 @@ class SquadFloorTest extends TestCase
             ->where('players.club_id', $bot)->where('master_players.line', 'def')->value('players.id');
         DB::table('players')->where('club_id', $bot)->whereIn('master_player_id', DB::table('master_players')->where('line', 'def')->pluck('id'))->where('id', '!=', $def)->update(['club_id' => null]);
         $this->assertNull(SquadFloor::why($bot, [$def]));
+    }
+
+    /** [Sprint 80 S2] Ending a contract keeps each line's floor too. */
+    public function test_ending_a_contract_keeps_the_floor(): void
+    {
+        $this->actingAs($this->owner);
+        $defs = $this->line('def');
+        $this->postJson($this->url('/market/sell'), ['player_id' => $defs[0], 'idempotency_key' => 'd1'])->assertOk();
+        $club = DB::table('clubs')->where('id', $this->mine)->first();
+        $this->expectExceptionMessage('لا بد أن يبقى في فريقك 4 مدافعين على الأقل.');
+        Contracts::end($club, $defs[1]);
+    }
+
+    /** [Sprint 80 S2] A club in debt sells its most valuable player whose going keeps every line's floor. */
+    public function test_a_forced_sale_skips_a_held_line(): void
+    {
+        // Keepers made the most valuable: still never sold under two.
+        DB::table('players')->whereIn('id', $this->line('gk'))->update(['value' => 999_000_000]);
+        $why = fn (int $id) => SquadFloor::why($this->mine, [$id]);
+        $pick = DB::table('players')->where('club_id', $this->mine)->orderByDesc('value')->orderBy('id')->pluck('id')
+            ->first(fn ($id) => $why((int) $id) === null);
+        $this->assertNotContains((int) $pick, $this->line('gk'));
     }
 }

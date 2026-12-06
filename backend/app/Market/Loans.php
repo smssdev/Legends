@@ -56,6 +56,7 @@ class Loans
                 DB::table('player_loans')->where('id', $loanId)->update(['status' => 'rejected', 'updated_at' => GameClock::now()]);
             } else {
                 Market::assertOpen($owner->league_id);
+                SquadFloor::assert((int) $owner->id, [(int) $l->player_id]);   // [Sprint 80 S2] a loan out empties the line too
                 Contracts::assertRoom((int) $l->borrower_club_id, (int) DB::table('players')->where('id', $l->player_id)->value('value'));
                 $played = (int) DB::table('seasons')->where('id', $l->season_id)->value('rounds_played');
                 if (DB::table('player_loans')->where('id', $loanId)->where('status', 'pending')->update(['status' => 'active', 'until_round' => $played + $l->rounds, 'updated_at' => GameClock::now()]) !== 1

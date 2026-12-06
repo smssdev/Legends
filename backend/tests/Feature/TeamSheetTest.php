@@ -108,34 +108,34 @@ class TeamSheetTest extends TestCase
         $ids = collect($team['players']);
         $keepers = $ids->where('line', 'gk')->pluck('id')->values();
         $field = $ids->where('line', '!=', 'gk')->pluck('id')->values();
-        $starters = $this->byLine($team['players'], '3-5-2B', $keepers[1]);
+        $starters = $this->byLine($team['players'], '3-5-2', $keepers[1]);
         $field = $field->diff($starters)->values()->merge(array_slice($starters, 1));
         $bench = array_merge([$keepers[0]], $field->take(5)->all());
 
-        $saved = $this->putJson("{$this->url}/lineup", ['formation' => '3-5-2B', 'starters' => $starters, 'bench' => $bench])->assertOk()->json('lineup');
-        $this->assertSame(['3-5-2B', false, $starters, $bench], [$saved['formation'], $saved['auto'], $saved['starters'], $saved['bench']]);
+        $saved = $this->putJson("{$this->url}/lineup", ['formation' => '3-5-2', 'starters' => $starters, 'bench' => $bench])->assertOk()->json('lineup');
+        $this->assertSame(['3-5-2', false, $starters, $bench], [$saved['formation'], $saved['auto'], $saved['starters'], $saved['bench']]);
         $this->assertSame(['def' => 3, 'mid' => 5, 'att' => 2], $saved['lines']);
 
         $bad = fn (array $body) => $this->putJson("{$this->url}/lineup", $body + ['formation' => '4-4-2A', 'starters' => $starters, 'bench' => $bench])->assertUnprocessable();
         $bad(['formation' => '9-9-9'])->assertJsonPath('errors.formation.0', 'هذه الطريقة غير موجودة.');
         $bad(['starters' => array_slice($starters, 0, 10)])->assertJsonPath('errors.starters.0', 'التشكيلة 11 لاعباً بالضبط.');
         $bad(['bench' => [], 'starters' => array_merge([$field[0], $keepers[1]], $field->slice(1, 9)->values()->all())])->assertJsonPath('errors.starters.0', 'خانة الحارس لحارس مرمى.');
-        $bad(['formation' => '3-5-2B', 'bench' => array_merge($bench, [$starters[3]])])->assertJsonPath('errors.starters.0', 'لاعب واحد لا يكون في خانتين.');
-        $bad(['formation' => '3-5-2B', 'bench' => array_merge($bench, $field->slice(5, 4)->values()->all())])->assertJsonPath('errors.bench.0', 'الاحتياط 7 لاعبين على الأكثر.');
+        $bad(['formation' => '3-5-2', 'bench' => array_merge($bench, [$starters[3]])])->assertJsonPath('errors.starters.0', 'لاعب واحد لا يكون في خانتين.');
+        $bad(['formation' => '3-5-2', 'bench' => array_merge($bench, $field->slice(5, 4)->values()->all())])->assertJsonPath('errors.bench.0', 'الاحتياط 7 لاعبين على الأكثر.');
         $other = DB::table('players')->where('club_id', '!=', $this->league['my_club_id'])->value('id');
-        $bad(['formation' => '3-5-2B', 'bench' => [$other]])->assertJsonPath('errors.starters.0', 'كل اللاعبين يجب أن يكونوا من فريقك.');
+        $bad(['formation' => '3-5-2', 'bench' => [$other]])->assertJsonPath('errors.starters.0', 'كل اللاعبين يجب أن يكونوا من فريقك.');
 
         // [Sprint 27 W4] As flexible as OSM: a striker may play in midfield (at the engine's out-of-position share)...
         $wrong = $starters;
-        $mid = array_search('mid', array_column(FormationBook::slots('3-5-2B'), 'line'), true);
+        $mid = array_search('mid', array_column(FormationBook::slots('3-5-2'), 'line'), true);
         $striker = $ids->first(fn ($p) => $p['line'] === 'att' && ! str_contains((string) $p['alt_positions'], 'M') && ! in_array($p['id'], $starters, true));
         $wrong[$mid] = $striker['id'];
-        $this->putJson("{$this->url}/lineup", ['formation' => '3-5-2B', 'starters' => $wrong, 'bench' => []])->assertOk()
+        $this->putJson("{$this->url}/lineup", ['formation' => '3-5-2', 'starters' => $wrong, 'bench' => []])->assertOk()
             ->assertJsonPath("lineup.starters.{$mid}", $striker['id']);
         // ...but a goalkeeper stays in goal.
         $keeperOut = $starters;
         $keeperOut[$mid] = $keepers[0];
-        $this->putJson("{$this->url}/lineup", ['formation' => '3-5-2B', 'starters' => $keeperOut, 'bench' => []])->assertUnprocessable()
+        $this->putJson("{$this->url}/lineup", ['formation' => '3-5-2', 'starters' => $keeperOut, 'bench' => []])->assertUnprocessable()
             ->assertJsonPath('errors.starters.0', DB::table('master_players')->join('players', 'players.master_player_id', '=', 'master_players.id')->where('players.id', $keepers[0])->value('master_players.name').' حارس مرمى: مكانه في المرمى أو على الدكة.');
         $this->getJson('/api/v1/data/formations')->assertOk()->assertJsonPath('off_line_bp', 7000)->assertJsonPath('far_line_bp', 5000);
         // [X2, Sprint 39 E1] Each player's share in every line, from the engine: his own in full, the next line 70%, two lines

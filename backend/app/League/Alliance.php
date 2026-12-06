@@ -2,6 +2,7 @@
 
 namespace App\League;
 
+use App\Market\SquadFloor;
 use App\Market\Transfers;
 use App\Models\League;
 use App\Models\User;
@@ -320,6 +321,8 @@ class Alliance
                 || DB::table('players')->whereIn('id', $take)->where('club_id', $theirs)->count() !== count($take)) {
                 throw new HttpException(422, __('بعض اللاعبين ليسوا في الفريقين أو معارون.'));
             }
+            SquadFloor::assert($mine, $give, $take);   // [Sprint 80 S2] each line's floor, on both sides
+            SquadFloor::assert($theirs, $take, $give);
             $now = GameClock::now();
             $season = (int) DB::table('alliance_tournaments')->where('id', $tie->tournament_id)->value('season_id');
             foreach ([[$give, $mine, $theirs], [$take, $theirs, $mine]] as [$players, $was, $goes]) {

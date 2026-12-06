@@ -238,12 +238,16 @@ return [
     // Integers only; each multiplier in basis points. Calibrated in Sprint 11 (docs/sprints/sprint-11.md).
     'valuation' => [
         // rating => value; between two points the value runs in a straight line
-        'by_overall' => [40 => 10_000, 50 => 30_000, 55 => 60_000, 60 => 120_000, 65 => 250_000, 70 => 500_000,
-            75 => 1_100_000, 80 => 2_500_000, 85 => 6_000_000, 88 => 11_000_000, 91 => 20_000_000, 99 => 45_000_000],
+        'by_overall' => [40 => 8_000, 45 => 15_000, 50 => 30_000, 55 => 60_000, 60 => 120_000, 65 => 250_000, 70 => 500_000,
+            75 => 1_100_000, 80 => 2_500_000, 85 => 6_000_000, 88 => 11_000_000, 91 => 20_000_000, 95 => 32_000_000, 99 => 55_000_000],
         // age => multiplier from that age up
-        'age_bp' => [0 => 13000, 20 => 12500, 22 => 11500, 24 => 10000, 28 => 9000, 30 => 8000, 31 => 7000, 32 => 6000, 33 => 5000, 34 => 4000],
-        'line_bp' => ['gk' => 8000, 'def' => 9000, 'mid' => 10000, 'att' => 11000],
-        'potential_bp_per_point' => 150,      // each point of room to grow
+        // [Sprint 80 S1, the owner's request 2026-12-06] The price follows the strength: age, line and room to grow
+        // only nudge it, so a player three points stronger always costs more (PlayerValuationTest). They were wide
+        // enough (13000 to 4000, 8000 to 11000, 150 a point) that a weaker young forward cost more than a stronger
+        // veteran.
+        'age_bp' => [0 => 10800, 22 => 10500, 24 => 10000, 28 => 9700, 30 => 9400, 32 => 9200, 34 => 9000],
+        'line_bp' => ['gk' => 9600, 'def' => 9800, 'mid' => 10000, 'att' => 10200],
+        'potential_bp_per_point' => 40,      // each point of room to grow
         'round_to' => [100_000 => 1_000, 1_000_000 => 10_000, PHP_INT_MAX => 100_000],
     ],
     // Training [PLAN 2.8, Sprint 27]: a session every tick_hours (scaled by the season's length), about

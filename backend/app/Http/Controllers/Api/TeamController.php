@@ -100,7 +100,7 @@ class TeamController extends Controller
             'positions.*' => ['array', 'size:2'],
             'positions.*.*' => ['integer'],
         ]);
-        TeamSheet::save($club, $data['formation'], array_map(fn ($v) => $v === null ? null : (int) $v, $data['starters']), array_map('intval', $data['bench']),
+        TeamSheet::save($club, FormationBook::current($data['formation']), array_map(fn ($v) => $v === null ? null : (int) $v, $data['starters']), array_map('intval', $data['bench']),
             $data['positions'] ?? null);
 
         return $this->show($request, $league);

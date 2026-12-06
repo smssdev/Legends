@@ -4,6 +4,7 @@ namespace App\Economy;
 
 use App\League\ClubLedger;
 use App\Market\Market;
+use App\Market\SquadFloor;
 use App\Market\Transfers;
 use App\Models\League;
 use App\Support\GameClock;
@@ -61,6 +62,7 @@ class Contracts
                 throw new HttpException(409, 'لا يُنهى عقد لاعب معار.');
             }
             Market::assertKeeps($club->id, $p, (int) config('game.economy.min_squad'), __('لا يمكن أن ينزل فريقك عن %d لاعباً.'));
+            SquadFloor::assert((int) $club->id, [$playerId]);   // [Sprint 80 S2] and each line's floor
             $season = League::find($club->league_id)->season;
             $pay = self::release($club, $season, (int) $p->value);
             if (DB::table('players')->where('id', $playerId)->where('club_id', $club->id)->update(['club_id' => null, 'in_pool' => false, 'contract_until' => null, 'updated_at' => GameClock::now()]) !== 1) {
