@@ -15,8 +15,10 @@ export interface Template {
   avg_strength_cp?: number
 }
 
-const props = defineProps<{ templates: Template[]; modelValue: string }>()
-const emit = defineEmits<{ pick: [name: string] }>()
+// [Sprint 80 L2, the owner's request 2026-12-06] The alliance tournament beside the leagues, as a choice of its own:
+// a tap turns it on (then a league for its clubs), not a switch hidden after the league is made.
+const props = defineProps<{ templates: Template[]; modelValue: string; alliance?: boolean }>()
+const emit = defineEmits<{ pick: [name: string]; alliance: [] }>()
 
 const tab = ref<Region | 'top'>('top')
 const query = ref('')
@@ -91,6 +93,21 @@ const country = (r: { place: { ar: string; en: string } }) => (locale.value === 
           </span>
         </button>
       </li>
+      <li v-if="!searching && tab === 'top'">
+        <button
+          type="button"
+          class="league-tile tile-alliance"
+          :class="alliance ? 'is-picked' : ''"
+          :aria-pressed="!!alliance"
+          @click="emit('alliance')"
+        >
+          <span class="tile-flag alliance-mark" aria-hidden="true"><Icon name="handshake" :size="40" /></span>
+          <b class="font-display text-lg leading-tight text-white drop-shadow md:text-xl">{{ $t('بطولة التحالفات') }}</b>
+          <span class="max-w-full text-xs font-semibold text-white/80">{{
+            alliance ? $t('مختارة: اختر دوري أنديتها') : $t('تحالفان من أصحابك')
+          }}</span>
+        </button>
+      </li>
     </ul>
   </section>
 </template>
@@ -140,6 +157,15 @@ const country = (r: { place: { ar: string; en: string } }) => (locale.value === 
   outline: 2px solid var(--color-gold);
 }
 /* A tile: a slice of night pitch (mown stripes and a centre circle) under a dark glass, the flag in its gold hexagon. */
+.alliance-mark {
+  display: grid;
+  width: 72px;
+  height: 72px;
+  place-items: center;
+  border-radius: 999px;
+  color: var(--color-gold);
+  background: color-mix(in srgb, var(--color-broadcast-ink) 30%, transparent);
+}
 .league-tile {
   position: relative;
   display: flex;

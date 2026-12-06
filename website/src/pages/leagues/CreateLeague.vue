@@ -257,7 +257,17 @@ const field = (name: string) => error.value?.field(name) ?? ''
       {{ $t(error.message) }}
     </p>
 
-    <LeaguePicker v-if="step === 'league' && templates.length" :templates="templates" :model-value="template" @pick="chooseLeague" />
+    <p v-if="step === 'league' && allianceOn" class="rounded-lg bg-brand/15 px-4 py-3 text-sm font-bold" role="status">
+      {{ $t('بطولة التحالفات مختارة. اختر الدوري الذي تأتي منه أنديتها.') }}
+    </p>
+    <LeaguePicker
+      v-if="step === 'league' && templates.length"
+      :templates="templates"
+      :model-value="template"
+      :alliance="allianceOn"
+      @pick="chooseLeague"
+      @alliance="allianceOn = !allianceOn"
+    />
     <div v-else-if="step === 'league' && !loadError" class="grid grid-cols-2 gap-3 lg:grid-cols-4" aria-hidden="true">
       <div v-for="n in 8" :key="n" class="h-48 animate-pulse rounded-2xl bg-surface" />
     </div>

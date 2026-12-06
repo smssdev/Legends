@@ -278,6 +278,31 @@ const prepDays = (iso: string) => Math.max(0, Math.ceil((new Date(iso).getTime()
         </div>
       </header>
 
+      <!-- [Sprint 80 L3, the owner's request 2026-12-06] A join request is the first thing the league's owner sees, on every
+           tab, with its answer at hand (it was only in the coaches' tab). -->
+      <section
+        v-if="league.is_owner && waiting.length"
+        class="flex flex-col gap-2 rounded-xl border-2 border-gold bg-gold/10 px-4 py-3"
+        role="status"
+        :aria-label="$t('طلبات الانضمام')"
+      >
+        <div class="flex flex-wrap items-center gap-2">
+          <Icon name="key" :size="20" class="text-gold" />
+          <b class="flex-1 font-display">{{ $t('{v0} طلب انضمام ينتظر موافقتك', { v0: waiting.length }) }}</b>
+          <UiButton v-if="waiting.length > 1" size="sm" :loading="approvingAll" @click="approveAll">{{ $t('وافق على الكل') }}</UiButton>
+        </div>
+        <ul class="flex flex-col gap-1.5">
+          <li v-for="r in waiting.slice(0, 3)" :key="r.id" class="flex min-h-touch flex-wrap items-center gap-2">
+            <span class="min-w-0 flex-1 truncate font-bold">{{ r.user?.name }}</span>
+            <UiButton size="sm" @click="decide(r, true)">{{ $t('وافق') }}</UiButton>
+            <UiButton size="sm" variant="quiet" @click="decide(r, false)">{{ $t('ارفض') }}</UiButton>
+          </li>
+        </ul>
+        <button v-if="waiting.length > 3" type="button" class="self-start text-sm font-bold text-gold" @click="section = 'coaches'">
+          {{ $t('كل الطلبات') }}
+        </button>
+      </section>
+
       <!-- The FA's verdicts of the last day: a breaking headline for everyone in the league [X28]. -->
       <p
         v-for="(h, i) in league.headlines ?? []"

@@ -3161,4 +3161,11 @@ export const EN: Record<string, string> = {
   'حدّد الكل': 'Select all',
   '{n} محددة': '{n} selected',
   'احذف المحدد': 'Delete selected',
+  // [Sprint 80 L2] The alliance tournament beside the leagues.
+  'مختارة: اختر دوري أنديتها': 'Chosen: now pick its clubs\' league',
+  'تحالفان من أصحابك': 'Two alliances of your friends',
+  'بطولة التحالفات مختارة. اختر الدوري الذي تأتي منه أنديتها.': 'The alliance tournament is chosen. Pick the league its clubs come from.',
+  // [Sprint 80 L3] The join requests at the league's top.
+  '{v0} طلب انضمام ينتظر موافقتك': '{v0} join request(s) waiting for you',
+  'كل الطلبات': 'All requests',
 }
