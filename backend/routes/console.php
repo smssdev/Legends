@@ -41,6 +41,8 @@ Schedule::command('messenger:polls')->everyTenMinutes()->withoutOverlapping();
 Schedule::command('messenger:whatsapp-window')->everyFifteenMinutes()->withoutOverlapping();
 // [Sprint 66 B1] The devices' errors not seen for 30 days.
 Schedule::command('client-errors:prune')->dailyAt('04:23')->timezone('Africa/Cairo')->withoutOverlapping();
+// [Sprint 80 M1] The inbox's messages older than game.inbox.keep_days.
+Schedule::command('messages:prune')->dailyAt('04:37')->timezone('Africa/Cairo')->withoutOverlapping();
 // [Sprint 43 C6] A replay lasts its round: the scenes of the rounds before go, their results stay.
 Schedule::command('matches:prune-replays')->hourly()->withoutOverlapping();
 

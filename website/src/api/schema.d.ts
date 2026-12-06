@@ -12246,6 +12246,8 @@ export interface paths {
                             messages: components["schemas"]["Message"][];
                             more: boolean;
                             unread: number;
+                            /** @description [Sprint 80 M1] Days a message stays before it is deleted by itself */
+                            keep_days?: number;
                         };
                     };
                 };
@@ -12254,6 +12256,52 @@ export interface paths {
         };
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/messages/delete": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** [Sprint 80 M1] Delete the messages the coach picked (only his own) */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        ids: number[];
+                    };
+                };
+            };
+            responses: {
+                /** @description Deleted */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            deleted: number;
+                            unread: number;
+                        };
+                    };
+                };
+                422: components["responses"]["Error"];
+            };
+        };
         delete?: never;
         options?: never;
         head?: never;

@@ -804,6 +804,9 @@ return [
     ],
     // [Sprint 29] Chat groups: members at most, a message's length, how many messages a page brings, and a group's
     // name. A member sends at most per_minute messages a minute.
+    // [Sprint 80 M1, the owner's request 2026-12-06] The inbox: a message is deleted keep_days after it came (daily,
+    // messages:prune), and its owner deletes the ones he picks at any time, up to delete_max at once.
+    'inbox' => ['keep_days' => (int) env('INBOX_KEEP_DAYS', 30), 'delete_max' => 100],
     'chat' => ['max_members' => 256, 'max_length' => 1000, 'page' => 50, 'per_minute' => 20, 'max_groups' => 50,
         // [X65] A picture is kept at most image_px on its long side (a JPEG); a voice note up to audio_kb and audio_seconds.
         'image_max_kb' => 8192, 'image_px' => 1280, 'audio_kb' => 1500, 'audio_seconds' => 120,

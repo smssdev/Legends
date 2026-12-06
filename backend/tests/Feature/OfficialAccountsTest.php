@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Auth\Username;
 use App\Models\User;
 use App\Notifications\VerifyEmailNotice;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -83,7 +84,7 @@ class OfficialAccountsTest extends TestCase
     /** The old name (Owner-Sliman) keeps its badge until its account takes the new one. */
     public function test_the_former_name_is_still_official(): void
     {
-        $this->assertTrue(\App\Auth\Username::official('owner-sliman'));
-        $this->assertTrue(\App\Auth\Username::official('Owner-Suliman'));
+        $this->assertTrue(Username::official('owner-sliman'));
+        $this->assertTrue(Username::official('Owner-Suliman'));
     }
 }

@@ -3150,4 +3150,15 @@ export const EN: Record<string, string> = {
   'أقسام الدليل': 'The guide',
   'فريق الأسبوع': 'Team of the week',
   'اختر الوقت أولاً.': 'Pick the time first.',
+  // [Sprint 80 M1] The inbox: picking messages to delete, and the days they stay.
+  'حذف {n} رسالة؟': 'Delete {n} message(s)?',
+  'تُحذف نهائياً ولا تعود.': 'They are deleted for good.',
+  'حُذفت الرسائل': 'Messages deleted',
+  'تحديد': 'Select',
+  'تُحذف كل رسالة وحدها بعد {n} يوماً من وصولها.': 'Each message is deleted by itself {n} days after it arrives.',
+  'تحديد الرسائل': 'Selecting messages',
+  'ألغِ تحديد الكل': 'Unselect all',
+  'حدّد الكل': 'Select all',
+  '{n} محددة': '{n} selected',
+  'احذف المحدد': 'Delete selected',
 }

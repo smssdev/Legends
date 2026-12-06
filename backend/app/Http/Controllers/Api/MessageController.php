@@ -8,7 +8,7 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
-/** The inbox [Sprint 22]: the account's messages, newest first, and marking them read. */
+/** The inbox [Sprint 22]: the account's messages, newest first, marking them read, and deleting them [Sprint 80 M1]. */
 class MessageController extends Controller
 {
     public function index(Request $request): JsonResponse
@@ -23,6 +23,8 @@ class MessageController extends Controller
             'messages' => $rows->take($limit)->map(fn ($m) => Inbox::view($m))->values(),
             'more' => $rows->count() > $limit,
             'unread' => Inbox::unread($request->user()->id),
+            // [Sprint 80 M1] How long a message stays before it is deleted by itself.
+            'keep_days' => (int) config('game.inbox.keep_days'),
         ]);
     }
 
@@ -44,5 +46,14 @@ class MessageController extends Controller
         $ids = Inbox::read($request->user()->id);
 
         return response()->json(['read' => count($ids), 'unread' => 0]);
+    }
+
+    /** [Sprint 80 M1] Delete the picked messages (only the account's own); the inbox keeps the rest. */
+    public function destroy(Request $request): JsonResponse
+    {
+        $data = $request->validate(['ids' => 'required|array|min:1|max:'.config('game.inbox.delete_max'), 'ids.*' => 'integer|min:1']);
+        $deleted = Inbox::delete($request->user()->id, $data['ids']);
+
+        return response()->json(['deleted' => $deleted, 'unread' => Inbox::unread($request->user()->id)]);
     }
 }

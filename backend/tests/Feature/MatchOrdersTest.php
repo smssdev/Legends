@@ -280,15 +280,16 @@ class MatchOrdersTest extends TestCase
         $this->assertSame($count, DB::table('match_replays')->count());
     }
 
-    /** [X79] The match summary by email: off by default, then for the coach who turned it on with a confirmed email. */
+    /** [X79, Sprint 80 M3] The match summary by email: on by default, never for the coach who turned it off. */
     public function test_the_match_summary_goes_by_email_only_when_asked(): void
     {
         config(['mail.default' => 'smtp']);
         Notification::fake();
         $this->owner->forceFill(['email' => 'coach@example.com', 'email_verified_at' => GameClock::now()])->save();
-        $this->actingAs($this->owner)->getJson('/api/v1/notifications')->assertOk()->assertJsonPath('email_match', false)->assertJsonPath('email_ready', true)
+        $this->actingAs($this->owner)->getJson('/api/v1/notifications')->assertOk()->assertJsonPath('email_match', true)->assertJsonPath('email_ready', true)
             // [Sprint 59 F1] The fields the app reads through its generated model (NotificationSettings in openapi.yaml).
             ->assertJsonStructure(['app_enabled', 'devices', 'enabled', 'email_match', 'email_offers', 'email_ready', 'kinds' => ['*' => ['kind', 'on']]]);
+        $this->actingAs($this->owner)->putJson('/api/v1/notifications', ['email_match' => false])->assertOk()->assertJsonPath('email_match', false);
         $match = $this->kickOff();
         $this->playTo($match, 200);
         Notification::assertNothingSentTo($this->owner);

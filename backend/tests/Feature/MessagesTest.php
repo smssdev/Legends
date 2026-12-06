@@ -159,4 +159,25 @@ class MessagesTest extends TestCase
         auth()->forgetGuards();
         $this->getJson('/api/v1/messages')->assertUnauthorized();
     }
+
+    /** [Sprint 80 M1] The owner deletes the messages he picks (never another's), and old ones go by themselves. */
+    public function test_picked_messages_are_deleted_and_old_ones_expire(): void
+    {
+        $other = User::factory()->create();
+        $mine = [Inbox::send($this->owner->id, 'admin', ['title' => 'أ', 'body' => '1']), Inbox::send($this->owner->id, 'admin', ['title' => 'ب', 'body' => '2'])];
+        $keep = Inbox::send($this->owner->id, 'admin', ['title' => 'ج', 'body' => '3']);
+        $theirs = Inbox::send($other->id, 'admin', ['title' => 'د', 'body' => '4']);
+
+        $this->actingAs($this->owner)->getJson('/api/v1/messages')->assertOk()->assertJsonPath('keep_days', 30);
+        $this->actingAs($this->owner)->postJson('/api/v1/messages/delete', ['ids' => [...$mine, $theirs]])->assertOk()->assertJsonPath('deleted', 2);
+        $this->assertSame([$keep], DB::table('messages')->where('user_id', $this->owner->id)->pluck('id')->all());
+        $this->assertTrue(DB::table('messages')->where('id', $theirs)->exists());
+        $this->actingAs($this->owner)->postJson('/api/v1/messages/delete', ['ids' => []])->assertUnprocessable();
+
+        // Thirty days on, the rest go.
+        Carbon::setTestNow(GameClock::now()->addDays(31));
+        $fresh = Inbox::send($this->owner->id, 'admin', ['title' => 'هـ', 'body' => '5']);
+        $this->artisan('messages:prune')->assertSuccessful();
+        $this->assertSame([$fresh], DB::table('messages')->pluck('id')->all());
+    }
 }

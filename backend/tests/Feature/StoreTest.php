@@ -90,7 +90,9 @@ class StoreTest extends TestCase
         $wants = User::factory()->create();
         $no = User::factory()->create();
         $this->actingAs($wants)->putJson('/api/v1/notifications', ['email_offers' => true])->assertOk()->assertJsonPath('email_offers', true);
-        $this->actingAs($no)->getJson('/api/v1/notifications')->assertJsonPath('email_offers', false);
+        // [Sprint 80 M3] On by default: the coach who wants none turns it off.
+        $this->actingAs($no)->getJson('/api/v1/notifications')->assertJsonPath('email_offers', true);
+        $this->actingAs($no)->putJson('/api/v1/notifications', ['email_offers' => false])->assertOk()->assertJsonPath('email_offers', false);
         $sent = $this->actingAs($this->admin)->postJson("/api/v1/admin/store/{$offer['id']}/email")->assertOk()->json('sent');
         if (Mailer::live()) {
             $this->assertSame(1, $sent);

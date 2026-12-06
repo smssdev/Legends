@@ -4362,7 +4362,28 @@ paths:
                   messages: { type: array, items: { $ref: '#/components/schemas/Message' } }
                   more: { type: boolean }
                   unread: { type: integer }
+                  keep_days: { type: integer, description: '[Sprint 80 M1] Days a message stays before it is deleted by itself' }
         '401': { $ref: '#/components/responses/Error' }
+  /messages/delete:
+    post:
+      tags: [messages]
+      summary: '[Sprint 80 M1] Delete the messages the coach picked (only his own)'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [ids]
+              properties:
+                ids: { type: array, minItems: 1, maxItems: 100, items: { type: integer } }
+      responses:
+        '200':
+          description: Deleted
+          content:
+            application/json:
+              schema: { type: object, required: [deleted, unread], properties: { deleted: { type: integer }, unread: { type: integer } } }
+        '422': { $ref: '#/components/responses/Error' }
   /messages/unread:
     get:
       tags: [messages]
