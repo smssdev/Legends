@@ -47,11 +47,24 @@ class PublicGuideTest extends TestCase
         }
     }
 
-    public function test_the_inactivity_rule_config_is_positive_and_ordered(): void
+    /**
+     * [Sprint 75 W3, WEB-03] The inactivity rule (game.inactivity) is in the privacy policy and the terms the visitor
+     * reads, with the game's own numbers, in both languages (website/src/content/legal.ts; skipped without the website).
+     */
+    public function test_the_legal_pages_state_the_inactivity_rule(): void
     {
         $days = config('game.inactivity.inactive_days');
         $warn = config('game.inactivity.warn_after_days');
         $this->assertGreaterThan(0, $warn);
         $this->assertGreaterThan($warn, $days);
+        $file = base_path('../website/src/content/legal.ts');
+        if (! is_file($file)) {
+            $this->markTestSkipped('no website beside the backend');
+        }
+        $legal = (string) file_get_contents($file);
+        $this->assertStringContainsString("{$days} يوماً متتالية", $legal);
+        $this->assertStringContainsString("{$warn} يوماً", $legal);
+        $this->assertStringContainsString("{$days} days in a row", $legal);
+        $this->assertStringContainsString("{$warn} days", $legal);
     }
 }

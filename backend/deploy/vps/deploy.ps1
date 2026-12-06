@@ -1,21 +1,23 @@
-# One click from Suliman's Windows PC to our server (README.md section 8). Double-click deploy\vps\Deploy-GLM.cmd,
+# One click from Suliman's Windows PC to our server (README.md section 8). Double-click backend\deploy\vps\Deploy-GLM.cmd,
 # or from the repository's root:
 #
-#   powershell -ExecutionPolicy Bypass -File deploy\vps\deploy.ps1           the latest main from GitHub, then the server
-#   powershell -ExecutionPolicy Bypass -File deploy\vps\deploy.ps1 -Force    even with a match live (it restarts the game)
+#   powershell -ExecutionPolicy Bypass -File backend\deploy\vps\deploy.ps1           the latest working branch from GitHub, then the server
+#   powershell -ExecutionPolicy Bypass -File backend\deploy\vps\deploy.ps1 -Force    even with a match live (it restarts the game)
 #
 # What it does, in order, and it stops at the first problem:
 #   1. Checks Git for Windows (its sh, ssh and tar) and the server's key (%USERPROFILE%\.ssh\legends_vps).
 #   2. Changes here not committed (Unity work, a test): it lists them and asks to put them aside (git stash), safe and
 #      brought back after with `git stash pop`. New files git does not track are left alone: they are not deployed.
-#   3. Takes the latest main from GitHub (git pull, fast-forward only).
-#   4. Runs deploy\vps\deploy.sh: "safe to deploy" (no match live or within 30 minutes), the disk, the code over SSH,
+#   3. Takes the latest of the working branch ($Branch below, restructure/app-website since 2026-12-06) from GitHub
+#      (git pull, fast-forward only). main changes only through the owner's review.
+#   4. Runs backend\deploy\vps\deploy.sh: "safe to deploy" (no match live or within 30 minutes), the disk, the code over SSH,
 #      the image rebuilt, the game restarted. The database stays in its volume, never touched.
 #   5. Asks the site's health and says whether the game answers.
 # No password or key is written here or shown: the key stays in your .ssh folder.
 param([switch]$Force)
 $ErrorActionPreference = 'Stop'
 $Root = (Resolve-Path (Join-Path $PSScriptRoot '..\..\..')).Path
+$Branch = 'restructure/app-website'   # the branch the server is deployed from (main is protected, by review only)
 $Site = 'https://gamelegendmanager.online'   # [X77] the game's own domain (nesr.site retired, 2026-11-02)
 Set-Location $Root
 
@@ -44,12 +46,12 @@ if ($changed) {
     if ($LASTEXITCODE -ne 0) { Fail 'Could not put the changes aside (git stash).' }
     Write-Host 'Put aside. After the deploy, "git stash pop" brings them back.' -ForegroundColor Green
 }
-git fetch origin main
+git fetch origin $Branch
 if ($LASTEXITCODE -ne 0) { Fail 'Could not reach GitHub (git fetch).' }
-git checkout main
-if ($LASTEXITCODE -ne 0) { Fail 'Could not switch to main.' }
-git pull --ff-only origin main
-if ($LASTEXITCODE -ne 0) { Fail 'main here has its own commits: it cannot simply take GitHub''s. Ask Claude.' }
+git checkout $Branch
+if ($LASTEXITCODE -ne 0) { Fail ('Could not switch to ' + $Branch + '.') }
+git pull --ff-only origin $Branch
+if ($LASTEXITCODE -ne 0) { Fail ($Branch + ' here has its own commits: it cannot simply take GitHub''s. Ask Claude.') }
 Write-Host ('Deploying: ' + (git log -1 --format='%h %s'))
 
 Step 'The server'

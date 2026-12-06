@@ -74,6 +74,10 @@
 7. **قبل أي تعديل على المحرك:** `sim:balance` و`sim:knobs` و`sim:matrix`، ولا تدمج لو خرجت الأرقام عن أهدافها. **وبعده:** رفع `engine.version` ثم `php artisan sim:golden --write`.
 8. **النشر على السيرفر** بموافقة صاحب المشروع، حين تقول لوحة الإدارة «آمن للنشر» (لا مباراة مباشرة).
 
+## فرع العمل (2026-12-06)
+
+- **كل العمل والدمج على `restructure/app-website`،** والنشر على السيرفر منه (`legends-deploy` و`Deploy-GLM.cmd` و`legends-app`، و`LEGENDS_BRANCH` يغيّره). **و`main` محمي:** لا رفع ولا دمج عليه إلا بـ PR يراجعه صاحب المشروع.
+
 ## بنية المجلدات المنفصلة
 
 المشروع مفصول بالكامل إلى ثلاثة مجلدات مستقلة لا يقرأ أو يكتب أيٌّ منها في مجلد الآخر أثناء البناء أو الفحص:
@@ -81,6 +85,7 @@
 - **`app/` (التطبيق):** تطبيق Flutter مستقل تماماً (`lib/` و`test/` و`assets/` و`android/` و`ios/` و`spec/` و`tool/` و`deploy/`). يبني ويفحص من داخله (`spec/openapi.yaml`، `spec/tokens.json`، `spec/nav.json`، `spec/frame-golden.json`، `tool/brand/icons/*.svg`، `tool/icons.dart`، `tool/emoji.dart`، `tool/ship_apk.sh`، `deploy/app.sh`).
 - **`website/` (الموقع):** واجهة Vue ومواردها وأدواتها وUnity WebGL مستقلة تماماً (`src/` و`public/` و`e2e/` و`scripts/` و`spec/` و`brand/` و`design/` و`docs/` و`tools/` و`unity/`).
 - **`backend/` (الخادم والبيانات):** خادم Laravel والمحرك والبيانات والنشر مستقل (`app/` و`data/` و`docs/api/` و`deploy/docker/` و`deploy/vps/` و`tools/data/`).
+- **الملفات المشتركة نسخ، ومصدرها واحد:** العقد وإطارات المشهد والمباراة المسجلة واللقطات (`backend/docs/api/`)، وسطور المعلق (`backend/resources/commentary/voice.json`)، والأسماء (`backend/data/names/`) تُنسخ إلى `website/spec/` و`app/spec/`، والمخرج (`website/spec/director-golden.json`) والرموز والرصيف (`website/spec/tokens.json` و`nav.json`) وصفحات الموقع (`website/public/app-routes.json`) من الموقع. **أي تغيير في المصدر يُنسخ في نفس PR،** و`SharedSpecCopiesTest` يوقف الاختبارات عند أي نسخة متأخرة، وكلمات الرواية (`website/spec/story-words.json`) من `MomentStory`.
 
 ## الأوامر
 

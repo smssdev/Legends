@@ -1,5 +1,6 @@
 #!/bin/sh
-# [X104, 2026-11-15] Builds the Android app on our server from the latest main, signs it with the game's key (kept on
+# [X104, 2026-11-15] Builds the Android app on our server from the latest working branch (LEGENDS_BRANCH,
+# restructure/app-website by default), signs it with the game's key (kept on
 # this server) and puts it on the download page: a phone is enough. Installed as legends-app by deploy.sh. In hPanel →
 # VPS → Web console:
 #   legends-app          build and publish (in the background: the console may close; about 30 minutes the first
@@ -42,12 +43,13 @@ if [ "${busy:-0}" -gt 0 ] 2>/dev/null && [ "${LEGENDS_FORCE:-0}" != 1 ]; then
 fi
 free=$(df -Pm / | awk 'NR==2 {print $4}')
 
-# The latest main, with the server's read-only deploy key (legends-deploy makes it, X64).
+# The latest working branch, with the server's read-only deploy key (legends-deploy makes it, X64).
 GH_KEY="$HOME/.ssh/legends_github"
 [ -f "$GH_KEY" ] || fail "No GitHub key on the server yet: run legends-deploy once, it says what to add in GitHub."
 export GIT_SSH_COMMAND="ssh -i $GH_KEY -o StrictHostKeyChecking=accept-new"
 [ -d "$REPO" ] || git clone -q --depth 1 --filter=blob:none git@github.com:smssdev/Legends.git "$REPO"
-cd "$REPO" && git fetch -q --depth 1 origin main && git checkout -q -f -B main FETCH_HEAD && git clean -q -fdx -e app/build
+BRANCH="${LEGENDS_BRANCH:-restructure/app-website}"
+cd "$REPO" && git fetch -q --depth 1 origin "$BRANCH" && git checkout -q -f -B "$BRANCH" FETCH_HEAD && git clean -q -fdx -e app/build
 echo "Building: $(git log --oneline -1)"
 FLUTTER_VERSION=$(sed -n 's/^ *flutter-version: *\([0-9.]*\).*/\1/p' .github/workflows/app.yml | head -n 1)
 

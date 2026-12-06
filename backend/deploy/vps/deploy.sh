@@ -31,7 +31,7 @@ ssh_ 'free=$(df -Pm / | awk "NR==2 {print \$4}"); echo "Disk: ${free} MB free"; 
 
 # Only what the image is built from (Dockerfile): backend (with data & deploy) and website (completely decoupled from app/).
 ssh_ 'docker exec -u root legends-app-1 sh -c "[ -d storage/app/downloads/bundled ] || { [ -f public/downloads/android.json ] && mkdir -p storage/app/downloads/bundled && cp public/downloads/* storage/app/downloads/bundled/ && chown -R www-data:www-data storage/app/downloads && echo \"The Android app moved to the downloads volume.\"; }" 2>/dev/null' || true
-git archive --format=tar.gz HEAD Dockerfile .dockerignore backend website | ssh_ 'rm -rf /opt/legends/src.new && mkdir -p /opt/legends/src.new && tar -xz -C /opt/legends/src.new \
+git archive --format=tar.gz HEAD Dockerfile .dockerignore backend website app/deploy/app.sh | ssh_ 'rm -rf /opt/legends/src.new && mkdir -p /opt/legends/src.new && tar -xz -C /opt/legends/src.new \
   && rm -rf /opt/legends/src && mv /opt/legends/src.new /opt/legends/src'
 
 # The secrets, made once on the server: the database password and the app key's seed.
@@ -44,11 +44,14 @@ grep -q "^REVERB_APP_SECRET=" /opt/legends/.env || echo "REVERB_APP_SECRET=$(ope
 grep -q "^REDIS_PASSWORD=" /opt/legends/.env || echo "REDIS_PASSWORD=$(openssl rand -hex 24)" >> /opt/legends/.env'
 
 # The server's tools: legends-set (a secret, typed on the server), legends-deploy (a deploy from the server itself, X64)
-# and legends-backup (daily at 03:00 Cairo, 01:00 UTC); legends-reset (the game from zero, by hand only, X95).
+# and legends-backup (daily at 03:00 Cairo, 01:00 UTC); legends-reset (the game from zero, by hand only, X95);
+# legends-app (the Android app built, signed and published from the server, X104; only its script travels, the image
+# never reads app/: .dockerignore).
 ssh_ 'install -m 755 /opt/legends/src/backend/deploy/vps/set.sh /usr/local/bin/legends-set \
   && install -m 755 /opt/legends/src/backend/deploy/vps/server-deploy.sh /usr/local/bin/legends-deploy \
   && install -m 755 /opt/legends/src/backend/deploy/vps/backup.sh /usr/local/bin/legends-backup \
   && install -m 755 /opt/legends/src/backend/deploy/vps/reset.sh /usr/local/bin/legends-reset \
+  && install -m 755 /opt/legends/src/app/deploy/app.sh /usr/local/bin/legends-app \
   && { command -v rclone > /dev/null || DEBIAN_FRONTEND=noninteractive apt-get install -y -qq rclone > /dev/null; } \
   && echo "0 1 * * * root /usr/local/bin/legends-backup >> /var/log/legends-backup.log 2>&1" > /etc/cron.d/legends-backup \
   && echo "*/5 * * * * root docker exec legends-app-1 php artisan server:health --notify > /dev/null 2>&1" > /etc/cron.d/legends-health'
