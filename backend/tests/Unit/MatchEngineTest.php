@@ -6,6 +6,8 @@ use App\Engine\Formations;
 use App\Engine\MatchEngine;
 use App\Engine\MatchSetup;
 use App\Engine\SeededRandom;
+use App\Simulator\CoachWindows;
+use App\Simulator\CpuCoach;
 use App\Simulator\MomentClock;
 use App\Simulator\Runner;
 use Tests\TestCase;
@@ -304,5 +306,41 @@ class MatchEngineTest extends TestCase
         $s = Runner::tick($s);
         $this->assertTrue($s['finished']);
         $this->assertSame(['home' => 0, 'away' => 3], $s['score']);
+    }
+
+    /** [Sprint 80 B3] The simulator plays the league's 24 formations too; the auto-pick still weighs its six. */
+    public function test_the_simulator_plays_the_24_formations(): void
+    {
+        $this->assertCount(6, Formations::names());
+        $this->assertGreaterThanOrEqual(24, count(Formations::all()));
+        $cfg = config('game');
+        $club = fn ($id) => ['id' => $id, 'name' => "C$id", 'code' => 'C'.$id, 'primary' => '#000000', 'secondary' => '#FFFFFF', 'strength' => 8000];
+        $s = MatchSetup::build(['club' => $club(1), 'squad' => $this->squad(100, 82), 'formation' => '3-4-3A'],
+            ['club' => $club(2), 'squad' => $this->squad(200, 80)], ['seed' => 4], ['match' => $cfg['match'], 'engine' => $cfg['engine']]);
+        $this->assertSame('3-4-3A', $s['teams']['home']['formation']);
+        $this->assertSame(3, count(array_filter($s['teams']['home']['players'], fn ($p) => $p['on'] && $p['slot_line'] === 'def')));
+        $s = Runner::tick($s, [['type' => 'formation', 'team' => 'home', 'formation' => '5-4-1A']]);
+        $this->assertSame([], $s['out']['rejected']);
+        $this->assertSame(5, count(array_filter($s['teams']['home']['players'], fn ($p) => $p['on'] && $p['slot_line'] === 'def')));
+        [$end] = Runner::toEnd($s);
+        $this->assertTrue($end['finished']);
+    }
+
+    /** [Sprint 80 B4] The CPU coach reads the other side's public plan and takes the shape the engine's table says stops it. */
+    public function test_the_cpu_coach_answers_the_public_plan_with_the_shape_that_stops_it(): void
+    {
+        $s = $this->state(3);
+        $s['tick'] = 30;
+        $s['out'] = ['minute' => [30, 0], 'events' => []];
+        $s['teams']['away']['tactics']['plan'] = 'counter';
+        $s['teams']['home']['tactics'] = ['pressing' => 80, 'style' => 60] + $s['teams']['home']['tactics'];
+        $windows = CoachWindows::used($s);
+        $orders = CpuCoach::orders($s, 'home');
+        $this->assertSame([['type' => 'tactics', 'team' => 'home', 'tactics' => ['pressing' => 30, 'style' => 40]]], $orders, $windows ? 'windows' : 'no windows');
+        $this->assertSame(2, MatchEngine::shape(array_merge($s['teams']['home']['tactics'], $orders[0]['tactics'])));
+
+        // Already in the shape that stops it: nothing.
+        $s['teams']['home']['tactics'] = ['pressing' => 30, 'style' => 40] + $s['teams']['home']['tactics'];
+        $this->assertSame([], CpuCoach::orders($s, 'home'));
     }
 }

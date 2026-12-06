@@ -362,7 +362,7 @@ class Simulator
             'tick' => $now['tick'],
             'finished' => $now['finished'],
             'score' => $now['score'],
-            'formations' => Formations::names(),
+            'formations' => Formations::all(),
             'timing' => [
                 'tick_ms' => (int) $s['cfg']['match']['tick_ms'],
                 'extra_time_tick_ms' => (int) $s['cfg']['match']['extra_time_tick_ms'],
