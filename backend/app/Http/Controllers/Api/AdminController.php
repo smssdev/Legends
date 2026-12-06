@@ -293,7 +293,7 @@ class AdminController extends Controller
         $data = $request->validate(['title' => ['required', 'string', 'max:120', new NotJunk], 'body' => ['required', 'string', 'max:2000', new NotJunk],
             'image' => ['nullable', 'image', 'mimes:jpeg,png,webp,gif', 'max:'.config('game.announcements.image_max_kb')],
             'cta_label' => ['nullable', 'required_with:cta_url', 'string', 'max:40'],
-            'cta_url' => ['nullable', 'required_with:cta_label', 'string', 'max:300', 'regex:#^(https?://[^\s]+|/[A-Za-z0-9/_\-?=&%.]*)$#']]);
+            'cta_url' => ['nullable', 'required_with:cta_label', 'string', 'max:300', 'regex:#^(https?://[^\s]+|/(?![/\\\\])[A-Za-z0-9/_\-?=&%.]*)$#']]);
         $jpeg = null;
         if ($request->hasFile('image')) {
             $jpeg = Avatar::wide((string) file_get_contents($request->file('image')->getRealPath()), (int) config('game.announcements.image_width'), (int) config('game.announcements.image_max_height'));

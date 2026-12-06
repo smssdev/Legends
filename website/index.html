@@ -140,7 +140,7 @@
          its own emblem with the message); if the app never starts, it hides by itself after 15 seconds. -->
     <div id="boot" aria-hidden="true"><img class="boot-mark" src="/brand/emblem-loader-ar.svg" alt="" fetchpriority="high" /></div>
     <script>
-      try { if (localStorage.getItem('glm.locale') === 'en') document.querySelector('#boot img').src = '/brand/emblem-loader.svg'; } catch (e) {}
+      try { if (/[?&]lang=en(&|$)/.test(location.search) || localStorage.getItem('glm.locale') === 'en') document.querySelector('#boot img').src = '/brand/emblem-loader.svg'; } catch (e) {}
     </script>
     <div id="app"></div>
     <script type="module" src="/src/main.ts"></script>

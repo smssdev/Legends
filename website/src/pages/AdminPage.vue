@@ -1806,7 +1806,7 @@ onMounted(load)
             <span class="flex items-center gap-3"
               ><span class="font-numbers text-text-muted" dir="ltr">{{ size(b.bytes) }}</span>
               <a
-                :href="`/api/v1/admin/backups/${b.name}/download`"
+                :href="`/api/v1/admin/backups/${encodeURIComponent(b.name)}/download`"
                 class="flex h-touch items-center rounded-md bg-brand px-3 font-bold"
                 download
                 >{{ $t('تنزيل') }}</a

@@ -37,6 +37,8 @@ class Report
         $ratings = [];
         $motm = null;
         foreach (['home', 'away'] as $t) {
+            // [Sprint 80, audit engine 8] A side with no one rated still has its (empty) list.
+            $ratings[$t] = [];
             foreach ($state['teams'][$t]['players'] as $p) {
                 if ($p['on'] || $p['out'] !== '') {
                     $row = ['team' => $t, 'id' => $p['id'], 'name' => $p['name'], 'no' => $p['no'], 'rating' => $p['st']['r'],

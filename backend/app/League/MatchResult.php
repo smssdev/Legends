@@ -107,7 +107,14 @@ class MatchResult
             return;
         }
         if (CoachRating::of((int) $loser)['tier']['rank'] > CoachRating::of((int) $winner)['tier']['rank']) {
-            Wallet::post((int) $loser, 'upset_loss', -$coins, "upset_loss:{$f->id}:{$loserClub}", "fixture:{$f->id}", $league, $f->season_id);
+            // [audit 4.2] The balance read with the charge: spent meanwhile, he pays what is left, and the match's
+            // result never fails for it.
+            DB::transaction(function () use ($f, $loser, $loserClub, $league) {
+                $coins = min((int) config('game.premium.upset_loss'), Wallet::balance((int) $loser));
+                if ($coins > 0) {
+                    Wallet::post((int) $loser, 'upset_loss', -$coins, "upset_loss:{$f->id}:{$loserClub}", "fixture:{$f->id}", $league, $f->season_id);
+                }
+            });
         }
     }
 

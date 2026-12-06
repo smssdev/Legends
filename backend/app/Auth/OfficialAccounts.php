@@ -3,6 +3,7 @@
 namespace App\Auth;
 
 use App\Models\User;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 
 /**
@@ -41,10 +42,13 @@ class OfficialAccounts
         if ($user->username === $lower && $user->role === 'admin' && $user->admin_scope === null) {
             return false;
         }
-        // The name was given by hand to another account before: it comes back to its owner.
-        User::where('username', $lower)->where('id', '!=', $user->id)->get()
-            ->each(fn (User $other) => $other->forceFill(['username' => Username::free($other->name.' '.strtok((string) $other->email, '@'))])->save());
-        $user->forceFill(['username' => $lower, 'role' => 'admin', 'admin_scope' => null])->save();
+        // The name was given by hand to another account before: it comes back to its owner. [audit 4.2] Both in one
+        // write, so the name is never held by two accounts or by none.
+        DB::transaction(function () use ($user, $lower) {
+            User::where('username', $lower)->where('id', '!=', $user->id)->get()
+                ->each(fn (User $other) => $other->forceFill(['username' => Username::free($other->name.' '.strtok((string) $other->email, '@'))])->save());
+            $user->forceFill(['username' => $lower, 'role' => 'admin', 'admin_scope' => null])->save();
+        });
         Log::info("Official account: {$name} is user {$user->id}");
 
         return true;

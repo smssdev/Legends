@@ -219,10 +219,6 @@ return [
             'popular' => ['price_bp' => 7500, 'attendance_bp' => 1500],
             'normal' => ['price_bp' => 10000, 'attendance_bp' => 0],
             'high' => ['price_bp' => 12500, 'attendance_bp' => -1500],
-            // [Sprint 58 B2] Where the crests' static files and their manifest go (App\Data\Crests); null: public/crests and
-            // storage/app/crests.json. The tests point them at a folder of their own.
-            'crests' => ['dir' => null, 'manifest' => null],
-
             'premium' => ['price_bp' => 15000, 'attendance_bp' => -3000],
         ],
         // A league match's result, as a share of the scale: a bonus for a win, a smaller one for a draw, and a
@@ -352,7 +348,11 @@ return [
         //    chance on the logistic curve (shooter, keeper, defence, tempo, morale; 2% to 55%), and injuries that also
         //    climb sharply under 75% fitness; the captain's standing, the players' fit for the plan, and the set-piece
         //    takers by the guide (6.1).
-        'version' => 16,
+        // 17 [Sprint 80, the audit's engine section]: a side under seven ends the match before a minute is played with
+        //    them, a shootout never ends level, a field player in goal after a red counts as the keeper, and a sub after a
+        //    formation change takes the place left free (exits_fix).
+        'version' => 17,
+        'exits_fix' => true,
         // [Sprint 49] Possession by zone (MatchEngine::zoneGap): home's share in the minute's zone is ½ + ½·tanh(gap /
         // zone_scale_cp), the gap in rating centi-points between the players there. Where the ball goes leans to both
         // plans: [left, centre, right] weights summed for the two sides.
@@ -632,7 +632,8 @@ return [
         'training' => ['target' => 1, 'coins' => 10], 'unbeaten' => ['target' => 2, 'money_bp' => 50]],
     // [Sprint 50 M18] Timed auctions: the lengths a coach may pick (minutes), each bid at least step_bp of the
     // player's value (min_step at least) above the top one, and a bid in the last extend_seconds moves the end that far.
-    'auctions' => ['minutes' => [30, 60, 180, 720], 'step_bp' => 200, 'min_step' => 10000, 'extend_seconds' => 120],
+    // [audit 2.4] retry_minutes: an auction that ends while its player is in a match waits these minutes, its bids kept.
+    'auctions' => ['minutes' => [30, 60, 180, 720], 'step_bp' => 200, 'min_step' => 10000, 'extend_seconds' => 120, 'retry_minutes' => 10],
     // [Sprint 50 M19] Negotiating with a computer club: it never goes under floor_bp of the value, meets the coach
     // halfway for `rounds` rounds, and ends the talk for the day on an offer under insult_bp of its floor.
     'negotiation' => ['floor_bp' => 10500, 'rounds' => 3, 'insult_bp' => 8500],
@@ -704,7 +705,15 @@ return [
         'poll_options_min' => 2, 'poll_options_max' => 6, 'poll_max_days' => 30],
     // Notifications [PLAN 2.13, Sprint 36]: one channel (Web Push now, FCM in Sprint 45). Each kind can be turned off,
     // and the inbox messages that push under each kind. The VAPID keys come from .env (php artisan push:keys).
+    // [Sprint 58 B2] Where the crests' static files and their manifest go (App\Data\Crests); null: public/crests and
+    // storage/app/crests.json. The tests point them at a folder of their own. [audit 4.2] At the root (it sat inside
+    // the ticket levels, so it was never read).
+    'crests' => ['dir' => null, 'manifest' => null],
+
     'notifications' => [
+        // [audit 1.3] The browsers' push services: a subscription's endpoint is https on one of these hosts (or a
+        // subdomain), never an address of ours or the server's network.
+        'push_hosts' => ['fcm.googleapis.com', 'android.googleapis.com', 'push.services.mozilla.com', 'web.push.apple.com', 'notify.windows.com'],
         'kinds' => [
             'referee' => ['referee'],
             'match_soon' => ['match_soon', 'match_move', 'lineup_soon'],

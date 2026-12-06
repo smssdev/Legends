@@ -74,9 +74,11 @@ export function rewarded(ready: () => Promise<boolean>): Promise<'viewed' | 'dis
       type: 'reward',
       name: 'cut-time',
       beforeReward: async (showAdFn: () => void) => {
+        // [audit 3.1] Too late: our own ad took its place, so Google's never plays over it.
+        if (settled) return
         shown = true
         clearTimeout(guard)
-        if (await ready()) showAdFn()
+        if ((await ready()) && !settled) showAdFn()
         else done('none')
       },
       adViewed: () => done('viewed'),

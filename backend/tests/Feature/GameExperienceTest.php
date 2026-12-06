@@ -118,6 +118,10 @@ class GameExperienceTest extends TestCase
         $this->postJson("/api/v1/sim/matches/{$intro['id']}/ticks")->assertOk();
         $this->getJson("/api/v1/sim/matches/{$intro['id']}")->assertOk();
         $this->postJson('/api/v1/sim/matches', ['home_id' => 1, 'away_id' => 2])->assertNotFound();
+        // [audit 1.4] Its coach's alone: another account (or a visitor) finds nothing there.
+        $this->actingAs(User::factory()->create())->getJson("/api/v1/sim/matches/{$intro['id']}")->assertNotFound();
+        $this->postJson("/api/v1/sim/matches/{$intro['id']}/ticks")->assertNotFound();
+        $this->actingAs($new);
         $moments = $intro['intro']['moments'];
         $this->assertSame(['style', 'effect', 'sub'], array_column($moments, 'kind'));
         $this->assertSame($moments[0]['minute'] + (int) config('game.experience.intro.effect_after'), $moments[1]['minute']);

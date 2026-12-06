@@ -32,6 +32,23 @@ class Push
         return ($prefs[$kind] ?? true) !== false;
     }
 
+    /** [audit 1.3] An endpoint the server may post to: https on a browser push service, no port, no credentials. */
+    public static function allowedEndpoint(string $endpoint): bool
+    {
+        $u = parse_url($endpoint);
+        if (! is_array($u) || ($u['scheme'] ?? '') !== 'https' || isset($u['port']) || isset($u['user']) || isset($u['pass'])) {
+            return false;
+        }
+        $host = strtolower((string) ($u['host'] ?? ''));
+        foreach ((array) config('game.notifications.push_hosts') as $allowed) {
+            if ($host === $allowed || str_ends_with($host, '.'.$allowed)) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
     public static function configured(): bool
     {
         return (bool) config('game.notifications.vapid.public') && (bool) config('game.notifications.vapid.private');

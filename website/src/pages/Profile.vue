@@ -264,7 +264,8 @@ async function remove() {
     await ensureCsrf()
     const proof = user.value.has_password ? { password: confirmText.value } : { confirm: confirmText.value }
     await api.DELETE('/auth/me', { body: { ...proof, phrase: phrase.value.trim() as 'احذف' } })
-    auth.set(null)
+    // [audit 3.4] The deleted account's state goes from this device too.
+    auth.forgetAccount()
     router.replace('/login')
   } catch (e) {
     const err = asApiError(e)

@@ -3,7 +3,7 @@
 // week, and the articles the owner published, by the names shown in the game (GET /news/{league}: no ids, no match
 // links, nothing of the tactics). Any played round may be read; closed again, the page is «غير موجودة».
 import { computed, ref } from 'vue'
-import { api } from '../../api/client'
+import { ApiError, api } from '../../api/client'
 import type { components } from '../../api/schema'
 import PublicFooter from '../../components/PublicFooter.vue'
 import PublicHeader from '../../components/PublicHeader.vue'
@@ -20,10 +20,16 @@ const props = defineProps<{ id: string }>()
 const round = ref<number | null>(null)
 const { data, error, missing, retry } = useReading<Paper>(
   async () => {
-    const r = await api.GET('/news/{league}', {
-      params: { path: { league: Number(props.id) }, query: round.value ? { round: round.value } : {} },
-    })
-    if (r.response.status === 404) return undefined
+    let r
+    try {
+      r = await api.GET('/news/{league}', {
+        params: { path: { league: Number(props.id) }, query: round.value ? { round: round.value } : {} },
+      })
+    } catch (e) {
+      // [audit 3.4] The client throws on a 404: «not found», not an error box.
+      if (e instanceof ApiError && e.status === 404) return undefined
+      throw e
+    }
     return r.data
   },
   (p) => ({

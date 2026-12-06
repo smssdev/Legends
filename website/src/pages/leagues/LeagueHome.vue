@@ -707,7 +707,7 @@ const prepDays = (iso: string) => Math.max(0, Math.ceil((new Date(iso).getTime()
       </template>
     </template>
     <p v-else-if="!error" class="text-text-muted">{{ $t('جارٍ التحميل…') }}</p>
-    <!-- [X57] One Google ad at the page's foot. -->
-    <AdSlot />
+    <!-- [X57] One Google ad at the page's foot; [audit 3.1] only beside content (not loading, an error or empty). -->
+    <AdSlot v-if="league && !error" />
   </div>
 </template>

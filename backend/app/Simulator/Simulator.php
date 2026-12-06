@@ -213,7 +213,17 @@ class Simulator
                 'momentum' => Momentum::wave($state['momentum'] ?? [])];
         }
 
-        $match->fill(compact('state', 'ball', 'pending', 'applied', 'ticks'))->save();
+        // [audit 2.2] Saved under the write lock against the match as stored now: an order queued while these minutes
+        // were played is kept (not overwritten), and a second advance of the same minutes at once is refused.
+        $from = (int) ($match->state['tick'] ?? 0);
+        $had = array_column($match->getOriginal('pending') ?? [], 'key');
+        DB::transaction(function () use ($match, $from, $had, $state, $ball, $pending, $applied, $ticks) {
+            $now = SimMatch::findOrFail($match->id);
+            abort_if((int) ($now->state['tick'] ?? 0) !== $from, 409, 'المباراة تقدّمت من طلب آخر، أعد المحاولة.');
+            $done = array_column($applied, 'key');
+            $added = array_values(array_filter($now->pending ?? [], fn ($o) => ! in_array($o['key'] ?? null, [...$had, ...$done], true)));
+            $match->fill(['state' => $state, 'ball' => $ball, 'pending' => [...$pending, ...$added], 'applied' => $applied, 'ticks' => $ticks])->save();
+        });
 
         return $out;
     }

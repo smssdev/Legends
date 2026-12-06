@@ -129,7 +129,8 @@ class PublicPages
             $html = str_replace('<html lang="ar" dir="rtl">', '<html lang="en" dir="ltr">', $html);
         }
         $head = self::head($path, $l, $page);
-        $html = preg_replace('#<!-- seo:[^>]*-->.*?<!-- /seo -->#s', $head, $html, 1, $count) ?? $html;
+        // [audit 4.3] Put in as it is: a league's name with "$1" or "\\0" is text, not a back-reference.
+        $html = preg_replace_callback('#<!-- seo:[^>]*-->.*?<!-- /seo -->#s', fn () => $head, $html, 1, $count) ?? $html;
         if ($count === 0) {
             $html = preg_replace('#<title>.*?</title>#s', '', $html, 1) ?? $html;
             $html = str_replace('</head>', $head."\n  </head>", $html);

@@ -35,12 +35,20 @@ class Transfers
     public static function list(int $clubId, int $playerId, int $price, ?int $auctionMinutes = null): void
     {
         Integrity::assertMarket($clubId);
+        // [audit 2.2] Every check under the write lock, with the listing it allows.
+        DB::transaction(fn () => self::listNow($clubId, $playerId, $price, $auctionMinutes));
+    }
+
+    private static function listNow(int $clubId, int $playerId, int $price, ?int $auctionMinutes): void
+    {
         MatchPrep::assertFree([$playerId]);
         $p = DB::table('players')->where('id', $playerId)->where('club_id', $clubId)->first();
         abort_unless($p, 404, 'اللاعب ليس في فريقك.');
         $leagueId = (int) DB::table('clubs')->where('id', $clubId)->value('league_id');
         Market::assertOpen($leagueId);
-        SquadFloor::assert($clubId, [$playerId]);   // [X114] never listed if his going would break a line's floor
+        // [X114] never listed if his going would break a line's floor; [audit 2.5] nor the squad's (min_squad), as the
+        // sale itself would be refused (Buyer::sell, Transfers::check).
+        Market::assertKeeps($clubId, $p, (int) config('game.economy.min_squad'), __('لا يمكن أن ينزل فريقك عن %d لاعباً.'));
         if (DB::table('transfer_listings')->where('player_id', $playerId)->exists()) {
             throw new HttpException(409, 'هذا اللاعب معروض للبيع بالفعل. اسحبه من قائمة الانتقالات أولاً إن أردت سعراً آخر.');
         }
@@ -91,14 +99,19 @@ class Transfers
         }
 
         return DB::transaction(function () use ($fromClub, $toClub, $money, $in, $out, $key, $counterOf, $sellOnBp) {
-            $done = DB::table('transfer_offers')->where('idempotency_key', $key)->value('id');
+            $done = DB::table('transfer_offers')->where('idempotency_key', $key)->first();
             if ($done) {
-                return (int) $done;
+                // [audit 2.1] A key is the offering club's: another club's same key is refused, never answered for.
+                abort_unless((int) $done->from_club_id === $fromClub, 409, __('رقم العملية مستخدم من قبل، أعد المحاولة.'));
+
+                return (int) $done->id;
             }
             $from = DB::table('clubs')->where('id', $fromClub)->first();
             $to = DB::table('clubs')->where('id', $toClub)->first();
             abort_unless($to && $to->league_id === $from->league_id && $to->id !== $from->id, 404, 'النادي غير موجود في هذا الدوري.');
             abort_unless($to->user_id !== null, 409, 'هذا نادي حاسوب: اشترِ منه من السوق.');
+            // [audit 2.5] And from a coach's club only.
+            abort_unless($from->user_id !== null, 409, 'هذا نادي حاسوب.');
             Market::assertOpen($from->league_id);
             $season = (int) DB::table('seasons')->where('league_id', $from->league_id)->orderByDesc('number')->value('id');
             self::check($from, $to, $season, $money, $in, $out);

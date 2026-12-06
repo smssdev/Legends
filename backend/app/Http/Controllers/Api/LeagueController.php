@@ -187,10 +187,19 @@ class LeagueController extends Controller
         }
     }
 
+    /**
+     * [audit 1.2] The developers' tools (a development league, "start now"): never in production, and anywhere else
+     * than a developer's machine or the tests (a demo server) for the admins only.
+     */
+    public static function devTools(Request $request): bool
+    {
+        return ! app()->isProduction() && (app()->environment('local', 'testing') || (bool) $request->user()?->isAdmin());
+    }
+
     /** "Start now" for the owner, in development only [PLAN 2.1]. */
     public function start(Request $request, League $league): JsonResponse
     {
-        abort_if(app()->isProduction(), 404);
+        abort_unless(self::devTools($request), 404);
         $this->owner($request->user(), $league);
         abort_unless(LeagueStarter::start($league), 409, 'بدأ الدوري من قبل.');
 
@@ -445,7 +454,7 @@ class LeagueController extends Controller
         $e = config('game.economy');
         // A development league (never in production) is the developers' tool for a season in minutes: free, and with
         // the old freedom (a few clubs, one day to get ready, two rounds a day) so the clock can be raced.
-        $dev = ! app()->isProduction() && ($creating ? $request->boolean('is_dev') : (bool) $request->route('league')?->is_dev);
+        $dev = self::devTools($request) && ($creating ? $request->boolean('is_dev') : (bool) $request->route('league')?->is_dev);
         $prep = $dev ? ['between:0,'.max($c['prep_days_options'])] : [Rule::in($c['prep_days_options'])];
         // [UP9] Every setting may be left out: the free league's own value takes its place (LeagueTiers).
         $rules = [
@@ -529,7 +538,7 @@ class LeagueController extends Controller
             $data['fair_league'] = (bool) $data['fair_league'];
             $data['integrity'] = (bool) $data['integrity'];
             $data['press_conferences'] = (bool) $data['press_conferences'];
-            $data['is_dev'] = ! app()->isProduction() && ($data['is_dev'] ?? false);
+            $data['is_dev'] = self::devTools($request) && ($data['is_dev'] ?? false);
             unset($data['club_id'], $data['timezone']);
         }
 

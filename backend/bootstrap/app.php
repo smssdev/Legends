@@ -7,12 +7,14 @@ use App\Http\Middleware\LeagueActivity;
 use App\Http\Middleware\NotSuspended;
 use App\Http\Middleware\RecordActivity;
 use App\Http\Middleware\SecurityHeaders;
+use App\Http\Middleware\SessionEpoch;
 use App\Http\Middleware\SetLocale;
 use App\Http\Middleware\SimulatorEnabled;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
 use Illuminate\Http\Request;
+use Illuminate\Routing\Exceptions\InvalidSignatureException;
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
@@ -24,7 +26,7 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     // [Sprint 78 2.3] The web signs its private channels at /broadcasting/auth with its session, as limited as the
     // app's /api/v1/broadcasting/auth (240 a minute), and by the same rules (routes/channels.php).
-    ->withBroadcasting(__DIR__.'/../routes/channels.php', ['middleware' => ['web', 'throttle:240,1,broadcast-auth-web']])
+    ->withBroadcasting(__DIR__.'/../routes/channels.php', ['middleware' => ['web', 'throttle:240,1,broadcast-auth-web', NotSuspended::class]])
     ->withMiddleware(function (Middleware $middleware): void {
         // The web app signs in with Sanctum's session cookie; the app sends a Bearer token.
         $middleware->statefulApi();
@@ -41,6 +43,10 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->appendToGroup('api', CompressJson::class);
         // [Sprint 21 E7.3] A suspended account is told why and kept out.
         $middleware->appendToGroup('api', NotSuspended::class);
+        // [audit 1.1] A browser signed out everywhere (suspended, password reset, taken back) is let go wherever its
+        // session is kept (Redis on our server).
+        $middleware->appendToGroup('web', SessionEpoch::class);
+        $middleware->appendToGroup('api', SessionEpoch::class);
         // Whose X-Forwarded-* headers count (https, the public host, the player's address): this machine by default; on
         // our server Docker's network, where the server's nginx comes from [Sprint 52 B8] (start.sh, compose.yml), as a
         // comma list of addresses or ranges. A Codespace sets TRUSTED_PROXIES=* (.devcontainer/env.sh).
@@ -48,5 +54,7 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->trustProxies(at: $proxies === '*' ? '*' : (array_values(array_filter(array_map('trim', explode(',', $proxies)))) ?: ['127.0.0.1', '::1']));
     })
     ->withExceptions(function (Exceptions $exceptions): void {
+        // [audit 3.3] An expired or altered email link: to the sign-in, which says so, never a bare 403.
+        $exceptions->render(fn (InvalidSignatureException $e, Request $request) => $request->is('email/verify/*') ? redirect('/login?verified=invalid') : null);
         $exceptions->render(fn (Throwable $e, Request $request) => ApiErrors::render($e, $request));
     })->create();

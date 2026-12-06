@@ -56,7 +56,7 @@ class WebRouterTest extends TestCase
 
         $port = 19000 + random_int(0, 999);
         $null = PHP_OS_FAMILY === 'Windows' ? 'NUL' : '/dev/null';
-        $server = proc_open([PHP_BINARY, '-S', "127.0.0.1:{$port}", '-t', $root.'/public', $root.'/router.php'], [['pipe', 'r'], ['file', $null, 'w'], ['file', $null, 'w']], $pipes);
+        $server = proc_open([PHP_BINARY, '-S', "127.0.0.1:{$port}", '-t', $root.'/public', $root.'/router.php'], [['pipe', 'r'], ['file', $null, 'w'], ['file', $null, 'w']], $pipes, null, ['ADSENSE_CLIENT' => 'ca-pub-1234567890123456'] + getenv());
         $get = function (string $path) use ($port): array {
             $body = @file_get_contents("http://127.0.0.1:{$port}{$path}", false, stream_context_create(['http' => ['ignore_errors' => true]]));
 
@@ -73,6 +73,11 @@ class WebRouterTest extends TestCase
             [$status, $body] = $get('/club');
             $this->assertSame(200, $status);
             $this->assertStringContainsString('content="index, follow"', $body);
+            // [audit 3.1] Google's code on a page of content, never on a «not found» or the sign-in.
+            $this->assertStringContainsString('adsbygoogle.js?client=ca-pub-1234567890123456', $body);
+            $this->assertStringNotContainsString('adsbygoogle', $get('/definitely-not-a-page-12345')[1]);
+            $this->assertStringNotContainsString('adsbygoogle.js', $get('/register')[1]);
+            $this->assertStringContainsString('google-adsense-account', $get('/register')[1]);
 
             [$status, $body] = $get('/definitely-not-a-page-12345');
             $this->assertSame(404, $status, 'no page of the app');

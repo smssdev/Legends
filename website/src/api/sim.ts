@@ -218,9 +218,15 @@ export const seats = {
   set: (match: string, seat: string) => {
     try {
       storage.set(`seat.${match}`, seat)
+      // [audit 3.4] The seats of matches long over don't pile up: the last few are kept.
+      const list = storage.json<string[]>('seats', []).filter((m) => m !== match)
+      list.push(match)
+      for (const old of list.splice(0, Math.max(0, list.length - SEATS_KEPT))) storage.remove(`seat.${old}`)
+      storage.set('seats', JSON.stringify(list))
     } catch {}
   },
 }
+const SEATS_KEPT = 20
 
 /** [Sprint 64 B1] A moment of the intro match: its minute, and the guide's words for it. */
 export type IntroMoment = { kind: 'style' | 'sub' | 'effect'; minute: number; title: string; text: string }
@@ -296,7 +302,11 @@ export const sim = {
  * Same shapes as the simulator's live match, from /api/v1/matches (the league's members, by session).
  */
 async function leagueCall<T>(path: string): Promise<T> {
-  const res = await fetch(`/api/v1/matches${path}`, { headers: { Accept: 'application/json' }, credentials: 'same-origin' })
+  // [audit 3.4] In the coach's language, as every other request.
+  const res = await fetch(`/api/v1/matches${path}`, {
+    headers: { Accept: 'application/json', 'Accept-Language': locale.value },
+    credentials: 'same-origin',
+  })
   if (!res.ok) {
     const data = await res.json().catch(() => ({}))
     throw new Error(data.message || `خطأ ${res.status}`)

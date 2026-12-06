@@ -1,5 +1,5 @@
 {
-    "engine_version": 16,
+    "engine_version": 17,
     "snapshot": {
         "match": {
             "half_length": 45,
@@ -43,6 +43,7 @@
             ],
             "lock_minutes_before": 5,
             "referee_minutes_before": 30,
+            "timeout_seconds": 45,
             "subs": 3,
             "extra_time_subs": 1,
             "windows": [
@@ -126,7 +127,8 @@
             }
         },
         "engine": {
-            "version": 16,
+            "version": 17,
+            "exits_fix": true,
             "zone_scale_cp": 12000,
             "zone_weights": {
                 "default": [

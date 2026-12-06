@@ -31,7 +31,7 @@ final class Actions
         }
 
         return match ($action['type'] ?? null) {
-            'sub' => self::sub($s['teams'][$side], (int) ($action['out'] ?? 0), (int) ($action['in'] ?? 0)),
+            'sub' => self::sub($s['teams'][$side], (int) ($action['out'] ?? 0), (int) ($action['in'] ?? 0), ! empty($s['cfg']['engine']['exits_fix'])),
             'tactics' => self::tactics($s['teams'][$side], (array) ($action['tactics'] ?? [])),
             'formation' => self::formation($s['teams'][$side], (string) ($action['formation'] ?? ''), $action['slots'] ?? null),
             default => 'bad_type',
@@ -57,7 +57,7 @@ final class Actions
         return true;
     }
 
-    private static function sub(array &$team, int $outId, int $inId): ?string
+    private static function sub(array &$team, int $outId, int $inId, bool $fix = false): ?string
     {
         if ($team['subs_used'] >= $team['subs_max']) {
             return 'no_subs_left';
@@ -78,8 +78,10 @@ final class Actions
         }
 
         $team['players'][$in]['on'] = true;
-        $team['players'][$in]['slot'] = $team['players'][$out]['slot'];
-        $team['players'][$in]['slot_line'] = $team['players'][$out]['slot_line'];
+        [$slot, $line] = $fix ? self::freeSlot($team, $team['players'][$out]['slot'], $team['players'][$out]['slot_line'], $out)
+            : [$team['players'][$out]['slot'], $team['players'][$out]['slot_line']];
+        $team['players'][$in]['slot'] = $slot;
+        $team['players'][$in]['slot_line'] = $line;
         $team['players'][$out]['on'] = false;
         $team['players'][$out]['out'] = $injured ? 'injury' : 'sub';
         $team['subs_used']++;
@@ -90,6 +92,32 @@ final class Actions
         $team['takers'] = AutoPick::takers($team['players']);
 
         return null;
+    }
+
+    /**
+     * [engine 17, exits_fix] The place a player coming on takes: the leaving one's, unless a new formation since gave it
+     * to someone on the pitch (an injured player waiting while the coach changed the shape): then the place left free.
+     *
+     * @return array{0: ?int, 1: string}
+     */
+    public static function freeSlot(array $team, ?int $slot, string $line, ?int $leaving = null): array
+    {
+        $taken = [];
+        foreach ($team['players'] as $i => $p) {
+            if ($p['on'] && $i !== $leaving && $p['slot'] !== null) {
+                $taken[] = $p['slot'];
+            }
+        }
+        if ($slot !== null && ! in_array($slot, $taken, true)) {
+            return [$slot, $line];
+        }
+        foreach (MatchSetup::slots($team) as $k => $place) {
+            if (! in_array($k, $taken, true)) {
+                return [$k, $place['line']];
+            }
+        }
+
+        return [$slot, $line];
     }
 
     private static function tactics(array &$team, array $changes): ?string

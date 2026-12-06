@@ -75,6 +75,7 @@ function tickClock() {
   if (c) send('OnClock', unityClock(c.tick, c.t, props.rate))
 }
 
+let gone = false
 onMounted(async () => {
   const gl2 = !!document.createElement('canvas').getContext('webgl2')
   if (!canRunUnity(navigator as never, gl2)) return fail('device')
@@ -83,12 +84,18 @@ onMounted(async () => {
   canvas.value?.addEventListener('webglcontextlost', () => fail('context'), { once: true })
   try {
     await loadScript(files.loaderUrl)
+    if (gone) return
     const create = (window as unknown as { createUnityInstance?: Create }).createUnityInstance
     if (!create || !canvas.value) return fail('loader')
     unity = await create(canvas.value, { ...files, devicePixelRatio: Math.min(window.devicePixelRatio || 1, 1.5) }, (p) =>
       emit('progress', p),
     )
-    if (state.value === 'failed') return void unity.Quit().catch(() => {})
+    // [audit 3.2] Failed, or the screen left while it loaded: the scene quits instead of running unseen.
+    if (state.value === 'failed' || gone) {
+      const u = unity
+      unity = null
+      return void u.Quit().catch(() => {})
+    }
     clearTimeout(timer)
     send('OnQuality', unityQuality(props.tier))
     send('OnSetup', JSON.stringify(props.setup))
@@ -110,6 +117,7 @@ watch(
 )
 
 onBeforeUnmount(() => {
+  gone = true
   clearTimeout(timer)
   clearInterval(beat)
   unity?.Quit().catch(() => {})

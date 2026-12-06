@@ -468,7 +468,7 @@ function exportCsv() {
 
     <!-- A rival's squad: what anyone in the league may see. -->
     <ClubSquadDialog v-if="squadOf && leagueId" :league-id="leagueId" :club-id="squadOf" @close="squadOf = null" />
-    <!-- [X57] One Google ad at the page's foot. -->
-    <AdSlot />
+    <!-- [X57] One Google ad at the page's foot; [audit 3.1] only beside content (not loading, an error or empty). -->
+    <AdSlot v-if="s && !error" />
   </div>
 </template>

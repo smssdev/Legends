@@ -85,8 +85,17 @@ class ChatController extends Controller
             abort_unless(str_starts_with($real, 'audio/') || in_array($real, ['video/webm', 'video/mp4', 'video/ogg', 'application/ogg'], true),
                 422, 'التسجيل الصوتي غير مقبول أو أطول من المسموح.');
         }
+        // [audit 4.3] Kept with the type its bytes say (a recording read as video is the sound it carries), never the
+        // browser's word for it.
+        $real = strtolower((string) $file->getMimeType());
+        $type = $data['kind'] === 'image' ? $real : match (true) {
+            str_starts_with($real, 'audio/') => $real,
+            $real === 'video/mp4' => 'audio/mp4',
+            $real === 'video/webm' => 'audio/webm',
+            default => 'audio/ogg',
+        };
         $message = ChatGroups::sendMedia($group, $request->user(), $data['kind'], (string) file_get_contents($file->getRealPath()),
-            (string) ($file->getClientMimeType() ?: $file->getMimeType()), (string) ($data['caption'] ?? ''), $data['seconds'] ?? null, $data['reply_to'] ?? null);
+            $type, (string) ($data['caption'] ?? ''), $data['seconds'] ?? null, $data['reply_to'] ?? null);
 
         return response()->json(['message' => $message], 201);
     }

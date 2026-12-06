@@ -30,7 +30,9 @@ class SeasonEnd
         $n = 0;
         foreach (DB::table('seasons')->where('status', 'running')->pluck('id') as $id) {
             $open = DB::table('fixtures')->where('season_id', $id)->where('is_bye', false)->where('status', '!=', 'finished')->exists();
-            if (! $open && DB::table('fixtures')->where('season_id', $id)->exists()) {
+            // [audit 2.6] An alliance tournament still to play (waiting or running) keeps the season open until it ends.
+            $alliance = DB::table('alliance_tournaments')->where('season_id', $id)->whereIn('status', ['pending', 'running'])->exists();
+            if (! $open && ! $alliance && DB::table('fixtures')->where('season_id', $id)->exists()) {
                 $n += self::close((int) $id) ? 1 : 0;
             }
         }
@@ -133,7 +135,7 @@ class SeasonEnd
                 'contract_until' => null, 'sell_on_club_id' => null, 'sell_on_bp' => null,
                 'club_id' => $byMaster[$p->master_club_id] ?? null, 'overall' => $p->overall, 'base_value' => $p->value, 'value' => $p->value,
                 'training_bonus' => 0, 'training_progress' => 0, 'fitness' => 100, 'injured_matches' => 0, 'suspended_matches' => 0,
-                'in_pool' => false, 'scouted_by' => null, 'updated_at' => $now,
+                'in_pool' => false, 'scouted_by' => null, 'bought_for' => null, 'updated_at' => $now,
             ]);
         }
         $ids = $clubs->pluck('id')->all();
@@ -145,6 +147,10 @@ class SeasonEnd
         DB::table('stadium_sections')->whereIn('club_id', $ids)->delete();
         DB::table('staff_specialists')->whereIn('club_id', $ids)->where('ends_at', '>', $now)->update(['ends_at' => $now, 'updated_at' => $now]);
         DB::table('transfer_listings')->whereIn('club_id', $ids)->delete();
+        // [audit 2.6] And no bid or last season's mood: the clubs start level, the pool renews now.
+        DB::table('auction_bids')->whereIn('club_id', $ids)->delete();
+        DB::table('clubs')->whereIn('id', $ids)->update(['morale' => 70, 'winless_run' => 0]);
+        DB::table('leagues')->where('id', $league->id)->update(['pool_renewed_at' => null]);
         DB::table('transfer_offers')->whereIn('from_club_id', $ids)->where('status', 'pending')->update(['status' => 'cancelled', 'updated_at' => $now]);
         DB::table('lineups')->whereIn('club_id', $ids)->delete();
         // The money: the season's balance closes, and the starting budget opens the new one.

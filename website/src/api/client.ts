@@ -51,7 +51,15 @@ const session: Middleware = {
       await ensureCsrf()
       again.headers.set('X-XSRF-TOKEN', cookie('XSRF-TOKEN'))
       again.headers.set('X-Retried', '1')
-      const retried = await fetch(again)
+      // [audit 3.4] The retry's own failure (no network) is told as any other.
+      let retried: Response
+      try {
+        retried = await fetch(again)
+      } catch {
+        const error = asApiError(null)
+        failed(request, error)
+        throw error
+      }
       // [Sprint 77 1.2] The retried tap tells the top bar too, as a first try that went through does.
       if (retried.ok) return changed(request, retried)
       response = retried

@@ -59,6 +59,10 @@ class Alliance
         $now = GameClock::now();
 
         return DB::transaction(function () use ($league, $data, $size, $a, $b, $at, $seed, $teams, $now) {
+            // [audit 2.2] Checked again under the write lock: two taps at once make one tournament.
+            if (DB::table('alliance_tournaments')->where('league_id', $league->id)->whereIn('status', ['pending', 'running'])->exists()) {
+                throw new HttpException(409, 'في الدوري بطولة تحالفات قائمة أو تنتظر الاعتماد.');
+            }
             $id = DB::table('alliance_tournaments')->insertGetId([
                 'league_id' => $league->id, 'season_id' => $league->season->id, 'name' => trim($data['name']), 'status' => 'pending', 'size' => $size,
                 'captain_a' => $a->user_id, 'captain_b' => $b->user_id, 'first_round_at' => $at,
@@ -280,15 +284,21 @@ class Alliance
         if (! $side) {
             throw new HttpException(403, __('القرار لمدربي الفريقين.'));
         }
-        DB::table('alliance_ties')->where('id', $tieId)->whereNull('winner_id')->update([$side => $winner, 'updated_at' => GameClock::now()]);
-        $tie = DB::table('alliance_ties')->where('id', $tieId)->first();
-        // The other team's coach is the computer: his pick is the coach's.
-        $other = $side === 'home_pick' ? 'away' : 'home';
-        $agreed = $tie->home_pick && $tie->away_pick && (int) $tie->home_pick === (int) $tie->away_pick;
-        if ($agreed || ! $coaches[$tie->{$other.'_id'}]) {
-            DB::table('alliance_ties')->where('id', $tieId)->whereNull('winner_id')->update(['winner_id' => $winner, 'updated_at' => GameClock::now()]);
-            self::advance((int) $tie->tournament_id);
-        }
+        // [audit 2.2] Both picks read and written under the write lock: two coaches picking at once still agree, and
+        // the round goes on once.
+        DB::transaction(function () use ($tieId, $side, $winner, $coaches) {
+            DB::table('alliance_ties')->where('id', $tieId)->whereNull('winner_id')->update([$side => $winner, 'updated_at' => GameClock::now()]);
+            $tie = DB::table('alliance_ties')->where('id', $tieId)->first();
+            // The other team's coach is the computer: his pick is the coach's.
+            $other = $side === 'home_pick' ? 'away' : 'home';
+            $agreed = $tie->home_pick && $tie->away_pick && (int) $tie->home_pick === (int) $tie->away_pick;
+            if ($agreed || ! $coaches[$tie->{$other.'_id'}]) {
+                $won = DB::table('alliance_ties')->where('id', $tieId)->whereNull('winner_id')->update(['winner_id' => $winner, 'updated_at' => GameClock::now()]);
+                if ($won === 1) {
+                    self::advance((int) $tie->tournament_id);
+                }
+            }
+        });
     }
 
     /**

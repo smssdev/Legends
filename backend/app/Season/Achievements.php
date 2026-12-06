@@ -67,7 +67,19 @@ class Achievements
         $now = [];
         foreach (self::of($userId) as $b) {
             if ($b['earned'] && ! $b['paid'] && $b['reward'] > 0) {
-                Wallet::post($userId, 'achievement', $b['reward'], "achievement:{$userId}:{$b['key']}", "achievement:{$b['key']}");
+                // [audit 4.2] Paid and told once: two awards at once (two matches ending) send one message.
+                $first = DB::transaction(function () use ($userId, $b) {
+                    $key = "achievement:{$userId}:{$b['key']}";
+                    if (DB::table('wallet_transactions')->where('idempotency_key', $key)->exists()) {
+                        return false;
+                    }
+                    Wallet::post($userId, 'achievement', $b['reward'], $key, "achievement:{$b['key']}");
+
+                    return true;
+                });
+                if (! $first) {
+                    continue;
+                }
                 Inbox::send($userId, 'achievement', ['key' => $b['key'], 'tier' => $b['tier'], 'coins' => $b['reward']]);
                 $now[] = $b['key'];
             }

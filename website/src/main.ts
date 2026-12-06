@@ -11,6 +11,7 @@ import { useSeo } from './lib/seo'
 import './lib/pwa' // the install offer comes early: keep it for our button [Sprint 36]
 import './match/perf' // the smooth mode on weak phones, for the whole app [X30]
 import './lib/theme' // the night or the day look [X56]
+import { safeInternalPath } from './lib/safeUrl'
 import { vueHandler, watchErrors } from './lib/errors'
 
 // The names switch [X40]: $nm, $pn, $cn and $ln in every template, and the dictionary fetched once.
@@ -35,7 +36,9 @@ function freshBuild(path?: string) {
     if (Date.now() - last < 60_000) return false
     sessionStorage.setItem('glm.reloaded', String(Date.now()))
   } catch {}
-  if (path) location.assign(path)
+  // [audit 1.5] Only a path of ours: a crafted //host route never leaves the site.
+  const safe = safeInternalPath(path)
+  if (safe) location.assign(safe)
   else location.reload()
   return true
 }

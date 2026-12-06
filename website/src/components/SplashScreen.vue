@@ -46,7 +46,8 @@ async function check() {
     ok = true
   } catch (e) {
     ok = e instanceof ApiError && e.status > 0 && e.status < 500
-    if (!ok) rebootSession()
+    // [audit 3.4] A slow answer is still coming: the shared /bootstrap is not cut and asked again.
+    if (!ok && !(e instanceof Error && e.message === 'timeout')) rebootSession()
   }
   const rest = MIN_MS - (performance.now() - started)
   if (rest > 0) await new Promise((r) => setTimeout(r, rest))

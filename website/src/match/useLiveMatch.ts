@@ -118,9 +118,12 @@ export function useLiveMatch(d: LiveDeps) {
   /** A break under way or the kick-off still to come: the poll keeps its quick pace. */
   const quickPoll = () => !P.started.value || P.halftime.value || P.windowOn.value || !!P.pause.value
 
+  // [audit 3.2] Left the screen: no request coming back late schedules another poll.
+  let disposed = false
+
   async function poll() {
     clearTimeout(pollTimer)
-    if (P.finished.value) return
+    if (disposed || P.finished.value) return
     let wait = 1000
     try {
       const sent = Date.now()
@@ -137,7 +140,7 @@ export function useLiveMatch(d: LiveDeps) {
         wait = 2000
       } else P.error.value = (e as Error).message
     }
-    if (!P.finished.value) pollTimer = window.setTimeout(poll, wait)
+    if (!disposed && !P.finished.value) pollTimer = window.setTimeout(poll, wait)
   }
 
   /** Back on the page (a locked phone, another tab): catch up at once. */
@@ -281,6 +284,9 @@ export function useLiveMatch(d: LiveDeps) {
   }
 
   function dispose() {
+    disposed = true
+    // [audit 3.2] And the match's channel closes with the screen.
+    sync.leave()
     clearTimeout(caughtTimer)
     clearTimeout(pollTimer)
     d.clock.stop()

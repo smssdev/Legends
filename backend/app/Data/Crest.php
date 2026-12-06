@@ -37,7 +37,8 @@ class Crest
             'chevron' => "<path d='M0 50 L60 84 L120 50 V70 L60 104 L0 70 Z' fill='$secondary' opacity='.55'/>",
             default => '',
         };
-        $code = htmlspecialchars(mb_strtoupper(mb_substr($code, 0, 3)), ENT_XML1);
+        // [audit 4.3] Letters and digits only, and escaped for a quoted attribute too.
+        $code = htmlspecialchars(mb_strtoupper(mb_substr(preg_replace('/[^\p{L}\p{N}]/u', '', $code) ?? '', 0, 3)), ENT_XML1 | ENT_QUOTES);
 
         return "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 134' role='img' aria-label='$code'>"
             ."<defs><clipPath id='$id'><path d='$shape'/></clipPath></defs>"

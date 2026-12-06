@@ -35,12 +35,14 @@ class Chests
     {
         $c = config("game.chests.{$chest}");
         abort_unless($c, 404, __('الصندوق غير موجود.'));
-        $done = DB::table('chest_openings')->where('idempotency_key', $key)->first();
-        if ($done) {
-            return self::view($done);
-        }
+        // [audit 2.1] The key is the account's, and checked inside the transaction (two taps at once open one chest).
+        $key = "{$userId}:{$key}";
 
         return DB::transaction(function () use ($club, $userId, $chest, $c, $key) {
+            $done = DB::table('chest_openings')->where('idempotency_key', $key)->first();
+            if ($done) {
+                return self::view($done);
+            }
             Wallet::pay($userId, (int) $club->league_id, 'chest', (int) $c['coins'], "chest:{$key}", "chest:{$chest}");
             $total = array_sum(array_column($c['table'], 'weight'));
             $roll = random_int(0, $total - 1);

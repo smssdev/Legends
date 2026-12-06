@@ -86,15 +86,24 @@ export const useAuth = defineStore('auth', () => {
     } catch {
       /* the session is gone either way */
     } finally {
-      user.value = null
-      rebootSession()
-      // [Sprint 58 W6] The club board's refresh stops with the account.
-      useBoard().pause()
-      // [Sprint 51 W5] The Assistant Coach's conversation stays with the account, not on a shared device.
-      void import('./bot').then((m) => m.useBot().forget(true))
+      forgetAccount()
     }
+  }
+  /** Nothing of the account stays on this device: signed out, or the account deleted [audit 3.4]. */
+  function forgetAccount() {
+    user.value = null
+    rebootSession()
+    // [Sprint 58 W6] The club board's refresh stops with the account.
+    useBoard().pause()
+    // [audit 3.4] Its wallet, clubs, messages and last league.
+    void import('./wallet').then((m) => m.useWallet().forget())
+    void import('./slot').then((m) => m.useSlot().forget())
+    void import('./inbox').then((m) => m.useInbox().forget())
+    storage.remove('league')
+    // [Sprint 51 W5] The Assistant Coach's conversation stays with the account, not on a shared device.
+    void import('./bot').then((m) => m.useBot().forget(true))
   }
   const set = (u: Account | null) => (user.value = u)
 
-  return { user, loaded, signedIn, unreachable, ready, load, retry, login, register, logout, set }
+  return { user, loaded, signedIn, unreachable, ready, load, retry, login, register, logout, forgetAccount, set }
 })

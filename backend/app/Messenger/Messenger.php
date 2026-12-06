@@ -157,7 +157,11 @@ class Messenger
 
     public static function userFor(string $platform, string $chatId): ?int
     {
-        $id = DB::table('messenger_links')->where('platform', $platform)->where('chat_id', $chatId)->value('user_id');
+        // [audit 4.1] A suspended account plays and writes from the bots no more than from the site: its chat is
+        // nobody's until the suspension is lifted.
+        $id = DB::table('messenger_links')->join('users', 'users.id', '=', 'messenger_links.user_id')
+            ->where('messenger_links.platform', $platform)->where('messenger_links.chat_id', $chatId)->whereNull('users.suspended_at')
+            ->value('messenger_links.user_id');
 
         return $id ? (int) $id : null;
     }

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { safeUrl } from '../../lib/safeUrl'
 // [Sprint 76 W3] «من نحن» and «تواصل معنا» (App\Content\SitePages): who makes the game and how to reach us, the two
 // pages Google AdSense looks for. The contact page lists the channels set on the server, each a link.
 import { api } from '../../api/client'
@@ -32,7 +33,8 @@ const { data, error, retry } = useReading<Page>(
           <ul v-if="data.channels?.length" class="flex flex-wrap gap-3">
             <li v-for="c in data.channels" :key="c.kind">
               <a
-                :href="c.url"
+                v-if="safeUrl(c.url, ['mailto:', 'tel:'])"
+                :href="safeUrl(c.url, ['mailto:', 'tel:']) ?? undefined"
                 target="_blank"
                 rel="noopener noreferrer"
                 class="flex min-h-touch items-center gap-2 rounded-lg border border-text/15 px-4 font-bold hover:border-gold"

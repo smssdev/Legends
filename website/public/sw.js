@@ -38,6 +38,8 @@ self.addEventListener('fetch', (e) => {
   if (url.pathname.startsWith('/auth/')) return
   // [Sprint 15 D1] The app's file downloads as itself, never through the worker (nor saved as a page).
   if (url.pathname.startsWith('/downloads/')) return
+  // [audit 3.3] And the server's other own pages: the email link, Sanctum's cookie.
+  if (url.pathname.startsWith('/email/') || url.pathname.startsWith('/sanctum/')) return
   // Pages: the network first; offline, or the server's error while it restarts for a deploy (502) [X50], the app's
   // shell, which opens the address asked for and says it has no connection.
   if (e.request.mode === 'navigate') {
@@ -45,7 +47,8 @@ self.addEventListener('fetch', (e) => {
       fetch(e.request)
         .then((r) => {
           // [X51] A redirect is the browser's to follow, never replaced by the shell.
-          if (r.type === 'opaqueredirect' || r.redirected || r.ok) return r
+          // [audit 3.3] Only the server down (5xx, a deploy) shows the shell; its 403, 404... are the page's own answer.
+          if (r.type === 'opaqueredirect' || r.redirected || r.status < 500) return r
           return caches.match(SHELL).then((hit) => hit ?? r)
         })
         .catch(() => caches.match(SHELL).then((hit) => hit ?? Response.error())),
@@ -56,7 +59,7 @@ self.addEventListener('fetch', (e) => {
   if (url.pathname.startsWith('/assets/') || url.pathname.startsWith('/fonts/')) {
     e.respondWith(
       caches.match(e.request).then((hit) => hit ?? fetch(e.request).then((r) => {
-        if (r.ok) { const copy = r.clone(); caches.open(VERSION).then((c) => c.put(e.request, copy)) }
+        if (r.status === 200) { const copy = r.clone(); caches.open(VERSION).then((c) => c.put(e.request, copy)) }
         return r
       })),
     )
@@ -92,7 +95,10 @@ self.addEventListener('push', (e) => {
 // The tap: the open tab goes to the screen, or a new one opens on it.
 self.addEventListener('notificationclick', (e) => {
   e.notification.close()
-  const link = new URL(e.notification.data?.link || '/', location.origin).href
+  // [audit 1.5] A tap opens a screen of ours, never another site.
+  let link = new URL(e.notification.data?.link || '/', location.origin)
+  if (link.origin !== location.origin) link = new URL('/', location.origin)
+  link = link.href
   e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((tabs) => {
     const tab = tabs.find((t) => t.url.startsWith(location.origin))
     // [Sprint 51 W2] A tab the worker does not control refuses navigate(): a new window then, never a dead tap.

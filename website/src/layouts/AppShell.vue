@@ -322,7 +322,7 @@ onBeforeUnmount(() => window.clearTimeout(kickoff))
            lists; the older screens scroll inside the frame with the footer at their end. -->
       <div class="shell-page mx-auto w-full max-w-7xl" :class="[route.meta.wide ? 'xl:max-w-[96rem]' : '', route.meta.fit ? 'is-fit' : '']">
         <RouterView v-slot="{ Component, route: r }">
-          <Transition name="page">
+          <Transition name="page" mode="out-in">
             <component :is="Component" :key="r.path" />
           </Transition>
         </RouterView>
@@ -365,7 +365,7 @@ onBeforeUnmount(() => window.clearTimeout(kickoff))
     </header>
     <main class="mx-auto w-full max-w-7xl px-3 py-5 pb-10 md:px-6" :class="route.meta.wide ? 'xl:max-w-[96rem]' : ''">
       <RouterView v-slot="{ Component, route: r }">
-        <Transition name="page">
+        <Transition name="page" mode="out-in">
           <component :is="Component" :key="r.path" />
         </Transition>
       </RouterView>

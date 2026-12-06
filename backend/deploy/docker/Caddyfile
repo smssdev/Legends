@@ -52,6 +52,9 @@ import {$XDG_CONFIG_HOME:/config}/caddy/security-headers.caddy
 			Content-Type "application/vnd.android.package-archive"
 			Content-Disposition "attachment"
 		}
+		# [audit 4.1] An SVG opened on its own runs nothing: the crests and logos are pictures only.
+		@svg path *.svg
+		header @svg Content-Security-Policy "default-src 'none'; style-src 'unsafe-inline'; sandbox"
 		@manifest path *.webmanifest
 		header @manifest Content-Type "application/manifest+json"
 		file_server {

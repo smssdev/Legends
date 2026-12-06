@@ -354,8 +354,13 @@ class MatchRunner
         $pause = $live['pause'] ?? null;
         abort_unless($pause && $pause['until'] > $pause['from'] && ! $live['state']['finished'] && $pause['tick'] === $live['state']['tick'] && GameClock::nowMs() < $live['next_at'], 409, 'لا توقف الآن.');
         $key = "match-ready:{$id}:{$pause['tick']}";
-        $ready = array_values(array_unique([...Cache::get($key, []), $side]));
-        Cache::put($key, $ready, 600);
+        // [Sprint 80, audit engine 8] Both coaches pressing ready at once: one after the other, so neither is lost.
+        $ready = Cache::lock("{$key}:lock", 5)->block(3, function () use ($key, $side) {
+            $ready = array_values(array_unique([...Cache::get($key, []), $side]));
+            Cache::put($key, $ready, 600);
+
+            return $ready;
+        });
         $at = $live['next_at'];
         if (! array_diff($pause['coaches'], $ready)) {
             $at = max(GameClock::nowMs() + 1000, $pause['from']);

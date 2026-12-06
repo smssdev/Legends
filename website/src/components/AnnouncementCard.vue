@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { safeInternalPath, safeUrl } from '../lib/safeUrl'
 // [X54] A developers' announcement as a card, after the owner's picture (2026-10-29), in our colours: the title and its
 // date on top, the wide picture, the text in its paragraphs, and the button across the card (a page of the game opens
 // here, a site in a new tab). The same card on the coaches' page and in the panel's preview.
@@ -25,7 +26,9 @@ const when = computed(() => {
 })
 // The text is the developers' own, in the language they wrote it (not the game's): marked so, for screen readers.
 const lang = computed(() => (/[\u0600-\u06FF]/.test(props.title + props.body) ? 'ar' : 'en'))
-const internal = computed(() => !!props.cta && props.cta.url.startsWith('/'))
+const internal = computed(() => !!props.cta && safeInternalPath(props.cta.url) !== null)
+// [audit 1.5] A link out is http(s) only; anything else shows no button.
+const outUrl = computed(() => (props.cta ? safeUrl(props.cta.url) : null))
 </script>
 
 <template>
@@ -39,7 +42,7 @@ const internal = computed(() => !!props.cta && props.cta.url.startsWith('/'))
     <p v-for="(p, i) in paragraphs" :key="i" class="whitespace-pre-line text-base leading-relaxed">{{ p }}</p>
     <template v-if="cta">
       <RouterLink v-if="internal" :to="cta.url" class="ann-cta">{{ cta.label }}</RouterLink>
-      <a v-else :href="cta.url" target="_blank" rel="noopener noreferrer nofollow" class="ann-cta">{{ cta.label }}</a>
+      <a v-else-if="outUrl" :href="outUrl" target="_blank" rel="noopener noreferrer nofollow" class="ann-cta">{{ cta.label }}</a>
     </template>
   </article>
 </template>

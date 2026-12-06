@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Auth\Sessions;
 use App\Messages\Inbox;
 use App\Models\User;
 use App\Wallet\Wallet;
@@ -51,6 +52,22 @@ class AdminToolsTest extends TestCase
         $this->actingAs($this->admin)->deleteJson("/api/v1/admin/users/{$coach->id}/suspend")->assertOk();
         $this->actingAs($coach->refresh())->getJson('/api/v1/leagues')->assertOk();
         $this->assertSame(['suspend', 'unsuspend'], DB::table('admin_log')->orderBy('id')->pluck('action')->all());
+    }
+
+    public function test_signing_out_everywhere_ends_a_browser_session_kept_outside_the_database(): void
+    {
+        // [audit 1.1] Our server keeps sessions in Redis, where they can't be deleted by account: the epoch ends them.
+        config(['session.driver' => 'array']);
+        $coach = User::factory()->create(['password' => 'secret-pass-1']);
+        $this->postJson('/api/v1/auth/login', ['email' => $coach->email, 'password' => 'secret-pass-1'])->assertOk();
+        $this->getJson('/api/v1/auth/me')->assertOk()->assertJsonPath('user.id', $coach->id);
+        Sessions::forget($coach->id);
+        $this->getJson('/api/v1/auth/me')->assertUnauthorized();
+        $this->app['auth']->forgetGuards();
+        $this->getJson('/api/v1/auth/me')->assertNoContent();
+        // A new sign-in is the account's new epoch.
+        $this->postJson('/api/v1/auth/login', ['email' => $coach->email, 'password' => 'secret-pass-1'])->assertOk();
+        $this->getJson('/api/v1/auth/me')->assertOk();
     }
 
     public function test_a_suspended_app_account_is_kept_out_with_its_bearer_token_too(): void

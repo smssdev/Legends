@@ -3,6 +3,7 @@
 namespace App\Economy;
 
 use App\League\ClubLedger;
+use App\League\MatchPrep;
 use App\Market\Market;
 use App\Market\SquadFloor;
 use App\Market\Transfers;
@@ -58,6 +59,8 @@ class Contracts
         return DB::transaction(function () use ($club, $playerId) {
             $p = DB::table('players')->where('id', $playerId)->where('club_id', $club->id)->first();
             abort_unless($p, 404, __('اللاعب ليس في فريقك.'));
+            // [audit 2.5] Not a player in a match's locked lineup or on the pitch.
+            MatchPrep::assertFree([$playerId]);
             if (DB::table('player_loans')->where('player_id', $playerId)->where('status', 'active')->exists()) {
                 throw new HttpException(409, 'لا يُنهى عقد لاعب معار.');
             }
@@ -71,7 +74,8 @@ class Contracts
             DB::table('training_slots')->where('player_id', $playerId)->delete();
             Transfers::left($playerId, $club->id);
             if ($pay > 0) {
-                ClubLedger::post($club->id, 'contract_release', -$pay, "release:{$club->id}:{$playerId}:{$season->id}", "player:{$playerId}");
+                // [audit 2.5] A spend: the club pays it from its balance, never into debt.
+                ClubLedger::post($club->id, 'contract_release', -$pay, "release:{$club->id}:{$playerId}:{$season->id}", "player:{$playerId}", true);
             }
 
             return $pay;

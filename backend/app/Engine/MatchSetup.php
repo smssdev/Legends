@@ -75,7 +75,15 @@ final class MatchSetup
         }
 
         $players = [];
+        $missing = 0;
         foreach ($starters as $i => $id) {
+            // [Sprint 80, audit engine 7] A club with fewer than eleven fit players at the lock (an empty place in its
+            // sheet): it plays short, as after a red card, and is not left hanging; under seven it ends at once.
+            if ($id === null || ! isset($byId[$id])) {
+                $missing++;
+
+                continue;
+            }
             $p = $byId[$id];
             $p['no'] = $i + 1;
             $p['on'] = true;
@@ -84,6 +92,9 @@ final class MatchSetup
             $players[] = $p;
         }
         foreach ($bench as $j => $id) {
+            if ($id === null || ! isset($byId[$id])) {
+                continue;
+            }
             $p = $byId[$id];
             $p['no'] = 12 + $j;
             $p['on'] = false;
@@ -101,7 +112,7 @@ final class MatchSetup
             'takers' => isset($input['takers']) ? $input['takers'] + AutoPick::takers($players) : AutoPick::takers($players),
             'subs_used' => 0,
             'subs_max' => (int) ($cfg['match']['subs'] ?? 3),
-            'missing' => 0,
+            'missing' => $missing,
             'stats' => array_fill_keys([
                 'attacks', 'builds', 'builds_lost', 'presses_won', 'counters', 'progress', 'chances', 'big_chances',
                 'shots', 'on_target', 'goals', 'corners', 'fouls', 'yellow', 'red', 'offsides', 'saves', 'xg',

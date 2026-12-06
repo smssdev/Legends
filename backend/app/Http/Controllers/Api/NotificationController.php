@@ -73,6 +73,11 @@ class NotificationController extends Controller
             'keys.auth' => 'required|string|max:100',
             'channel' => ['nullable', Rule::in(['webpush'])],
         ]);
+        abort_unless(Push::allowedEndpoint($data['endpoint']), 422, 'عنوان الإشعارات غير معروف.');
+        // [audit 1.3] A browser's subscription moves to another account only from that browser (its own keys).
+        $held = DB::table('push_subscriptions')->where('endpoint', $data['endpoint'])->first();
+        abort_if($held && (int) $held->user_id !== (int) $request->user()->id
+            && ($held->p256dh !== $data['keys']['p256dh'] || $held->auth !== $data['keys']['auth']), 409, 'هذا الاشتراك لحساب آخر.');
         DB::table('push_subscriptions')->upsert([[
             'user_id' => $request->user()->id, 'channel' => 'webpush', 'endpoint' => $data['endpoint'],
             'p256dh' => $data['keys']['p256dh'], 'auth' => $data['keys']['auth'], 'created_at' => $now, 'updated_at' => $now,

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { safeInternalPath } from '../../lib/safeUrl'
 // docs/design/legends-ui: WebLogin, MobileLogin.
 import UiToggle from '../../components/ui/UiToggle.vue'
 import { computed, ref } from 'vue'
@@ -38,7 +39,7 @@ async function submit() {
   error.value = ''
   try {
     await auth.login(email.value.trim(), password.value, remember.value)
-    router.replace(typeof route.query.next === 'string' && route.query.next.startsWith('/') ? route.query.next : '/')
+    router.replace(safeInternalPath(route.query.next) ?? '/')
   } catch (e) {
     const err = asApiError(e)
     errors.value = { email: err.field('email'), password: err.field('password') }

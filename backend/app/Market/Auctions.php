@@ -2,6 +2,7 @@
 
 namespace App\Market;
 
+use App\League\MatchPrep;
 use App\Messages\Inbox;
 use App\Support\GameClock;
 use Illuminate\Support\Carbon;
@@ -58,6 +59,9 @@ class Auctions
 
     public static function bid(int $clubId, int $playerId, int $amount, string $key): array
     {
+        // [audit 2.1] The key is the club's.
+        $key = "{$clubId}:{$key}";
+
         return DB::transaction(function () use ($clubId, $playerId, $amount, $key) {
             $club = DB::table('clubs')->where('id', $clubId)->first();
             if (DB::table('auction_bids')->where('idempotency_key', $key)->exists()) {
@@ -124,7 +128,16 @@ class Auctions
         $playerId = (int) $l->player_id;
         $seller = DB::table('clubs')->where('id', $l->club_id)->first();
         $name = self::playerName($playerId);
-        foreach (DB::table('auction_bids')->where('player_id', $playerId)->orderByDesc('amount')->orderBy('id')->get() as $b) {
+        $bids = DB::table('auction_bids')->where('player_id', $playerId)->orderByDesc('amount')->orderBy('id')->get();
+        // [audit 2.4] The player in a match right now (a locked lineup, on the pitch): the auction waits a few minutes
+        // instead of failing every bid and losing them all.
+        if ($bids->isNotEmpty() && ! MatchPrep::free([$playerId])) {
+            DB::table('transfer_listings')->where('player_id', $playerId)
+                ->update(['auction_ends_at' => GameClock::now()->addMinutes((int) config('game.auctions.retry_minutes', 10))]);
+
+            return false;
+        }
+        foreach ($bids as $b) {
             try {
                 DB::transaction(function () use ($b, $l, $playerId) {
                     $offer = Transfers::offer((int) $b->club_id, (int) $l->club_id, (int) $b->amount, [$playerId], [], "auction:{$b->id}");

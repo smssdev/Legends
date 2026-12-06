@@ -120,5 +120,12 @@ export const useInbox = defineStore('inbox', () => {
   if (typeof document !== 'undefined')
     document.addEventListener('visibilitychange', () => document.visibilityState === 'visible' && userId && count())
 
-  return { unread, messages, more, loaded, error, keepDays, load, read, readAll, remove, follow, count }
+  /** [audit 3.4] Signed out: the last account's messages go. */
+  function forget() {
+    unread.value = 0
+    messages.value = []
+    more.value = false
+    loaded.value = false
+  }
+  return { unread, messages, more, loaded, error, keepDays, load, read, readAll, remove, follow, count, forget }
 })
