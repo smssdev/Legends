@@ -74,6 +74,12 @@ watch(
     quiet()
     if (bot.followed) bot.closing = 'done'
     await bot.start(page.value)
+    // [Sprint 80 U1] Opened by a screen's «اشرح لي»: its question, answered at once.
+    if (bot.explaining) {
+      const q = bot.explaining
+      bot.explaining = null
+      send(q)
+    }
     await nextTick()
     input.value?.focus()
     scroll()

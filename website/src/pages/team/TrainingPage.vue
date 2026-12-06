@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import AskCoach from '../../components/AskCoach.vue'
 // Training (Sprint 27 W1, PLAN 2.8), per the WebTraining and MobileTraining drafts: the four slots with their
 // bars and the countdown to the next session, and the candidates of the chosen line. Every number comes from
 // the server; the countdown reloads when a session is due. "Finish now" waits for the premium coins.
@@ -403,9 +404,7 @@ const TIER = {
 
       <section :aria-label="$t('منشأة التدريب')" class="flex flex-wrap items-center gap-3 rounded-xl ui-card p-4">
         <div class="flex-1">
-          <b class="block">{{ $t('منشأة التدريب') }}</b><span class="text-sm text-text-muted">{{
-            $t('كل مرحلة منها تسرّع التقدم في كل الخانات، وتُطوَّر من صفحة الملعب.')
-          }}</span>
+          <b class="block">{{ $t('منشأة التدريب') }}</b><AskCoach q="كيف تسرّع منشأة التدريب التقدم؟" />
         </div>
         <RouterLink :to="{ name: 'stadium' }" class="grid h-touch place-items-center rounded-md bg-surface-sunk px-4 font-bold text-gold">{{
           $t('إلى الملعب')

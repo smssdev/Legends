@@ -112,8 +112,17 @@ export const useBot = defineStore('bot', () => {
     }
   }
 
+  /** [Sprint 80 U1] «اشرح لي» on a screen: the assistant opens and answers that question (ManagerBot asks it once started). */
+  const explaining = ref<string | null>(null)
+  function explain(question: string) {
+    explaining.value = question
+    open.value = true
+  }
+
   return {
     open,
+    explaining,
+    explain,
     name,
     messages,
     questions,

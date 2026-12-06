@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import AskCoach from '../../components/AskCoach.vue'
 import { REFEREE } from '../../lib/format'
 // The next match (Sprint 17 W1): when and where, the referee once drawn, and the countdown to the lock.
 // After the lock: my frozen sheet (and who came in for an injured starter), and the opponent's eleven,
@@ -245,11 +246,10 @@ const INFO = computed(() => [
               <p class="text-caption text-text-muted">
                 {{
                   match.slot === 2
-                    ? $t(
-                        'جولتك على فترتين ومباراتك في السهرة: تُقفل تشكيلات الجولة وتكتيكاتها كلها معاً قبل الفترة الأولى، ويُجمَّد الفريق كما هو عند القفل حتى صافرتك.',
-                      )
-                    : $t('قبل المباراة بخمس دقائق تُقفل التشكيلة والتكتيك، ويُستبدل أي مصاب أو موقوف تلقائياً بأفضل بديل.')
+                    ? $t('تُقفل تشكيلات الجولة كلها قبل فترتها الأولى.')
+                    : $t('تُقفل التشكيلة والتكتيك قبل المباراة بخمس دقائق.')
                 }}
+                <AskCoach q="ماذا يحدث عند قفل التشكيلة؟" />
               </p>
               <MovePanel
                 v-if="leagueId && match.move && (match.move.pending || match.move.hours.length)"
@@ -371,12 +371,9 @@ const INFO = computed(() => [
             </section>
             <p class="text-caption text-text-muted">
               {{
-                match.slot === 2
-                  ? $t(
-                      'جولتك على فترتين ومباراتك في السهرة: تُقفل تشكيلات الجولة وتكتيكاتها كلها معاً قبل الفترة الأولى، ويُجمَّد الفريق كما هو عند القفل حتى صافرتك.',
-                    )
-                  : $t('قبل المباراة بخمس دقائق تُقفل التشكيلة والتكتيك، ويُستبدل أي مصاب أو موقوف تلقائياً بأفضل بديل.')
+                match.slot === 2 ? $t('تُقفل تشكيلات الجولة كلها قبل فترتها الأولى.') : $t('تُقفل التشكيلة والتكتيك قبل المباراة بخمس دقائق.')
               }}
+              <AskCoach q="ماذا يحدث عند قفل التشكيلة؟" />
             </p>
             <MovePanel
               v-if="leagueId && match.move && (match.move.pending || match.move.hours.length)"

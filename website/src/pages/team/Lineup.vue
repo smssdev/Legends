@@ -339,6 +339,7 @@ const offLine = (i: number) => {
 const listBox = ref<HTMLElement | null>(null)
 const {
   drag,
+  over,
   down,
   cancel: cancelDrag,
   justDragged,
@@ -635,7 +636,7 @@ async function saveCustom() {
                   class="mini-card relative flex flex-col items-center justify-center overflow-hidden rounded-lg border-2 bg-gradient-to-b shadow-lg shadow-shade/50"
                   :class="[
                     MINI[tier(players.get(starters[i]!)!.overall)],
-                    isSelected({ zone: 'slot', index: i }) ? 'ring-4 ring-gold' : '',
+                    isSelected({ zone: 'slot', index: i }) || over === `slot:${i}` ? 'ring-4 ring-gold' : '',
                     players.get(starters[i]!)!.available ? '' : 'opacity-60',
                   ]"
                 >
@@ -689,7 +690,7 @@ async function saveCustom() {
             :data-spot="`bench:${i}`"
             class="list-row bench-row"
             :class="[
-              isSelected({ zone: 'bench', index: i }) ? 'ring-2 ring-gold' : '',
+              isSelected({ zone: 'bench', index: i }) || over === `bench:${i}` ? 'ring-2 ring-gold' : '',
               editing ? 'touch-none' : '',
               players.get(id)!.available ? '' : 'opacity-60',
             ]"

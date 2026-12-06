@@ -3168,4 +3168,15 @@ export const EN: Record<string, string> = {
   // [Sprint 80 L3] The join requests at the league's top.
   '{v0} طلب انضمام ينتظر موافقتك': '{v0} join request(s) waiting for you',
   'كل الطلبات': 'All requests',
+  // [Sprint 80 U1] Shorter screens, the rest from the Assistant Coach.
+  'اشرح لي': 'Explain',
+  'تُقفل تشكيلات الجولة كلها قبل فترتها الأولى.': 'Every lineup of the round locks before its first slot.',
+  'تُقفل التشكيلة والتكتيك قبل المباراة بخمس دقائق.': 'The lineup and tactics lock five minutes before kick-off.',
+  'أي خطة تتفوق على أي خطة': 'Which plan beats which',
+  'مواهب حتى 19 عاماً': 'Talents up to 19',
+  'كيف أختار القائد ومنفذي الكرات الثابتة؟': 'How do I choose the captain and set-piece takers?',
+  'كيف تسرّع منشأة التدريب التقدم؟': 'How does the training facility speed up progress?',
+  'كيف تعمل أكاديمية المواهب؟': 'How does the youth academy work?',
+  'ماذا يحدث عند قفل التشكيلة؟': 'What happens when the lineup locks?',
+  'كيف أقرأ كتاب التكتيك؟': 'How do I read the tactics book?',
 }

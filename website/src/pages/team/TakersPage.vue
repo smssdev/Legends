@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import AskCoach from '../../components/AskCoach.vue'
 // [Sprint 48 T4] The specialists (the owner's screenshots, our own look): the captain and the penalty, free-kick and
 // corner takers, a big card each with the player, his strength and his skill at it, and «تبديل اللاعب» to choose from
 // the whole squad (or leave it to the server: the best of the eleven). Was a row at the foot of the lineup (Sprint 27 W5).
@@ -58,8 +59,8 @@ async function setTaker(role: Role, value: number | null) {
       <header class="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 class="font-display text-3xl font-extrabold">{{ $t('المتخصصون') }}</h1>
-          <p class="text-sm text-text-muted">
-            {{ $t('عيّن قائدك ومنفذي الكرات الثابتة. «تلقائي» يختار الأفضل من الأساسيين في كل مباراة.') }}
+          <p class="flex flex-wrap items-center gap-x-2 text-sm text-text-muted">
+            {{ $t('القائد ومنفذو الكرات الثابتة') }} <AskCoach q="كيف أختار القائد ومنفذي الكرات الثابتة؟" />
           </p>
         </div>
         <RouterLink :to="{ name: 'lineup' }" class="flex h-11 items-center rounded-lg bg-surface px-4 text-sm font-bold">{{
