@@ -144,7 +144,7 @@ class Account {
   final String? locale;
   final String name;
 
-  /// A developer account (Owner-Sizar, Owner-Sliman), shown with the official badge [X11]
+  /// A developer account (Owner-Sizar, Owner-Suliman), shown with the official badge [X11]
   final bool official;
 
   /// [Sprint 21 E2.3] The invite link: coins for each friend who signs up from it and verifies, up to max
@@ -6265,7 +6265,7 @@ class LeagueMembersItemUser {
   final int id;
   final String name;
 
-  /// A developer account (Owner-Sizar, Owner-Sliman) [X11]
+  /// A developer account (Owner-Sizar, Owner-Suliman) [X11]
   final bool? official;
   final String? username;
 

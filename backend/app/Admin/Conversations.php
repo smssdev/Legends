@@ -10,7 +10,7 @@ use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 
 /**
- * The developers' conversations with the coaches [Sprint 21 E7.7]: an official account (Owner-Sizar, Owner-Sliman)
+ * The developers' conversations with the coaches [Sprint 21 E7.7]: an official account (Owner-Sizar, Owner-Suliman)
  * writes to any coach from the admin panel, the coach answers from the game, and every developer sees the thread.
  * Each message a developer sends also lands in the coach's inbox (and phone) with the official badge.
  */
@@ -33,7 +33,7 @@ class Conversations
     /** A developer writes to a coach: the thread, and the coach's inbox with the official badge. */
     public static function fromTeam(User $admin, User $coach, string $body): void
     {
-        abort_unless(Username::official($admin->username), 403, 'التواصل من حسابات المطورين الرسمية فقط (Owner-Sizar أو Owner-Sliman).');
+        abort_unless(Username::official($admin->username), 403, 'التواصل من حسابات المطورين الرسمية فقط (Owner-Sizar أو Owner-Suliman).');
         DB::table('support_messages')->insert(['user_id' => $coach->id, 'admin_id' => $admin->id, 'body' => $body, 'created_at' => GameClock::now()]);
         Inbox::send($coach->id, 'official_message', ['body' => mb_substr($body, 0, 300), 'from' => $admin->name, 'username' => self::shown($admin->username)]);
     }

@@ -565,11 +565,16 @@ return [
         // digits), so "modric" stays free. The developers' names are given by the admin only, with the official badge.
         'blocked_words' => ['owner', 'admin', 'support', 'moderator', 'official', 'legends', 'system', 'staff', 'developer'],
         'blocked_names' => ['mod', 'dev', 'gm', 'root', 'help', 'team'],
-        // [Sprint 21 E2.6] The owner's names for the developers, fixed for good: Owner-Sizar and Owner-Sliman.
-        'official_usernames' => ['Owner-Sizar', 'Owner-Sliman'],
+        // [Sprint 21 E2.6] The owner's names for the developers, fixed for good. [Sprint 80 A1, the owner 2026-12-06]
+        // Owner-Suliman (was Owner-Sliman: that account takes the new name at its next sign-in) and Owner-Sizar, each a
+        // full admin no one can narrow (OfficialAccounts).
+        'official_usernames' => ['Owner-Sizar', 'Owner-Suliman'],
+        // The names they wore before, still theirs (the badge, and no one else may take them).
+        'former_official_usernames' => ['Owner-Sliman'],
         // Each developer's Gmail, on the server only: the confirmed address takes its name and the admin panel. The
         // old keys (OWNER_HAMZA_EMAIL, OWNER_SOLIMAN_EMAIL) still work, so the server needs no change.
-        'official_emails' => ['Owner-Sizar' => env('OWNER_SIZAR_EMAIL', env('OWNER_HAMZA_EMAIL')), 'Owner-Sliman' => env('OWNER_SLIMAN_EMAIL', env('OWNER_SOLIMAN_EMAIL'))]],
+        'official_emails' => ['Owner-Sizar' => env('OWNER_SIZAR_EMAIL', env('OWNER_HAMZA_EMAIL')),
+            'Owner-Suliman' => env('OWNER_SULIMAN_EMAIL', env('OWNER_SLIMAN_EMAIL', env('OWNER_SOLIMAN_EMAIL')))]],
     // The home server's health check every minute, with an alert on the phones by ntfy [PLAN 2.19, Sprint 21 B2].
     // Each phone subscribes to the topic in the ntfy app; no topic, no alert (the check still runs).
     'monitoring' => [

@@ -10493,7 +10493,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Give a developer's account a reserved name (Owner-Sizar, Owner-Sliman) and its badge [X11] */
+        /** Give a developer's account a reserved name (Owner-Sizar, Owner-Suliman) and its badge [X11] */
         post: {
             parameters: {
                 query?: never;
@@ -10507,7 +10507,7 @@ export interface paths {
                 content: {
                     "application/json": {
                         /** @enum {string} */
-                        name: "Owner-Sizar" | "Owner-Sliman";
+                        name: "Owner-Sizar" | "Owner-Suliman";
                     };
                 };
             };
@@ -15131,7 +15131,7 @@ export interface components {
                     name: string;
                     username?: string | null;
                     avatar_url?: string | null;
-                    /** @description A developer account (Owner-Sizar, Owner-Sliman) [X11] */
+                    /** @description A developer account (Owner-Sizar, Owner-Suliman) [X11] */
                     official?: boolean;
                     /** @description [Sprint 21 E2.5] A verified account */
                     verified?: boolean;
@@ -17149,7 +17149,7 @@ export interface components {
             name: string;
             /** @description English letters only, lower case */
             username: string;
-            /** @description A developer account (Owner-Sizar, Owner-Sliman), shown with the official badge [X11] */
+            /** @description A developer account (Owner-Sizar, Owner-Suliman), shown with the official badge [X11] */
             official: boolean;
             /** @description The picture (GET /users/{id}/avatar, or Google's [UP5]), null without one */
             avatar_url: string | null;

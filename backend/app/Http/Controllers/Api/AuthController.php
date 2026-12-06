@@ -130,7 +130,7 @@ class AuthController extends Controller
             'locale' => ['sometimes', 'string', Rule::in(SetLocale::LOCALES)],
             'coach_look' => ['sometimes', 'string', Rule::in(config('game.characters.looks'))],
         ]);
-        // [Sprint 21 E2.6] A developer's name (Owner-Sizar, Owner-Sliman) stays as it is.
+        // [Sprint 21 E2.6] A developer's name (Owner-Sizar, Owner-Suliman) stays as it is.
         if (isset($data['username']) && Username::official($user->username) && strtolower($data['username']) !== $user->username) {
             throw ValidationException::withMessages(['username' => 'اسم حساب المطور ثابت ولا يتغير.']);
         }

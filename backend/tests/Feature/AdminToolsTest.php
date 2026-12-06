@@ -21,7 +21,7 @@ class AdminToolsTest extends TestCase
     {
         parent::setUp();
         $this->admin = User::factory()->create(['name' => 'سليمان', 'role' => 'admin']);
-        $this->admin->forceFill(['username' => 'owner-sliman'])->save();
+        $this->admin->forceFill(['username' => 'owner-suliman'])->save();
         // The panel is the site's: a request from it carries a session (Sanctum's stateful domains).
         $this->withHeader('Referer', config('app.url'));
     }
@@ -31,7 +31,7 @@ class AdminToolsTest extends TestCase
         $karim = User::factory()->create(['name' => 'Karim Adel', 'username' => 'karim']);
         User::factory()->create(['name' => 'Omar', 'username' => 'omar']);
         $all = $this->actingAs($this->admin)->getJson('/api/v1/admin/users')->assertOk()->json();
-        $this->assertSame(['owner-sliman'], array_column($all['admins'], 'username'));
+        $this->assertSame(['owner-suliman'], array_column($all['admins'], 'username'));
         $this->assertCount(2, $all['users']);
         $this->getJson('/api/v1/admin/users?q='.$karim->account_no)->assertJsonCount(1, 'users')->assertJsonPath('users.0.username', 'karim')
             ->assertJsonPath('users.0.account_no', $karim->account_no);
@@ -127,7 +127,7 @@ class AdminToolsTest extends TestCase
         $coach = User::factory()->create();
         $this->actingAs($this->admin)->postJson('/api/v1/admin/announcements', ['title' => 'تحديث جديد', 'body' => 'أضفنا أخبار الدوري.'])->assertCreated()->assertJsonPath('sent', 2);
         $this->getJson('/api/v1/admin/announcements')->assertOk()->assertJsonPath('announcements.0.title', 'تحديث جديد')
-            ->assertJsonPath('announcements.0.body', 'أضفنا أخبار الدوري.')->assertJsonPath('announcements.0.sender.username', 'Owner-Sliman')->assertJsonPath('announcements.0.sent', 2);
+            ->assertJsonPath('announcements.0.body', 'أضفنا أخبار الدوري.')->assertJsonPath('announcements.0.sender.username', 'Owner-Suliman')->assertJsonPath('announcements.0.sent', 2);
         $this->assertSame(1, DB::table('messages')->where('user_id', $coach->id)->where('type', 'announcement')->count());
     }
 
@@ -137,7 +137,7 @@ class AdminToolsTest extends TestCase
         $other = User::factory()->create(['role' => 'admin']);
         $this->actingAs($other)->postJson("/api/v1/admin/conversations/{$coach->id}", ['body' => 'أهلاً'])->assertForbidden();
         $this->actingAs($this->admin)->postJson("/api/v1/admin/conversations/{$coach->id}", ['body' => 'أهلاً كريم، كيف نساعدك؟'])->assertOk()
-            ->assertJsonPath('messages.0.sender.username', 'Owner-Sliman');
+            ->assertJsonPath('messages.0.sender.username', 'Owner-Suliman');
         $this->assertSame('official_message', DB::table('messages')->where('user_id', $coach->id)->value('type'));
         $this->actingAs($coach)->getJson('/api/v1/support')->assertOk()->assertJsonPath('messages.0.from_team', true)
             // [Sprint 59 F1] The fields the app reads through its generated model (openapi.yaml).

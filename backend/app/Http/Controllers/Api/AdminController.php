@@ -271,13 +271,14 @@ class AdminController extends Controller
             'days' => (int) config('game.account.verify_code_days')]);
     }
 
-    /** Gives a developer's account one of the reserved names (Owner-Sizar, Owner-Sliman) and its badge [X11]. */
+    /** Gives a developer's account one of the reserved names (Owner-Sizar, Owner-Suliman) and its badge [X11]. */
     public function official(Request $request, User $user): JsonResponse
     {
         $this->fullAdmin($request);
         $name = (string) $request->validate(['name' => ['required', 'string', Rule::in(config('game.account.official_usernames'))]])['name'];
         abort_if(Username::taken($name, $user->id), 409, 'هذا الاسم الرسمي لحساب آخر.');
-        $user->forceFill(['username' => strtolower($name)])->save();
+        // [Sprint 80 A1] The official name is the whole panel: an admin with no scope.
+        $user->forceFill(['username' => strtolower($name), 'role' => 'admin', 'admin_scope' => null])->save();
         $this->log($request, 'official', $user, $name);
 
         return response()->json(['user' => $user->toAccount()]);
@@ -287,7 +288,7 @@ class AdminController extends Controller
     public function announce(Request $request): JsonResponse
     {
         $from = $request->user();
-        abort_unless(Username::official($from->username), 403, 'الإعلانات من حسابات المطورين الرسمية فقط (Owner-Sizar أو Owner-Sliman).');
+        abort_unless(Username::official($from->username), 403, 'الإعلانات من حسابات المطورين الرسمية فقط (Owner-Sizar أو Owner-Suliman).');
         // [X54] A card: an optional wide picture, and an optional button to a page of the game (/...) or a site (https).
         $data = $request->validate(['title' => ['required', 'string', 'max:120', new NotJunk], 'body' => ['required', 'string', 'max:2000', new NotJunk],
             'image' => ['nullable', 'image', 'mimes:jpeg,png,webp,gif', 'max:'.config('game.announcements.image_max_kb')],
@@ -450,6 +451,8 @@ class AdminController extends Controller
         abort_unless($request->user()->admin_scope === null, 403, 'تحديد صلاحيات المشرفين للمدير الكامل فقط.');
         abort_unless($user->isAdmin(), 422, 'الحساب ليس مشرفاً.');
         abort_if($user->id === $request->user()->id, 422, 'لا تغيّر صلاحياتك بنفسك.');
+        // [Sprint 80 A1] The developers' accounts keep the whole panel.
+        abort_if(Username::official($user->username), 409, 'حسابات المطورين صلاحياتها كاملة دائماً.');
         $scope = $request->validate(['scope' => ['nullable', 'in:'.implode(',', array_keys(config('game.admin.scopes')))]])['scope'] ?? null;
         $user->forceFill(['admin_scope' => $scope])->save();
         $this->log($request, 'scope', $user, $scope ?? 'full');

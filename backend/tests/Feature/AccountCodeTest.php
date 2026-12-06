@@ -169,10 +169,10 @@ class AccountCodeTest extends TestCase
     public function test_a_developers_name_is_fixed(): void
     {
         $dev = User::factory()->create();
-        $dev->forceFill(['username' => 'owner-sliman', 'role' => 'admin'])->save();
-        $this->actingAs($dev)->getJson('/api/v1/auth/me')->assertJsonPath('user.username', 'owner-sliman')->assertJsonPath('user.official', true);
+        $dev->forceFill(['username' => 'owner-suliman', 'role' => 'admin'])->save();
+        $this->actingAs($dev)->getJson('/api/v1/auth/me')->assertJsonPath('user.username', 'owner-suliman')->assertJsonPath('user.official', true);
         $this->patchJson('/api/v1/auth/me', ['username' => 'sliman'])->assertStatus(422)->assertJsonPath('errors.username.0', 'اسم حساب المطور ثابت ولا يتغير.');
         $this->patchJson('/api/v1/auth/me', ['name' => 'سليمان'])->assertOk();
-        $this->assertSame('owner-sliman', $dev->fresh()->username);
+        $this->assertSame('owner-suliman', $dev->fresh()->username);
     }
 }

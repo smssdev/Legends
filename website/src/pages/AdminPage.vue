@@ -309,7 +309,7 @@ const makeOfficial = (id: number, name: string) =>
   run(async () => {
     await api.POST('/admin/users/{user}/official', {
       params: { path: { user: id } },
-      body: { name: name as 'Owner-Sizar' | 'Owner-Sliman' },
+      body: { name: name as 'Owner-Sizar' | 'Owner-Suliman' },
     })
     notice.value = t('صار اسم الحساب {v0}.', { v0: name })
     await loadUsers()
@@ -903,7 +903,7 @@ onMounted(load)
               >
                 <option value="">{{ $t('اسم رسمي') }}</option>
                 <option>Owner-Sizar</option>
-                <option>Owner-Sliman</option>
+                <option>Owner-Suliman</option>
               </select>
               <template v-if="u.role !== 'admin'">
                 <button
@@ -1022,7 +1022,7 @@ onMounted(load)
           <section :aria-label="$t('إعلان جديد')" class="flex flex-col gap-2 rounded-xl bg-surface p-4">
             <h2 class="font-display text-lg font-bold">{{ $t('إعلان جديد لكل اللاعبين') }}</h2>
             <p class="text-xs text-text-muted">
-              {{ $t('يُرسل من حسابك الرسمي (Owner-Sizar أو Owner-Sliman) بشارته، ويصل رسالة وإشعاراً لكل الحسابات.') }}
+              {{ $t('يُرسل من حسابك الرسمي (Owner-Sizar أو Owner-Suliman) بشارته، ويصل رسالة وإشعاراً لكل الحسابات.') }}
             </p>
             <input
               v-model="annTitle"
