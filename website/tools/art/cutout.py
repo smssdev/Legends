@@ -3,6 +3,11 @@
 WebP of the game's size, its figure standing on the bottom edge, so it drops in where the old one was.
 
     python3 tools/art/cutout.py SOURCE OUT.webp [--size 340x442] [--quality 86]
+    python3 tools/art/cutout.py SHEET 'c2-{}.webp' --grid 3x3 --names idle,joy,cheer,angry,worried,sad,surprise,think,sleep
+
+With --grid the source is a sheet of equal cells (columns x rows, read left to right then top to bottom), one figure in
+each, and every cell becomes its own picture named by --names in the out pattern. One sheet keeps every mood at the
+same size, which separate pictures from Gemini do not.
 
 The magenta is keyed out by how magenta each pixel is (the lower of red and blue above green), with a soft edge, and the
 magenta that bled into the figure's edge is taken out of it (despill). Nothing else in the picture changes.
@@ -42,6 +47,20 @@ if __name__ == '__main__':
     p.add_argument('out')
     p.add_argument('--size', default='340x442')
     p.add_argument('--quality', type=int, default=86)
+    p.add_argument('--grid', help='COLSxROWS: the source is a sheet of equal cells')
+    p.add_argument('--names', help='comma-separated, one per cell, put in the {} of OUT')
     o = p.parse_args()
     w, h = (int(v) for v in o.size.split('x'))
-    fit(key(Image.open(o.src)), w, h).save(o.out, 'WEBP', quality=o.quality, method=6)
+    src = Image.open(o.src)
+    if not o.grid:
+        fit(key(src), w, h).save(o.out, 'WEBP', quality=o.quality, method=6)
+    else:
+        cols, rows = (int(v) for v in o.grid.split('x'))
+        names = o.names.split(',')
+        assert len(names) == cols * rows, f'{cols * rows} cells, {len(names)} names'
+        cw, ch = src.width / cols, src.height / rows
+        for i, name in enumerate(names):
+            c, r = i % cols, i // cols
+            cell = src.crop((round(c * cw), round(r * ch), round((c + 1) * cw), round((r + 1) * ch)))
+            fit(key(cell), w, h).save(o.out.format(name), 'WEBP', quality=o.quality, method=6)
+            print(o.out.format(name), cell.size)
