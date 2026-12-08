@@ -17,7 +17,7 @@ import Icon from '../../components/Icon.vue'
 import UiDialog from '../../components/ui/UiDialog.vue'
 import LineBadge from '../../components/ui/LineBadge.vue'
 import UiChip from '../../components/ui/UiChip.vue'
-import { fitnessTone, money, type Line } from '../../lib/format'
+import { ovrTier, fitnessTone, money, type Line } from '../../lib/format'
 import { ATTRIBUTES, barColor, type SquadPlayer } from './team'
 
 const props = defineProps<{ player: SquadPlayer; sell?: boolean }>()
@@ -111,7 +111,7 @@ const ROLE = { starter: 'أساسي', bench: 'احتياط', reserve: 'خارج 
             </p>
           </div>
           <div class="flex flex-col items-center gap-1">
-            <span class="font-numbers text-5xl font-bold text-gold">{{ player.overall }}</span>
+            <span class="ovr size-16 text-4xl" :class="ovrTier(player.overall)">{{ player.overall }}</span>
             <LineBadge :line="player.line as Line" />
           </div>
         </div>
