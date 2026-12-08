@@ -74,7 +74,7 @@
           :teams="teams"
           :seed="view.seed"
           :kickoff="view.kickoff_at"
-          :looks="view.coach_looks"
+          :looks="touchline"
           :speed="live ? 1 : speed"
           :minute="minuteText"
           :score="score"
@@ -143,14 +143,14 @@
       </section>
       <!-- [Sprint 26 W6] The coaches on the touchline, each in his own look, feeling the minute as the server says. -->
       <div
-        v-if="view.coach_looks && Object.keys(view.coach_looks).length"
+        v-if="touchline"
         class="match-looks pointer-events-none flex items-end justify-between gap-2 px-1"
         :aria-label="$t('المدربان على الخط')"
       >
         <template v-for="s in ['home', 'away'] as const" :key="s">
-          <span v-if="view.coach_looks[s]" class="flex items-end gap-1" :class="s === 'away' ? 'flex-row-reverse text-end' : ''">
+          <span class="flex items-end gap-1" :class="s === 'away' ? 'flex-row-reverse text-end' : ''">
             <Character
-              :model="view.coach_looks[s]!"
+              :model="touchline[s] as Model"
               :mood="moods[s]"
               three
               class="w-16 md:w-20"
@@ -160,7 +160,6 @@
               ><bdi>{{ view.coaches?.[s] ?? $nm(view.clubs[s].name) }}</bdi></small
             >
           </span>
-          <span v-else />
         </template>
       </div>
       <!-- [Sprint 64 W1] The new coach's first match: the assistant at its three moments, a skip, then a club. -->
@@ -284,7 +283,8 @@ import UnityScene from '../components/match/UnityScene.vue'
 import { unitySetup, withUnity, type UnityPitch } from '../match/unity/bridge'
 import { tier } from '../match/perf'
 import { theme } from '../lib/theme'
-import { useViewing } from '../match/viewing'
+import { onTouchline, useViewing } from '../match/viewing'
+import type { Model } from '../components/characters/art'
 import { useMatchAudio } from '../match/useMatchAudio'
 import { useMatchClock } from '../match/useMatchClock'
 import { useWakeLock } from '../match/useWakeLock'
@@ -369,6 +369,8 @@ const social = useMatchSocial({
   sideName: (side) => view.value?.coaches?.[side] ?? view.value?.clubs[side].name ?? '',
   pop: () => audio.sound.pop(),
 })
+// [Sprint 82 A4] The touchline's coaches, the computer's side as C0 (the web's drawing only).
+const touchline = computed(() => onTouchline(view.value?.coach_looks))
 // [Sprint 65 W7] What matters in the picture, said to a screen reader as it lands (the region under the stage).
 const { said } = useMatchAnnouncer({
   feed: P.feed,

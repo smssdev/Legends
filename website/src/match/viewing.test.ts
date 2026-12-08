@@ -5,7 +5,7 @@ const patch = vi.hoisted(() => vi.fn())
 vi.mock('../api/client', () => ({ api: { PATCH: patch } }))
 
 import { useAuth } from '../stores/auth'
-import { useViewing } from './viewing'
+import { onTouchline, useViewing } from './viewing'
 
 describe('viewing', () => {
   beforeEach(() => {
@@ -34,5 +34,10 @@ describe('viewing', () => {
     await v.save({ coach_look: 'C2' })
     expect(patch).toHaveBeenCalledWith('/auth/me', { body: { coach_look: 'C2' } })
     expect([v.playing.value, v.coachLook.value]).toEqual(['cartoon', 'C2'])
+  })
+  it('draws the side no person coaches as the computer coach C0 (Sprint 82 A4)', () => {
+    expect(onTouchline({ home: 'C3', away: null })).toEqual({ home: 'C3', away: 'C0' })
+    expect(onTouchline({ away: 'C2' })).toEqual({ home: 'C0', away: 'C2' })
+    expect(onTouchline(undefined)).toBeNull()
   })
 })

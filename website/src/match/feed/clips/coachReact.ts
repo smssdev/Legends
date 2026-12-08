@@ -5,7 +5,8 @@ import { K, type SceneData, ease, el, sa, seg } from '../kit'
 import { cam, ref, stage } from '../stage'
 
 // A coach on his touchline in his mood (the server's), the approved 3D model of his look (C1 to C3, Sprint 26):
-// his joy at a goal, his anger at a goal against or a red card, his worry at a chance missed.
+// his joy at a goal, his anger at a goal against or a red card, his worry at a chance missed. [Sprint 82] The painted
+// moods (Gemini, cut by tools/art/cutout.py), and C0 for the computer's side (viewing.ts onTouchline).
 export function coachReact(e: SceneData) {
   const svg = stage(e.side),
     w = svg.world
@@ -13,7 +14,7 @@ export function coachReact(e: SceneData) {
   el('rect', { x: 60, y: 168, width: 520, height: 12, rx: 4, fill: '#0B1626' }, w)
   el('rect', { x: 60, y: 166, width: 520, height: 3, fill: 'rgba(200,215,235,.4)' }, w)
   el('path', { d: 'M100 300 H540', stroke: 'rgba(255,255,255,.7)', 'stroke-width': 2, 'stroke-dasharray': '8 6' }, w)
-  const look = e.look && ['C1', 'C2', 'C3'].includes(e.look) ? e.look : 'C1',
+  const look = e.look && ['C0', 'C1', 'C2', 'C3'].includes(e.look) ? e.look : 'C1',
     mood = e.mood ?? 'joy'
   const img = el(
     'image',

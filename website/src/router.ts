@@ -32,6 +32,13 @@ export const router = createRouter({
         },
         // Sprint 37: the admin panel (the admin only, after the two-step code)
         { path: 'admin', name: 'admin', component: () => import('./pages/AdminPage.vue'), meta: { auth: true, admin: true } },
+        // [Sprint 82 A6] The painted broadcast's gallery: the panel on its section.
+        {
+          path: 'admin/art',
+          name: 'admin-art',
+          component: () => import('./pages/AdminPage.vue'),
+          meta: { auth: true, admin: true, section: 'art' },
+        },
         // Sprint 34: the coins wallet and the shop
         { path: 'wallet', name: 'wallet', component: () => import('./pages/WalletPage.vue'), meta: { auth: true } },
         // [Sprint 43 W2] The store: packages and timed offers, ordered by WhatsApp.

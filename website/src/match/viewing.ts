@@ -9,6 +9,16 @@ import { siteConfig } from '../lib/session'
 export type MatchView = 'cartoon' | 'unity'
 /** [Sprint 26 W7] The coach on the touchline: the three approved looks (README section 0). */
 export type CoachLook = 'C1' | 'C2' | 'C3'
+/**
+ * [Sprint 82 A4] The coaches drawn on the touchline: a side the server gives no look (no person coaches it, the
+ * computer does) is drawn as C0, the computer's coach. The web's drawing only: director.ts and Unity still get the
+ * server's looks as they are. No looks at all (an old match) stays none.
+ */
+export function onTouchline<T extends Partial<Record<'home' | 'away', string | null>>>(
+  looks: T | null | undefined,
+): Record<'home' | 'away', string> | null {
+  return looks ? { home: looks.home ?? 'C0', away: looks.away ?? 'C0' } : null
+}
 export const COACH_LOOKS: { id: CoachLook; name: string }[] = [
   { id: 'C1', name: 'مدرب ببدلة' },
   { id: 'C2', name: 'مدرب بالتراك سوت' },

@@ -7,9 +7,13 @@ import { api } from '../../api/client'
 import type { MatchView, Side } from '../../api/sim'
 import { countdown, useNow } from '../../lib/clock'
 import Character from '../characters/Character.vue'
+import type { Model } from '../characters/art'
+import { onTouchline } from '../../match/viewing'
 import UiButton from '../ui/UiButton.vue'
 
 const props = defineProps<{ view: MatchView }>()
+// [Sprint 82 A4] The computer's side waits as C0.
+const looks = computed(() => onTouchline(props.view.coach_looks))
 const emit = defineEmits<{ chat: [] }>()
 const now = useNow()
 const split = ref<{ home: number; draw: number; away: number } | null>(null)
@@ -36,7 +40,7 @@ const sides: Side[] = ['home', 'away']
       }}</b>
       <div class="waiting-sides">
         <div v-for="s in sides" :key="s" class="waiting-side">
-          <Character v-if="view.coach_looks?.[s]" :model="view.coach_looks[s]!" mood="think" class="waiting-coach" />
+          <Character v-if="looks" :model="looks[s] as Model" mood="think" class="waiting-coach" />
           <b
             ><bdi>{{ $nm(view.clubs[s].name) }}</bdi></b
           >

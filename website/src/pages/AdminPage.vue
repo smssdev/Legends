@@ -16,6 +16,8 @@ import { statusLabel } from '../lib/statuses'
 import DataEditor from './admin/DataEditor.vue'
 import StoreAdmin from './admin/StoreAdmin.vue'
 import AppReleasesAdmin from './admin/AppReleasesAdmin.vue'
+import ArtGallery from './admin/ArtGallery.vue'
+import { useRoute } from 'vue-router'
 import AnnouncementCard from '../components/AnnouncementCard.vue'
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { api, asApiError, ensureCsrf } from '../api/client'
@@ -126,6 +128,8 @@ const SECTIONS = {
   chat: { label: 'الجروبات', icon: 'chat' },
   // [Sprint 30 G6] The groups' moderation queue.
   reports: { label: 'البلاغات', icon: 'chat' },
+  // [Sprint 82 A6] The painted broadcast's gallery (/admin/art).
+  art: { label: 'معرض الرسوم', icon: 'stadium' },
 } as const
 // [Sprint 30 G6] Each section's path on the server, for an admin with a scope (the server says which it opens).
 const PATHS: Record<string, string> = { houseAds: 'house-ads', appReleases: 'app-releases', clientErrors: 'client-errors' }
@@ -134,6 +138,7 @@ const sectionsShown = computed(() =>
 )
 type Section = keyof typeof SECTIONS
 const tab = ref<Section>('overview')
+const route = useRoute()
 
 const overview = ref<any>(null)
 const activity = ref<any>(null)
@@ -229,7 +234,8 @@ async function run(fn: () => Promise<void>) {
 const load = () =>
   run(async () => {
     state.value = (await api.GET('/admin/access')).data!
-    if (open.value) await show('overview')
+    // [Sprint 82 A6] /admin/art opens on its section.
+    if (open.value) await show((route.meta.section as Section | undefined) ?? 'overview')
   })
 
 async function show(s: Section) {
@@ -635,6 +641,7 @@ onMounted(load)
       <div class="flex min-w-0 flex-col gap-4">
         <!-- The overview: deploy safety, the counts, and the email test. -->
         <FunnelPanel v-if="tab === 'funnel'" />
+        <ArtGallery v-if="tab === 'art'" />
         <ClientErrorsPanel v-if="tab === 'clientErrors'" />
         <!-- [Sprint 74 P2] Under the errors: how smoothly the app drew on the phones. -->
         <ClientFramesPanel v-if="tab === 'clientErrors'" />
