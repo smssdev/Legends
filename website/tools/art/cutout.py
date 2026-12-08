@@ -26,9 +26,10 @@ def key(img: Image.Image) -> Image.Image:
 
 
 def fit(img: Image.Image, w: int, h: int) -> Image.Image:
-    box = img.getchannel('A').point(lambda v: 255 if v > 24 else 0).getbbox()
-    fig = img.crop(box)
-    s = min(w / fig.width, h * 0.97 / fig.height)
+    # The whole painted frame is scaled, not the figure's box: every mood is painted in the same frame (the first one
+    # is attached as its reference), so the head keeps its size and place when the mood changes.
+    fig = img
+    s = min(w / fig.width, h / fig.height)
     fig = fig.resize((max(1, round(fig.width * s)), max(1, round(fig.height * s))), Image.LANCZOS)
     out = Image.new('RGBA', (w, h), (0, 0, 0, 0))
     out.alpha_composite(fig, ((w - fig.width) // 2, h - fig.height))
