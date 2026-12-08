@@ -447,6 +447,9 @@ const INFO = computed(() => [
 }
 .nm-cd {
   font-size: var(--text-title);
+  /* [Sprint 81 R5] The lock's countdown is the stadium's scoreboard: a lit edge and the digits glowing. */
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-ring) 35%, transparent);
+  text-shadow: 0 0 14px color-mix(in srgb, var(--color-ring) 60%, transparent);
 }
 /* A phone held sideways is short: the discs smaller, the coaches' names left to the cards behind. */
 @media (max-height: 450px) {

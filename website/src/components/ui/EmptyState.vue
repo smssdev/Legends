@@ -17,7 +17,10 @@ defineProps<{ icon: keyof typeof PATHS; title: string; text?: string; cta?: { la
         ><Icon :name="icon" :size="18"
       /></span>
     </span>
-    <h2 class="font-display text-lg font-extrabold">{{ $t(title) }}</h2>
+    <!-- Not .font-display on the h2: the cards' section tick (style.css) is for a section's title, not this one. -->
+    <h2 class="text-lg font-extrabold">
+      <span class="font-display">{{ $t(title) }}</span>
+    </h2>
     <p v-if="text" class="max-w-sm text-sm text-text-muted">{{ $t(text) }}</p>
     <!-- [Sprint 30 P10] Or a button of the page's own (a dialog, not a link). -->
     <slot />
