@@ -85,6 +85,16 @@ export function stadium(id: string, c: string, home: string) {
   return { defs: txt.defs.replaceAll('@', id), body: txt.body.replaceAll('@', id) }
 }
 
+// [Sprint 83] The boards behind the goal carry the game's name (the owner's, 2026-12-08): GLM behind the goal and at
+// the edges, the full name between them.
+const BOARDS: [number, string][] = [
+  [-40, 'GLM'],
+  [120, 'GAME LEGEND MANAGER'],
+  [320, 'GLM'],
+  [520, 'GAME LEGEND MANAGER'],
+  [700, 'GLM'],
+]
+
 // The stage: a night stadium, the pitch in perspective, boards behind the goal, the team's light.
 // Everything that the camera moves sits in svg.world; titles and flashes go on top of it.
 export function stage(side: Side) {
@@ -102,7 +112,7 @@ export function stage(side: Side) {
   </defs>
   <rect width="640" height="340" fill="#0B1A3A"/>
   <g data-world="1">${st.body}
-  ${[60, 220, 380, 540].map((x) => `<text x="${x}" y="134" font-family="Tajawal, sans-serif" font-weight="800" font-size="10" letter-spacing="3" fill="#FFD36B" opacity=".8">LEGENDS</text>`).join('')}
+  ${BOARDS.map(([x, w]) => `<text x="${x}" y="134" text-anchor="middle" font-family="Tajawal, sans-serif" font-weight="800" font-size="10" letter-spacing="3" fill="#FFD36B" opacity=".8">${w}</text>`).join('')}
   </g>
   <rect width="640" height="340" fill="url(#${id}c)" pointer-events="none"/>${RAIN ? `<style>.rain{animation:rainfall .5s linear infinite}@keyframes rainfall{to{transform:translate(-5px,30px)}}@media (prefers-reduced-motion:reduce){.rain{animation:none}}</style><g class="rain" stroke="rgba(200,215,235,.45)" stroke-width="1.1">${Array.from({ length: SMOOTH ? 30 : 90 }, (_, i) => `<line x1="${(i * 73) % 680}" y1="${((i * 41) % 360) - 20}" x2="${((i * 73) % 680) - 5}" y2="${((i * 41) % 360) + 10}"/>`).join('')}</g><rect width="640" height="340" fill="rgba(40,55,75,.18)"/>` : ''}`
   svg.dataset.id = id
