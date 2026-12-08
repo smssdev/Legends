@@ -4,6 +4,7 @@
     "/",
     "/about",
     "/admin",
+    "/admin/art",
     "/announcements",
     "/articles",
     "/articles/:slug([a-z0-9-]+)",

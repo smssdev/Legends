@@ -5,7 +5,8 @@
  */
 export const MOODS = ['idle', 'joy', 'cheer', 'sad', 'angry', 'worried', 'think', 'surprise', 'sleep'] as const
 export type Mood = (typeof MOODS)[number]
-export const MODELS = ['A1', 'A2', 'A3', 'B1', 'B2', 'B3', 'C1', 'C2', 'C3'] as const
+// [Sprint 82 A4] C0: the computer's coach, the side no person coaches (drawn on the web only, never chosen).
+export const MODELS = ['A1', 'A2', 'A3', 'B1', 'B2', 'B3', 'C0', 'C1', 'C2', 'C3'] as const
 export type Model = (typeof MODELS)[number]
 
 /** The gradients and filters every character shares, put in the page once. */
@@ -440,6 +441,24 @@ const CHARS: Record<Model, Char> = {
       <path d="M50 160 L64 160 L92 176" ${ln('gold', 0)}/><path d="M56 96 Q64 66 94 58" ${ln('goldL', 6)}/>`,
     arms: '',
   },
+  // [Sprint 82 A4] The computer's coach: silver hair and beard, glasses, a charcoal padded jacket. Its painted moods are
+  // public/characters/c0-*.webp; this drawing is for the weak device and for reduced motion, as the other three.
+  C0: coach({
+    name: 'مدرب الكمبيوتر',
+    desc: 'شعر فضي ولحية قصيرة ونظارة وسترة رمادية. مدرب الفريق الذي لا يدربه أحد.',
+    tags: ['المباراة المباشرة'],
+    skin: 'skin',
+    iris: 'k',
+    sleeve: 'slate',
+    legs: 'slateD',
+    shoe: 'k',
+    torso: `<path d="M72 100 Q100 90 128 100 Q136 106 133 120 L126 154 L74 154 L67 120 Q64 106 72 100Z" ${st('slate')}/>
+      <path d="M88 96 Q100 104 112 96 L108 154 H92Z" ${st('slateD', false)}/><path d="M100 104 V154" ${ln('k', 2)}/>
+      <path d="M70 118 H130 M69 134 H131" ${ln('slateD', 1.6)}/>`,
+    hair: `<path d="M79 58 Q78 34 100 33 Q122 34 121 58 Q114 44 100 44 Q86 44 79 58Z" ${st('silver', false)}/>
+      <path d="M81 70 Q84 90 100 90 Q116 90 119 70 Q114 82 100 83 Q86 82 81 70Z" style="fill:var(--silver);opacity:.92"/>
+      <path d="M84 60 h12 v6 h-12z M104 60 h12 v6 h-12z M96 62 h8" style="fill:none;stroke:var(--k);stroke-width:1.8;stroke-linejoin:round"/>`,
+  }),
   C1: coach({
     name: 'مدرب ببدلة',
     desc: 'بدلة كحلية وربطة ذهبية، وشعر مسرّح جانباً. المدرب الكلاسيكي في المباريات الكبيرة.',

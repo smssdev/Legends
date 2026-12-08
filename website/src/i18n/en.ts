@@ -3186,4 +3186,17 @@ export const EN: Record<string, string> = {
   'كيف تعمل أكاديمية المواهب؟': 'How does the youth academy work?',
   'ماذا يحدث عند قفل التشكيلة؟': 'What happens when the lineup locks?',
   'كيف أقرأ كتاب التكتيك؟': 'How do I read the tactics book?',
+  // [Sprint 82 A6] The painted broadcast's gallery.
+  'معرض الرسوم': 'Art gallery',
+  'المدربون المرسومون: {v0} صورة. اضغط أي صورة لتكبيرها.': 'The painted coaches: {v0} pictures. Tap any picture to enlarge it.',
+  'الخلفية': 'Background',
+  'على البث': 'On the broadcast',
+  'على الصفحة': 'On the page',
+  'مدرب الكمبيوتر': 'Computer coach',
+  'فرحة': 'Joy',
+  'حزن': 'Sadness',
+  'قلق': 'Worry',
+  'تفكير': 'Thinking',
+  'دهشة': 'Surprise',
+  'ملل': 'Boredom',
 }
