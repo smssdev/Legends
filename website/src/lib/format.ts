@@ -64,3 +64,6 @@ export const fitnessTone = (v: number, kind: 'bg' | 'text' = 'bg') =>
       : v >= 75
         ? 'text-warning'
         : 'text-danger'
+
+/** [Sprint 81 R4] The overall rating badge's colour (.ovr in styles/stadium.css): gold from 85, silver from 75, bronze under. */
+export const ovrTier = (v: number) => (v >= 85 ? 'ovr-gold' : v >= 75 ? '' : 'ovr-bronze')

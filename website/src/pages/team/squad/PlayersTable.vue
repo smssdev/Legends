@@ -4,7 +4,7 @@
 // strength, fitness, this season's matches, goals, assists and average rating, and his value. A tap opens his card.
 import LineBadge from '../../../components/ui/LineBadge.vue'
 import NationChip from '../../../components/ui/NationChip.vue'
-import { fitnessTone, money, type Line } from '../../../lib/format'
+import { fitnessTone, money, ovrTier, type Line } from '../../../lib/format'
 import type { SquadPlayer } from '../team'
 import { ratingTone, LINE_HEAD, type SeasonPlayer } from './squad'
 
@@ -77,7 +77,7 @@ const wide = (c: string) => (c === 'الجنسية' ? 'max-xl:hidden' : c === '�
             <td class="px-2 text-center font-numbers text-text-soft">{{ p.age }}</td>
             <td class="px-2 text-center max-xl:hidden"><NationChip :nation="p.nation ?? null" :name="p.nationality" /></td>
             <td class="px-2 text-center">
-              <b class="font-numbers text-title" :class="p.overall >= 85 ? 'text-gold' : ''">{{ p.overall }}</b>
+              <b class="ovr" :class="ovrTier(p.overall)">{{ p.overall }}</b>
             </td>
             <td class="w-24 px-2">
               <span class="flex items-center gap-1.5">
@@ -91,7 +91,7 @@ const wide = (c: string) => (c === 'الجنسية' ? 'max-xl:hidden' : c === '�
           </template>
           <template v-else>
             <td class="px-2 text-center">
-              <b class="font-numbers text-title" :class="p.overall >= 85 ? 'text-gold' : ''">{{ p.overall }}</b>
+              <b class="ovr" :class="ovrTier(p.overall)">{{ p.overall }}</b>
             </td>
             <td class="px-2 text-center font-numbers text-text-soft">{{ season?.[p.id]?.played ?? 0 }}</td>
             <td class="px-2 text-center font-numbers">{{ season?.[p.id]?.goals ?? 0 }}</td>

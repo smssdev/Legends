@@ -18,7 +18,7 @@ import EventsBar from '../../components/ui/EventsBar.vue'
 import UiTabs from '../../components/ui/UiTabs.vue'
 import { useWallet } from '../../stores/wallet'
 import { currentLeague } from '../../lib/currentLeague'
-import { count, type Line } from '../../lib/format'
+import { count, ovrTier, type Line } from '../../lib/format'
 import TrainingPicker from './TrainingPicker.vue'
 import { act, busy as isBusy } from '../../lib/action'
 import { nm } from '../../lib/names'
@@ -368,7 +368,9 @@ const TIER = {
             :title="$t('سرعة التدريب في عمره {v0}%', { v0: Math.round((p.age_bp ?? 10000) / 100) })"
             >{{ p.age }}</span
           >
-          <span class="text-center font-numbers text-lg">{{ p.overall }}</span>
+          <span class="text-center"
+            ><b class="ovr" :class="ovrTier(p.overall)">{{ p.overall }}</b></span
+          >
           <span
             class="hidden text-center font-numbers sm:block"
             :class="p.over_potential ? 'text-warning' : 'text-success'"
