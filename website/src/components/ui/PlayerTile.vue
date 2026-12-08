@@ -2,7 +2,7 @@
 // A player as a card [X29], in the spirit of the football games' collectible cards but drawn for Legends: the rating
 // and position large in the corner, the line's colour along the top, the name, and a fitness bar at the foot.
 import { computed } from 'vue'
-import { LINES, fitnessTone, money, type Line } from '../../lib/format'
+import { LINES, money, type Line } from '../../lib/format'
 import { nm } from '../../lib/names'
 
 const props = defineProps<{
@@ -54,8 +54,8 @@ const shortName = computed(() => {
 
 <template>
   <div
-    class="relative flex flex-col overflow-hidden rounded-2xl bg-gradient-to-b p-3 ring-1 transition hover:-translate-y-1 hover:shadow-xl hover:shadow-shade/40"
-    :class="[FACE[tier], selected ? 'ring-2 ring-gold' : '', price === undefined ? 'aspect-[3/4]' : 'min-h-[16rem]']"
+    class="shine relative flex flex-col overflow-hidden rounded-2xl bg-gradient-to-b p-3 ring-1 transition hover:-translate-y-1 hover:shadow-xl hover:shadow-shade/40"
+    :class="[FACE[tier], selected ? 'ring-2 ring-brand-light' : '', price === undefined ? 'aspect-[3/4]' : 'min-h-[16rem]']"
   >
     <span class="absolute inset-x-0 top-0 h-1" :style="{ background: `var(--color-line-${line})` }" aria-hidden="true" />
     <span
@@ -65,7 +65,8 @@ const shortName = computed(() => {
     />
     <div class="flex items-start justify-between">
       <div class="flex flex-col items-center leading-none">
-        <b class="font-numbers text-4xl" :class="tier === 'gold' ? 'text-gold' : 'text-text'">{{ overall }}</b>
+        <!-- [Sprint 81 R3] The overall rating's badge (.ovr), gold, silver or bronze with the card. -->
+        <b class="ovr" :class="`ovr-${tier}`" :aria-label="$t('القوة {v0}', { v0: overall })">{{ overall }}</b>
         <span class="mt-1 font-numbers text-sm text-text-soft" dir="ltr">{{ position }}</span>
       </div>
       <span
@@ -76,9 +77,14 @@ const shortName = computed(() => {
       >
     </div>
     <dl v-if="stats.length" class="my-2 grid grid-cols-2 gap-x-3 gap-y-0.5 text-[11px]">
-      <div v-for="[k, v] in stats" :key="k" class="flex items-center justify-between gap-1">
-        <dt class="truncate text-text-muted">{{ $t(LABELS[k] ?? k) }}</dt>
-        <dd class="font-numbers font-bold" :class="v >= 85 ? 'text-gold' : v >= 70 ? 'text-text' : 'text-text-soft'">{{ v }}</dd>
+      <div v-for="[k, v] in stats" :key="k" class="flex flex-col gap-0.5">
+        <div class="flex items-center justify-between gap-1">
+          <dt class="truncate text-text-muted">{{ $t(LABELS[k] ?? k) }}</dt>
+          <dd class="font-numbers font-bold" :class="v >= 85 ? 'text-gold' : v >= 70 ? 'text-text' : 'text-text-soft'">{{ v }}</dd>
+        </div>
+        <span class="stat-bar" :class="v >= 85 ? 'is-top' : v < 50 ? 'is-low' : ''" aria-hidden="true"
+          ><i :style="{ '--v': v + '%' }"
+        /></span>
       </div>
     </dl>
     <div class="mt-auto flex flex-col gap-1.5">
@@ -86,13 +92,14 @@ const shortName = computed(() => {
         ><bdi>{{ shortName }}</bdi></b
       >
       <span v-if="status" class="truncate text-center text-[11px]" :class="statusTone">{{ $t(status) }}</span>
-      <div
+      <span
         v-if="fitness !== undefined"
-        class="h-1.5 overflow-hidden rounded-pill bg-bg/60"
+        class="stat-bar"
+        :class="fitness >= 90 ? '' : fitness >= 75 ? 'is-top' : 'is-low'"
+        role="img"
         :aria-label="$t('اللياقة {v0}%', { v0: fitness })"
-      >
-        <span class="block h-full rounded-pill" :class="fitnessTone(fitness)" :style="{ width: fitness + '%' }" />
-      </div>
+        ><i :style="{ '--v': fitness + '%' }"
+      /></span>
       <span class="text-center font-numbers text-xs text-text-muted" dir="ltr">{{ money(value) }}</span>
       <b v-if="price !== undefined" class="text-center font-numbers text-base text-gold" dir="ltr">{{ money(price) }}</b>
       <slot />

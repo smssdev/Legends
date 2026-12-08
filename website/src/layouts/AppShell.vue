@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import '../styles/stadium.css'
 import Icon from '../components/Icon.vue'
 // The frame around every game screen. [Sprint 55 W1] Rebuilt on the approved landscape drafts
 // (docs/design/legends-ui/landscape/LandscapeShell.html, the owner's sign-off 2026-11-11, option A on the computer):
@@ -403,8 +404,10 @@ onBeforeUnmount(() => window.clearTimeout(kickoff))
   padding: var(--space-xs);
   overflow-y: auto;
   scrollbar-width: none;
-  background: var(--color-bg-deep);
-  border-inline-end: 1px solid color-mix(in srgb, var(--color-text) 8%, transparent);
+  /* [Sprint 81 R2] The stadium's deepest navy, lit faintly from the pitch at the bottom. */
+  background:
+    radial-gradient(120% 40% at 50% 100%, color-mix(in srgb, var(--color-brand) 12%, transparent), transparent 70%), var(--color-bg-deep);
+  border-inline-end: 1px solid var(--glass-edge);
 }
 .shell-dock::-webkit-scrollbar {
   display: none;
@@ -469,12 +472,17 @@ onBeforeUnmount(() => window.clearTimeout(kickoff))
   outline-offset: -2px;
 }
 .dock-item.is-active {
-  color: var(--ink-gold-light);
-  background: color-mix(in srgb, var(--color-gold) 14%, transparent);
+  color: var(--ink-brand-light);
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--color-brand) 22%, transparent),
+    color-mix(in srgb, var(--color-brand) 8%, transparent)
+  );
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-brand-light) 22%, transparent);
 }
 html.light .dock-item.is-active {
   color: var(--color-text);
-  background: color-mix(in srgb, var(--color-gold) 30%, transparent);
+  background: color-mix(in srgb, var(--color-brand) 22%, transparent);
 }
 .dock-item.is-active::before {
   content: '';
@@ -483,7 +491,8 @@ html.light .dock-item.is-active {
   inset-inline-start: calc(-1 * var(--space-xs));
   width: 3px;
   border-radius: 3px;
-  background: var(--color-gold);
+  background: var(--color-brand-light);
+  box-shadow: 0 0 10px var(--color-brand-light);
 }
 .dock-label {
   max-width: 100%;
@@ -597,8 +606,25 @@ html.light .dock-item.is-active {
   gap: var(--space-sm);
   min-width: 0;
   padding-inline: var(--space-md);
-  background: color-mix(in srgb, var(--color-bg-deep) 70%, var(--color-bg));
-  border-bottom: 1px solid color-mix(in srgb, var(--color-text) 8%, transparent);
+  /* [Sprint 81 R2] The game's HUD: glass over the stadium, an emerald hairline lit in its middle underneath. */
+  background: color-mix(in srgb, var(--color-bg-deep) 78%, transparent);
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  backdrop-filter: blur(var(--glass-blur));
+  border-bottom: 1px solid var(--glass-edge);
+}
+.shell-bar::after {
+  content: '';
+  position: absolute;
+  inset-inline: 10%;
+  bottom: -1px;
+  height: 1px;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--color-brand-light) 70%, transparent), transparent);
+}
+html.smooth .shell-bar {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  background: var(--color-bg-deep);
 }
 .shell-title {
   min-width: 0;
@@ -618,13 +644,17 @@ html.light .dock-item.is-active {
   border-radius: 99px;
   font-size: var(--text-caption);
   font-weight: 700;
-  background: color-mix(in srgb, var(--color-text) 8%, transparent);
+  font-variant-numeric: tabular-nums;
+  background: var(--glass-fill);
+  border: 1px solid var(--glass-edge);
 }
 .bar-live {
   padding: 2px 8px;
   border-radius: 99px;
   color: var(--color-broadcast-white);
   background: var(--color-live);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--color-live) 70%, transparent);
+  animation: pulse-soft 1.4s var(--ease-soft) infinite;
 }
 @media (max-width: 760px) {
   .bar-wide {

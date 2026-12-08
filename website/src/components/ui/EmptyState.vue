@@ -12,7 +12,8 @@ defineProps<{ icon: keyof typeof PATHS; title: string; text?: string; cta?: { la
   <section class="flex animate-fade-up flex-col items-center gap-2 rounded-xl bg-surface px-4 py-8 text-center">
     <span class="relative w-24">
       <Character model="A2" mood="idle" class="w-24" />
-      <span class="absolute -bottom-1 end-0 grid size-9 place-items-center rounded-full bg-gold/15 text-gold ring-2 ring-surface"
+      <span
+        class="absolute -bottom-1 end-0 grid size-9 place-items-center rounded-full bg-brand/20 text-brand-light ring-2 ring-surface shadow-[0_0_14px_-2px_var(--color-brand-light)]"
         ><Icon :name="icon" :size="18"
       /></span>
     </span>

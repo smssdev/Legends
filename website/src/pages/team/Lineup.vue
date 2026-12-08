@@ -590,6 +590,24 @@ async function saveCustom() {
             />
             <div class="pointer-events-none absolute inset-x-[28%] bottom-3 h-[13%] border-2 border-b-0 border-white/40" />
             <div class="pointer-events-none absolute inset-x-[28%] top-3 h-[13%] border-2 border-t-0 border-white/40" />
+            <!-- [Sprint 81 R3] The tactical board's grid over the grass: the pitch's thirds and its five channels, faint and dashed. -->
+            <svg
+              class="pointer-events-none absolute inset-3 h-[calc(100%-1.5rem)] w-[calc(100%-1.5rem)]"
+              viewBox="0 0 100 100"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+            >
+              <g
+                stroke="var(--color-broadcast-white)"
+                stroke-opacity="0.14"
+                stroke-width="1"
+                stroke-dasharray="3 4"
+                vector-effect="non-scaling-stroke"
+              >
+                <path d="M0 33.3H100M0 66.6H100" vector-effect="non-scaling-stroke" />
+                <path d="M20 0V100M40 0V100M60 0V100M80 0V100" vector-effect="non-scaling-stroke" />
+              </g>
+            </svg>
             <div
               v-if="band"
               class="pointer-events-none absolute inset-x-0 border-y-2 border-dashed border-gold/70 bg-gold/15"
@@ -636,7 +654,9 @@ async function saveCustom() {
                   class="mini-card relative flex flex-col items-center justify-center overflow-hidden rounded-lg border-2 bg-gradient-to-b shadow-lg shadow-shade/50"
                   :class="[
                     MINI[tier(players.get(starters[i]!)!.overall)],
-                    isSelected({ zone: 'slot', index: i }) || over === `slot:${i}` ? 'ring-4 ring-gold' : '',
+                    isSelected({ zone: 'slot', index: i }) || over === `slot:${i}`
+                      ? 'ring-4 ring-brand-light shadow-[0_0_18px_var(--color-brand-light)]'
+                      : '',
                     players.get(starters[i]!)!.available ? '' : 'opacity-60',
                   ]"
                 >

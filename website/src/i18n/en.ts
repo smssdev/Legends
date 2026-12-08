@@ -662,6 +662,7 @@ export const EN: Record<string, string> = {
   'أندية {v0}': '{v0} clubs',
   'أندية {v0} حسب القوة': '{v0} clubs by strength',
   'القوة': 'Strength',
+  'القوة {v0}': 'Strength {v0}',
   'بطولة التحالفات': 'Alliance tournament',
   'الدور {v0}': 'Round {v0}',
   'الملخص': 'Summary',

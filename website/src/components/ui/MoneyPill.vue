@@ -50,8 +50,9 @@ defineProps<{ kind: 'coins' | 'cash'; value: number | null; to: string; label: s
 .ui-money-pill.cash {
   padding: 0 0.7rem;
   color: var(--ink-success);
-  background: color-mix(in srgb, var(--color-success) 18%, transparent);
-  border: 1px solid color-mix(in srgb, var(--color-success) 35%, transparent);
+  background: color-mix(in srgb, var(--color-success) 16%, var(--glass-fill));
+  border: 1px solid color-mix(in srgb, var(--color-success) 40%, transparent);
+  box-shadow: 0 0 14px -4px color-mix(in srgb, var(--color-success) 60%, transparent);
 }
 @media (max-width: 380px) {
   .ui-money-pill.cash {

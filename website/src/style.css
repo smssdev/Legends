@@ -429,17 +429,25 @@
    class combinations after each of them are the screens not yet moved to the components (Sprint 56 moves them and
    these selectors go). A new screen uses the component: the lint (eslint.config.js) refuses the combinations. */
 
-/* Panels [X32]: deep navy over the stadium, a bright blue edge at the top like a broadcast card, depth below. */
+/* Panels [X32, Sprint 81 R2]: the stadium's glass (--glass-fill over the ground, a fine edge), an emerald light along
+   the top like a broadcast card, depth below. The blur behind only where the pointer is fine and the screen wide: on a
+   phone it would be redone on every scroll [UP15]. */
 .ui-card,
 .rounded-xl.bg-surface,
 .rounded-2xl.bg-surface,
 .rounded-xxl.bg-surface,
 .rounded-t-xxl.bg-surface {
-  background-color: color-mix(in srgb, var(--color-panel) 88%, transparent);
-  background-image: linear-gradient(180deg, color-mix(in srgb, var(--color-brand) 16%, transparent), transparent 70px);
-  border: 1px solid color-mix(in srgb, var(--color-brand-light) 18%, transparent);
-  border-top-color: color-mix(in srgb, var(--color-brand-light) 45%, transparent);
-  box-shadow: 0 18px 40px -24px color-mix(in srgb, var(--color-shade) 80%, transparent); /* [UP15] one shadow, and no blur under the cards */
+  background-color: var(--glass-fill);
+  background-image: linear-gradient(180deg, color-mix(in srgb, var(--color-brand) 13%, transparent), transparent 64px);
+  border: 1px solid var(--glass-edge);
+  border-top-color: color-mix(in srgb, var(--color-brand-light) 40%, transparent);
+  box-shadow: 0 18px 40px -24px color-mix(in srgb, var(--color-shade) 80%, transparent);
+}
+@media (min-width: 1024px) and (pointer: fine) {
+  .ui-card {
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+    backdrop-filter: blur(var(--glass-blur));
+  }
 }
 /* [Sprint 30 Q5] The day's fields are seen at a glance: on paper a sunk field is barely darker than its card, so
    every text field, choice and long text gets a visible edge (3:1 against the paper, WCAG's line for a control's
@@ -577,7 +585,8 @@ main section > div > h2.font-display::before {
   width: 4px;
   height: 1.1em;
   border-radius: 999px;
-  background: var(--color-gold);
+  background: var(--color-brand-light);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--color-brand-light) 60%, transparent);
   flex-shrink: 0;
 }
 
@@ -588,9 +597,10 @@ main table thead th {
   font-size: var(--text-caption);
   font-weight: 800;
   letter-spacing: 0.02em;
-  color: #fff;
+  color: var(--color-text-soft);
   padding-inline: 0.6rem;
-  background: linear-gradient(180deg, var(--color-brand), var(--color-brand-dark));
+  background: color-mix(in srgb, var(--color-surface-raised) 85%, transparent);
+  box-shadow: inset 0 -2px 0 color-mix(in srgb, var(--color-brand-light) 55%, transparent);
 }
 main table thead th:first-child {
   border-start-start-radius: 0.5rem;
@@ -622,8 +632,8 @@ main table tbody tr.is-mine * {
 main input:not([type='range']):not([type='radio']):focus,
 main select:focus,
 main textarea:focus {
-  border-color: var(--color-gold);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-gold) 22%, transparent);
+  border-color: var(--color-brand-light);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-brand-light) 22%, transparent);
   outline: none;
 }
 /* Sliders and radios in the theme's gold. */
@@ -859,66 +869,6 @@ html.smooth :is(.glass, .glass-raised) {
   background: var(--color-surface);
 }
 
-/* The overall rating's badge in a card's corner: gold, silver or bronze by .ovr-gold/.ovr-silver/.ovr-bronze. */
-.ovr {
-  display: inline-flex;
-  min-width: 2.25rem;
-  height: 2.25rem;
-  align-items: center;
-  justify-content: center;
-  padding-inline: var(--space-xs);
-  border-radius: var(--radius-md);
-  font-family: var(--font-numbers);
-  font-size: var(--text-title);
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-  line-height: 1;
-  color: var(--color-on-gold);
-  background: linear-gradient(160deg, var(--color-silver), color-mix(in srgb, var(--color-silver) 70%, var(--color-bg)));
-}
-.ovr-gold {
-  background: linear-gradient(160deg, var(--color-gold-light), var(--color-gold) 55%, var(--color-gold-dark));
-  box-shadow: 0 0 var(--glow-blur) color-mix(in srgb, var(--color-gold) var(--glow-alpha), transparent);
-}
-.ovr-bronze {
-  background: linear-gradient(160deg, color-mix(in srgb, var(--color-bronze) 70%, var(--color-gold-light)), var(--color-bronze));
-}
-
-/* A stat bar: the track and its fill (<i style="--v: 72%">) growing from the inline start. .is-low red, .is-top gold. */
-.stat-bar {
-  position: relative;
-  display: block;
-  height: 6px;
-  overflow: hidden;
-  border-radius: var(--radius-pill);
-  background: color-mix(in srgb, var(--color-text) 10%, transparent);
-}
-.stat-bar > i {
-  position: absolute;
-  inset-block: 0;
-  inset-inline-start: 0;
-  width: var(--v, 0%);
-  border-radius: inherit;
-  background: linear-gradient(90deg, var(--color-brand-dark), var(--color-brand-light));
-  transform-origin: left center;
-  animation: stat-grow var(--duration-slow) var(--ease-soft) both;
-}
-[dir='rtl'] .stat-bar > i {
-  transform-origin: right center;
-  background: linear-gradient(270deg, var(--color-brand-dark), var(--color-brand-light));
-}
-.stat-bar.is-top > i {
-  background: var(--color-gold);
-}
-.stat-bar.is-low > i {
-  background: var(--color-live);
-}
-@keyframes stat-grow {
-  from {
-    transform: scaleX(0);
-  }
-}
-
 /* The game's glow on hover for an action (.glow, or .glow-gold for the gold one). */
 .glow {
   transition:
@@ -930,37 +880,4 @@ html.smooth :is(.glass, .glass-raised) {
 }
 .glow-gold:not(:disabled):hover {
   box-shadow: 0 0 var(--glow-blur) color-mix(in srgb, var(--color-gold) var(--glow-alpha), transparent);
-}
-
-/* A collectible card's shine: a light sweep across it on hover. */
-.shine {
-  position: relative;
-  overflow: hidden;
-}
-.shine::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: linear-gradient(
-    115deg,
-    transparent 35%,
-    color-mix(in srgb, var(--color-broadcast-white) 22%, transparent) 50%,
-    transparent 65%
-  );
-  transform: translateX(-120%);
-  transition: transform var(--duration-slow) var(--ease-soft);
-}
-.shine:hover::after {
-  transform: translateX(120%);
-}
-
-/* A loading shape's pulse (the skeletons). */
-.pulse {
-  animation: pulse-soft 1.4s var(--ease-soft) infinite;
-}
-@keyframes pulse-soft {
-  50% {
-    opacity: 0.45;
-  }
 }
