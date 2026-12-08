@@ -167,6 +167,7 @@ import { theme } from '../../lib/theme'
 import { ICON, SCENES, crest, esc, setKits, setLight, setRain, setRich, setSmooth } from './art'
 import type { Kit, Scene, Side } from './kit'
 import { noteFrame, smooth, tier } from '../perf'
+import { backdropFor, setBackdrop } from './paint'
 import { SCENE_TIME } from './timing'
 import { planMinute } from './plan'
 // [Sprint 57 B2] The minute's story is the server's (tick.story); told() writes it for this screen.
@@ -710,6 +711,13 @@ const rainy = () => (Number(props.seed) || 0) % 6 === 1
 watch(
   () => props.seed,
   () => setRain(rainy()),
+  { immediate: true },
+)
+// [Sprint 83 S5] The painted stadium of this light and weather, loaded and decoded before it is drawn (the drawn one until
+// then, and always on the weak tier).
+watch(
+  () => [lightOf(), rainy(), tier.value] as const,
+  ([light, rain, t]) => void setBackdrop(backdropFor(light, rain, t)),
   { immediate: true },
 )
 onMounted(() => {

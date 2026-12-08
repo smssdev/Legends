@@ -3199,4 +3199,13 @@ export const EN: Record<string, string> = {
   'تفكير': 'Thinking',
   'دهشة': 'Surprise',
   'ملل': 'Boredom',
+  // [Sprint 83 S6] The painted stadium in the gallery.
+  'الملعب المرسوم': 'The painted stadium',
+  'مرسوم بالكود': 'drawn by the code',
+  'ليل': 'Night',
+  'ليل ومطر': 'Night and rain',
+  'غروب': 'Dusk',
+  'غروب ومطر': 'Dusk and rain',
+  'نهار': 'Day',
+  'نهار ومطر': 'Day and rain',
 }
