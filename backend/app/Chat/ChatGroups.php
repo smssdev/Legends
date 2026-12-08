@@ -149,6 +149,16 @@ class ChatGroups
     public static function setAdmin(int $groupId, User $by, int $userId, bool $admin): void
     {
         self::assertAdmin($groupId, $by->id);
+        if (! $admin) {
+            // [audit 4.3] The group's founder stays an admin, and a group never loses its last one.
+            if ((int) self::group($groupId)->owner_id === $userId) {
+                throw new HttpException(409, __('منشئ الجروب يبقى مشرفاً.'));
+            }
+            $others = DB::table('chat_group_members')->where('chat_group_id', $groupId)->where('is_admin', true)->where('user_id', '!=', $userId)->count();
+            if ($others === 0) {
+                throw new HttpException(409, __('لا بد أن يبقى في الجروب مشرف واحد على الأقل.'));
+            }
+        }
         DB::table('chat_group_members')->where('chat_group_id', $groupId)->where('user_id', $userId)->update(['is_admin' => $admin, 'updated_at' => GameClock::now()]);
     }
 

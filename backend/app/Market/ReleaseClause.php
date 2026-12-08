@@ -36,12 +36,22 @@ class ReleaseClause
     {
         [$p, $seller] = self::target($clubId, $playerId);
         $clause = self::of($p);
-        DB::transaction(function () use ($clubId, $seller, $playerId, $clause, $key) {
-            $offer = Transfers::offer($clubId, (int) $seller->id, $clause, [$playerId], [], "clause:{$key}");
+        // [audit 2.1] The key is the buying club's, and a repeat (the same key) neither pays nor tells the seller again.
+        $key = "clause:{$clubId}:{$key}";
+        $paid = DB::transaction(function () use ($clubId, $seller, $playerId, $clause, $key) {
+            if (DB::table('transfer_offers')->where('idempotency_key', $key)->exists()) {
+                return false;
+            }
+            $offer = Transfers::offer($clubId, (int) $seller->id, $clause, [$playerId], [], $key);
             if (DB::table('transfer_offers')->where('id', $offer)->value('status') === 'pending') {
                 Transfers::accept($offer, (int) $seller->id);
             }
+
+            return true;
         });
+        if (! $paid) {
+            return ['player_id' => $playerId, 'price' => $clause];
+        }
         $buyer = DB::table('clubs')->where('id', $clubId)->first();
         $name = (string) DB::table('master_players')->where('id', $p->master_player_id)->value('name');
         Inbox::send($seller->user_id, 'release_clause', ['player' => $name, 'price' => $clause, 'to' => $buyer->name], (int) $seller->league_id, (int) $seller->id);

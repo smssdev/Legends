@@ -157,7 +157,11 @@ if (! $laravel && in_array($_SERVER['REQUEST_METHOD'], ['GET', 'HEAD'], true) &&
     // [X57] With the owner's AdSense account set (ADSENSE_CLIENT), every page carries Google's code in its head, as
     // AdSense asks to check the site; the Vue app (src/lib/adsense.ts) finds it there and places the units.
     $client = trim((string) getenv('ADSENSE_CLIENT'));
-    $adsense = preg_match('/^ca-pub-\d{10,20}$/', $client) === 1;
+    // [audit 3.1] Never on a «not found», and not on the screens with no content of ours to read (signing in, the
+    // admin panel, a match, the simulator): AdSense's policy is ads beside the site's content only. The verification
+    // meta stays on every page that exists.
+    $adsense = preg_match('/^ca-pub-\d{10,20}$/', $client) === 1 && $found;
+    $bare = preg_match('#^/(login|register|forgot|reset|verify|auth|admin|match|sim|intro|matches)(/|$)#', $uri) === 1;
     if ($adsense || ! $found) {
         $html = (string) file_get_contents($page);
         if (! $found) {
@@ -170,7 +174,7 @@ if (! $laravel && in_array($_SERVER['REQUEST_METHOD'], ['GET', 'HEAD'], true) &&
         if ($adsense) {
             $test = filter_var(getenv('ADSENSE_TEST'), FILTER_VALIDATE_BOOLEAN) ? ' data-adbreak-test="on"' : '';
             $meta = str_contains($html, 'name="google-adsense-account"') ? '' : '<meta name="google-adsense-account" content="'.$client.'" />';
-            $script = str_contains($html, 'adsbygoogle.js') ? '' : '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client='.$client.'" crossorigin="anonymous" data-ad-frequency-hint="30s"'.$test.'></script>';
+            $script = $bare || str_contains($html, 'adsbygoogle.js') ? '' : '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client='.$client.'" crossorigin="anonymous" data-ad-frequency-hint="30s"'.$test.'></script>';
             if ($meta !== '' || $script !== '') {
                 $html = str_replace('</head>', $meta.$script.'</head>', $html);
             }

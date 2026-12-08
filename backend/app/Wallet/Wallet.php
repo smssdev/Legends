@@ -39,6 +39,9 @@ class Wallet
         return DB::transaction(function () use ($userId, $type, $amount, $key, $reference, $leagueId, $seasonId) {
             $done = DB::table('wallet_transactions')->where('idempotency_key', $key)->first();
             if ($done) {
+                // [audit 2.1] A key is its account's: another account's same key is refused, never answered for.
+                abort_if((int) $done->user_id !== $userId, 409, __('رقم العملية مستخدم من قبل، أعد المحاولة.'));
+
                 return (int) $done->balance_after;
             }
             DB::table('wallets')->insertOrIgnore(['user_id' => $userId, 'balance' => 0, 'created_at' => GameClock::now(), 'updated_at' => GameClock::now()]);
@@ -80,14 +83,23 @@ class Wallet
         if ($league->fair_league) {
             throw new HttpException(409, 'الدوري نزيه: لا تُصرف الكوينز فيه.');
         }
-        if (DB::table('wallet_transactions')->where('idempotency_key', $key)->exists()) {
+        // [audit 4.2] A spend is a positive price, and the season's cap is read with the spend, under the write lock.
+        if ($coins < 0) {
+            throw new \InvalidArgumentException("A spend is never negative: {$coins}");
+        }
+        if ($coins === 0) {
             return;
         }
-        $season = (int) DB::table('seasons')->where('league_id', $leagueId)->orderByDesc('number')->value('id');
-        $cap = (int) config('game.premium.season_cap');
-        if (self::spentThisSeason($userId, $leagueId, $season) + $coins > $cap) {
-            throw new HttpException(409, "بلغت سقف صرف الكوينز في هذا الدوري هذا الموسم ({$cap}).");
-        }
-        self::post($userId, $type, -$coins, $key, $reference, $leagueId, $season);
+        DB::transaction(function () use ($userId, $leagueId, $type, $coins, $key, $reference) {
+            if (DB::table('wallet_transactions')->where('idempotency_key', $key)->exists()) {
+                return;
+            }
+            $season = (int) DB::table('seasons')->where('league_id', $leagueId)->orderByDesc('number')->value('id');
+            $cap = (int) config('game.premium.season_cap');
+            if (self::spentThisSeason($userId, $leagueId, $season) + $coins > $cap) {
+                throw new HttpException(409, "بلغت سقف صرف الكوينز في هذا الدوري هذا الموسم ({$cap}).");
+            }
+            self::post($userId, $type, -$coins, $key, $reference, $leagueId, $season);
+        });
     }
 }

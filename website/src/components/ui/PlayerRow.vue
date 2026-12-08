@@ -24,7 +24,7 @@ const fill = computed(() => Math.max(6, Math.min(100, 100 - room.value * 6)))
   <!-- [X32] The line's colour along the start edge, as the management games colour their squad rows. -->
   <div
     class="relative flex min-h-touch items-center gap-3 overflow-hidden rounded-xl p-3 ps-4"
-    :class="selected ? 'bg-surface-raised ring-1 ring-gold/60' : 'bg-surface'"
+    :class="selected ? 'bg-surface-raised ring-1 ring-brand-light/60' : 'glass'"
   >
     <span class="absolute inset-y-0 start-0 w-1" :style="{ background: `var(--color-line-${line})` }" aria-hidden="true" />
     <LineBadge :line="line" />
@@ -35,15 +35,11 @@ const fill = computed(() => Math.max(6, Math.min(100, 100 - room.value * 6)))
           >{{ $t(LINES[line].name) }} · <span dir="ltr">{{ position }}</span> {{ $t('· {v0} سنة', { v0: age }) }}</span
         >
         <span
-          class="hidden h-1.5 w-20 overflow-hidden rounded-pill bg-surface-sunk sm:block"
+          class="stat-bar hidden w-20 sm:block"
+          :class="room >= 6 ? '' : room >= 2 ? 'is-top' : 'is-low'"
           :title="$t('الإمكانية {v0}', { v0: potential })"
-        >
-          <span
-            class="block h-full rounded-pill"
-            :class="room >= 6 ? 'bg-success' : room >= 2 ? 'bg-gold' : 'bg-warning'"
-            :style="{ width: fill + '%' }"
-          />
-        </span>
+          ><i :style="{ '--v': fill + '%' }"
+        /></span>
         <span v-if="room > 0" class="font-numbers text-sm text-success" dir="ltr" :aria-label="$t('يتطور حتى {v0}', { v0: potential })"
           >+{{ room }}</span
         >

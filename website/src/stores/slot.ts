@@ -48,5 +48,14 @@ export const useSlot = defineStore('slot', () => {
     current.value = clubs.find((s) => s.league?.id === saved) ?? clubs[0] ?? null
   }
 
-  return { slots, current, coach, error, ready, load, pick }
+  /** [audit 3.4] Signed out: the last account's clubs and face go. */
+  function forget() {
+    slots.value = []
+    current.value = null
+    coach.value = null
+    loadedFor = 0
+    error.value = false
+    ready.value = false
+  }
+  return { slots, current, coach, error, ready, load, pick, forget }
 })

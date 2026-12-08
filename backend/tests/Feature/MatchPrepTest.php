@@ -71,6 +71,8 @@ class MatchPrepTest extends TestCase
         $this->assertStringContainsString('ضغط عالٍ مع قطع قوي', $tips);
         $this->assertStringContainsString('المرتد', $tips);
         $this->assertStringContainsString('مصيدة التسلل', $tips);
+        // [Sprint 80 B1] The warnings that read the sheet come first: a counter under a high press.
+        $this->assertStringContainsString('المرتدات تحتاج مساحة', $tips);
         $this->putJson($this->url('/tactics'), ['pressing' => 101])->assertJsonValidationErrors('pressing');
         $this->putJson($this->url('/tactics'), ['plan' => 'tiki-taka'])->assertJsonValidationErrors('plan');
         // A strict referee changes the tip, not a number.

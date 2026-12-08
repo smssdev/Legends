@@ -24,12 +24,12 @@ export const END_MODES = { renew: 'موسم جديد بنفس الدوري', end
 
 export const STATUS = { waiting: 'لم يبدأ', running: 'جارٍ', finished: 'انتهى' } as const
 
-/** "3 ملايين"، "1.5 مليون"، "500 ألف". */
+/** "3م"، "1.5م" (Sprint 80 M1)، "500 ألف"; in English 3M, 1.5M. */
 export function budget(v: number): string {
   if (v >= 1_000_000) {
     const m = v / 1_000_000
     const n = Number.isInteger(m) ? String(m) : m.toFixed(1)
-    return m >= 3 && m <= 10 && Number.isInteger(m) ? t('{n} ملايين', { n }) : t('{n} مليون', { n })
+    return t('{n}م', { n })
   }
   return t('{n} ألف', { n: Math.round(v / 1000) })
 }

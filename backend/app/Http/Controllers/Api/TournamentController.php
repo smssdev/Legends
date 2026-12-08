@@ -73,7 +73,7 @@ class TournamentController extends Controller
     {
         $c = config('game.tournaments');
         $l = config('game.league');
-        $dev = ! app()->isProduction() && $request->boolean('is_dev');
+        $dev = LeagueController::devTools($request) && $request->boolean('is_dev');
         $data = $request->validate([
             'name' => ['nullable', 'string', 'max:60', new NotJunk],
             'template' => ['required', Rule::in(array_keys($c['templates']))],

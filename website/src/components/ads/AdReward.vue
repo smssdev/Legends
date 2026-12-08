@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { safeUrl } from '../../lib/safeUrl'
 // [Sprint 20 S4] «شاهد إعلاناً»: one of the game's own ads in a window with its countdown; at its end the server
 // (which timed the watch itself) cuts the task's time and the page reloads. The button shows the minutes a watch cuts
 // and how many of the most are used. No outside network and nothing to install.
@@ -136,8 +137,8 @@ onBeforeUnmount(() => clearInterval(timer))
         <h2 class="font-display text-2xl font-extrabold text-gold">{{ watch.ad.title }}</h2>
         <p class="text-base leading-relaxed">{{ watch.ad.body }}</p>
         <a
-          v-if="watch.ad.cta_url"
-          :href="watch.ad.cta_url"
+          v-if="safeUrl(watch.ad.cta_url)"
+          :href="safeUrl(watch.ad.cta_url) ?? undefined"
           target="_blank"
           rel="noopener noreferrer nofollow"
           class="self-center font-bold text-ring underline"

@@ -134,12 +134,13 @@
         </button>
       </div>
 
-      <div v-if="tab === 'shape'" class="flex flex-wrap gap-2">
+      <!-- [Sprint 80 B3] The 24 of the league as well as the six: its own short scrolling box. -->
+      <div v-if="tab === 'shape'" class="relative flex max-h-[200px] flex-wrap gap-2 overflow-y-auto">
         <button
           v-for="f in view.formations"
           :key="f"
           type="button"
-          class="h-11 rounded-md border px-3 font-numbers text-lg disabled:opacity-40"
+          class="h-11 rounded-md border px-3 font-numbers text-body disabled:opacity-40"
           :class="teams[mine].formation === f ? 'border-gold bg-gold/15 text-gold' : 'border-text/10 bg-surface-sunk'"
           dir="ltr"
           :disabled="finished || !canChange"

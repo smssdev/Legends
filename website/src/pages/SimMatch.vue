@@ -450,6 +450,7 @@ onBeforeRouteLeave(async () => {
   await curtain.value?.close()
 })
 
+let left = false
 onMounted(async () => {
   // A friend's link carries his seat once: keep it on this device and take it out of the address.
   const linkSeat = route.query.seat
@@ -462,14 +463,17 @@ onMounted(async () => {
   document.addEventListener('visibilitychange', L.onVisible)
   window.addEventListener('online', L.onVisible)
   try {
-    const v = (view.value = await (league ? leagueMatch : sim).show(props.id))
+    const v = await (league ? leagueMatch : sim).show(props.id)
+    // [audit 3.2] Left while it loaded: nothing starts behind.
+    if (left) return
+    view.value = v
     teams.value = v.teams
     audio.voice.prepare([v.clubs.home.name, v.clubs.away.name])
     score.value = v.score
     orders.adopt(true)
     finished.value = v.finished
     await P.begin()
-    if (live.value) await L.begin()
+    if (live.value && !left) await L.begin()
   } catch (e) {
     error.value = (e as Error).message
   }
@@ -494,7 +498,8 @@ watch(
     window.clearTimeout(endTimer)
     if (finished.value)
       endTimer = window.setTimeout(() => {
-        if (broadcast.away && finished.value) broadcast.end()
+        // [audit 3.2] Ended behind the other screens: let the kept page go too.
+        if (broadcast.away && finished.value) broadcast.close()
       }, 20000)
   },
   { immediate: true },
@@ -528,6 +533,7 @@ watch(
 )
 
 onBeforeUnmount(() => {
+  left = true
   window.clearTimeout(endTimer)
   broadcast.end()
   document.removeEventListener('visibilitychange', L.onVisible)

@@ -2,10 +2,15 @@
 
 namespace Tests\Unit;
 
+use App\Engine\Formations;
+use App\Engine\MatchEngine;
 use App\Engine\MatchSetup;
+use App\Engine\SeededRandom;
+use App\Simulator\CoachWindows;
+use App\Simulator\CpuCoach;
 use App\Simulator\MomentClock;
 use App\Simulator\Runner;
-use PHPUnit\Framework\TestCase;
+use Tests\TestCase;
 
 class MatchEngineTest extends TestCase
 {
@@ -25,7 +30,7 @@ class MatchEngineTest extends TestCase
 
     private function state(int $seed): array
     {
-        $cfg = require __DIR__.'/../../config/game.php';
+        $cfg = config('game');
         $club = fn ($id) => ['id' => $id, 'name' => "C$id", 'code' => 'C'.$id, 'primary' => '#000000', 'secondary' => '#FFFFFF', 'strength' => 8000];
 
         return MatchSetup::build(
@@ -243,5 +248,99 @@ class MatchEngineTest extends TestCase
             $s['teams']['away']['missing']++;
         }
         $this->assertFalse(Runner::tick($s)['finished']);
+    }
+
+    /** [engine 17, exits_fix] A sub after a formation change gave the leaving player's place to another takes the place left free. */
+    public function test_a_sub_takes_the_place_left_free(): void
+    {
+        $s = Runner::tick($this->state(7));
+        $players = &$s['teams']['home']['players'];
+        $on = array_keys(array_filter($players, fn ($p) => $p['on'] && $p['slot_line'] !== 'gk'));
+        [$a, $b] = [$on[0], $on[1]];
+        $free = $players[$b]['slot'];
+        $players[$b]['slot'] = $players[$a]['slot']; // two on one place: the shape changed under them
+        $in = array_key_first(array_filter($players, fn ($p) => ! $p['on'] && $p['out'] === '' && $p['line'] !== 'gk'));
+        $out = $players[$a]['id'];
+        $inId = $players[$in]['id'];
+        unset($players);
+
+        $next = Runner::tick($s, [['type' => 'sub', 'team' => 'home', 'out' => $out, 'in' => $inId]]);
+        $after = array_column($next['teams']['home']['players'], null, 'id');
+        $this->assertSame($free, $after[$inId]['slot']);
+
+        // An older match (no exits_fix) plays as it did: the leaving player's place.
+        unset($s['cfg']['engine']['exits_fix']);
+        $old = array_column(Runner::tick($s, [['type' => 'sub', 'team' => 'home', 'out' => $out, 'in' => $inId]])['teams']['home']['players'], null, 'id');
+        $this->assertSame($after[$out]['slot'], $old[$inId]['slot']);
+    }
+
+    /** [engine 17, exits_fix] The keeper sent off: the best keeper left on the pitch counts in goal. */
+    public function test_a_keeper_sent_off_leaves_one_in_goal(): void
+    {
+        $s = $this->state(5);
+        $keeper = array_key_first(array_filter($s['teams']['home']['players'], fn ($p) => $p['on'] && $p['slot_line'] === 'gk'));
+        $engine = (new \ReflectionClass(MatchEngine::class))->newInstanceWithoutConstructor();
+        $ref = new \ReflectionClass($engine);
+        foreach (['s' => $s, 'rng' => SeededRandom::forTick(5, 1), 'cfg' => $s['cfg']['match'], 'eng' => $s['cfg']['engine']] as $k => $v) {
+            $ref->getProperty($k)->setValue($engine, $v);
+        }
+        $ref->getMethod('card')->invoke($engine, 'home', $s['teams']['home']['players'][$keeper]['id'], 'red');
+        $team = $ref->getProperty('s')->getValue($engine)['teams']['home'];
+        $inGoal = array_filter($team['players'], fn ($p) => $p['on'] && $p['slot_line'] === 'gk');
+        $this->assertCount(1, $inGoal);
+        $this->assertFalse($team['players'][$keeper]['on']);
+    }
+
+    /** [Sprint 80, audit engine 7] A sheet with empty places (fewer than eleven fit at the lock) plays short, not crashes. */
+    public function test_a_sheet_with_empty_places_plays_short(): void
+    {
+        $cfg = config('game');
+        $club = fn ($id) => ['id' => $id, 'name' => "C$id", 'code' => 'C'.$id, 'primary' => '#000000', 'secondary' => '#FFFFFF', 'strength' => 8000];
+        $squad = $this->squad(100, 82);
+        $sheet = ['club' => $club(1), 'squad' => $squad, 'formation' => '4-4-2', 'slots' => Formations::slots('4-4-2'),
+            'starters' => [100, 102, 103, 104, 105, null, null, null, null, null, null], 'bench' => [null]];
+        $s = MatchSetup::build($sheet, ['club' => $club(2), 'squad' => $this->squad(200, 80)], ['seed' => 9],
+            ['match' => $cfg['match'], 'engine' => $cfg['engine']]);
+        $this->assertSame(6, $s['teams']['home']['missing']);
+        $this->assertCount(5, $s['teams']['home']['players']);
+        $s = Runner::tick($s);
+        $this->assertTrue($s['finished']);
+        $this->assertSame(['home' => 0, 'away' => 3], $s['score']);
+    }
+
+    /** [Sprint 80 B3] The simulator plays the league's 24 formations too; the auto-pick still weighs its six. */
+    public function test_the_simulator_plays_the_24_formations(): void
+    {
+        $this->assertCount(6, Formations::names());
+        $this->assertGreaterThanOrEqual(24, count(Formations::all()));
+        $cfg = config('game');
+        $club = fn ($id) => ['id' => $id, 'name' => "C$id", 'code' => 'C'.$id, 'primary' => '#000000', 'secondary' => '#FFFFFF', 'strength' => 8000];
+        $s = MatchSetup::build(['club' => $club(1), 'squad' => $this->squad(100, 82), 'formation' => '3-4-3A'],
+            ['club' => $club(2), 'squad' => $this->squad(200, 80)], ['seed' => 4], ['match' => $cfg['match'], 'engine' => $cfg['engine']]);
+        $this->assertSame('3-4-3A', $s['teams']['home']['formation']);
+        $this->assertSame(3, count(array_filter($s['teams']['home']['players'], fn ($p) => $p['on'] && $p['slot_line'] === 'def')));
+        $s = Runner::tick($s, [['type' => 'formation', 'team' => 'home', 'formation' => '5-4-1A']]);
+        $this->assertSame([], $s['out']['rejected']);
+        $this->assertSame(5, count(array_filter($s['teams']['home']['players'], fn ($p) => $p['on'] && $p['slot_line'] === 'def')));
+        [$end] = Runner::toEnd($s);
+        $this->assertTrue($end['finished']);
+    }
+
+    /** [Sprint 80 B4] The CPU coach reads the other side's public plan and takes the shape the engine's table says stops it. */
+    public function test_the_cpu_coach_answers_the_public_plan_with_the_shape_that_stops_it(): void
+    {
+        $s = $this->state(3);
+        $s['tick'] = 30;
+        $s['out'] = ['minute' => [30, 0], 'events' => []];
+        $s['teams']['away']['tactics']['plan'] = 'counter';
+        $s['teams']['home']['tactics'] = ['pressing' => 80, 'style' => 60] + $s['teams']['home']['tactics'];
+        $windows = CoachWindows::used($s);
+        $orders = CpuCoach::orders($s, 'home');
+        $this->assertSame([['type' => 'tactics', 'team' => 'home', 'tactics' => ['pressing' => 30, 'style' => 40]]], $orders, $windows ? 'windows' : 'no windows');
+        $this->assertSame(2, MatchEngine::shape(array_merge($s['teams']['home']['tactics'], $orders[0]['tactics'])));
+
+        // Already in the shape that stops it: nothing.
+        $s['teams']['home']['tactics'] = ['pressing' => 30, 'style' => 40] + $s['teams']['home']['tactics'];
+        $this->assertSame([], CpuCoach::orders($s, 'home'));
     }
 }

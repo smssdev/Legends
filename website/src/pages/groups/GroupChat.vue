@@ -168,6 +168,8 @@ async function record() {
   if (recording.value) return void recorder?.stop()
   try {
     const stream = await navigator.mediaDevices.getUserMedia({ audio: true })
+    // [audit 3.2] Left the chat while the browser asked: the microphone closes at once.
+    if (leaving) return stream.getTracks().forEach((tr) => tr.stop())
     const type = ['audio/webm;codecs=opus', 'audio/ogg;codecs=opus', 'audio/mp4'].find((m) => MediaRecorder.isTypeSupported(m)) ?? ''
     recorder = new MediaRecorder(stream, type ? { mimeType: type } : undefined)
     chunks = []
@@ -203,7 +205,9 @@ function dropRecording() {
   dropped = true
   recorder?.stop()
 }
+let leaving = false
 onBeforeUnmount(() => {
+  leaving = true
   dropped = true
   recorder?.state === 'recording' && recorder.stop()
 })

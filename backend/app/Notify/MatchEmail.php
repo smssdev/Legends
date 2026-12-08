@@ -9,7 +9,7 @@ use Illuminate\Support\Facades\DB;
 
 /**
  * [X79] A coach's match summary by email (App\Notifications\GameUpdateNotice::matchSummary): only for an account that
- * turned it on in its notifications (notify_prefs.email_match, off by default) and confirmed its email, and only while
+ * has it on in its notifications (notify_prefs.email_match, on by default since Sprint 80 M3: the owner's request) and confirmed its email, and only while
  * the server really sends email. Queued, so a match never waits on the mail server.
  */
 class MatchEmail
@@ -18,7 +18,7 @@ class MatchEmail
     {
         $prefs = json_decode((string) DB::table('users')->where('id', $userId)->value('notify_prefs'), true) ?: [];
 
-        return ($prefs['email_match'] ?? false) === true;
+        return ($prefs['email_match'] ?? true) === true;
     }
 
     /** @param  array  $state  the match's final state; $side the coach's side */

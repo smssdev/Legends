@@ -7,10 +7,10 @@ describe('format', () => {
     locale.value = 'ar'
   })
 
-  it('writes money in Arabic words, isolated right to left', () => {
-    expect(money(3_000_000)).toBe('⁧3 ملايين⁩')
-    expect(money(3_500_000)).toBe('⁧3.5 مليون⁩')
-    expect(money(12_300_000)).toBe('⁧12.3 مليون⁩')
+  it('writes money in Arabic (millions as م), isolated right to left', () => {
+    expect(money(3_000_000)).toBe('⁧3م⁩')
+    expect(money(3_500_000)).toBe('⁧3.5م⁩')
+    expect(money(12_300_000)).toBe('⁧12.3م⁩')
     expect(money(750_000)).toBe('⁧750 ألف⁩')
     expect(money(5_000)).toBe('⁧5 آلاف⁩')
     expect(money(620)).toBe('620')

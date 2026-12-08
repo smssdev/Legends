@@ -219,10 +219,6 @@ return [
             'popular' => ['price_bp' => 7500, 'attendance_bp' => 1500],
             'normal' => ['price_bp' => 10000, 'attendance_bp' => 0],
             'high' => ['price_bp' => 12500, 'attendance_bp' => -1500],
-            // [Sprint 58 B2] Where the crests' static files and their manifest go (App\Data\Crests); null: public/crests and
-            // storage/app/crests.json. The tests point them at a folder of their own.
-            'crests' => ['dir' => null, 'manifest' => null],
-
             'premium' => ['price_bp' => 15000, 'attendance_bp' => -3000],
         ],
         // A league match's result, as a share of the scale: a bonus for a win, a smaller one for a draw, and a
@@ -238,12 +234,16 @@ return [
     // Integers only; each multiplier in basis points. Calibrated in Sprint 11 (docs/sprints/sprint-11.md).
     'valuation' => [
         // rating => value; between two points the value runs in a straight line
-        'by_overall' => [40 => 10_000, 50 => 30_000, 55 => 60_000, 60 => 120_000, 65 => 250_000, 70 => 500_000,
-            75 => 1_100_000, 80 => 2_500_000, 85 => 6_000_000, 88 => 11_000_000, 91 => 20_000_000, 99 => 45_000_000],
+        'by_overall' => [40 => 8_000, 45 => 15_000, 50 => 30_000, 55 => 60_000, 60 => 120_000, 65 => 250_000, 70 => 500_000,
+            75 => 1_100_000, 80 => 2_500_000, 85 => 6_000_000, 88 => 11_000_000, 91 => 20_000_000, 95 => 32_000_000, 99 => 55_000_000],
         // age => multiplier from that age up
-        'age_bp' => [0 => 13000, 20 => 12500, 22 => 11500, 24 => 10000, 28 => 9000, 30 => 8000, 31 => 7000, 32 => 6000, 33 => 5000, 34 => 4000],
-        'line_bp' => ['gk' => 8000, 'def' => 9000, 'mid' => 10000, 'att' => 11000],
-        'potential_bp_per_point' => 150,      // each point of room to grow
+        // [Sprint 80 S1, the owner's request 2026-12-06] The price follows the strength: age, line and room to grow
+        // only nudge it, so a player three points stronger always costs more (PlayerValuationTest). They were wide
+        // enough (13000 to 4000, 8000 to 11000, 150 a point) that a weaker young forward cost more than a stronger
+        // veteran.
+        'age_bp' => [0 => 10800, 22 => 10500, 24 => 10000, 28 => 9700, 30 => 9400, 32 => 9200, 34 => 9000],
+        'line_bp' => ['gk' => 9600, 'def' => 9800, 'mid' => 10000, 'att' => 10200],
+        'potential_bp_per_point' => 40,      // each point of room to grow
         'round_to' => [100_000 => 1_000, 1_000_000 => 10_000, PHP_INT_MAX => 100_000],
     ],
     // Training [PLAN 2.8, Sprint 27]: a session every tick_hours (scaled by the season's length), about
@@ -348,7 +348,11 @@ return [
         //    chance on the logistic curve (shooter, keeper, defence, tempo, morale; 2% to 55%), and injuries that also
         //    climb sharply under 75% fitness; the captain's standing, the players' fit for the plan, and the set-piece
         //    takers by the guide (6.1).
-        'version' => 16,
+        // 17 [Sprint 80, the audit's engine section]: a side under seven ends the match before a minute is played with
+        //    them, a shootout never ends level, a field player in goal after a red counts as the keeper, and a sub after a
+        //    formation change takes the place left free (exits_fix).
+        'version' => 17,
+        'exits_fix' => true,
         // [Sprint 49] Possession by zone (MatchEngine::zoneGap): home's share in the minute's zone is ½ + ½·tanh(gap /
         // zone_scale_cp), the gap in rating centi-points between the players there. Where the ball goes leans to both
         // plans: [left, centre, right] weights summed for the two sides.
@@ -565,11 +569,16 @@ return [
         // digits), so "modric" stays free. The developers' names are given by the admin only, with the official badge.
         'blocked_words' => ['owner', 'admin', 'support', 'moderator', 'official', 'legends', 'system', 'staff', 'developer'],
         'blocked_names' => ['mod', 'dev', 'gm', 'root', 'help', 'team'],
-        // [Sprint 21 E2.6] The owner's names for the developers, fixed for good: Owner-Sizar and Owner-Sliman.
-        'official_usernames' => ['Owner-Sizar', 'Owner-Sliman'],
+        // [Sprint 21 E2.6] The owner's names for the developers, fixed for good. [Sprint 80 A1, the owner 2026-12-06]
+        // Owner-Suliman (was Owner-Sliman: that account takes the new name at its next sign-in) and Owner-Sizar, each a
+        // full admin no one can narrow (OfficialAccounts).
+        'official_usernames' => ['Owner-Sizar', 'Owner-Suliman'],
+        // The names they wore before, still theirs (the badge, and no one else may take them).
+        'former_official_usernames' => ['Owner-Sliman'],
         // Each developer's Gmail, on the server only: the confirmed address takes its name and the admin panel. The
         // old keys (OWNER_HAMZA_EMAIL, OWNER_SOLIMAN_EMAIL) still work, so the server needs no change.
-        'official_emails' => ['Owner-Sizar' => env('OWNER_SIZAR_EMAIL', env('OWNER_HAMZA_EMAIL')), 'Owner-Sliman' => env('OWNER_SLIMAN_EMAIL', env('OWNER_SOLIMAN_EMAIL'))]],
+        'official_emails' => ['Owner-Sizar' => env('OWNER_SIZAR_EMAIL', env('OWNER_HAMZA_EMAIL')),
+            'Owner-Suliman' => env('OWNER_SULIMAN_EMAIL', env('OWNER_SLIMAN_EMAIL', env('OWNER_SOLIMAN_EMAIL')))]],
     // The home server's health check every minute, with an alert on the phones by ntfy [PLAN 2.19, Sprint 21 B2].
     // Each phone subscribes to the topic in the ntfy app; no topic, no alert (the check still runs).
     'monitoring' => [
@@ -623,7 +632,8 @@ return [
         'training' => ['target' => 1, 'coins' => 10], 'unbeaten' => ['target' => 2, 'money_bp' => 50]],
     // [Sprint 50 M18] Timed auctions: the lengths a coach may pick (minutes), each bid at least step_bp of the
     // player's value (min_step at least) above the top one, and a bid in the last extend_seconds moves the end that far.
-    'auctions' => ['minutes' => [30, 60, 180, 720], 'step_bp' => 200, 'min_step' => 10000, 'extend_seconds' => 120],
+    // [audit 2.4] retry_minutes: an auction that ends while its player is in a match waits these minutes, its bids kept.
+    'auctions' => ['minutes' => [30, 60, 180, 720], 'step_bp' => 200, 'min_step' => 10000, 'extend_seconds' => 120, 'retry_minutes' => 10],
     // [Sprint 50 M19] Negotiating with a computer club: it never goes under floor_bp of the value, meets the coach
     // halfway for `rounds` rounds, and ends the talk for the day on an offer under insult_bp of its floor.
     'negotiation' => ['floor_bp' => 10500, 'rounds' => 3, 'insult_bp' => 8500],
@@ -695,7 +705,15 @@ return [
         'poll_options_min' => 2, 'poll_options_max' => 6, 'poll_max_days' => 30],
     // Notifications [PLAN 2.13, Sprint 36]: one channel (Web Push now, FCM in Sprint 45). Each kind can be turned off,
     // and the inbox messages that push under each kind. The VAPID keys come from .env (php artisan push:keys).
+    // [Sprint 58 B2] Where the crests' static files and their manifest go (App\Data\Crests); null: public/crests and
+    // storage/app/crests.json. The tests point them at a folder of their own. [audit 4.2] At the root (it sat inside
+    // the ticket levels, so it was never read).
+    'crests' => ['dir' => null, 'manifest' => null],
+
     'notifications' => [
+        // [audit 1.3] The browsers' push services: a subscription's endpoint is https on one of these hosts (or a
+        // subdomain), never an address of ours or the server's network.
+        'push_hosts' => ['fcm.googleapis.com', 'android.googleapis.com', 'push.services.mozilla.com', 'web.push.apple.com', 'notify.windows.com'],
         'kinds' => [
             'referee' => ['referee'],
             'match_soon' => ['match_soon', 'match_move', 'lineup_soon'],
@@ -799,6 +817,9 @@ return [
     ],
     // [Sprint 29] Chat groups: members at most, a message's length, how many messages a page brings, and a group's
     // name. A member sends at most per_minute messages a minute.
+    // [Sprint 80 M1, the owner's request 2026-12-06] The inbox: a message is deleted keep_days after it came (daily,
+    // messages:prune), and its owner deletes the ones he picks at any time, up to delete_max at once.
+    'inbox' => ['keep_days' => (int) env('INBOX_KEEP_DAYS', 30), 'delete_max' => 100],
     'chat' => ['max_members' => 256, 'max_length' => 1000, 'page' => 50, 'per_minute' => 20, 'max_groups' => 50,
         // [X65] A picture is kept at most image_px on its long side (a JPEG); a voice note up to audio_kb and audio_seconds.
         'image_max_kb' => 8192, 'image_px' => 1280, 'audio_kb' => 1500, 'audio_seconds' => 120,

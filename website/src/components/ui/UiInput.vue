@@ -34,7 +34,7 @@ const inputType = computed(() => {
         :autocapitalize="isPassword ? 'off' : undefined"
         :aria-invalid="!!error"
         :aria-describedby="error ? id + '-err' : hint ? id + '-hint' : undefined"
-        class="h-12 w-full rounded-lg border bg-surface-sunk px-4 text-base outline-none focus:border-gold"
+        class="ui-field-in h-12 w-full rounded-lg border bg-surface-sunk px-4 text-base outline-none"
         :class="[error ? 'border-live' : 'border-text/10', ltr ? 'text-left' : '', isPassword ? 'pr-12' : '']"
       />
       <button
@@ -83,3 +83,17 @@ const inputType = computed(() => {
     <p v-else-if="hint" :id="id + '-hint'" class="text-xs text-text-muted">{{ $t(hint) }}</p>
   </div>
 </template>
+
+<style scoped>
+/* [Sprint 81 R2] A dark field sunk into the glass; typing lights its edge emerald. */
+.ui-field-in {
+  background: color-mix(in srgb, var(--color-bg-deep) 75%, var(--color-surface-sunk));
+  transition:
+    border-color var(--duration-fast) var(--ease-soft),
+    box-shadow var(--duration-fast) var(--ease-soft);
+}
+.ui-field-in:focus {
+  border-color: var(--color-brand-light);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-brand-light) 22%, transparent);
+}
+</style>

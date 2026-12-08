@@ -296,7 +296,8 @@ const lastRound = computed(() => {
   overscroll-behavior: contain;
   padding: var(--space-sm);
   border-radius: var(--radius-xl);
-  background: var(--color-surface);
+  background: var(--glass-fill);
+  border: 1px solid var(--glass-edge);
 }
 .fx-row {
   display: flex;
@@ -306,9 +307,33 @@ const lastRound = computed(() => {
   padding: 0 var(--space-sm);
   border-radius: var(--radius-lg);
   font-size: var(--text-body);
-  background: var(--color-surface-sunk);
+  /* [Sprint 81 R5] A match card: the two sides of the pitch faintly lit, the score a scoreboard in the middle. */
+  background:
+    linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--color-brand) 8%, transparent),
+      transparent 35%,
+      transparent 65%,
+      color-mix(in srgb, var(--color-brand) 8%, transparent)
+    ),
+    var(--color-surface-sunk);
+  border: 1px solid var(--glass-edge);
+  transition: border-color var(--duration-fast) var(--ease-soft);
+}
+.fx-row:hover {
+  border-color: color-mix(in srgb, var(--color-brand-light) 35%, transparent);
+}
+.fx-row.ring-1 {
+  box-shadow: 0 0 16px -6px var(--color-gold);
 }
 .fx-row.grid {
   display: grid;
+}
+.fx-row .font-numbers.rounded-md {
+  background: var(--color-bg-deep);
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--color-gold) 35%, transparent),
+    0 0 12px -4px var(--color-gold);
+  letter-spacing: 0.06em;
 }
 </style>

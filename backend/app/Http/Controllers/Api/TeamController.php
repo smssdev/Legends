@@ -17,6 +17,7 @@ use App\League\FormationBook;
 use App\League\MatchPrep;
 use App\League\Morale;
 use App\League\Scenarios;
+use App\League\SheetTips;
 use App\League\Spy;
 use App\League\SquadSeason;
 use App\League\Tactics;
@@ -100,7 +101,7 @@ class TeamController extends Controller
             'positions.*' => ['array', 'size:2'],
             'positions.*.*' => ['integer'],
         ]);
-        TeamSheet::save($club, $data['formation'], array_map(fn ($v) => $v === null ? null : (int) $v, $data['starters']), array_map('intval', $data['bench']),
+        TeamSheet::save($club, FormationBook::current($data['formation']), array_map(fn ($v) => $v === null ? null : (int) $v, $data['starters']), array_map('intval', $data['bench']),
             $data['positions'] ?? null);
 
         return $this->show($request, $league);
@@ -147,7 +148,10 @@ class TeamController extends Controller
         $t = Tactics::of($club);
         $next = $this->nextFixture($club);
 
-        return response()->json(['tactics' => $t, 'tips' => Tactics::tips($t, $next?->referee_strictness), 'referee' => $next?->referee_strictness,
+        // [Sprint 80 B1] The warnings that read his own sheet first, then the tactics' general tips.
+        $sheet = SheetTips::of($t, TeamSheet::current($club), collect(TeamSheet::squad($club))->keyBy('id')->all(), config('game.engine'));
+
+        return response()->json(['tactics' => $t, 'tips' => [...$sheet, ...Tactics::tips($t, $next?->referee_strictness)], 'referee' => $next?->referee_strictness,
             'help' => app()->getLocale() === 'en' ? Tactics::HELP_EN : Tactics::HELP, 'scenarios' => Scenarios::of($club),
             'book' => TacticsBook::build(config('game.engine'), $t),
             // [Sprint 50 M12] The ready philosophies, and the one the tactics match now (if any).

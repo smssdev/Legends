@@ -4,6 +4,7 @@ namespace App\Economy;
 
 use App\League\ClubLedger;
 use App\Market\SellOn;
+use App\Market\SquadFloor;
 use App\Market\Transfers;
 use App\Messages\Inbox;
 use App\Stadium\Stadium;
@@ -105,9 +106,11 @@ class Economy
         $balance = (int) $club->balance;
         $sold = [];
         while ($balance < 0) {
+            // [Sprint 80 S2] The most valuable whose going keeps each line's floor (a coach's club).
             $p = DB::table('players')->join('master_players', 'master_players.id', '=', 'players.master_player_id')
                 ->where('players.club_id', $clubId)->orderByDesc('players.value')->orderBy('players.id')
-                ->select('players.id', 'players.base_value', 'master_players.name')->first();
+                ->select('players.id', 'players.base_value', 'master_players.name')->get()
+                ->first(fn ($c) => SquadFloor::why($clubId, [(int) $c->id]) === null);
             if (! $p || DB::table('players')->where('club_id', $clubId)->count() <= (int) config('game.economy.min_squad')) {
                 break;
             }

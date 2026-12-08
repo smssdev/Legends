@@ -25,7 +25,8 @@ class Intro
         $i = $seed % (count($pool) - 1);
         $match = $sim->create(['home_id' => $pool[$i], 'away_id' => $pool[$i + 1], 'seed' => $seed, 'mode' => 'solo']);
         // Marked, so it plays where the simulator is off (SimulatorEnabled).
-        $match->setup = $match->setup + ['intro' => true];
+        // [audit 1.4] And its coach's alone: nobody else reads it, orders on it or moves its clock.
+        $match->setup = $match->setup + ['intro' => true, 'intro_user_id' => $userId];
         $match->save();
         DB::table('users')->where('id', $userId)->whereNull('intro_started_at')->update(['intro_started_at' => GameClock::now()]);
 

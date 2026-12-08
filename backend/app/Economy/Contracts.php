@@ -3,7 +3,9 @@
 namespace App\Economy;
 
 use App\League\ClubLedger;
+use App\League\MatchPrep;
 use App\Market\Market;
+use App\Market\SquadFloor;
 use App\Market\Transfers;
 use App\Models\League;
 use App\Support\GameClock;
@@ -57,10 +59,13 @@ class Contracts
         return DB::transaction(function () use ($club, $playerId) {
             $p = DB::table('players')->where('id', $playerId)->where('club_id', $club->id)->first();
             abort_unless($p, 404, __('اللاعب ليس في فريقك.'));
+            // [audit 2.5] Not a player in a match's locked lineup or on the pitch.
+            MatchPrep::assertFree([$playerId]);
             if (DB::table('player_loans')->where('player_id', $playerId)->where('status', 'active')->exists()) {
                 throw new HttpException(409, 'لا يُنهى عقد لاعب معار.');
             }
             Market::assertKeeps($club->id, $p, (int) config('game.economy.min_squad'), __('لا يمكن أن ينزل فريقك عن %d لاعباً.'));
+            SquadFloor::assert((int) $club->id, [$playerId]);   // [Sprint 80 S2] and each line's floor
             $season = League::find($club->league_id)->season;
             $pay = self::release($club, $season, (int) $p->value);
             if (DB::table('players')->where('id', $playerId)->where('club_id', $club->id)->update(['club_id' => null, 'in_pool' => false, 'contract_until' => null, 'updated_at' => GameClock::now()]) !== 1) {
@@ -69,7 +74,8 @@ class Contracts
             DB::table('training_slots')->where('player_id', $playerId)->delete();
             Transfers::left($playerId, $club->id);
             if ($pay > 0) {
-                ClubLedger::post($club->id, 'contract_release', -$pay, "release:{$club->id}:{$playerId}:{$season->id}", "player:{$playerId}");
+                // [audit 2.5] A spend: the club pays it from its balance, never into debt.
+                ClubLedger::post($club->id, 'contract_release', -$pay, "release:{$club->id}:{$playerId}:{$season->id}", "player:{$playerId}", true);
             }
 
             return $pay;

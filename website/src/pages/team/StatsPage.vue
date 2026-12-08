@@ -111,6 +111,8 @@ function exportCsv() {
   a.click()
   URL.revokeObjectURL(a.href)
 }
+// [Sprint 81] The top three wear the podium's colours (gold, silver, bronze).
+const podium = (n: number) => (n === 1 ? 'is-1' : n === 2 ? 'is-2' : n === 3 ? 'is-3' : '')
 </script>
 
 <template>
@@ -163,7 +165,7 @@ function exportCsv() {
         :aria-label="$t('الترتيب المفصل')"
       >
         <li v-for="r in s.table" :key="r.club.id" class="flex items-center gap-3 rounded-xl ui-card p-2.5" :class="mine(r.club.id)">
-          <span class="w-6 text-center font-numbers text-lg text-text-muted">{{ r.position }}</span>
+          <span class="pos" :class="podium(r.position)">{{ r.position }}</span>
           <button type="button" class="flex min-h-touch min-w-0 flex-1 items-center gap-2 text-start font-bold" @click="openSquad(r.club)">
             <AppImage :src="r.club.crest_url" alt="" class="size-7 shrink-0" :size="28" crest />
             <span class="min-w-0"
@@ -197,7 +199,9 @@ function exportCsv() {
           </thead>
           <tbody class="font-numbers">
             <tr v-for="r in s.table" :key="r.club.id" class="border-t border-text/5 text-center" :class="mine(r.club.id)">
-              <td class="py-2">{{ r.position }}</td>
+              <td class="py-2">
+                <span class="pos" :class="podium(r.position)">{{ r.position }}</span>
+              </td>
               <td class="text-start font-sans">
                 <button type="button" class="flex min-h-touch items-center gap-2 font-bold hover:text-gold" @click="openSquad(r.club)">
                   <AppImage :src="r.club.crest_url" alt="" class="size-6" :size="24" crest />{{ $nm(r.club.name) }}
@@ -226,7 +230,7 @@ function exportCsv() {
         :aria-label="TABS[list]"
       >
         <div v-for="(p, i) in s[list]" :key="p.player.id" class="flex min-h-touch items-center gap-3 border-t border-text/5 first:border-0">
-          <span class="w-6 text-center font-numbers text-text-muted">{{ i + 1 }}</span>
+          <span class="pos" :class="podium(i + 1)">{{ i + 1 }}</span>
           <span class="min-w-0 flex-1"
             ><b class="block truncate"
               ><bdi>{{ $nm(p.player.name) }}</bdi></b
@@ -468,7 +472,37 @@ function exportCsv() {
 
     <!-- A rival's squad: what anyone in the league may see. -->
     <ClubSquadDialog v-if="squadOf && leagueId" :league-id="leagueId" :club-id="squadOf" @close="squadOf = null" />
-    <!-- [X57] One Google ad at the page's foot. -->
-    <AdSlot />
+    <!-- [X57] One Google ad at the page's foot; [audit 3.1] only beside content (not loading, an error or empty). -->
+    <AdSlot v-if="s && !error" />
   </div>
 </template>
+
+<style scoped>
+/* [Sprint 81] A place in a table: a small badge, the podium's three in its colours. */
+.pos {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.75rem;
+  height: 1.75rem;
+  border-radius: var(--radius-md);
+  font-family: var(--font-numbers);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-muted);
+}
+.pos.is-1,
+.pos.is-2,
+.pos.is-3 {
+  color: var(--color-on-gold);
+}
+.pos.is-1 {
+  background: linear-gradient(160deg, var(--color-gold-light), var(--color-gold));
+  box-shadow: 0 0 12px -2px var(--color-gold);
+}
+.pos.is-2 {
+  background: var(--color-silver);
+}
+.pos.is-3 {
+  background: color-mix(in srgb, var(--color-bronze) 80%, var(--color-gold-light));
+}
+</style>

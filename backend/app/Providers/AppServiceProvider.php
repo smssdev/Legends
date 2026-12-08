@@ -5,10 +5,12 @@ namespace App\Providers;
 use App\Ads\DisabledVerifier;
 use App\Ads\HouseAds;
 use App\Ads\RewardVerifier;
+use App\Auth\Sessions;
 use App\Database\PostgresConnection;
 use App\Database\SQLiteConnector;
 use App\Mail\ApiTransport;
 use App\Support\ServerHealth;
+use Illuminate\Auth\Events\Login;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Database\Connection;
 use Illuminate\Database\Events\TransactionBeginning;
@@ -60,6 +62,13 @@ class AppServiceProvider extends ServiceProvider
 
         // Emails over HTTPS where the host blocks SMTP [X8].
         Mail::extend('api', fn (array $config) => new ApiTransport((string) $config['service'], (string) $config['key']));
+
+        // [audit 1.1] Every browser sign-in keeps the account's session epoch (App\Auth\Sessions).
+        Event::listen(Login::class, function (Login $e) {
+            if ($e->guard === 'web') {
+                Sessions::stamp(request(), $e->user);
+            }
+        });
 
         // The queue worker's sign of life for the health check [Sprint 21 B2].
         Event::listen(Looping::class, fn () => ServerHealth::beat('queue'));

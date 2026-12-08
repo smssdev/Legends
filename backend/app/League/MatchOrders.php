@@ -56,7 +56,9 @@ class MatchOrders
         $tick = $state['tick'] + 1;
         // [X42] A coach's order goes in after a window only: one that came as the window closed waits for the next.
         $rows = DB::table('match_actions')->where('match_id', $matchId)->whereNull('applied_tick')->where('target_tick', '<=', $tick)->orderBy('id')->get();
-        if (! CoachWindows::open($state)) {
+        // [audit 2.3] A timeout called at this minute is a window too: the orders given during it go in now.
+        $timeout = DB::table('match_timeouts')->where('match_id', $matchId)->where('tick', (int) $state['tick'])->exists();
+        if (! CoachWindows::open($state) && ! $timeout) {
             // [UP17] Outside a window, only an emergency substitution for the injured player goes in.
             $rows = $rows->filter(function ($r) use ($state) {
                 $a = json_decode($r->action, true);

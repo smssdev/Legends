@@ -50,8 +50,8 @@ const left = computed(() => {
 })
 // Part n of a section (0..14): done, building, or empty.
 function part(s: Section, n: number) {
-  if (n < s.done) return 'bg-gold'
-  if (v.value?.building?.section === s.section && n === s.done) return 'bg-success animate-pulse'
+  if (n < s.done) return 'bg-gold seg-on'
+  if (v.value?.building?.section === s.section && n === s.done) return 'bg-success animate-pulse seg-build'
   return 'bg-text/10'
 }
 
@@ -253,3 +253,13 @@ onBeforeUnmount(() => clearInterval(tick))
     </template>
   </div>
 </template>
+
+<style scoped>
+/* [Sprint 81] A stage's built parts light up like the stand's floodlights; the part being built glows emerald. */
+.seg-on {
+  box-shadow: 0 0 8px color-mix(in srgb, var(--color-gold) 70%, transparent);
+}
+.seg-build {
+  box-shadow: 0 0 10px var(--color-brand-light);
+}
+</style>

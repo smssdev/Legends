@@ -57,10 +57,10 @@ watch(
       block ? 'w-full' : '',
       size === 'sm' ? 'h-touch px-4 text-sm' : 'h-12 px-5 text-base',
       {
-        primary: 'bg-gold text-on-gold hover:bg-gold-light',
-        brand: 'bg-brand text-on-gold',
-        outline: 'border border-gold/70 text-gold hover:bg-gold/10',
-        quiet: 'bg-surface-raised text-text hover:bg-surface-raised/80',
+        primary: 'glow-gold bg-gold text-on-gold hover:bg-gold-light',
+        brand: 'glow bg-brand text-on-gold',
+        outline: 'glow-gold border border-gold/70 text-gold hover:bg-gold/10',
+        quiet: 'glow ui-btn-quiet text-text',
         danger: 'bg-live text-on-gold hover:bg-live/90',
       }[variant],
     ]"
@@ -100,6 +100,14 @@ watch(
 </template>
 
 <style scoped>
+/* [Sprint 81 R2] The quiet button is glass with an edge that lights emerald under the pointer. */
+.ui-btn-quiet {
+  background: var(--glass-fill);
+  border: 1px solid var(--glass-edge);
+}
+.ui-btn-quiet:not(:disabled):hover {
+  border-color: color-mix(in srgb, var(--color-brand-light) 45%, transparent);
+}
 .ui-ripple {
   position: absolute;
   border-radius: 999px;

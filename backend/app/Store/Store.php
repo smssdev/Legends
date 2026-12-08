@@ -94,12 +94,12 @@ class Store
         });
     }
 
-    /** A coach's choice: the store's offers by email (notify_prefs.email_offers, off by default). */
+    /** A coach's choice: the store's offers by email (notify_prefs.email_offers, on by default since Sprint 80 M3). */
     public static function wantsEmail(int $userId): bool
     {
         $prefs = json_decode((string) DB::table('users')->where('id', $userId)->value('notify_prefs'), true) ?: [];
 
-        return ($prefs['email_offers'] ?? false) === true;
+        return ($prefs['email_offers'] ?? true) === true;
     }
 
     /** An item by email to every coach who asked for offers and confirmed his email. Returns how many. */

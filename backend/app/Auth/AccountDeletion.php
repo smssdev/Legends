@@ -22,6 +22,10 @@ class AccountDeletion
             foreach (LeagueMembership::where('user_id', $user->id)->whereNull('left_at')->get() as $m) {
                 Leaving::leave($m, 'deleted');
             }
+            // [audit 2.6] A league it made without taking a club (a draw, a tournament) passes to a coach in it too.
+            foreach (DB::table('leagues')->where('owner_id', $user->id)->pluck('id') as $leagueId) {
+                Leaving::handOver((int) $leagueId, $user->id);
+            }
             // What is only its own goes with it (wallet, messages, devices, activity: by the database's cascades);
             // what the leagues keep (titles, objectives, matches) loses the name.
             $user->delete();

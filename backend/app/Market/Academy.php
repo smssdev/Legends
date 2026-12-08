@@ -92,7 +92,8 @@ class Academy
             }
             $id = (int) DB::table('players')->where('league_id', $club->league_id)->where('master_player_id', $masterId)->value('id');
             ClubStrength::refresh((int) $club->id);   // [X98]
-            ClubLedger::post($club->id, 'academy', -self::price((int) $m->value), "academy:{$club->id}:{$masterId}", "player:{$id}", spend: true);
+            // [audit 4.3] By season too: the same youngster signed again in a later season is a new payment.
+            ClubLedger::post($club->id, 'academy', -self::price((int) $m->value), "academy:{$club->id}:{$masterId}:{$seasonId}", "player:{$id}", spend: true);
 
             return $id;
         });

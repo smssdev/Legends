@@ -465,5 +465,21 @@
   "لاعبي وسط": "midfielders",
   "مهاجمين": "forwards",
   "اكتب بريدك أو اسم المستخدم.": "Enter your email or username.",
-  "البريد أو كلمة المرور غير صحيحة.": "The email, username or password is wrong."
+  "البريد أو كلمة المرور غير صحيحة.": "The email, username or password is wrong.",
+  "منشئ الجروب يبقى مشرفاً.": "The group's founder stays an admin.",
+  "لا بد أن يبقى في الجروب مشرف واحد على الأقل.": "A group keeps at least one admin.",
+  "رقم العملية مستخدم من قبل، أعد المحاولة.": "That operation number was already used, try again.",
+  "في تشكيلتك %d مكان بلا لاعب جاهز: يُملأ تلقائياً عند القفل من الدكة أو من الفريق.": "%d places in your lineup have no fit player: they are filled automatically at the lock from the bench or the squad.",
+  "تحذير: اللعب على الأجنحة بمهاجم واحد يتعارض مع تشكيلتك، فتتقدم هجماتك أبطأ. جرّب ثلاثة مهاجمين أو خطة أخرى.": "Warning: playing on the wings with one forward clashes with your formation, so your attacks move slower. Try three forwards or another plan.",
+  "تحذير: التمرير مع خمسة مدافعين يتعارض مع تشكيلتك. أربعة في الوسط ومهاجمان أنسب له.": "Warning: passing with five at the back clashes with your formation. Four in midfield and two up suit it better.",
+  "تحذير: التسديد من بعيد بثلاثة مهاجمين يتعارض مع تشكيلتك. خمسة في الوسط أنسب له.": "Warning: long shots with three forwards clash with your formation. Five in midfield suit them better.",
+  "تحذير: الكرات الطويلة مع وسط مزدحم ومهاجمَين تتعارض مع تشكيلتك. أربعة مهاجمين أنسب لها.": "Warning: long balls with a crowded midfield and two forwards clash with your formation. Four forwards suit them better.",
+  "تشكيلتك مبنية لخطتك: هجماتك تتقدم أسرع وفرصك أخطر.": "Your formation is built for your plan: your attacks move faster and your chances are more dangerous.",
+  "تحذير: %d فقط من %d لاعبين تعتمد عليهم خطتك عندهم ما تحتاجه، فتخسر من قوة الخطة.": "Warning: only %d of the %d players your plan leans on have what it needs, so the plan loses some of its edge.",
+  "تحذير: الفرق كبير بين الضغط والأسلوب، فتنفتح مساحة بين خطوطك يتقدم منها الخصم.": "Warning: your pressing and style are far apart, opening space between your lines for the opponent.",
+  "تحذير: خمسة مدافعين مع ضغط وأسلوب هجوميين يتركون خلفهم مساحات واسعة.": "Warning: five at the back with attacking pressing and style leave wide spaces behind them.",
+  "تحذير: ثلاثة مدافعين متراجعين بلا ضغط يتركون الأطراف للخصم.": "Warning: a back three sitting deep without pressing leaves the flanks to the opponent.",
+  "تحذير: المرتدات تحتاج مساحة، والضغط العالي يسترجع الكرة حيث لا مساحة، فيضعف المرتد.": "Warning: counters need space, and a high press wins the ball where there is none, so the counter weakens.",
+  "تحذير: مصيدة التسلل بدفاع متراجع تفشل أكثر، وفشلها يترك الخصم وحده أمام المرمى.": "Warning: the offside trap with a deep defence fails more often, and when it fails the opponent is alone in front of goal.",
+  "ثلاثة مدافعين عالين مع ضغط: مصيدة التسلل تنجح أكثر.": "A high back three with pressing: the offside trap works more often."
 }

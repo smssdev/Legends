@@ -2,7 +2,11 @@
 // [Sprint 20 S1] The three lines' positioning on a pitch seen from above (attacking upwards): an arrow for each line
 // shows where its players go: forward, stay, back, or out to the wings. Drawn here, ours alone.
 // [Sprint 56 W4] `fill`: the tactics screen's big pitch, at the lineup pitch's size.
+import { useId } from 'vue'
+
 defineProps<{ att: string; mid: string; def: string; fill?: boolean }>()
+// [Sprint 81 R4] The tactical board: mown stripes, the floodlights' pool in the middle, the thirds and channels dashed.
+const id = useId()
 // Arrows from each line's spot (y: forwards 34, midfield 70, defence 104), in the line's colour (the midfield in white, on the green).
 const ARROWS: Record<string, string> = {
   att_only: 'M60 34 V12 M54 18 L60 11 L66 18',
@@ -19,7 +23,21 @@ const ARROWS: Record<string, string> = {
 
 <template>
   <svg viewBox="0 0 120 140" :class="fill ? 'size-full' : 'h-auto w-full max-w-48'" aria-hidden="true">
-    <rect x="2" y="2" width="116" height="136" rx="4" fill="var(--color-pitch-dark)" stroke="var(--color-brand-light)" stroke-width="1.5" />
+    <defs>
+      <pattern :id="`${id}-mow`" width="120" height="17" patternUnits="userSpaceOnUse">
+        <rect width="120" height="8.5" fill="var(--color-pitch)" />
+        <rect y="8.5" width="120" height="8.5" fill="var(--color-pitch-dark)" />
+      </pattern>
+      <radialGradient :id="`${id}-pool`" cx="50%" cy="50%" r="60%">
+        <stop offset="0" stop-color="var(--color-broadcast-white)" stop-opacity="0.12" />
+        <stop offset="1" stop-color="var(--color-bg-deep)" stop-opacity="0.35" />
+      </radialGradient>
+    </defs>
+    <rect x="2" y="2" width="116" height="136" rx="4" :fill="`url(#${id}-mow)`" />
+    <rect x="2" y="2" width="116" height="136" rx="4" :fill="`url(#${id}-pool)`" stroke="var(--color-brand-light)" stroke-width="1.5" />
+    <g stroke="var(--color-broadcast-white)" stroke-opacity="0.13" stroke-width="0.5" stroke-dasharray="2 2.5">
+      <path d="M6 47 H114 M6 93 H114 M25 6 V134 M48 6 V134 M72 6 V134 M95 6 V134" />
+    </g>
     <path d="M2 70 H118" stroke="rgba(255,255,255,.35)" />
     <circle cx="60" cy="70" r="14" fill="none" stroke="rgba(255,255,255,.35)" />
     <path d="M34 2 V20 H86 V2 M34 138 V120 H86 V138" fill="none" stroke="rgba(255,255,255,.35)" />

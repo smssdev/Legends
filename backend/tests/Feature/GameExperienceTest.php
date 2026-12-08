@@ -77,6 +77,25 @@ class GameExperienceTest extends TestCase
         $this->assertNull($this->getJson($this->url('summary'))->json('since'));
     }
 
+    /** [Sprint 80 B2] One readiness number on the board, the sum of its five parts, and it falls with an injured starter. */
+    public function test_the_board_says_how_ready_the_club_is(): void
+    {
+        $r = $this->getJson($this->url('summary'))->assertOk()->json('readiness');
+        $this->assertSame(['lineup', 'fitness', 'tactics', 'own', 'training'], array_column($r['parts'], 'key'));
+        $this->assertSame($r['score'], array_sum(array_column($r['parts'], 'score')));
+        $this->assertSame(100, array_sum(array_column($r['parts'], 'max')));
+        $this->assertGreaterThanOrEqual(0, $r['score']);
+        $this->assertLessThanOrEqual(100, $r['score']);
+
+        $sheet = $this->getJson("/api/v1/leagues/{$this->league['id']}/team")->json('lineup');
+        $this->putJson($this->url('lineup'), ['formation' => $sheet['formation'], 'starters' => $sheet['starters'], 'bench' => $sheet['bench']])->assertOk();
+        $own = $this->getJson($this->url('summary'))->json('readiness');
+        $this->assertSame(10, collect($own['parts'])->firstWhere('key', 'own')['score']);
+        DB::table('players')->where('id', $sheet['starters'][5])->update(['injured_matches' => 2]);
+        $hurt = $this->getJson($this->url('summary'))->json('readiness');
+        $this->assertLessThan(collect($own['parts'])->firstWhere('key', 'lineup')['score'], collect($hurt['parts'])->firstWhere('key', 'lineup')['score']);
+    }
+
     public function test_every_number_says_where_it_comes_from_and_only_of_my_club(): void
     {
         foreach (['chemistry', 'strength', 'morale', 'rating'] as $what) {
@@ -118,6 +137,10 @@ class GameExperienceTest extends TestCase
         $this->postJson("/api/v1/sim/matches/{$intro['id']}/ticks")->assertOk();
         $this->getJson("/api/v1/sim/matches/{$intro['id']}")->assertOk();
         $this->postJson('/api/v1/sim/matches', ['home_id' => 1, 'away_id' => 2])->assertNotFound();
+        // [audit 1.4] Its coach's alone: another account (or a visitor) finds nothing there.
+        $this->actingAs(User::factory()->create())->getJson("/api/v1/sim/matches/{$intro['id']}")->assertNotFound();
+        $this->postJson("/api/v1/sim/matches/{$intro['id']}/ticks")->assertNotFound();
+        $this->actingAs($new);
         $moments = $intro['intro']['moments'];
         $this->assertSame(['style', 'effect', 'sub'], array_column($moments, 'kind'));
         $this->assertSame($moments[0]['minute'] + (int) config('game.experience.intro.effect_after'), $moments[1]['minute']);

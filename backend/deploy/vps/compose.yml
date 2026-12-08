@@ -33,6 +33,13 @@ x-game: &game
     start_period: 10s
     retries: 3
   environment: &game-env
+    # [audit 1.2] The live game runs as production (the image's .env says demo, for a container run alone): the
+    # simulator is the admins' (and the intro match's), no development leagues, no clock travel. Overridable in
+    # /opt/legends/.env.
+    APP_ENV: ${APP_ENV:-production}
+    APP_DEBUG: "false"
+    SIMULATOR_ENABLED: ${SIMULATOR_ENABLED:-false}
+    LOG_LEVEL: ${LOG_LEVEL:-info}
     DATABASE_URL: postgresql://legends:${DB_PASSWORD}@db:5432/legends
     DB_SSLMODE: disable
     REDIS_HOST: redis

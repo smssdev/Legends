@@ -24,7 +24,17 @@ const dash = computed(() => `${(Math.max(0, Math.min(99, props.value)) / 99) * C
     <div class="relative grid place-items-center" :style="{ width: size + 'px', height: size + 'px' }">
       <svg :width="size" :height="size" viewBox="0 0 76 76" class="absolute inset-0 -rotate-90" aria-hidden="true">
         <circle cx="38" cy="38" :r="R" fill="none" stroke="var(--color-surface-sunk)" stroke-width="7" />
-        <circle cx="38" cy="38" :r="R" fill="none" :stroke="color" stroke-width="7" stroke-linecap="round" :stroke-dasharray="dash" />
+        <circle
+          cx="38"
+          cy="38"
+          :r="R"
+          fill="none"
+          :stroke="color"
+          stroke-width="7"
+          stroke-linecap="round"
+          :stroke-dasharray="dash"
+          :style="{ filter: `drop-shadow(0 0 4px ${color})` }"
+        />
       </svg>
       <b class="relative font-numbers text-2xl">{{ value }}</b>
     </div>

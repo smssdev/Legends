@@ -28,5 +28,10 @@ export const useWallet = defineStore('wallet', () => {
   const open = (leagueId: number | null) => !!leagueId && !!view.value?.leagues.some((l) => l.id === leagueId && !l.fair)
   const price = (key: string) => view.value?.prices[key] ?? 0
 
-  return { view, error, load, open, price }
+  /** [audit 3.4] Signed out: no balance of the last account stays on screen. */
+  function forget() {
+    view.value = null
+    error.value = false
+  }
+  return { view, error, load, open, price, forget }
 })

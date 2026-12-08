@@ -1,7 +1,7 @@
 <script setup lang="ts">
 // [Sprint 76 W2] One article: its title, date and reading time, its body, an ad after it (not in it), and three others
 // of the same topic first. The server writes the same words into the HTML for the crawlers (App\Content\PublicPages).
-import { api } from '../../api/client'
+import { ApiError, api } from '../../api/client'
 import type { components } from '../../api/schema'
 import ContentBlocks from '../../components/ContentBlocks.vue'
 import PublicFooter from '../../components/PublicFooter.vue'
@@ -18,8 +18,14 @@ const props = defineProps<{ slug: string }>()
 const auth = useAuth()
 const { data, error, missing, retry } = useReading<Article>(
   async () => {
-    const r = await api.GET('/articles/{slug}', { params: { path: { slug: props.slug } } })
-    if (r.response.status === 404) return undefined
+    let r
+    try {
+      r = await api.GET('/articles/{slug}', { params: { path: { slug: props.slug } } })
+    } catch (e) {
+      // [audit 3.4] The client throws on a 404: «not found», not an error box.
+      if (e instanceof ApiError && e.status === 404) return undefined
+      throw e
+    }
     return r.data?.article
   },
   (a) => ({ title: a.title, description: a.summary }),

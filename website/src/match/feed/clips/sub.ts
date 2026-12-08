@@ -2,7 +2,7 @@
 import { t as tr } from '../../../lib/i18n'
 import { burst, referee } from '../effects'
 import { player, title } from '../figures'
-import { K, type SceneData, type SvgNode, ease, el, lerp, rnd, sa, seg } from '../kit'
+import { K, type SceneData, type SvgNode, ease, el, esc, lerp, rnd, sa, seg } from '../kit'
 import { cam, ref, stage } from '../stage'
 
 // [Sprint 37 N2] The substitution: the fourth official holds up the lit board (off in red, on in green), the player
@@ -18,7 +18,7 @@ export function sub(e: SceneData) {
   const out = player(w, k, e.outNo, 1.4, { look: Math.floor(R() * 40) }),
     inn = player(w, k, e.inNo, 1.4, { look: Math.floor(R() * 40) })
   const led = (n: number | string | undefined, c: string) =>
-    `<text y="-2" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-weight="800" font-size="34" fill="${c}" style="letter-spacing:1px" filter="${ref(svg, 'glow')}">${n ?? ''}</text>`
+    `<text y="-2" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-weight="800" font-size="34" fill="${c}" style="letter-spacing:1px" filter="${ref(svg, 'glow')}">${esc(n)}</text>`
   const board = el('g', {}, w)
   board.innerHTML = `<rect data-frame="1" x="-58" y="-34" width="116" height="52" rx="5" fill="#05080F" stroke="#3A4256" stroke-width="2"/><g data-o="1" transform="translate(-28 8)">${led(e.outNo, '#FF4D4D')}</g><g data-i="1" transform="translate(28 8)">${led(e.inNo, '#3BFF8A')}</g><path d="M0 -26 V12" stroke="#1B2233" stroke-width="2"/><rect x="-6" y="18" width="12" height="24" rx="3" fill="#1B2233"/>`
   const frameB = board.querySelector<SvgNode>('[data-frame]')!,

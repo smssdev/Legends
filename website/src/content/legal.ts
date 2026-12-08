@@ -97,7 +97,7 @@ const PRIVACY: Record<Locale, LegalDoc> = {
           'Google: الدخول بحساب Google، والإعلانات (AdSense)، وقياس الزيارات (Analytics)، والمدرب المساعد (Gemini) الذي يُرسل إليه سؤالك وأرقام فريقك اللازمة للإجابة فقط، بلا اسمك ولا بريدك.',
           'Meta: قياس إعلاناتنا على فيسبوك وإنستغرام (Meta Pixel)، وبموافقتك في أوروبا، وبوت واتساب (WhatsApp Cloud API) إن ربطته.',
           'Telegram: بوت تيليجرام وقناة اللعبة، إن ربطته أو اشتركت فيها.',
-          'البريد: خدمة إرسال البريد (Gmail من Google) التي توصل رسائل التوثيق واستعادة كلمة المرور، وملخص مبارياتك بالبريد وعروض المتجر بالبريد إن فعّلت كلاً منهما بنفسك من «حسابي» ← الإشعارات (متوقفان حتى تفعّلهما، وتوقفهما متى شئت).',
+          'البريد: خدمة إرسال البريد (Gmail من Google) التي توصل رسائل التوثيق واستعادة كلمة المرور، وملخص مبارياتك بالبريد وعروض المتجر بالبريد بعد توثيق بريدك (يعملان من البداية، وتوقف كلاً منهما متى شئت من «حسابي» ← الإشعارات).',
         ],
       },
       {
@@ -218,7 +218,7 @@ const PRIVACY: Record<Locale, LegalDoc> = {
           'Google: Google sign-in, ads (AdSense), measuring visits (Analytics), and the Assistant Coach (Gemini), which receives your question and only the numbers about your team it needs to answer, without your name or email.',
           'Meta: measuring our ads on Facebook and Instagram (the Meta Pixel), with your consent in Europe, and the WhatsApp bot (the WhatsApp Cloud API) if you link it.',
           "Telegram: the Telegram bot and the game's channel, if you link it or follow it.",
-          'Email: the sending service (Gmail, from Google) that delivers verification and password reset emails, and your match summaries and the store offers by email if you turn each on yourself in My account, then Notifications (off until you do, and you can turn them off at any time).',
+          'Email: the sending service (Gmail, from Google) that delivers verification and password reset emails, and your match summaries and the store offers by email once your email is verified (on from the start, and you can turn each off at any time in My account, then Notifications).',
         ],
       },
       {

@@ -17,7 +17,11 @@ const fonts = readdirSync(new URL('fonts/', dist))
 const brand = ['emblem.svg', 'emblem-ar.svg', 'emblem-loader.svg', 'emblem-loader-ar.svg', 'coin.svg'].map((f) => `/brand/${f}`)
 const precache = [...new Set(['/shell.html', '/site.webmanifest', '/icon-192.png', '/icon-512.png', ...linked, ...fonts, ...brand])]
 const hash = createHash('sha256')
-for (const p of precache) hash.update(p === '/shell.html' ? index : p)
+// [audit 3.3] Each file by its content: a new icon, font or emblem under the same name is a new cache too.
+for (const p of precache) {
+  hash.update(p)
+  hash.update(p === '/shell.html' ? index : readFileSync(new URL(p.slice(1), dist)))
+}
 const build = hash.digest('hex').slice(0, 12)
 const template = readFileSync(new URL('sw.js', dist), 'utf8')
 const sw = template.replace("'glm-__BUILD__'", `'glm-${build}'`).replace('[/*__PRECACHE__*/]', JSON.stringify(precache))

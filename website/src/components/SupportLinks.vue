@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { safeUrl } from '../lib/safeUrl'
 // Support by WhatsApp and Telegram [X13]: account and sign-up problems, and ideas. The links come from the server
 // (/health), and a channel without a number or username has no button.
 import { onMounted, ref } from 'vue'
@@ -19,10 +20,10 @@ onMounted(async () => {
     <p v-if="!compact" class="text-sm text-text-muted">{{ $t('مشكلة في حسابك أو التسجيل، أو عندك اقتراح؟ راسلنا مباشرة:') }}</p>
     <div class="flex flex-wrap gap-2">
       <a
-        v-if="links.whatsapp && !noWhatsapp"
-        :href="links.whatsapp"
+        v-if="safeUrl(links.whatsapp) && !noWhatsapp"
+        :href="safeUrl(links.whatsapp) ?? undefined"
         target="_blank"
-        rel="noopener"
+        rel="noopener noreferrer"
         class="flex h-touch items-center gap-2 rounded-md bg-[#25D366] px-4 font-bold text-[#0B2E13]"
       >
         <svg viewBox="0 0 24 24" class="size-5" fill="currentColor" aria-hidden="true">
@@ -33,10 +34,10 @@ onMounted(async () => {
         {{ $t('واتساب') }}
       </a>
       <a
-        v-if="links.telegram"
-        :href="links.telegram"
+        v-if="safeUrl(links.telegram)"
+        :href="safeUrl(links.telegram) ?? undefined"
         target="_blank"
-        rel="noopener"
+        rel="noopener noreferrer"
         class="flex h-touch items-center gap-2 rounded-md bg-[#229ED9] px-4 font-bold text-white"
       >
         <svg viewBox="0 0 24 24" class="size-5" fill="currentColor" aria-hidden="true">

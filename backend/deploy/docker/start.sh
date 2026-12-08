@@ -98,6 +98,8 @@ else
   php artisan migrate --force
 fi
 php artisan data:import --add
+# [Sprint 80 S1] The players' values once on the new price table (the price follows the strength); new leagues take them.
+php artisan data:value --once=sprint80 || echo "Values: failed, continuing"
 # [Sprint 29] The national teams from the players' nationalities (adds new countries, refreshes their strength).
 php artisan data:nations || echo "National teams: failed, continuing"
 # [Sprint 58 B2] The clubs' crests as static files (public/crests, a year's cache): no crest goes through Laravel.

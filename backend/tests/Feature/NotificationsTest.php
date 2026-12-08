@@ -35,7 +35,7 @@ class NotificationsTest extends TestCase
         parent::tearDown();
     }
 
-    private function subscribe(User $user, string $endpoint = 'https://push.example/abc')
+    private function subscribe(User $user, string $endpoint = 'https://fcm.googleapis.com/fcm/send/abc')
     {
         return $this->actingAs($user)->postJson('/api/v1/notifications/subscriptions', ['endpoint' => $endpoint, 'keys' => ['p256dh' => 'BKey', 'auth' => 'auth1']]);
     }
@@ -44,8 +44,24 @@ class NotificationsTest extends TestCase
     {
         $this->subscribe($this->owner)->assertOk()->assertJsonPath('devices', 1);
         $this->subscribe($this->owner)->assertOk()->assertJsonPath('devices', 1);
-        $this->subscribe($this->owner, 'https://push.example/def')->assertOk()->assertJsonPath('devices', 2);
-        $this->deleteJson('/api/v1/notifications/subscriptions', ['endpoint' => 'https://push.example/abc'])->assertOk()->assertJsonPath('devices', 1);
+        $this->subscribe($this->owner, 'https://fcm.googleapis.com/fcm/send/def')->assertOk()->assertJsonPath('devices', 2);
+        $this->deleteJson('/api/v1/notifications/subscriptions', ['endpoint' => 'https://fcm.googleapis.com/fcm/send/abc'])->assertOk()->assertJsonPath('devices', 1);
+    }
+
+    public function test_only_a_browser_push_service_is_accepted_and_another_accounts_subscription_stays_its_own(): void
+    {
+        // [audit 1.3] No address of ours or the server's network.
+        foreach (['http://fcm.googleapis.com/x', 'https://169.254.169.254/latest', 'https://redis/x', 'https://fcm.googleapis.com:8080/x', 'https://evilfcm.googleapis.com.example/x'] as $bad) {
+            $this->subscribe($this->owner, $bad)->assertStatus(422);
+        }
+        $this->subscribe($this->owner, 'https://updates.push.services.mozilla.com/wpush/v2/abc')->assertOk();
+        $this->subscribe($this->owner)->assertOk();
+        $other = User::factory()->create();
+        $this->actingAs($other)->postJson('/api/v1/notifications/subscriptions', ['endpoint' => 'https://fcm.googleapis.com/fcm/send/abc', 'keys' => ['p256dh' => 'Other', 'auth' => 'x']])
+            ->assertStatus(409);
+        // The same browser (its own keys) signed in to another account: the subscription moves with it.
+        $this->subscribe($other)->assertOk();
+        $this->assertSame($other->id, (int) DB::table('push_subscriptions')->where('endpoint', 'https://fcm.googleapis.com/fcm/send/abc')->value('user_id'));
     }
 
     public function test_a_message_pushes_its_title_and_screen_unless_its_kind_is_off(): void

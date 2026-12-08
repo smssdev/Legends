@@ -29,7 +29,7 @@ import Trades from './Trades.vue'
 import ScoutPage from './ScoutPage.vue'
 import { useWallet } from '../../stores/wallet'
 import { currentLeague } from '../../lib/currentLeague'
-import { money, type Line } from '../../lib/format'
+import { money, ovrTier, type Line } from '../../lib/format'
 
 type Market = components['schemas']['Market']
 // The "?" texts [X19].
@@ -479,11 +479,7 @@ onBeforeUnmount(() => window.removeEventListener('glm:league-changed', changed))
                   class="flex min-h-touch w-full items-center gap-2 border-t border-text/5 px-2 py-1 text-start transition-transform first:border-0 hover:bg-surface-raised sm:gap-3"
                   @click="pick(p)"
                 >
-                  <span
-                    class="w-8 text-center font-numbers text-lg sm:w-10 sm:text-xl"
-                    :class="p.overall >= 80 ? 'text-success' : p.overall >= 70 ? 'text-gold' : ''"
-                    >{{ p.overall }}</span
-                  >
+                  <b class="ovr shrink-0" :class="ovrTier(p.overall)">{{ p.overall }}</b>
                   <span class="min-w-0 flex-1">
                     <b class="flex items-center gap-1.5 truncate"
                       ><bdi class="truncate">{{ $nm(p.name) }}</bdi
@@ -722,7 +718,7 @@ onBeforeUnmount(() => window.removeEventListener('glm:league-changed', changed))
                   >{{ $t('معروض بـ') }} <b dir="ltr" class="font-numbers">{{ money(p.listed.price) }}</b></span
                 >
               </span>
-              <span class="w-10 text-center font-numbers text-xl">{{ p.overall }}</span>
+              <b class="ovr shrink-0" :class="ovrTier(p.overall)">{{ p.overall }}</b>
               <!-- [X84] A listed player shows it on his button; a tap opens withdraw or keep. -->
               <button
                 v-if="p.listed"

@@ -66,4 +66,23 @@ class Inbox
             'created_at' => Carbon::parse($m->created_at, 'UTC')->toIso8601ZuluString()]
             + MessageText::render($m->type, json_decode($m->payload, true) ?? [], $locale);
     }
+
+    /** [Sprint 80 M1] The owner's picked messages, deleted (only his own). Returns how many. */
+    public static function delete(int $userId, array $ids): int
+    {
+        $ids = array_values(array_unique(array_map('intval', $ids)));
+
+        return $ids === [] ? 0 : DB::table('messages')->where('user_id', $userId)->whereIn('id', $ids)->delete();
+    }
+
+    /** [Sprint 80 M1] Every message older than game.inbox.keep_days, deleted (daily). Returns how many. */
+    public static function prune(): int
+    {
+        $days = (int) config('game.inbox.keep_days');
+        if ($days < 1) {
+            return 0;
+        }
+
+        return DB::table('messages')->where('created_at', '<', GameClock::now()->subDays($days))->delete();
+    }
 }

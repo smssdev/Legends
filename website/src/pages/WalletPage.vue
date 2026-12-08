@@ -67,7 +67,11 @@ onMounted(() => wallet.load())
       <section :aria-label="$t('المتجر')" class="flex flex-col gap-3 rounded-xl bg-surface p-4">
         <h2 class="font-display text-lg font-bold">{{ $t('المتجر') }}</h2>
         <div class="grid gap-2 sm:grid-cols-3">
-          <div v-for="p in wallet.view.shop" :key="p.coins" class="flex flex-col items-center gap-2 rounded-lg bg-surface-sunk p-4">
+          <div
+            v-for="p in wallet.view.shop"
+            :key="p.coins"
+            class="shine flex flex-col items-center gap-2 rounded-lg border border-gold/25 bg-surface-sunk p-4"
+          >
             <AppImage src="/brand/coin.svg" alt="" class="size-10" :size="40" />
             <b class="font-numbers text-2xl" dir="ltr">{{ p.coins }}</b>
             <span class="text-sm text-text-muted">{{ $t(p.label) }}</span>

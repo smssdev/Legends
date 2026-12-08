@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import AskCoach from '../../components/AskCoach.vue'
 // Training (Sprint 27 W1, PLAN 2.8), per the WebTraining and MobileTraining drafts: the four slots with their
 // bars and the countdown to the next session, and the candidates of the chosen line. Every number comes from
 // the server; the countdown reloads when a session is due. "Finish now" waits for the premium coins.
@@ -17,7 +18,7 @@ import EventsBar from '../../components/ui/EventsBar.vue'
 import UiTabs from '../../components/ui/UiTabs.vue'
 import { useWallet } from '../../stores/wallet'
 import { currentLeague } from '../../lib/currentLeague'
-import { count, type Line } from '../../lib/format'
+import { count, ovrTier, type Line } from '../../lib/format'
 import TrainingPicker from './TrainingPicker.vue'
 import { act, busy as isBusy } from '../../lib/action'
 import { nm } from '../../lib/names'
@@ -367,7 +368,9 @@ const TIER = {
             :title="$t('سرعة التدريب في عمره {v0}%', { v0: Math.round((p.age_bp ?? 10000) / 100) })"
             >{{ p.age }}</span
           >
-          <span class="text-center font-numbers text-lg">{{ p.overall }}</span>
+          <span class="text-center"
+            ><b class="ovr" :class="ovrTier(p.overall)">{{ p.overall }}</b></span
+          >
           <span
             class="hidden text-center font-numbers sm:block"
             :class="p.over_potential ? 'text-warning' : 'text-success'"
@@ -403,9 +406,7 @@ const TIER = {
 
       <section :aria-label="$t('منشأة التدريب')" class="flex flex-wrap items-center gap-3 rounded-xl ui-card p-4">
         <div class="flex-1">
-          <b class="block">{{ $t('منشأة التدريب') }}</b><span class="text-sm text-text-muted">{{
-            $t('كل مرحلة منها تسرّع التقدم في كل الخانات، وتُطوَّر من صفحة الملعب.')
-          }}</span>
+          <b class="block">{{ $t('منشأة التدريب') }}</b><AskCoach q="كيف تسرّع منشأة التدريب التقدم؟" />
         </div>
         <RouterLink :to="{ name: 'stadium' }" class="grid h-touch place-items-center rounded-md bg-surface-sunk px-4 font-bold text-gold">{{
           $t('إلى الملعب')

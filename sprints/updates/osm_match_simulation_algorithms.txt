@@ -1,0 +1,756 @@
+================================================================================
+الدليل الهندسي والعملي الشامل لخوارزميات محاكاة المباريات والتكتيكات والتحضير
+                        بنظام "المدرب الأفضل (OSM)"
+================================================================================
+الإصدار المرجعي المفحوص من العميل: com.gamebasics.osm v4.4.0.2 (versionCode 4010723)
+تاريخ الإعداد: 2026-12-02
+ملف موازي مكمل لوثيقة السوق: osm_transfer_market_algorithms.txt
+
+[ملاحظة منهجية مهمة جداً قبل البدء بالتنفيذ]
+تنقسم هذه الوثيقة بوضوح تام إلى نوعين من المواصفات:
+1) [مؤكد من كود OSM APK]: هياكل البيانات، الـ Enums، التشكيلات الـ 24، دالة تقييم الخطوط
+   (Lr5e)، قواعد التطابق في الملعب، مفاتيح إعدادات الخادم (Lpr4/Lif6)، مسارات الـ REST API،
+   والقواعد الثمانية الرسمية للتكتيكات ونصائح المحلل (Pundit Tips) المستخرجة مباشرة من
+   ملفات تطبيق Android (classes.dex و classes2.dex و classes3.dex).
+2) [تصميم مرجعي للخادم - Server Reference Design]: منطق المحاكاة السيرفري الفعلي
+   (معادلات حساب قوة الخطوط المعدلة، مصفوفة التوافق والتضاد بين الخطط والتكتيكات،
+   توليد الدقائق والفرص والأهداف والبطاقات والـ VAR، احتساب أوزان التحضير والتأثيرات
+   الخارجية، وتوليد تقييمات اللاعبين). هذا المحرك غير مضمن في APK لأنه يعمل حصرياً
+   على خوادم Gamebasics (Server-Authoritative)، وقد صيغ لك هنا كخوارزمية عملية كاملة
+   (Equations + Pseudocode) متوافقة مع كل حقل ومخرج وإرشاد رسمي موثّق في التطبيق.
+
+================================================================================
+القسم 1: نماذج البيانات والإعدادات الديناميكية (Data Models & Dynamic Configs)
+================================================================================
+
+يعتمد OSM على فصل الأرقام والنسب المتغيرة عن الكود الثابت عبر جداول إعدادات
+(LeagueSettings / GameSettings) تُجلب من الخادم وتتحكم بكل تفاصيل المحاكاة.
+
+1.1 إعدادات الدوري (LeagueSetting) [مؤكد من كود OSM APK: Lif6]
+--------------------------------------------------------------------------------
+- IsTrainingCampAllowed (Boolean)   : السماح بدخول معسكر التدريب في هذا الدوري.
+- IsSecretTrainingAllowed (Boolean) : السماح بالتدريب السري في هذا الدوري.
+- HasCup (Boolean)                  : وجود بطولة كأس (مباريات إقصائية بوقت إضافي/ترجيح).
+- HasCrewCup (Boolean)              : مباريات الطواقم.
+- HasPreparationDays (Boolean)      : وجود أيام تحضير قبل انطلاق الدوري.
+- IsFinalSeason (Boolean)           : جولة/موسم نهائي.
+- ConsumablesAllowed (Boolean)      : السماح بعناصر التقدم/الاستهلاك.
+- BoostTimersAllowed (Boolean)      : السماح بتسريع المؤقتات.
+- IsBossCoinCompletionAllowed       : استكمال النقود بعملات البوس.
+- LeagueTypeId / ModeratorTeamNr    : معرف نوع الدوري وفريق المشرف.
+
+1.2 إعدادات اللعبة العامة (GameSetting) [مؤكد من كود OSM APK: Lpr4 / Lqr4]
+--------------------------------------------------------------------------------
+أهم المفاتيح الخاصة بالمباريات والتدريب والتحضير:
+  - TeamTrainingTrainingCampBoostPercentage ("CampBoostPercentage"):
+      نسبة الزيادة المئوية في قوة الفريق عند تفعيل معسكر التدريب.
+  - TeamTrainingSecretTrainingBoostPercentage ("SecretBoostPercentage"):
+      نسبة الزيادة المئوية في قوة الفريق عند تفعيل التدريب السري.
+  - TeamTrainingMaxSecretTraining ("SecretAmount"):
+      الحد الأقصى لعدد مرات استخدام التدريب السري في الموسم الواحد.
+  - SuperCaptainEnabled:
+      تفعيل مضاعفة تعزيز القائد x2 للاعبين الأساطير (Legend).
+  - AllowPlayerInTrainingInLineup ("AllowPlayerInTrainingInLineupName"):
+      سماح/منع وضع لاعب يخضع لجلسة تدريب حالية داخل التشكيلة الأساسية.
+  - TimerStadiumUpgrade ("StadiumUpgrade") / TimerTrainingSession ("TrainingSession"):
+      مدد مؤقتات ترقية الملعب والتدريب.
+  - QuickMatch / QuickMatchEnergyPrice / QuickMatchWinPoints / QuickMatchLossPoints:
+      تفعيل المباريات السريعة وتكلفة الطاقة (تسترجع طاقة كل 8 ساعات بحد أقصى 3،
+      ونقاط الترتيب: 4 للفوز، 1 للخسارة بحسب نص QuickMatch_Helptext).
+
+1.3 تعدادات اللاعبين والمباريات والتكتيكات [مؤكد من كود OSM APK]
+--------------------------------------------------------------------------------
+- PlayerPosition (Lg09) [القيم الترتيبية في الكود]:
+    None = 0 ("None")
+    A    = 1 ("A" - Attack / هجوم)
+    M    = 2 ("M" - Midfield / وسط)
+    D    = 3 ("D" - Defense / دفاع)
+    G    = 4 ("G" - Goalkeeper / حارس مرمى)
+
+- PlayerSpecificPosition (Ldv8) [12 مركزاً تخصصياً + Unknown]:
+    Unknown(0), CAM(1), CM(2), CB(3), ST(4), CDM(5), GK(6),
+    LM(7), LF(8), LB(9), RM(10), RF(11), RB(12)
+
+- PlayerStatus (Lzu8):
+    Available, Injured, Suspended
+
+- Game plan / OverallMatchTactics (Lmqb):
+    LongBall      ("الكرات الطويلة")
+    PassingGame   ("التمريرات")
+    PlayWide      ("اللعب على الأجناب")
+    CounterAttack ("الهجوم المرتد")
+    ShootOnSight  ("التسديد عن بعد")
+
+- Tackling Aggression / style (Leqb):
+    Fair    ("قانوني" / Careful)
+    Normal  ("عادي" / Normal)
+    Hard    ("حماس" / Aggressive)
+    Extreme ("خشونة" / Reckless)
+
+- Line Tactics:
+    * Forwards (Liqb)  : FallBack ("الارتداد إلى الخلف"), SupportMidfield ("مساندة خط الوسط"), AttackOnly ("الهجوم فقط")
+    * Midfielders (Lkqb): SupportDefense ("مساندة الدفاع"), Neutral ("البقاء بوسط الملعب"), AttackingMidfielders ("الاندفاع للهجوم")
+    * Defenders (Lgqb) : StayBack ("البقاء في الخلف"), UpcomingBacks ("هجوم الظهيرين"), SupportMidfield ("مساندة خط الوسط")
+
+- MatchType (Lo27): League, Cup, Friendly, QuickMatch
+- LegType (Ln27)  : None, FirstLeg, SecondLeg
+
+- MatchPhase (Lq67):
+    FirstHalf(4), SecondHalf(8), ExtraTimeFirstHalf(10),
+    ExtraTimeSecondHalf(12), Penalties(14)
+
+- MatchEventType (Lu37):
+    Goal, YellowCard, RedCard, Injury, Chance, ChancePenalty, ChanceCorner,
+    ChanceFreekick, GoalPenalty, GoalCorner, GoalFreekick, RedCardSecondYellow,
+    PenaltyShootOutGoal, PenaltyShootOutMiss, Substitution,
+    VarGoalApproved, VarGoalRejected, GoalToBeOverturned
+
+- RefereeStrictness (Lfs9):
+    VeryStrict, Strict, Average, Lenient, VeryLenient
+    (وتُربط في الواجهة بمؤشر 1..5 من Soft/Lenient/Average/Strict/Trigger-happy)
+
+- StadiumPartType (Lr7b): Capacity, Pitch, TrainingFacility
+- TeamTrainingType (Lfrb): Secret, Camp
+- CompletionLevel (Lq77): Critical, Poor, Mediocre, Good, Great, Perfect, Unknown
+
+- MatchPreparationStepType (Le87) [العناصر الـ 10 لجاهزية المباراة]:
+    0: LineupStartingComplete    1: LineupBenchComplete
+    2: LineupStartingPositions   3: LineupStartingFitness
+    4: Specialists               5: SpyOnOpponentTeam
+    6: TrainingSessionsCompleted 7: FriendliesPlayed
+    8: SecretTraining            9: TrainingCamp
+    (-1: Unknown)
+
+1.4 نماذج الكيانات الأساسية (Entities) [مؤكد من كود OSM APK]
+--------------------------------------------------------------------------------
+- Player (Lgv8):
+    id, mainId, fullName, name, position (Lg09), specificPosition (Ldv8),
+    statAtt, statDef, statOvr, age, teamId, leagueId, fitness, morale,
+    goals, assists, matchesPlayed, status (Lzu8), eligible, lineup, value,
+    rarity (Lcv8: Normal/Legend/InForm/Evolution), foul, injury,
+    averagePlayerGrade, lastPlayerGrade.
+
+- TeamTactic (Lzqb / Lnqb):
+    teamId, leagueId, formation (Int), formationDetail (String?),
+    style (Leqb: Tackling), mentality (Int 0..100), pressing (Int 0..100),
+    tempo (Int 0..100), marking (Boolean), offsideTrap (Boolean),
+    tacticOverall (Lmqb), tacticForwarders (Liqb),
+    tacticMidfielders (Lkqb), tacticDefenders (Lgqb).
+
+- Match (Lr87):
+    matchId, leagueId, weekNr, homeTeamId, awayTeamId, homeGoals, awayGoals,
+    matchType (Lo27), legType (Ln27), isDecidedByPenalties, isExtraTimePlayed,
+    refereeId, winnerTeamId, isPlayedOnNeutralGround.
+
+- MatchData (Lg37 / Lk37):
+    id, leagueId, week, matchId,
+    homeAtt, homeDef, homeOvr, homeFormation, homeFormationDetail,
+    homeChances, homePossession, homeCorners, homeFouls, homeCamp,
+    homeGoalkeeper, homeManPoints, homeAccuracy,
+    awayAtt, awayDef, awayOvr, awayFormation, awayFormationDetail,
+    awayChances, awayPossession, awayCorners, awayFouls, awayCamp,
+    awayGoalkeeper, awayManPoints, awayAccuracy,
+    fieldBalanceLeft, fieldBalanceMiddle, fieldBalanceRight,
+    manOfTheMatchPlayerId.
+
+- MatchEvent (Li47):
+    id, introText, outroText, leagueId, weekNr, matchId, teamId, minute,
+    causeId, causeName, matchEventType (Lu37), penalty, matchPhase (Lq67),
+    player, involvedPlayer.
+
+- Specialist (Lhza / Lsza): id, leagueId, teamId, captain, freeKickTaker, penalty, corners (Ints).
+- Referee (Lgs9 / Los9)   : id, name, leagueId, refereeStrictness (Lfs9).
+- StadiumPartLevel        : id, level, bonus, bonusType, explanation, stadiumPartType.
+- UserDailyLoginMatchBoost: userId, matchBoost.
+- PlayerGrade (Lvx8)      : id, leagueId, teamId, playerId, weekNr, lineup, grade, matchId.
+
+================================================================================
+القسم 2: خوارزمية التشكيلات والمراكز وحساب قوة الخطوط (Formation & Lineup)
+================================================================================
+
+2.1 جدول التشكيلات الـ 24 الرسمي بالكامل [مؤكد من كود OSM APK: Lbf4.c و Lfh.d/h]
+--------------------------------------------------------------------------------
+كل تشكيلة في الواجهة تمثّل قائمة من 4 أرقام [D, M, A, variant] وتتحول عند الإرسال
+إلى الـ API إلى زوج (formation: Int, formationDetail: String):
+
+  رقم | العرض في الواجهة | المصفوفة الداخلية      | ما يُرسل للـ API (formation, detail)
+  ----+-------------------+------------------------+--------------------------------------
+   1  | 4-3-3 A           | [4, 31, 32, 1]         | formation = 433,  detail = "A"
+   2  | 4-3-3 B           | [4, 32, 32, 2]         | formation = 433,  detail = "B"
+   3  | 4-5-1             | [4, 52, 1, 0]          | formation = 451,  detail = "A"
+   4  | 4-2-3-1           | [4, 203, 1, 0]         | formation = 451,  detail = "B"
+   5  | 4-4-2 A           | [4, 41, 2, 1]          | formation = 442,  detail = "A"
+   6  | 4-4-2 B           | [4, 42, 2, 2]          | formation = 442,  detail = "B"
+   7  | 3-2-5             | [3, 2, 5, 0]           | formation = 325,  detail = "A"
+   8  | 3-2-3-2           | [3, 2, 302, 0]         | formation = 302,  detail = "B"
+   9  | 3-3-4 A           | [3, 32, 42, 1]         | formation = 334,  detail = "A"
+  10  | 3-3-4 B           | [3, 32, 41, 2]         | formation = 334,  detail = "B"
+  11  | 3-4-3 A           | [3, 41, 31, 1]         | formation = 343,  detail = "A"
+  12  | 3-4-3 B           | [3, 42, 32, 2]         | formation = 343,  detail = "B"
+  13  | 3-3-2-2           | [3, 302, 2, 0]         | formation = 352,  detail = "A"
+  14  | 3-5-2             | [3, 51, 2, 0]          | formation = 352,  detail = "B"
+  15  | 4-2-4 A           | [4, 2, 42, 1]          | formation = 424,  detail = "A"
+  16  | 4-2-4 B           | [4, 2, 41, 2]          | formation = 424,  detail = "B"
+  17  | 5-2-3 A           | [5, 2, 32, 1]          | formation = 523,  detail = "A"
+  18  | 5-2-3 B           | [5, 2, 31, 2]          | formation = 523,  detail = "B"
+  19  | 5-3-2             | [5, 31, 2, 0]          | formation = 532,  detail = "A"
+  20  | 5-3-1-1           | [5, 32, 101, 0]        | formation = 532,  detail = "B"
+  21  | 5-4-1 A           | [5, 41, 1, 1]          | formation = 541,  detail = "A"
+  22  | 5-4-1 B           | [5, 42, 1, 2]          | formation = 541,  detail = "B"
+  23  | 6-3-1 A           | [6, 31, 1, 1]          | formation = 631,  detail = "A"
+  24  | 6-3-1 B           | [6, 33, 1, 2]          | formation = 631,  detail = "B"
+
+قاعدة استخراج عدد لاعبي كل خط من رقم التشكيلة [مؤكد من كود OSM APK: Lg09.g]:
+  function getLineCount(formationInt, pos):
+      case G: return 1
+      case D: return (formationInt / 100) % 10
+      case M: return (formationInt / 10) % 10   // انتبه للـ 3-2-3-2 حيث يستخدم 3-2-5 فعلياً 5 في الهجوم/الوسط المركب
+      case A: return formationInt % 10
+  // ملاحظة تنفيذية في لعبتك: للتشكيلات ذات 4 أرقام مثل 4-2-3-1 (formation=451,detail=B)
+  // و 5-3-1-1 (532,B) و 3-2-3-2 (302,B)، احتفظ في جدول التشكيلات بعدد الخانات الصريح
+  // لكل سطر [GK=1, D, DM/CM/AM, F] أو المراكز الـ 11 الدقيقة لكل تشكيل.
+
+2.2 دالة التقييم الأساسي وأفضل 11 للتشكيلة [مؤكد من كود OSM APK: Lr5e.s و Lr5e.c]
+--------------------------------------------------------------------------------
+أ) القيمة الأساسية للاعب حسب مركزه الفعلي (Lr5e.s):
+  function getPrimaryStat(player):
+      if (player.position == A): return player.statAtt   // المهاجم يُقيّم بهجومه فقط
+      if (player.position == D || player.position == G): return player.statDef // المدافع والحارس بدفاعهما
+      return player.statOvr // الوسط (أو غير المصنف) بالمتوسط العام
+
+ب) حساب تقييم التشكيلة النظري (Lr5e.c):
+  function estimateBestFormationRating(formationInt, squadPlayers):
+      selectedRatings = []
+      for line in [G, D, M, A]:
+          slotsNeeded = getLineCount(formationInt, line)
+          candidates = squadPlayers.filter(p => p.position == line)
+                                   .sortDescBy(p => getPrimaryStat(p))
+                                   .take(slotsNeeded)
+          for p in candidates:
+              selectedRatings.add(getPrimaryStat(p))
+      return Math.round(average(selectedRatings))
+
+2.3 فحص وضع اللاعبين في المراكز (Position Compatibility) [مؤكد: LineupPlayerCardView.P]
+--------------------------------------------------------------------------------
+عند وضع لاعب `player` في خانة `slot` بالتشكيلة:
+  1) خط غير مطابق (Out of General Position):
+     `isOutOfPosition = (slot.position != player.position)`
+     ← يعرض التطبيق رمز تحذير (`#7f0805d3`)، وعلى الخادم يجب فرض عقوبة واضحة على إسهام اللاعب.
+  2) مركز دقيق مطابق (Specific Position Bonus):
+     `hasSpecificMatch = (slot.specificPosition != null && slot.specificPosition == player.specificPosition)`
+     ← يعرض التطبيق إشارة التطابق الخضراء (`#7f0805d2`). وجود أداة `Position Switch`
+       (`Ldv8`) يؤكد أن التخصص الدقيق (مثلاً وضع `ST` في خانة `ST` لا `LW`، أو `CDM` في `CDM`)
+       يمنح أفضلية إضافية داخل الخادم.
+
+2.4 حساب قوة الخطوط الفعالة للمباراة [تصميم مرجعي للخادم - Server Reference Design]
+--------------------------------------------------------------------------------
+على الخادم، لكل لاعب أساسي `p` في خانته `slot`:
+
+  function computeEffectivePlayerRating(p, slot, isQuickMatch, leagueSettings):
+      // 1) اختيار المهارة الأساسية للخانة (وليس لمركز اللاعب فقط):
+      baseSkill = (slot.line == A) ? p.statAtt
+                : (slot.line == M) ? p.statOvr
+                : p.statDef
+
+      // 2) عامل التطابق المكاني (Position Factor):
+      if (slot.line == G && p.position != G):
+          posFactor = 0.50          // لاعب ميدان في الحراسة (عقوبة قاسية)
+      else if (slot.line != G && p.position == G):
+          posFactor = 0.50          // حارس في الميدان
+      else if (slot.line != p.position):
+          posFactor = 0.78          // لاعب ميدان في خط غير خطه الأساسي (-22%)
+      else if (slot.specificPosition != null && slot.specificPosition == p.specificPosition):
+          posFactor = 1.03          // تطابق المركز الدقيق (+3% مكافأة)
+      else:
+          posFactor = 1.00          // نفس الخط لكن مركز دقيق مختلف (مثلاً LM في CM)
+
+      // 3) عامل اللياقة والمعنويات (تُعطّل في QuickMatch حسب QuickMatch_Helptext_4):
+      if (isQuickMatch):
+          conditionFactor = 1.00
+      else:
+          // عند 100% لياقة ومعنويات -> 1.00؛ عند هبوط اللياقة لـ 50% -> نحو 0.75
+          fitNorm    = clamp(p.fitness, 0, 100) / 100.0
+          moraleNorm = clamp(p.morale, 0, 100)  / 100.0
+          fitnessMult = 0.72 + (0.28 * Math.pow(fitNorm, 0.85))
+          moraleMult  = 0.85 + (0.15 * moraleNorm)
+          conditionFactor = fitnessMult * moraleMult
+
+      return baseSkill * posFactor * conditionFactor
+
+  // ملاحظة مهمة للصفات الثانوية:
+  // كل لاعب يملك statAtt و statDef؛ إذا لعب في خط يختلف دوره (تكتيك خطي) تُستخدم مهارته الثانوية:
+  // - قدرة المهاجم الدفاعية عند FallBack = p.statDef
+  // - قدرة المدافع الهجومية عند UpcomingBacks = p.statAtt
+  // - قدرة الوسط الهجومية = p.statAtt، والدفاعية = p.statDef
+
+  // تجميع قوة الخطوط قبل التكتيكات والتأثيرات الخارجية:
+  // teamGK  = effectiveRating(goalkeeper)
+  // teamDef = weightedSum(defenders in lineup)   // يحسب القوة الكمية + النوعية
+  // teamMid = weightedSum(midfielders in lineup)
+  // teamAtt = weightedSum(forwards in lineup)
+
+================================================================================
+القسم 3: خوارزمية التكتيكات وأشرطة التمرير (Tactics & Sliders)
+================================================================================
+
+3.1 أشرطة التمرير المستمرة (0..100) [مؤكد: TacticsBlockSlider.K]
+--------------------------------------------------------------------------------
+رغم عرض الواجهة 5 تسميات لكل شريط، القيم المرسلة للسيرفر هي `Int` من `0` إلى `100`:
+
+  النطاق       | mentality (الأسلوب)        | pressing (الضغط)        | tempo (إيقاع اللعب)
+  -------------+----------------------------+-------------------------+------------------------
+  0   .. 19    | Park the bus (دفاع استماتة)| Don't press (لا يوجد)   | Play around the back
+  20  .. 39    | Defensive (دفاعي)          | Sit deep                | Slow build-up
+  40  .. 59    | Neutral (متوازن)           | Balanced (توازن)        | Play possession
+  60  .. 79    | Attacking (هجومي)          | Close down (الاندفاع)   | High-speed passing
+  80  .. 100   | All out attack (شراسة)     | Press high (أقصى ضغط)  | One-touch football
+
+[تصميم مرجعي للخادم]: تحويل القيم `0..100` إلى أوزان مستمرة على أرض الملعب:
+  - mentality (M ∈ [0,1] = val/100):
+      يزيد قوة الهجوم `(0.85 + 0.30 * M)` ويقلل صلابة الدفاع `(1.12 - 0.24 * M)`.
+      أي عند 80+ هجوم قوي جداً مع انكشاف دفاعي؛ وعند <20 تكتل دفاعي عالٍ وفرص أقل.
+  - pressing (P ∈ [0,1] = val/100):
+      يزيد كسب الكرات في الوسط واسترجاع الاستحواذ، لكنه يرفع استهلاك اللياقة
+      بعد المباراة بمقدار `(1.0 + 0.55 * P)`، وإذا زاد عن طاقة/لياقة لاعبيك ينعكس سلباً في آخر 25 دقيقة.
+  - tempo (T ∈ [0,1] = val/100):
+      يزيد سرعة توليد الفرص (`chancesRate * (0.88 + 0.28 * T)`), لكنه يقلل دقة التمرير/الإنهاء
+      إذا كان فريقك أضعف فنياً من الخصم (انظر القاعدة 7 في القسم 4).
+
+3.2 خطط اللعب الخمس (`overallMatchTactics`) [مؤكد: Lmqb + تصميم مرجعي لتوزيع الملعب]
+--------------------------------------------------------------------------------
+كل خطة لعب تغيّر أوزان الأهمية بين الخطوط (Attack / Midfield / Defense) ومناطق الملعب:
+  1) PlayWide (اللعب على الأجناب):
+     - يرفع فعالية الأجنحة (LF/RF و LB/RB و LM/RM) واللعب على الأطراف (`fieldBalanceLeft/Right`).
+     - يرفع عدد الركنيات (`Corners`) وفرص العرضيات؛ مثالي لتشكيلات 4-3-3 و 3-4-3 و 4-2-4.
+  2) PassingGame (التمريرات):
+     - يعطي ثقلاً إضافياً لخط الوسط (`teamMid * 1.12`) والسيطرة على العمق (`fieldBalanceMiddle`).
+     - يرفع نسبة الاستحواذ ودقة التسديد (`Accuracy`)؛ مثالي لتشكيلات 4-4-2 و 4-5-1 و 3-5-2 و 4-2-3-1.
+  3) CounterAttack (الهجوم المرتد):
+     - يتخلى عن الاستحواذ العالي لصالح تكتل الدفاع (`teamDef * 1.10`) وفاعلية المهاجمين في التحولات.
+     - مثالي للتشكيلات الدفاعية (5-3-2, 5-4-1, 6-3-1, 4-5-1, 4-2-3-1).
+  4) ShootOnSight (التسديد عن بعد):
+     - يعتمد على المهاجمين ولاعبي الوسط (`Midfield + Attack`) لتوليد تسديدات متكررة دون اختراق المنطقة.
+     - فرص أكثر (`Chances`) لكن بدقة أقل نسبياً إلا مع لاعبي وسط أقوياء؛ يناسب 4-5-1 و 4-2-3-1 و 3-5-2.
+  5) LongBall (الكرات الطويلة):
+     - يتجاوز خط الوسط جزئياً بتمرير مباشر من الدفاع للهجوم (`Defense -> Attack`).
+     - مفيد عندما يكون خط وسطك أضعف بكثير من وسط الخصم وتملك مهاجمين طوال القامة/أقوياء، مع تشكيلات مثل 4-2-4 أو 5-2-3 أو 3-3-4.
+
+3.3 تكتيكات الخطوط (`attack`, `midfield`, `defense`) [مؤكد: hel_InformationLineTactics]
+--------------------------------------------------------------------------------
+تُحرّك كل خط للأمام أو الخلف وتستفيد مباشرة من **الصفات الثانوية (`statAtt` للمدافع / `statDef` للمهاجم)**:
+  - الهجوم (`attack`):
+      * AttackOnly      : 100% تركيز هجومي، 0% دعم للوسط.
+      * SupportMidfield : يأخذ مثلاً -6% من ضغط الهجوم الصافي ويضيف جزءاً من قوة المهاجمين (`statOvr/statDef`) لدعم الوسط.
+      * FallBack        : يسحب المهاجمين للدفاع عند فقدان الكرة (تُحتسب بقدرة المهاجم الدفاعية `statDef`).
+  - الوسط (`midfield`):
+      * SupportDefense       : يعزز خط الدفاع بـ `statDef` للاعبي الوسط، ويخفف دعم الهجوم.
+      * Neutral              : توازن كامل في منتصف الملعب.
+      * AttackingMidfielders : يدفع الوسط لمساندة الهجوم باستخدام `statAtt` للاعبي الوسط.
+  - الدفاع (`defense`):
+      * StayBack        : 100% التزام دفاعي (أعلى صلابة ضد المرتدات).
+      * UpcomingBacks   : الأظهرة تتقدم للهجوم؛ فعالية الهجوم تزيد بـ `statAtt` للمدافعين لكن الدفاع ينكشف على الأجناب.
+      * SupportMidfield : يدعم الوسط في الاستحواذ (`statOvr` للمدافعين).
+
+  * تحذير المحرك الرسمي (`hel_InformationLineTactics`):
+    تفعيل نزعة هجومية لخط لاعبيه ذوو صفات ثانوية دفاعية (أو العكس) ينتج معامل كفاءة أقل من 1.0!
+
+3.4 قطع الكرة (`style` / Tackling)، الرقابة (`marking`)، ومصيدة التسلل (`offsideTrap`)
+--------------------------------------------------------------------------------
+[مؤكد من كود APK: Leqb, Lfs9, hel_InformationTackling/Marking/OffsideTrap]:
+  - قطع الكرة (`Fair, Normal, Hard, Extreme`):
+      * يزيد احتمالية استخلاص الكرة وتقليل فرص الخصم: مثلاً `Fair = 0.96x`, `Normal = 1.00x`, `Hard = 1.05x`, `Extreme = 1.10x` في استخلاص الكرة.
+      * بالمقابل، يتضاعف خطر الأخطاء والبطاقات الصفراء والحمراء مضروباً في معامل صرامة الحكم (`RefereeStrictness`).
+  - الرقابة (`false = Zonal` / `true = Man marking`):
+      * Zonal (المنطقة): الأفضل عند وجود مدافعين أكثر من مهاجمي الخصم أو عند الدفاع الجماعي.
+      * Man marking (رجل لرجل): فعالة عندما يتساوى أو يقترب عدد المدافعين من عدد مهاجمي الخصم لإغلاق المساحات الفردية، وتفشل عند نقص عدد المدافعين أو تغطية الكرات الثابتة/الأجنحة الكثيرة.
+  - مصيدة التسلل (`offsideTrap`):
+      * تنجح مع 3 أو 4 مدافعين متناسقين لتقليص فرص الخصم، لكنها تنهار مع 5 أو 6 مدافعين ("I wouldn't gamble an Offside trap with a lot of defenders lined up").
+
+================================================================================
+القسم 4: مصفوفة التوافق والتعارض: ماذا يحدث عندما لا يناسب التكتيك الخطة؟
+================================================================================
+
+4.1 حقيقة مصدر التوافق في OSM [مؤكد من كود OSM APK: La57 و Ly97 و Lcb.O]
+--------------------------------------------------------------------------------
+- التطبيق لا يحتوي على معادلة خصم مكتوبة محلياً؛ بل الخادم نفسه بعد محاكاة المباراة
+  يحسب التوافق ويرجع مع إحصائيات المباراة رسالة المحلل (`MatchExpTipsModel`:
+  `topText, bottomText` مأخوذة من تعليقات الخادم بنوع `Lok1.f == Lmk1.d / Pundit`).
+- المخالفات الثمانية التي يراقبها المحرك مأخوذة نصاً من `hel_Information*` + `#849..856`.
+
+4.2 خوارزمية حساب التوافق التكتيكي (Tactical Compatibility) [تصميم مرجعي للخادم]
+--------------------------------------------------------------------------------
+لنفترض أن `compatibilityScore` يبدأ عند `1.00` (متوافق 100%) وينقص عند كل تعارض،
+ما ينعكس مباشرة على كفاءة الفريق، الاستحواذ، دقة التمرير/التسديد، وفرص الخصم:
+
+  1) توافق التشكيلة مع خطة اللعب (`Formation × GamePlan`):
+     تُصنف التشكيلات حسب الميل الهجومي:
+     - هجومية (`325, 302, 334, 424, 343, 433`): تناسب `PlayWide, PassingGame, ShootOnSight`
+       (و `LongBall` خصوصاً مع `325/424/334`).
+       * تعارض صريح: استخدام `CounterAttack` مع تشكيلة هجومية (مثل 4-3-3 أو 3-4-3 أو 4-2-4)!
+         ← عقوبة: `-12%` إلى `-18%` كفاءة هجومية وتفكك الربط، والأفضلية تذهب للخصم في بناء الهجمات.
+     - متوازنة (`442, 352`): تتوافق مع `PassingGame, PlayWide, CounterAttack, ShootOnSight`.
+     - دفاعية (`451, 4231, 532, 541, 523, 631`): تناسب `CounterAttack, ShootOnSight, LongBall, PassingGame(451/4231)`.
+       * تعارض صريح: استخدام `PlayWide` بدون أجنحة هجومية في `541/631` أو هجوم مفرط بـ `4-5-1` بأسلوب منخفض.
+
+  2) توافق الأسلوب (`mentality 0..100`) مع التشكيلة (`Formation × Style`):
+     - تشكيلة هجومية (4+ مهاجمين أو 3 مهاجمين + 3 مدافعين) مع `mentality < 40` (دفاعي/باستماتة):
+       ← عقوبة (`-10%` إلى `-15%`) + تراجع كبير في صناعة الفرص (`Chances`)؛ لأن المهاجمين معزولون.
+     - تشكيلة دفاعية جداً (5 أو 6 مدافعين) مع `mentality >= 75` (هجوم بشراسة):
+       ← عقوبة انكشاف دفاعي؛ بطء التحول يترك مساحات قاتلة للمرتدات.
+
+  3) توافق الضغط (`pressing 0..100`) مع خطة اللعب (`Pressing × GamePlan`):
+     - خطة هجومية (`PlayWide / PassingGame / ShootOnSight`) مع `pressing < 30`:
+       ← تعارض: يترك للخصم بناء اللعب بسهولة ويقلص فرصك (`-8%` إلى `-12%` سيطرة).
+     - خطة دفاعية (`CounterAttack / LongBall`) مع `pressing >= 75`:
+       ← تعارض: الضغط العالي يكسر التكتل الخلفي ويفقد فائدة الهجمة المرتدة (`-10%` صلابة دفاعية + استنزاف لياقة).
+
+  4) توافق تكتيكات الخطوط مع الصفات الثانوية (`LineTactics × Secondary Qualities`):
+     - احسب `avgSec = averageSecondaryQuality(linePlayers)`.
+     - إذا اختير خيار هجومي للخط (مثل `UpcomingBacks` للدفاع أو `AttackingMidfielders` للوسط)
+       وكان `avgSec` للقدرة الهجومية ضعيفاً (مثلاً أقل من القدرة الأساسية بفارق > 20 نقطة):
+       ← يطبق خصم من كفاءة التحول (`-5%` إلى `-10%`) وتزيد الثغرات خلف الخط.
+
+  5) توافق الرقابة (`Marking × Defenders vs OpponentForwards`):
+     - `defCount = countDefenders(ownFormation)`
+     - `oppAttCount = countForwards(opponentFormation)`
+     - القاعدة الذهبية:
+       * إذا كان `marking == ManMarking` و `defCount > oppAttCount + 1` (فائض مدافعين مثل 5 مدافعين ضد 2 مهاجمين):
+         ← المدافعون الفائضون يفقدون الدور الوقائي، الأفضل استخدام `Zonal` (`-6%` كفاءة دفاعية).
+       * إذا كان `marking == ManMarking` و `defCount < oppAttCount`:
+         ← عجز عددي يسبب انفرادات الخصم (`-10%` إلى `-15%` دفاع، الأفضلية المباشرة لمهاجمي الخصم!).
+       * إذا كان `defCount == oppAttCount` أو `defCount == oppAttCount + 1` (مثل 4 مدافعين ضد 3 مهاجمين):
+         ← `ManMarking` يكون ممتازاً (+3% تغطية فردية).
+
+  6) توافق مصيدة التسلل (`OffsideTrap × Own Defenders`):
+     - إذا كان `offsideTrap == true`:
+       * مع 3 أو 4 مدافعين: معامل مخاطرة متوازن (يقلل فرص الخصم في العمق نحو `-8%`، لكن قد يولد فرصة خطيرة نادرة إن فشل).
+       * مع 5 أو 6 مدافعين (`defCount >= 5`):
+         ← تعارض صريح (`hel_InformationOffsideTrap`)! تزيد فرص الخصم المصنوعة `+12%` بسبب كسر الخط الخلفي، وتذهب الأفضلية للخصم.
+
+  7) توافق الإيقاع مع جودة الخصم (`Tempo × TeamOvr vs OpponentOvr`):
+     - لنحسب فرق القوة `ratingDiff = ownTeamAvgOvr - oppTeamAvgOvr`.
+     - إذا كان `tempo >= 60` (سريع / لمسة واحدة) بينما `ratingDiff <= -5` (الخصم أمهر بوضوح):
+       ← تعارض صريح (`hel_InformationTempo`)! ارتفاع معدل التمريرات المقطوعة، تنخفض الدقة
+         `Accuracy` والاستحواذ (`-8%` إلى `-15%`) وتتحول لهجمات خطيرة لصالح الخصم.
+
+  8) قطع الكرة × صرامة الحكم (`Tackling × RefereeStrictness`):
+     - نعرّف جدول خطر البطاقات:
+       `refScale` من `VeryLenient=0.5`, `Lenient=0.75`, `Average=1.0`, `Strict=1.45`, `VeryStrict=1.95`.
+       `tackleRisk`: `Fair=0.4`, `Normal=1.0`, `Hard=1.7`, `Extreme=2.6`.
+       ← إذا كان `refereeStrictness >= Strict` ومعك `Extreme` (خشونة): خطر الطرد يتجاوز 35–55% في المباراة!
+       ← وعند حدوث طرد (`RedCard` / `RedCardSecondYellow`)، يفقد الفريق المطرود ~10–14% من قوة خطوطه وتذهب الأفضلية للخصم.
+
+4.3 مصفوفة المضادات المباشرة (Matchup Counters: لمن تذهب الأفضلية؟) [تصميم مرجعي للخادم]
+--------------------------------------------------------------------------------
+عندما يتواجه تكتيكان على أرض الملعب، تذهب الأفضلية التكتيكية (`+5%` إلى `+12%` في السيطرة وصناعة الفرص) للطرف الذي يحقق شروط التفوق التالية:
+
+  - التشكيلة + الخطة المضادة (أمثلة عملية قياسية للتطبيق في لعبتك):
+      * ضد تشكيلة وسط قوي/كثيف (4-5-1, 4-2-3-1, 3-5-2):
+        - الأفضلية تذهب للعب على الأجناب (`PlayWide`) عبر الأطراف (`4-3-3 A/B` أو `3-4-3`)
+          لتجنب التكدس في العمق (`fieldBalanceMiddle`) واستغلال الأجناب (`fieldBalanceLeft/Right`).
+        - أو الضغط المنخفض/المتوازن مع مرتدات (`CounterAttack`) في 5-3-2 لانتظار تقدم وسطهم.
+      * ضد `4-3-3 A/B` بأجنحة هجومية (`PlayWide`):
+        - إذا كان فريقك أضعف: الأفضلية تذهب لـ `5-3-2` أو `5-2-3` أو `4-5-1` مع `CounterAttack` أو `ShootOnSight` و`Zonal Marking` (تغلق الجبهات الثلاث وتكسر `PlayWide`).
+        - إذا كان فريقك أقوى أو متكافئاً: `4-4-2 B (PassingGame)` للهيمنة على الوسط وحرمانهم من الكرة (`Possession`).
+      * ضد `4-4-2 A/B (PassingGame)`:
+        - الأفضلية تذهب لـ `4-3-3 B` (بوجود محور CDM يوقف صانع لعبهم) أو `4-2-3-1 (ShootOnSight)` الذي يتفوق عددياً في الوسط (`5` ضد `4`).
+      * ضد `5-3-2 / 5-4-1 / 6-3-1` (تكتل دفاعي ومرتدات):
+        - الأفضلية تذهب لتشكيلة تستحوذ وتفتح الملعب بدون اندفاع أعمى (`4-3-3` أو `3-4-3` أو `4-2-4` إذا كنت أقوى بفارق كبير) بشرط عدم ترك `pressing` منخفضاً أو `mentality` دفاعية، مع إغلاق مصيدة التسلل لو كنت تدافع بـ 4 فقط.
+
+  ملخص قاعدة تحديد وجهة الأفضلية:
+  1) إذا أخطأ أحد المدربين في قاعدة من القواعد الـ 8 (تكتيك لا يناسب تشكيلته) ← يُخصم من معامل كفاءته `TacticalCompatibility` ويفقد `Action Zones` والاستحواذ فتذهب الأفضلية آلياً للخصم (حتى لو كانت قوى اللاعبين متقاربة).
+  2) إذا التزم كلا المدربين بقواعد التوافق ← تذهب الأفضلية لصاحب التفوق في (المضاد التكتيكي `CounterMatchup` + قوة الخطوط + الجاهزية + العوامل الخارجية).
+
+================================================================================
+القسم 5: خوارزمية التحضير للمباراة والتأثيرات الخارجية
+================================================================================
+
+5.1 حساب نسبة ومستوى التحضير للمباراة (MatchPreparation) [مؤكد: Lz77, Lq77, Le87]
+--------------------------------------------------------------------------------
+يحفظ الخادم قائمة الـ 10 خطوات في `Le87` ويرسل `completionPercentage` (`0..100`) ومستوى `completionLevel` (`Lq77`).
+[تصميم مرجعي للخادم لأوزان الـ 10 خطوات]:
+  - LineupStartingComplete    : 20 نقطة (أساسي 100%)
+  - LineupStartingPositions   : 15 نقطة (الجميع في مراكزهم الصحيحة)
+  - LineupStartingFitness     : 10 نقاط (متوسط لياقة الأساسيين >= 75-80%)
+  - LineupBenchComplete       : 10 نقاط (دكة البدلاء مكتملة لتعويض الإصابات/الطرد)
+  - Specialists               : 10 نقاط (تعيين القائد، الجزائيات، الحرة، الركنيات)
+  - TrainingSessionsCompleted : 10 نقاط (تشغيل التدريبات)
+  - SpyOnOpponentTeam         :  5 نقاط (تحليل الخصم)
+  - FriendliesPlayed          :  5 نقاط (لعب ودية تحضيرية)
+  - SecretTraining            :  5 نقاط (التدريب السري)
+  - TrainingCamp              : 10 نقاط (معسكر التدريب)
+  (المجموع = 100%؛ تقسم المستويات `Lq77` مثلاً:
+   <20 Critical, <40 Poor, <60 Mediocre, <75 Good, <90 Great, >=90 Perfect).
+
+5.2 حساب التأثيرات الخارجية المجمّعة قبل المحاكاة [مؤكد المفاتيح + تصميم الأوزان]
+--------------------------------------------------------------------------------
+عند استدعاء المحرك لمباراة بين `homeTeam` و `awayTeam`:
+
+  function computeExternalTeamMultiplier(team, opponent, match, isHome, settings, league):
+      if (match.matchType == MatchType.QuickMatch):
+          // نص مؤكد في QuickMatch_Helptext_5: تُلغى الأربعات التالية تماماً في المباريات السريعة!
+          return 1.00
+
+      bonusPct = 0.0
+
+      // 1) معسكر التدريب (TrainingCamp) [مؤكد من Lpr4 & TeamTraining]:
+      if (team.hasActiveTrainingType(match.weekNr, TeamTrainingType.Camp)
+          && league.settings.IsTrainingCampAllowed):
+          bonusPct += settings["TeamTrainingTrainingCampBoostPercentage"].value // مثلاً 25%
+
+      // 2) التدريب السري (SecretTraining) [مؤكد من Lpr4 & TeamTraining]:
+      if (team.hasActiveTrainingType(match.weekNr, TeamTrainingType.Secret)
+          && league.settings.IsSecretTrainingAllowed):
+          bonusPct += settings["TeamTrainingSecretTrainingBoostPercentage"].value // مثلاً 4% إلى 6% (+ حجب الجاسوس)
+
+      // 3) أفضلية الأرض / أرضية الملعب (Stadium Pitch) [مؤكد من Lr7b.Pitch & isPlayedOnNeutralGround]:
+      if (isHome && !match.isPlayedOnNeutralGround):
+          // أفضلية أرضية أساسية (مثلاً 2-3%) + بونص ترقية أرضية الملعب Pitch من StadiumPartLevel
+          pitchBonus = db.getStadiumPitchLevelBonus(team.id) // مثلاً 0% (lv0), 2% (lv1), 4% (lv2), 6% (lv3)
+          baseHomeAdv = 2.0
+          bonusPct += (baseHomeAdv + pitchBonus)
+
+      // 4) معزز الفريق من الدخول اليومي (Daily Login Match Boost) [مؤكد من UserDailyLoginMatchBoost]:
+      bonusPct += team.dailyLoginMatchBoostPercent // قيمة matchBoost المستحقة من السلسلة
+
+      // 5) تعزيز القائد (Captain & Legend SuperCaptain x2) [مؤكد من spe_selectcaptain & Lpr4.SuperCaptainEnabled]:
+      captain = team.getStartingPlayerById(team.specialists.captain)
+      if (captain != null):
+          // القائد الأعلى جودة والأكبر عمراً وخبرة يعطي دفعة أفضل (مثلاً 0.5% .. 2.0%)
+          capBase = clamp((captain.statOvr / 100.0) * 1.2 + (captain.age >= 26 ? 0.5 : 0.1), 0.5, 2.0)
+          if (settings["SuperCaptainEnabled"] && captain.rarity == CardRarity.Legend):
+              capBase *= 2.0   // تعزيز القائد x2 للأساطير!
+          bonusPct += capBase
+
+      return 1.0 + (bonusPct / 100.0)
+
+  // ملاحظة حول التدريب السري والجاسوس [مؤكد من API & Strings]:
+  // عند تفعيل SecretTraining من الطرف B، يرفض خادم SpyApiService / SpyResultApiService
+  // تجسس الطرف A على الطرف B، ويحفظ الحد الأقصى لعددها موسمياً <= SecretAmount.
+
+  // ملاحظة حول المباريات الودية (Friendlies) [مؤكد من Strings #880..882]:
+  // تشغيل PlayFriendly ينادي نفس محرك المحاكاة لاختبار التكتيكات ويمنح تقدماً للاعبين
+  // (مع معامل تناقص يومي: progressScale = 1.0 / (1.0 + 0.65 * friendliesPlayedToday)).
+
+================================================================================
+القسم 6: المحرك العملي لمحاكاة المباراة على الخادم (Full Server Engine)
+================================================================================
+[تصميم مرجعي كامل للخادم - يُنتج Match و MatchData و MatchEvent و PlayerGrade و PunditTips]
+
+الخطوة 1: التحضير والتحقق التلقائي قبل المحاكاة
+--------------------------------------------------------------------------------
+  function prepareMatchSide(team, match, isHome, settings, league):
+      // إذا لم يضبط المدرب تشكيلته الأساسية الـ 11، يملأ الخادم الناقص بأفضل اللاعبين المتاحين
+      lineup = ensureValidStartingEleven(team, allowInTraining = settings["AllowPlayerInTrainingInLineup"])
+      tactic = db.getTeamTactic(team.id, league.id)
+      isQM   = (match.matchType == MatchType.QuickMatch)
+
+      // حساب قوى اللاعبين الفعالة ثم تجميع الخطوط:
+      gkRating = computeEffectivePlayerRating(lineup.gk, lineup.gkSlot, isQM)
+      defSum   = sum(computeEffectivePlayerRating(p, s, isQM) for (p, s) in lineup.defenders)
+      midSum   = sum(computeEffectivePlayerRating(p, s, isQM) for (p, s) in lineup.midfielders)
+      attSum   = sum(computeEffectivePlayerRating(p, s, isQM) for (p, s) in lineup.forwards)
+
+      // القوى الخام للعرض في MatchData (homeAtt/Def/Ovr):
+      avgDef = round(mean(p.statDef for p in lineup.defenders))
+      avgAtt = round(mean(p.statAtt for p in lineup.forwards))
+      avgOvr = round(mean(getPrimaryStat(p) for p in lineup.all11))
+
+      // تطبيق التكتيكات الخطية والصفات الثانوية:
+      applyLineTactics(defSum, midSum, attSum, lineup, tactic)
+
+      // تطبيق أشرطة التمرير (mentality, pressing, tempo):
+      applySliders(defSum, midSum, attSum, tactic)
+
+      // فحص التوافق الـ 8 (القسم 4.2) وإصدار قائمة ملاحظات Pundit أثناء الحساب:
+      compat = evaluateCompatibilityRules(team, opponent, tactic, referee)
+
+      // تطبيق المعزز الخارجي (معسكر، تدريب سري، ملعب، دخول يومي، كابتن):
+      extMult = computeExternalTeamMultiplier(team, opponent, match, isHome, settings, league)
+
+      return PreparedSide(
+          gk = gkRating * extMult,
+          def = defSum * compat.defFactor * extMult,
+          mid = midSum * compat.midFactor * extMult,
+          att = attSum * compat.attFactor * extMult,
+          compatIssues = compat.issues, ...
+      )
+
+الخطوة 2: حساب توازن المناطق الثلاث (fieldBalance) والاستحواذ
+--------------------------------------------------------------------------------
+  function computeFieldControl(home, away):
+      // تقاس السيطرة على الثلاث مناطق (لأن بعض الخطط تركّز على الأجناب أو العمق):
+      // اليسار واليمين يتأثران بالأجنحة + خطة PlayWide + هجوم الظهيرين
+      // الوسط يتأثر بـ midRating + خطة PassingGame + الضغط Pressing + خط الوسط
+
+      homeMidPower = home.mid * gamePlanMidWeight(home.tactic.overallMatchTactics)
+      awayMidPower = away.mid * gamePlanMidWeight(away.tactic.overallMatchTactics)
+
+      // توازن المناطق بنسبة مئوية من 0..100 للعرض في MatchData:
+      // مثلاً في التطبيق (Lxe) يمثلان نسبة الفعل في الثلث الأيمن والأوسط والأيسر:
+      midRatio  = clamp(round(100 * homeMidPower / (homeMidPower + awayMidPower)), 15, 85)
+      leftRatio = clamp(round(100 * home.leftWingPower / (home.leftWingPower + away.rightWingPower)), 15, 85)
+      rightRatio= clamp(round(100 * home.rightWingPower / (home.rightWingPower + away.leftWingPower)), 15, 85)
+
+      // الاستحواذ الإجمالي يشتق أساساً من معركة خط الوسط + الإيقاع + خطة اللعب:
+      possessionHome = clamp(round(50.0 + (midRatio - 50.0) * 0.72), 22, 78)
+      possessionAway = 100 - possessionHome
+      return (leftRatio, midRatio, rightRatio, possessionHome, possessionAway)
+
+الخطوة 3: حلقة محاكاة دقائق المباراة (Minute-by-Minute 1..90 + ET + Penalties)
+--------------------------------------------------------------------------------
+  function simulateMatchEngine(match, homeSide, awaySide, referee):
+      events = []
+      homeGoals = 0; awayGoals = 0
+      homeChances = 0; awayChances = 0
+      homeOnTarget = 0; awayOnTarget = 0
+      homeCorners = 0; awayCorners = 0
+      homeFouls = 0; awayFouls = 0
+
+      maxMinutes = 90
+      for minute in 1..maxMinutes:
+          phase = (minute <= 45) ? MatchPhase.FirstHalf : MatchPhase.SecondHalf
+
+          // أ) تحقق من البطاقات الحمراء/الإصابات أثناء اللعب لتعديل القوى الحية فوراً:
+          // احتمالية المخالفة لكل فريق تعتمد على style (Tackling) + Pressing + صرامة الحكم:
+          for side in [homeSide, awaySide]:
+              if (random01() < foulProbability(side.tactic.style, side.tactic.pressing)):
+                  incrementFouls(side)
+                  cardRoll = random01()
+                  strictMult = getRefereeMultiplier(referee.refereeStrictness)
+                  if (cardRoll < redCardProb(side.tactic.style) * strictMult):
+                      playerSentOff = pickFoulingPlayer(side)
+                      events.add(MatchEvent(RedCard, minute, phase, playerSentOff))
+                      applyRedCardPenalty(side, playerSentOff) // يخفض قوة خطه فوراً!
+                  else if (cardRoll < yellowCardProb(side.tactic.style) * strictMult):
+                      p = pickFoulingPlayer(side)
+                      if (p.yellowCardsInMatch == 1):
+                          events.add(MatchEvent(RedCardSecondYellow, minute, phase, p))
+                          applyRedCardPenalty(side, p)
+                      else:
+                          p.yellowCardsInMatch = 1
+                          events.add(MatchEvent(YellowCard, minute, phase, p))
+
+              if (!isQuickMatch && random01() < injuryProbability(side.tactic.pressing, side.avgFitness)):
+                  p = pickActivePlayer(side)
+                  sub = pickBestBenchSub(side, p.position)
+                  events.add(MatchEvent(Injury, minute, phase, p))
+                  if (sub != null):
+                      swapPlayerInMatch(side, p, sub)
+                      events.add(MatchEvent(Substitution, minute, phase, sub, involved=p))
+
+          // ب) حساب احتمالية تولّد فرصة هجومية في هذه الدقيقة:
+          // يعتمد معدل الفرص على (Midfield + Tempo + Mentality + OffsideTrapResult)
+          for (attacker, defender) in [(homeSide, awaySide), (awaySide, homeSide)]:
+              chanceProb = baseMinuteChance(attacker, defender) // يتراوح عادة بين 0.04 و 0.16 بالدقيقة
+              if (random01() < chanceProb):
+                  eventKind = pickChanceKind(attacker.tactic.overallMatchTactics, defender.tactic.style, referee)
+                  // Chance (لعب مفتوح) / ChanceCorner (أعلى مع PlayWide) / ChanceFreekick / ChancePenalty
+
+                  // دالة حسم الفرصة (Conversion Probability):
+                  // تقارن القوة الهجومية المعدلة للمهاجم + دقة الـ Tempo أمام قوة الدفاع × حارس المرمى:
+                  // (إن كانت ضربة جزاء أو ركلة حرة أو ركنية، تضاف مكافأة المتخصص المعين في Specialist!)
+                  specialistBonus = getSpecialistBonus(attacker, eventKind)
+                  attPower = (attacker.att * 0.65 + attacker.mid * 0.35) * specialistBonus
+                  defWall  = (defender.def * 0.60 + defender.gk * 0.40)
+                  conversionProb = clamp(0.16 * Math.pow(attPower / max(1.0, defWall), 1.35)
+                                         * accuracyFactor(attacker), 0.04, 0.55)
+
+                  // ركلة الجزاء لها نسبة نجاح أساسية أعلى بكثير (~0.72 .. 0.85 حسب المسدد والحارس):
+                  if (eventKind == ChancePenalty):
+                      conversionProb = clamp(0.76 + penaltySkillDiff(attacker.penaltyTaker, defender.gk), 0.55, 0.90)
+
+                  incrementChances(attacker, eventKind)
+                  shooter = pickShooter(attacker, eventKind)
+                  assister = pickAssister(attacker, exclude=shooter)
+
+                  if (random01() < conversionProb):
+                      // (اختياري لنظام VAR مثل Lu37): فرصة ضئيلة 3-5% لفحص VAR وقد يُلغى GoalToBeOverturned
+                      goalType = mapChanceToGoalType(eventKind) // Goal, GoalPenalty, GoalCorner, GoalFreekick
+                      events.add(MatchEvent(goalType, minute, phase, player=shooter, involvedPlayer=assister))
+                      incrementGoals(attacker)
+                      incrementOnTarget(attacker)
+                  else:
+                      events.add(MatchEvent(eventKind, minute, phase, player=shooter))
+                      if (random01() < 0.48): incrementOnTarget(attacker)
+
+      // ج) معالجة الكأس / المباريات الإقصائية (ExtraTime + Penalties) [مؤكد من Match & Lq67]:
+      isExtraTime = false; isPenalties = false
+      if (match.matchType == Cup && requiresWinner(match, homeGoals, awayGoals)):
+          isExtraTime = true
+          // تشغيل 91..105 (ExtraTimeFirstHalf) و 106..120 (ExtraTimeSecondHalf) بنفس الدالة مع إرهاق أعلى
+          simulateExtraMinutes(91..120, homeSide, awaySide, events)
+          if (stillTiedAfterExtraTime(match)):
+              isPenalties = true
+              // ركلات الترجيح (Penalties): 5 ركلات لكل فريق ثم sudden death بأحداث PenaltyShootOutGoal / Miss
+              runPenaltyShootout(homeSide, awaySide, events)
+
+      // د) بعد صافرة النهاية [غير مطبّق في QuickMatch بالنسبة للياقة والإصابات]:
+      if (!isQuickMatch):
+          // تحديث لياقة اللاعبين المشاركين بناءً على الدقائق الملعوبة + شدتَي Pressing و Tempo
+          updatePostMatchFitnessAndMorale(homeSide, awaySide, homeGoals, awayGoals)
+      // حساب تقييمات اللاعبين (PlayerGrade 1..10) واختيار manOfTheMatchPlayerId
+      computePlayerGradesAndMOTM(homeSide, awaySide, events)
+      // توليد نصائح المحلل Pundit Tips من سجل compatIssues ونتيجة المباراة (La57)
+      generatePunditTips(match, homeSide, awaySide, homeGoals, awayGoals)
+
+================================================================================
+القسم 7: ملخص نقاط النهاية (REST API Endpoints Summary)
+================================================================================
+[جميع المسارات التالية مؤكدة من @Retrofit Annotations داخل com.gamebasics.osm.apk]
+
+1. التكتيكات والتشكيل:
+   - GET  /api/v1/leagues/{leagueId}/teams/{teamId}/teamtactics
+   - PUT  /api/v1/leagues/{leagueId}/teams/{teamId}/teamtactics
+          (Fields: attack, defense, midfield, style, overallMatchTactics, marking,
+                   mentality, offsideTrap, pressing, tempo, formationdetail, formation)
+
+2. المباريات، الإحصائيات، الأحداث، والتقييمات:
+   - GET  /api/v1/leagues/{leagueId}/matches/filter                  (Queries: teamId, weekNr, type)
+   - POST /api/v1/leagues/{leagueId}/teams/{teamId}/matches          (Fields: opponentId, productId [playFriendly])
+   - POST /api/v1/leagues/{leagueId}/teams/{teamId}/quickmatch/matches (Field: showMatchExperience [playQuickMatch])
+   - GET  /api/v1/leagues/{leagueId}/matches/{matchId}/data/{weekNr}
+   - GET  /api/v1/leagues/{leagueId}/matches/{weekNr}/{matchId}/players
+   - GET  /api/v1/leagues/{leagueId}/teams/{teamId}/playergrades/{weekNr} (Query: MatchId)
+   - GET  /api/v1/leagues/{leagueId}/matches/{matchId}/events/{weekNr}    (Query: includeTexts)
+   - GET  /api/v1/matchsimulationtimerange
+   - GET/PUT /api/v1/user/matchsimulationtimerange                   (Fields: startHourUtcInclusive, endHourUtcExclusive)
+   - GET  /api/v1/leagues/{leagueId}/teams/{teamId}/quickmatch/nextopponent
+
+3. التحضير، المتخصصين، والحكام:
+   - GET  /api/v1/leagues/{leagueId}/teams/{teamId}/matchpreparation
+   - GET/PUT /api/v1/leagues/{leagueId}/teams/{teamId}/specialists   (Fields: captain, freekick, penalty, corners)
+   - GET  /api/v1/leagues/{leagueId}/referees
+
+4. المعسكرات، الجاسوس، والملعب:
+   - GET  /api/v1/leagues/{leagueId}/teams/{teamId}/teamtrainings
+   - GET  /api/v1/leagues/{leagueId}/teams/{teamId}/teamtrainings/camphistory
+   - POST /api/v1/leagues/{leagueId}/teams/{teamId}/teamtrainings    (Fields: Type [Camp/Secret], ProductId)
+   - GET/POST /api/v1/leagues/{leagueId}/teams/{teamId}/spyinstructions
+   - GET  /api/v1.1/leagues/{leagueId}/teams/{teamId}/spyresults
+   - PUT  /api/v1.1/leagues/{leagueId}/teams/{teamId}/spyinstructions/{spyInstructionId}/boost
+   - PUT  /api/v1.1/leagues/{leagueId}/teams/{teamId}/spyinstructions/{spyResultsId}/claim
+   - GET/POST /api/v1/leagues/{leagueId}/teams/{teamId}/stadium / stadiumparts
+
+================================================================================
+القسم 8: خارطة التنفيذ العملي خطوة بخطوة في لعبتك (Implementation Checklist)
+================================================================================
+1) أنشئ جداول الإعدادات (GameSettings, LeagueSettings) لتمرير نسب المعسكر والتدريب
+   السري ومكافآت مستويات الملعب ديناميكياً دون تثبيتها في الكود.
+2) صمّم جدول الـ 24 تشكيلاً بخانات المراكز الـ 11 الدقيقة (`Ldv8`) وخطوطها (`Lg09`)،
+   واعتمد معادلة `Lr5e.s` (`A->statAtt`, `M->statOvr`, `D/G->statDef`) في التقييم والفرز.
+3) طبّق محرك القوى المعدلة (`computeEffectivePlayerRating`) بحيث يجمع:
+   مهارة المركز + معامل التطابق المكاني (خارج المركز vs التخصص الدقيق) + اللياقة والمعنويات.
+4) نفّذ وحدة التوافق التكتيكي الثمانية (`evaluateCompatibilityRules`) وربطها مباشرة
+   بتقارير المحلل (`Pundit Tips`)، حتى يرى اللاعب في لعبتك سبباً واضحاً عند اختيار
+   تكتيك يناقض خطته (وتظهر له النصيحة بعد الخسارة/التعادل تماماً مثل OSM).
+5) ابنِ جدول العوامل الخارجية (`TrainingCamp`, `SecretTraining` مع حجب الجاسوس،
+   `Stadium Pitch` في الأرض غير المحايدة، `Captain x2 Legend`، و`DailyLogin Boost`)،
+   مع فصل وضع المباريات السريعة (`QuickMatch`) لتجاهل هذه المعززات الأربعة واللياقة/البطاقات.
+6) شغّل حلقة محاكاة الدقائق (1..90 + وقت إضافي وترجيح للكأس) لتوليد كل إحصائيات
+   `MatchData` (بما فيها `fieldBalanceLeft/Middle/Right`) وأحداث `MatchEvent`، ثم احفظها
+   للعرض عبر الـ Replay وواجهة الإحصائيات.
+7) اربط مخرجات المحاكاة بنظام سوق الانتقالات (ملف `osm_transfer_market_algorithms.txt`):
+   فعّل نافذة Blackout للسوق قبل بدء محاكاة المباريات مباشرة وأثناءها لضمان عدم بيع
+   أو شراء لاعب أثناء حساب نتائج الجولة.
+================================================================================

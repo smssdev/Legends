@@ -59,6 +59,18 @@ class MatchPrep
         return [$refs, $locks];
     }
 
+    /** [audit 2.4] Whether these players are free of every locked sheet (assertFree, without throwing). */
+    public static function free(array $playerIds): bool
+    {
+        try {
+            self::assertFree($playerIds);
+
+            return true;
+        } catch (HttpException) {
+            return false;
+        }
+    }
+
     /** These players are in no sheet locked for a match not yet over (the match plays with them) [X31]. */
     public static function assertFree(array $playerIds): void
     {

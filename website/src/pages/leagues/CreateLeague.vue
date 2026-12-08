@@ -257,7 +257,17 @@ const field = (name: string) => error.value?.field(name) ?? ''
       {{ $t(error.message) }}
     </p>
 
-    <LeaguePicker v-if="step === 'league' && templates.length" :templates="templates" :model-value="template" @pick="chooseLeague" />
+    <p v-if="step === 'league' && allianceOn" class="rounded-lg bg-brand/15 px-4 py-3 text-sm font-bold" role="status">
+      {{ $t('بطولة التحالفات مختارة. اختر الدوري الذي تأتي منه أنديتها.') }}
+    </p>
+    <LeaguePicker
+      v-if="step === 'league' && templates.length"
+      :templates="templates"
+      :model-value="template"
+      :alliance="allianceOn"
+      @pick="chooseLeague"
+      @alliance="allianceOn = !allianceOn"
+    />
     <div v-else-if="step === 'league' && !loadError" class="grid grid-cols-2 gap-3 lg:grid-cols-4" aria-hidden="true">
       <div v-for="n in 8" :key="n" class="h-48 animate-pulse rounded-2xl bg-surface" />
     </div>
@@ -544,8 +554,8 @@ const field = (name: string) => error.value?.field(name) ?? ''
                 >
                 <UiSlider v-model="startingBudget" :min="1000000" :max="10000000" :step="500000" label="ميزانية البداية" />
                 <span class="flex justify-between text-xs text-text-muted"
-                  ><span>{{ $t('مليون') }}</span
-                  ><span>{{ $t('10 ملايين') }}</span></span
+                  ><span>{{ $t('1م') }}</span
+                  ><span>{{ $t('10م') }}</span></span
                 >
               </label>
             </div>

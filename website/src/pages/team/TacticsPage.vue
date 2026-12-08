@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import AskCoach from '../../components/AskCoach.vue'
 import Icon from '../../components/Icon.vue'
 import AsyncState from '../../components/ui/AsyncState.vue'
 import { REFEREE } from '../../lib/format'
@@ -91,7 +92,7 @@ const TRAP_OPTS = [
   { value: 0, label: 'لا' },
 ]
 const MARKING_OPTS = [
-  { value: 'zone', label: 'دفاع المنطقة' },
+  { value: 'zone', label: 'منطقة' },
   { value: 'man', label: 'رجل لرجل' },
 ]
 const LINE_LABEL = { att: 'المهاجمون', mid: 'لاعبو الوسط', def: 'المدافعون' } as const
@@ -343,13 +344,12 @@ onMounted(() => load().catch((e) => ((message.value = asApiError(e).message), (l
             >
               <span>
                 <h2 id="h-book" class="font-display text-xl font-extrabold">{{ $t('كتاب التكتيك') }}</h2>
-                <span class="text-xs text-text-muted">{{
-                  $t('لكل خطة خطة تتفوق عليها: الأضعف يرد بالخطة المناسبة. التفوق في الفرص، لا في قوة اللاعبين.')
-                }}</span>
+                <span class="text-xs text-text-muted">{{ $t('أي خطة تتفوق على أي خطة') }}</span>
               </span>
               <span class="text-xl text-gold" aria-hidden="true">{{ bookOpen ? '−' : '+' }}</span>
             </button>
             <div v-if="bookOpen" id="book-body" class="flex flex-col gap-3">
+              <AskCoach q="كيف أقرأ كتاب التكتيك؟" />
               <p v-if="book.mine" class="rounded-lg bg-surface-sunk px-3 py-2 text-sm">
                 {{ $t('تكتيكك المحفوظ يصنع: {v0}.', { v0: $t(SHAPES[book.mine]) }) }}
                 <template v-if="book.shapes.find((x) => x.shape === book!.mine)?.beaten_by.length">

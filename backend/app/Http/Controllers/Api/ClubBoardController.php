@@ -9,6 +9,7 @@ use App\Http\Controllers\Controller;
 use App\League\ClubAgenda;
 use App\League\Integrity;
 use App\League\MissedMatches;
+use App\League\Readiness;
 use App\League\Spy;
 use App\League\Standings;
 use App\League\Tactics;
@@ -59,6 +60,8 @@ class ClubBoardController extends Controller
             'money' => ['cash' => (int) $club->fresh()->balance, 'coins' => Wallet::balance($user->id)],
             'match' => $match,
             'lineup' => ['formation' => $sheet['formation'], 'auto' => (bool) $sheet['auto'], 'ready' => ! collect($pending)->contains('kind', 'lineup')],
+            // [Sprint 80 B2] One number for the next match, 0 to 100, and its five parts.
+            'readiness' => Readiness::of($club, $sheet, $pending),
             'standings' => ['position' => $position, 'teams' => count($table), 'played' => $played,
                 'top' => array_map(fn ($r) => $r + ['position' => array_search($r['id'], array_column($table, 'id'), true) + 1, 'mine' => $r['id'] === $club->id], $mini)],
             'board' => $season ? ClubAgenda::board($club, $season, $position, $played) : null,

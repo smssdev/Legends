@@ -36,11 +36,15 @@ class Loans
         if (! $season) {
             throw new HttpException(409, 'لا موسم في هذا الدوري بعد.');
         }
-        if (DB::table('player_loans')->where('player_id', $playerId)->whereIn('status', ['pending', 'active'])->exists()) {
-            throw new HttpException(409, 'على هذا اللاعب طلب إعارة أو إعارة جارية.');
-        }
-        $id = DB::table('player_loans')->insertGetId(['season_id' => $season->id, 'player_id' => $playerId, 'owner_club_id' => $owner->id,
-            'borrower_club_id' => $borrower->id, 'rounds' => $rounds, 'fee' => $fee, 'created_at' => GameClock::now(), 'updated_at' => GameClock::now()]);
+        // [audit 2.2] One request per player: checked and written under the write lock.
+        $id = DB::transaction(function () use ($playerId, $season, $owner, $borrower, $rounds, $fee) {
+            if (DB::table('player_loans')->where('player_id', $playerId)->whereIn('status', ['pending', 'active'])->exists()) {
+                throw new HttpException(409, 'على هذا اللاعب طلب إعارة أو إعارة جارية.');
+            }
+
+            return DB::table('player_loans')->insertGetId(['season_id' => $season->id, 'player_id' => $playerId, 'owner_club_id' => $owner->id,
+                'borrower_club_id' => $borrower->id, 'rounds' => $rounds, 'fee' => $fee, 'created_at' => GameClock::now(), 'updated_at' => GameClock::now()]);
+        });
         Inbox::send($owner->user_id, 'loan', self::payload($id, 'asked'), $borrower->league_id, $owner->id);
 
         return $id;
@@ -56,6 +60,7 @@ class Loans
                 DB::table('player_loans')->where('id', $loanId)->update(['status' => 'rejected', 'updated_at' => GameClock::now()]);
             } else {
                 Market::assertOpen($owner->league_id);
+                SquadFloor::assert((int) $owner->id, [(int) $l->player_id]);   // [Sprint 80 S2] a loan out empties the line too
                 Contracts::assertRoom((int) $l->borrower_club_id, (int) DB::table('players')->where('id', $l->player_id)->value('value'));
                 $played = (int) DB::table('seasons')->where('id', $l->season_id)->value('rounds_played');
                 if (DB::table('player_loans')->where('id', $loanId)->where('status', 'pending')->update(['status' => 'active', 'until_round' => $played + $l->rounds, 'updated_at' => GameClock::now()]) !== 1

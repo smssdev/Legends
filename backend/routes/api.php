@@ -378,6 +378,8 @@ Route::prefix('messages')->middleware(['auth:sanctum', 'throttle:120,1,messages'
     Route::get('unread', 'unread');
     Route::post('read-all', 'readAll');
     Route::post('{message}/read', 'read')->whereNumber('message');
+    // [Sprint 80 M1] The owner deletes the messages he picks.
+    Route::post('delete', 'destroy');
 });
 
 // The admin panel [Sprint 37]: the admin only, and after the two-step code (from the site's session).

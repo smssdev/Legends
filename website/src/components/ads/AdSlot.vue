@@ -1,16 +1,19 @@
 <script setup lang="ts">
 // [X57] One Google AdSense display unit, in a calm place of a screen (never in a match, nor beside its buttons, as
 // Google's policy asks): nothing at all until the owner's account and unit are set on the server.
-import { nextTick, onMounted, ref } from 'vue'
+import { nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
 import { adsense, fill, type AdSenseConfig } from '../../lib/adsense'
 
 const cfg = ref<AdSenseConfig | null>(null)
+// [audit 3.1] A screen left while the script loads places no unit.
+let gone = false
+onBeforeUnmount(() => (gone = true))
 onMounted(async () => {
   const c = await adsense()
-  if (!c?.slot) return
+  if (gone || !c?.slot) return
   cfg.value = c
   await nextTick()
-  fill()
+  if (!gone) fill()
 })
 </script>
 

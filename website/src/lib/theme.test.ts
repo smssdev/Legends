@@ -21,7 +21,7 @@ describe('theme', () => {
     setThemePref('dark')
     await nextTick()
     expect(document.documentElement.classList.contains('light')).toBe(false)
-    expect(meta.getAttribute('content')).toBe('#0B1A2C')
+    expect(meta.getAttribute('content')).toBe('#0B132B')
     setThemePref('auto')
     expect(themePref.value).toBe('auto')
   })

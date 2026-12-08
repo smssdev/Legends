@@ -31,6 +31,8 @@ class SimulatorEnabled
         $match = $request->route('match');
         $match = $match instanceof SimMatch ? $match : (is_string($match) ? SimMatch::find($match) : null);
 
-        return (bool) ($match?->setup['intro'] ?? false);
+        // [audit 1.4] Its own coach only, signed in.
+        return (bool) ($match?->setup['intro'] ?? false) && ($uid = $request->user('sanctum')?->id)
+            && (int) ($match->setup['intro_user_id'] ?? 0) === (int) $uid;
     }
 }

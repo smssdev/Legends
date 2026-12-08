@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import AskCoach from '../../../components/AskCoach.vue'
 // [X61 E3] The youth academy: this period's prospects with their potential as a range (the true one after signing),
 // their price, and the season's signings out of the limit.
 import { onMounted, ref } from 'vue'
@@ -52,7 +53,7 @@ onMounted(load)
     <p v-if="!a" class="text-text-muted">{{ $t('جارٍ التحميل...') }}</p>
     <template v-else>
       <div class="flex flex-wrap items-center gap-3 rounded-xl ui-card p-3 text-sm">
-        <span class="flex-1">{{ $t('مواهب لا تتجاوز 19 عاماً، إمكانيتها الحقيقية تظهر بعد التوقيع.') }}</span>
+        <span class="flex-1">{{ $t('مواهب حتى 19 عاماً') }} <AskCoach q="كيف تعمل أكاديمية المواهب؟" /></span>
         <span class="font-numbers text-text-muted">{{ $t('وقّعت {v0} من {v1} هذا الموسم', { v0: a.signed, v1: a.per_season }) }}</span>
         <span class="rounded-pill border border-gold/40 px-3 py-1"
           >{{ $t('مواهب جديدة بعد') }} <b class="font-numbers text-gold" dir="ltr">{{ countdown(a.renews_at, now) }}</b></span

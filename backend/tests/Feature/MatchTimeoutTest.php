@@ -70,6 +70,8 @@ class MatchTimeoutTest extends TestCase
         Carbon::setTestNow(Carbon::createFromTimestampMs($until + 10));
         MatchRunner::step();
         $this->assertGreaterThan($tick, (int) Cache::get("league-match:{$match->id}")['state']['tick']);
+        // [audit 2.3] The order given during the timeout went into that next minute, not left waiting.
+        $this->assertSame(0, DB::table('match_actions')->where('match_id', $match->id)->where('source', 'coach')->whereNull('applied_tick')->count());
         $this->getJson("/api/v1/matches/{$match->id}")->assertJsonPath('timeouts.0.side', $side)->assertJsonPath('timeouts.0.tick', $tick);
         // The minutes carry the momentum wave.
         $this->assertNotNull(Cache::get("league-match:{$match->id}")['recent'][0]['momentum'] ?? null);

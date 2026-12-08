@@ -16,15 +16,16 @@ withDefaults(defineProps<{ items: TabItem<K>[]; label?: string; tone?: 'gold' | 
 })
 const model = defineModel<K>({ required: true })
 const ON = {
-  gold: 'data-[state=active]:bg-gold data-[state=active]:text-on-gold',
-  brand: 'data-[state=active]:bg-brand data-[state=active]:text-on-gold',
+  gold: 'data-[state=active]:bg-gold data-[state=active]:text-on-gold data-[state=active]:shadow-[0_0_16px_-4px_var(--color-gold)]',
+  brand:
+    'data-[state=active]:bg-brand data-[state=active]:text-on-gold data-[state=active]:shadow-[0_0_16px_-4px_var(--color-brand-light)]',
 }
 </script>
 
 <template>
   <TabsRoot :model-value="model" activation-mode="manual" @update:model-value="(k) => (model = k as K)">
     <TabsList
-      class="ui-tabs rounded-xl bg-surface p-1"
+      class="ui-tabs glass p-1"
       :class="fill ? 'grid auto-cols-fr grid-flow-col' : 'flex snap-x overflow-x-auto'"
       :aria-label="label ? $t(label) : undefined"
     >

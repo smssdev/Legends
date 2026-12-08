@@ -64,8 +64,15 @@ final class MatchEngine
             }
         }
         $this->fillInjured();
+        // [engine 17, exits_fix] A side left under seven (an injured player with no one to come on) ends the match before
+        // a minute is played with them, not after.
+        if (! empty($this->eng['exits_fix']) && $this->s['period'] !== 5) {
+            $this->abandonIfShort();
+        }
 
-        if ($this->s['period'] === 5) {
+        if ($this->s['finished']) {
+            // Ended above: nothing more is played.
+        } elseif ($this->s['period'] === 5) {
             $this->shootout();
         } else {
             $this->s['pmin']++;
@@ -1012,9 +1019,24 @@ final class MatchEngine
         $p['st']['r'] -= 150;
         $p['on'] = false;
         $p['out'] = 'red';
+        $wasKeeper = $p['slot_line'] === 'gk';
         $this->s['teams'][$side]['missing']++;
         $this->periodEvents++;
         $this->event('card', $side, ['player' => $playerId, 'color' => 'red', 'second_yellow' => $color === 'yellow']);
+        // [engine 17, exits_fix] The keeper sent off: the best keeper left on the pitch (or outfield player) goes in goal
+        // and counts there, not in the line he left.
+        if ($wasKeeper && ! empty($this->eng['exits_fix'])) {
+            $team = &$this->s['teams'][$side];
+            $best = null;
+            foreach ($team['players'] as $i => $q) {
+                if ($q['on'] && ($best === null || ($q['line'] === 'gk') <=> ($team['players'][$best]['line'] === 'gk') ?: $q['a']['gk'] <=> $team['players'][$best]['a']['gk']) > 0) {
+                    $best = $i;
+                }
+            }
+            if ($best !== null) {
+                $team['players'][$best]['slot_line'] = 'gk';
+            }
+        }
     }
 
     /** An injured player leaves; the best bench player for his line replaces him if a sub is left. */
@@ -1072,8 +1094,10 @@ final class MatchEngine
         }
         $j = $best[1];
         $team['players'][$j]['on'] = true;
-        $team['players'][$j]['slot'] = $leaving['slot'];
-        $team['players'][$j]['slot_line'] = $leaving['slot_line'];
+        [$slot, $line] = empty($this->eng['exits_fix']) ? [$leaving['slot'], $leaving['slot_line']]
+            : Actions::freeSlot($team, $leaving['slot'], $leaving['slot_line']);
+        $team['players'][$j]['slot'] = $slot;
+        $team['players'][$j]['slot_line'] = $line;
         $team['subs_used']++;
         $this->event('sub', $side, ['out' => $playerId, 'in' => $team['players'][$j]['id'], 'reason' => 'injury']);
     }
@@ -1149,6 +1173,19 @@ final class MatchEngine
             // Sudden death: after each full pair.
             if ($round >= 4 && $score['home'] !== $score['away']) {
                 break;
+            }
+        }
+        // [engine 17, exits_fix] Still level after thirty pairs (rare, between sure takers): one more sudden-death pair
+        // at a time until it differs, never a draw (which the cup used to hand to the away side).
+        while (! empty($this->eng['exits_fix']) && $score['home'] === $score['away']) {
+            foreach (['home', 'away'] as $side) {
+                $other = $side === 'home' ? 'away' : 'home';
+                $taker = $order[$side][$taken[$side] % max(1, count($order[$side]))];
+                $keeper = $this->keeper($other);
+                $in = $this->rng->chance(max(4000, min(8000, 7000 + ($taker['a']['pen'] - ($keeper['a']['gk'] ?? 50)) * 20)));
+                $score[$side] += $in ? 1 : 0;
+                $taken[$side]++;
+                $kicks[] = ['team' => $side, 'taker' => $taker['id'], 'scored' => $in];
             }
         }
         $this->s['shootout'] = $score;

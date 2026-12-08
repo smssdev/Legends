@@ -10,6 +10,8 @@ import UiTabs from '../components/ui/UiTabs.vue'
 import { useRouter } from 'vue-router'
 import UiButton from '../components/ui/UiButton.vue'
 import { useInbox, type Message } from '../stores/inbox'
+import { act, busy } from '../lib/action'
+import { t } from '../lib/i18n'
 
 const inbox = useInbox()
 const router = useRouter()
@@ -86,7 +88,35 @@ const tabs = computed(() =>
   ).map(([key, label]) => ({ key, label, n: unreadIn(key) })),
 )
 
+// [Sprint 80 M1] Picking messages to delete: «تحديد» turns the rows into ticks, and the bar deletes what is picked.
+const picking = ref(false)
+const picked = ref<number[]>([])
+const allPicked = computed(() => shown.value.length > 0 && shown.value.every((m) => picked.value.includes(m.id)))
+function togglePick(m: Message) {
+  picked.value = picked.value.includes(m.id) ? picked.value.filter((id) => id !== m.id) : [...picked.value, m.id]
+}
+function pickAll() {
+  picked.value = allPicked.value ? [] : shown.value.map((m) => m.id)
+}
+function stopPicking() {
+  picking.value = false
+  picked.value = []
+}
+async function removePicked() {
+  const ids = [...picked.value]
+  const done = await act('inbox-delete', () => inbox.remove(ids), {
+    confirm: {
+      title: t('حذف {n} رسالة؟', { n: ids.length }),
+      text: t('تُحذف نهائياً ولا تعود.'),
+      action: t('احذف'),
+    },
+    success: t('حُذفت الرسائل'),
+  })
+  if (done) stopPicking()
+}
+
 function open(m: Message) {
+  if (picking.value) return togglePick(m)
   inbox.read(m)
   if (m.link) router.push(m.link)
 }
@@ -101,7 +131,26 @@ onMounted(() => inbox.load())
         <h1 class="font-display text-3xl font-extrabold">{{ $t('الرسائل') }}</h1>
         <p class="mt-1 text-text-muted">{{ inbox.unread ? $t('{v0} غير مقروءة', { v0: inbox.unread }) : $t('كلها مقروءة') }}</p>
       </div>
-      <UiButton v-if="inbox.unread" variant="outline" @click="inbox.readAll()">{{ $t('اجعلها كلها مقروءة') }}</UiButton>
+      <div class="flex flex-wrap gap-2">
+        <UiButton v-if="inbox.unread && !picking" variant="outline" @click="inbox.readAll()">{{ $t('اجعلها كلها مقروءة') }}</UiButton>
+        <UiButton v-if="inbox.messages.length && !picking" variant="quiet" @click="picking = true">{{ $t('تحديد') }}</UiButton>
+      </div>
+    </div>
+    <p v-if="inbox.messages.length" class="text-xs text-text-muted">
+      {{ $t('تُحذف كل رسالة وحدها بعد {n} يوماً من وصولها.', { n: inbox.keepDays }) }}
+    </p>
+    <div
+      v-if="picking"
+      class="sticky top-0 z-10 flex flex-wrap items-center gap-2 rounded-xl bg-surface-raised p-2"
+      role="toolbar"
+      :aria-label="$t('تحديد الرسائل')"
+    >
+      <UiButton variant="quiet" size="sm" @click="pickAll">{{ allPicked ? $t('ألغِ تحديد الكل') : $t('حدّد الكل') }}</UiButton>
+      <span class="flex-1 text-sm text-text-muted">{{ $t('{n} محددة', { n: picked.length }) }}</span>
+      <UiButton variant="danger" size="sm" :disabled="!picked.length" :loading="busy('inbox-delete')" @click="removePicked">{{
+        $t('احذف المحدد')
+      }}</UiButton>
+      <UiButton variant="outline" size="sm" @click="stopPicking">{{ $t('إلغاء') }}</UiButton>
     </div>
 
     <p v-if="inbox.error" class="rounded-lg bg-live/15 px-4 py-3 text-sm text-danger">{{ $t(inbox.error) }}</p>
@@ -124,8 +173,17 @@ onMounted(() => inbox.load())
           type="button"
           class="flex w-full items-start gap-3 rounded-xl p-4 text-start transition hover:bg-surface-raised"
           :class="m.read ? 'bg-surface' : 'border-s-4 border-gold bg-surface-raised'"
+          :role="picking ? 'checkbox' : undefined"
+          :aria-checked="picking ? picked.includes(m.id) : undefined"
           @click="open(m)"
         >
+          <span
+            v-if="picking"
+            class="mt-2.5 flex size-6 shrink-0 items-center justify-center rounded-md border-2"
+            :class="picked.includes(m.id) ? 'border-gold bg-gold text-on-gold' : 'border-text-muted'"
+            aria-hidden="true"
+            ><Icon v-if="picked.includes(m.id)" name="check" :size="16"
+          /></span>
           <span class="flex size-11 shrink-0 items-center justify-center rounded-full bg-surface-sunk text-xl" aria-hidden="true"
             ><Icon :name="ICON[m.type] ?? 'mail'" :size="22"
           /></span>

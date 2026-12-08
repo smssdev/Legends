@@ -3,6 +3,7 @@
 // starter let go on open grass stays where he is dropped (the screen's `dropOnGrass`). Near the list column's top or
 // bottom edge that list scrolls. The click that follows a drag does not also select (`justDragged`).
 import { ref, type Ref } from 'vue'
+import { tapFeedback } from '../../lib/soundLevels'
 
 export type Spot = { zone: 'slot' | 'bench' | 'reserve'; index: number }
 
@@ -18,6 +19,8 @@ export interface DragHooks {
 
 export function useLineupDrag(h: DragHooks) {
   const drag = ref<{ from: Spot; id: number; x: number; y: number; moved: boolean } | null>(null)
+  /** [Sprint 80 T2] The spot under the finger while dragging ("slot:3", "bench:0"): lit, so the coach sees where he lands. */
+  const over = ref<string | null>(null)
   let edge = 0
   let scrolling = false
   let suppress = false
@@ -37,12 +40,15 @@ export function useLineupDrag(h: DragHooks) {
     window.removeEventListener('pointercancel', cancel)
     edge = 0
     drag.value = null
+    over.value = null
   }
   function follow(e: PointerEvent) {
     if (!drag.value) return
     if (Math.hypot(e.clientX - drag.value.x, e.clientY - drag.value.y) > 8) drag.value.moved = true
     drag.value.x = e.clientX
     drag.value.y = e.clientY
+    const target = drag.value.moved ? document.elementFromPoint(e.clientX, e.clientY)?.closest<HTMLElement>('[data-spot]') : null
+    over.value = target?.dataset.spot ?? null
     const box = h.listBox.value?.getBoundingClientRect()
     edge = !box || e.clientX < box.left || e.clientX > box.right ? 0 : e.clientY < box.top + 50 ? -14 : e.clientY > box.bottom - 50 ? 14 : 0
     if (edge && !scrolling) scroll()
@@ -62,7 +68,9 @@ export function useLineupDrag(h: DragHooks) {
     edge = 0
     const d = drag.value
     drag.value = null
+    over.value = null
     if (!d?.moved) return
+    tapFeedback()
     const el = document.elementFromPoint(e.clientX, e.clientY)?.closest<HTMLElement>('[data-spot]')
     if (el) {
       const [zone, index] = el.dataset.spot!.split(':')
@@ -76,5 +84,5 @@ export function useLineupDrag(h: DragHooks) {
     window.setTimeout(() => (suppress = false), 0)
   }
 
-  return { drag, down, cancel, justDragged: () => suppress }
+  return { drag, over, down, cancel, justDragged: () => suppress }
 }

@@ -48,6 +48,13 @@ class AuthTest extends TestCase
         $this->assertSame(1, DB::table('user_activity')->where('user_id', $user->id)->value('logins'));
     }
 
+    public function test_an_altered_or_expired_email_link_goes_to_the_sign_in_with_its_reason(): void
+    {
+        // [audit 3.3] Not a bare 403 (which the service worker used to swap for the app's «not found»).
+        $user = $this->user();
+        $this->get('/email/verify/'.$user->id.'/abc?expires=1&signature=nope')->assertRedirect('/login?verified=invalid');
+    }
+
     public function test_register_refuses_in_arabic_a_too_short_password_a_taken_username_and_email(): void
     {
         $this->user();
@@ -140,7 +147,8 @@ class AuthTest extends TestCase
         $user->save();
         $url = VerifyEmailNotice::url($user);
 
-        $this->get($url.'x')->assertForbidden();
+        // [audit 3.3] A tampered link: to the sign-in, which says so.
+        $this->get($url.'x')->assertRedirect('/login?verified=invalid');
         $this->assertFalse($user->fresh()->hasVerifiedEmail());
 
         $this->get($url)->assertRedirect(config('app.frontend_url').'/profile?verified=1');

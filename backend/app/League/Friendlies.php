@@ -121,7 +121,13 @@ class Friendlies
             'stats' => ['home' => $stats('home'), 'away' => $stats('away')]];
 
         try {
-            return DB::transaction(function () use ($club, $opponent, $userId, $seed, $state, $played, $report, $coins, $key) {
+            return DB::transaction(function () use ($club, $opponent, $userId, $seed, $state, $played, $report, $key) {
+                // [audit 2.2] Checked again under the write lock: two requests at once play one friendly, at today's price.
+                if (DB::table('friendlies')->where('club_id', $club->id)->where('opponent_id', $opponent->id)->where('day', self::cairoDay())->exists()) {
+                    throw new HttpException(409, 'لعبت ودية مع هذا النادي اليوم: ودية واحدة مع كل نادٍ في اليوم.');
+                }
+                $coins = self::price($userId);
+                $report['coins'] = $coins;
                 // The coins with the match, in the same write: no friendly unpaid, no coins for none. Not a league
                 // spend, so the season's coin cap does not count it (no limit, the owner's request), fair league or not.
                 if ($coins > 0) {

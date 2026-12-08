@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Auth\Sessions;
 use App\Messages\Inbox;
 use App\Models\User;
 use App\Wallet\Wallet;
@@ -21,7 +22,7 @@ class AdminToolsTest extends TestCase
     {
         parent::setUp();
         $this->admin = User::factory()->create(['name' => 'سليمان', 'role' => 'admin']);
-        $this->admin->forceFill(['username' => 'owner-sliman'])->save();
+        $this->admin->forceFill(['username' => 'owner-suliman'])->save();
         // The panel is the site's: a request from it carries a session (Sanctum's stateful domains).
         $this->withHeader('Referer', config('app.url'));
     }
@@ -31,7 +32,7 @@ class AdminToolsTest extends TestCase
         $karim = User::factory()->create(['name' => 'Karim Adel', 'username' => 'karim']);
         User::factory()->create(['name' => 'Omar', 'username' => 'omar']);
         $all = $this->actingAs($this->admin)->getJson('/api/v1/admin/users')->assertOk()->json();
-        $this->assertSame(['owner-sliman'], array_column($all['admins'], 'username'));
+        $this->assertSame(['owner-suliman'], array_column($all['admins'], 'username'));
         $this->assertCount(2, $all['users']);
         $this->getJson('/api/v1/admin/users?q='.$karim->account_no)->assertJsonCount(1, 'users')->assertJsonPath('users.0.username', 'karim')
             ->assertJsonPath('users.0.account_no', $karim->account_no);
@@ -51,6 +52,22 @@ class AdminToolsTest extends TestCase
         $this->actingAs($this->admin)->deleteJson("/api/v1/admin/users/{$coach->id}/suspend")->assertOk();
         $this->actingAs($coach->refresh())->getJson('/api/v1/leagues')->assertOk();
         $this->assertSame(['suspend', 'unsuspend'], DB::table('admin_log')->orderBy('id')->pluck('action')->all());
+    }
+
+    public function test_signing_out_everywhere_ends_a_browser_session_kept_outside_the_database(): void
+    {
+        // [audit 1.1] Our server keeps sessions in Redis, where they can't be deleted by account: the epoch ends them.
+        config(['session.driver' => 'array']);
+        $coach = User::factory()->create(['password' => 'secret-pass-1']);
+        $this->postJson('/api/v1/auth/login', ['email' => $coach->email, 'password' => 'secret-pass-1'])->assertOk();
+        $this->getJson('/api/v1/auth/me')->assertOk()->assertJsonPath('user.id', $coach->id);
+        Sessions::forget($coach->id);
+        $this->getJson('/api/v1/auth/me')->assertUnauthorized();
+        $this->app['auth']->forgetGuards();
+        $this->getJson('/api/v1/auth/me')->assertNoContent();
+        // A new sign-in is the account's new epoch.
+        $this->postJson('/api/v1/auth/login', ['email' => $coach->email, 'password' => 'secret-pass-1'])->assertOk();
+        $this->getJson('/api/v1/auth/me')->assertOk();
     }
 
     public function test_a_suspended_app_account_is_kept_out_with_its_bearer_token_too(): void
@@ -127,7 +144,7 @@ class AdminToolsTest extends TestCase
         $coach = User::factory()->create();
         $this->actingAs($this->admin)->postJson('/api/v1/admin/announcements', ['title' => 'تحديث جديد', 'body' => 'أضفنا أخبار الدوري.'])->assertCreated()->assertJsonPath('sent', 2);
         $this->getJson('/api/v1/admin/announcements')->assertOk()->assertJsonPath('announcements.0.title', 'تحديث جديد')
-            ->assertJsonPath('announcements.0.body', 'أضفنا أخبار الدوري.')->assertJsonPath('announcements.0.sender.username', 'Owner-Sliman')->assertJsonPath('announcements.0.sent', 2);
+            ->assertJsonPath('announcements.0.body', 'أضفنا أخبار الدوري.')->assertJsonPath('announcements.0.sender.username', 'Owner-Suliman')->assertJsonPath('announcements.0.sent', 2);
         $this->assertSame(1, DB::table('messages')->where('user_id', $coach->id)->where('type', 'announcement')->count());
     }
 
@@ -137,7 +154,7 @@ class AdminToolsTest extends TestCase
         $other = User::factory()->create(['role' => 'admin']);
         $this->actingAs($other)->postJson("/api/v1/admin/conversations/{$coach->id}", ['body' => 'أهلاً'])->assertForbidden();
         $this->actingAs($this->admin)->postJson("/api/v1/admin/conversations/{$coach->id}", ['body' => 'أهلاً كريم، كيف نساعدك؟'])->assertOk()
-            ->assertJsonPath('messages.0.sender.username', 'Owner-Sliman');
+            ->assertJsonPath('messages.0.sender.username', 'Owner-Suliman');
         $this->assertSame('official_message', DB::table('messages')->where('user_id', $coach->id)->value('type'));
         $this->actingAs($coach)->getJson('/api/v1/support')->assertOk()->assertJsonPath('messages.0.from_team', true)
             // [Sprint 59 F1] The fields the app reads through its generated model (openapi.yaml).

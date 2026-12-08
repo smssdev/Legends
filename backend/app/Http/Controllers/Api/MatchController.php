@@ -316,8 +316,10 @@ class MatchController extends Controller
             abort_unless(CoachWindows::open($state) || Timeouts::active($m->id), 409, 'التغيير في فترات التوقف فقط: قبل البداية، وفي الدقائق 15 و30 و45 و60 و75.');
         }
         $tick = max((int) $m->tick, (int) ($state['tick'] ?? 0)) + 1;
-        $new = MatchOrders::give($m->id, $you, $request->user()->id, $data['idempotency_key'], $action, $tick);
-        $row = DB::table('match_actions')->where('match_id', $m->id)->where('idempotency_key', $data['idempotency_key'])->first();
+        // [audit 2.1] The key is the coach's side's: the other coach's same key never swallows this order.
+        $key = "{$you}:".$data['idempotency_key'];
+        $new = MatchOrders::give($m->id, $you, $request->user()->id, $key, $action, $tick);
+        $row = DB::table('match_actions')->where('match_id', $m->id)->where('idempotency_key', $key)->first();
 
         return response()->json(['target_tick' => $row->target_tick, 'duplicate' => ! $new], $new ? 202 : 200);
     }

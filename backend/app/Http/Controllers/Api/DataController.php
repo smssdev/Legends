@@ -77,7 +77,9 @@ class DataController extends Controller
             return response('', 304, ['ETag' => $etag]);
         }
 
-        return response($svg, 200, ['Content-Type' => 'image/svg+xml', 'Cache-Control' => 'public, max-age=604800', 'ETag' => $etag]);
+        // [audit 4.3] A picture only, even opened on its own.
+        return response($svg, 200, ['Content-Type' => 'image/svg+xml', 'Cache-Control' => 'public, max-age=604800', 'ETag' => $etag,
+            'Content-Security-Policy' => "default-src 'none'; style-src 'unsafe-inline'; sandbox", 'X-Content-Type-Options' => 'nosniff']);
     }
 
     private function club(MasterClub $c): array

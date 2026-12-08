@@ -23,15 +23,21 @@ class AdReward
         if (! config('game.ads.enabled')) {
             throw new HttpException(503, 'الإعلانات غير مفعّلة بعد.');
         }
-        [$table, $id, $column] = self::task($clubId, $item, $line);
-        $reward = $verifier->verify($token, $userId);
-        if ($reward === null) {
-            throw new HttpException(422, 'لم يتأكد مزوّد الإعلانات من مشاهدة الفيديو كاملاً.');
-        }
         $minutes = (int) config('game.ads.minutes_per_video');
         $max = (int) config('game.ads.max_per_item');
 
-        return DB::transaction(function () use ($verifier, $userId, $clubId, $item, $table, $id, $column, $reward, $minutes, $max) {
+        // [audit 2.2] The task, the watch and the count all read under the write lock: a task finished a moment ago
+        // (by the scheduler) is not cut, and the watch is marked used only with the reward.
+        return DB::transaction(function () use ($verifier, $token, $line, $userId, $clubId, $item, $minutes, $max) {
+            [$table, $id, $column] = self::task($clubId, $item, $line);
+            $ends = DB::table($table)->where('id', $id)->value($column);
+            if ($ends === null) {
+                throw new HttpException(409, 'انتهت هذه المهمة.');
+            }
+            $reward = $verifier->verify($token, $userId);
+            if ($reward === null) {
+                throw new HttpException(422, 'لم يتأكد مزوّد الإعلانات من مشاهدة الفيديو كاملاً.');
+            }
             $used = DB::table('ad_rewards')->where('item', $item)->where('item_id', $id)->count();
             $seen = DB::table('ad_rewards')->where('provider', $verifier->name())->where('reward_id', $reward)->exists();
             if (! $seen) {
@@ -42,13 +48,13 @@ class AdReward
                 DB::table('ad_rewards')->insert(['user_id' => $userId, 'club_id' => $clubId, 'item' => $item, 'item_id' => $id, 'provider' => $verifier->name(),
                     'reward_id' => $reward, 'minutes' => $minutes, 'created_at' => $now]);
                 // Never before now: a task cut past its end is simply due, and the scheduler finishes it within the minute.
-                $at = Carbon::parse(DB::table($table)->where('id', $id)->value($column), 'UTC')->subMinutes($minutes);
+                $at = Carbon::parse($ends, 'UTC')->subMinutes($minutes);
                 DB::table($table)->where('id', $id)->update([$column => $at->lt($now) ? $now : $at, 'updated_at' => $now]);
                 $used++;
             }
 
             return ['minutes' => $minutes, 'used' => $used, 'max' => $max,
-                'ends_at' => Carbon::parse(DB::table($table)->where('id', $id)->value($column), 'UTC')->toIso8601ZuluString()];
+                'ends_at' => Carbon::parse(DB::table($table)->where('id', $id)->value($column) ?? $ends, 'UTC')->toIso8601ZuluString()];
         });
     }
 

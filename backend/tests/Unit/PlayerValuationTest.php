@@ -38,9 +38,9 @@ class PlayerValuationTest extends TestCase
         $v = $this->valuation();
         $this->assertGreaterThan($v->value(75, 30, 'mid', 75), $v->value(75, 25, 'mid', 75));
         $this->assertGreaterThan($v->value(75, 25, 'mid', 75), $v->value(75, 19, 'mid', 75));
-        $this->assertGreaterThan($v->value(75, 33, 'mid', 75), $v->value(75, 31, 'mid', 75));
-        $this->assertGreaterThan($v->value(75, 25, 'gk', 75), $v->value(75, 25, 'att', 75));
-        $this->assertGreaterThan($v->value(75, 25, 'mid', 75), $v->value(75, 25, 'mid', 82));
+        $this->assertGreaterThan($v->value(75, 34, 'mid', 75), $v->value(75, 29, 'mid', 75));
+        $this->assertGreaterThan($v->value(85, 25, 'gk', 85), $v->value(85, 25, 'att', 85));
+        $this->assertGreaterThan($v->value(85, 25, 'mid', 85), $v->value(85, 25, 'mid', 92));
     }
 
     public function test_values_are_whole_rounded_amounts(): void
@@ -62,5 +62,32 @@ class PlayerValuationTest extends TestCase
         for ($age = 16; $age <= 40; $age++) {
             $this->assertGreaterThanOrEqual(Potential::for(70, $age + 1), Potential::for(70, $age), "age $age");
         }
+    }
+
+    /** [Sprint 80 S1] The price follows the strength: three points stronger costs more, whatever the age, line or room. */
+    public function test_a_stronger_player_always_costs_more(): void
+    {
+        $v = $this->valuation();
+        $ages = range(17, 38);
+        $lines = ['gk', 'def', 'mid', 'att'];
+        $bad = [];
+        for ($ovr = 45; $ovr <= 96; $ovr++) {
+            $dearest = 0;
+            foreach ($ages as $age) {
+                foreach ($lines as $line) {
+                    $dearest = max($dearest, $v->value($ovr, $age, $line, Potential::for($ovr, $age)));
+                }
+            }
+            $cheapest = PHP_INT_MAX;
+            foreach ($ages as $age) {
+                foreach ($lines as $line) {
+                    $cheapest = min($cheapest, $v->value($ovr + 3, $age, $line, Potential::for($ovr + 3, $age)));
+                }
+            }
+            if ($cheapest <= $dearest) {
+                $bad[] = "$ovr: $dearest >= ".($ovr + 3).": $cheapest";
+            }
+        }
+        $this->assertSame([], $bad);
     }
 }

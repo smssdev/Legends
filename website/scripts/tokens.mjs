@@ -39,6 +39,14 @@ for (const [name, s] of own0(t.shadow)) {
 vars.push(`--ease-soft: cubic-bezier(${t.motion.easeSoft.join(', ')});`, `--ease-spring: cubic-bezier(${t.motion.easeSpring.join(', ')});`)
 for (const d of ['fast', 'base', 'slow']) vars.push(`--duration-${d}: ${t.motion[d]}ms;`)
 for (const [name, value] of own0(t.broadcast)) vars.push(`--color-broadcast-${kebab(name)}: ${value};`)
+// [Sprint 81 R1] The stadium's glass and the game's glow (the osm-system-redesign skill), from the theme's own colours.
+vars.push(
+  `--glass-fill: color-mix(in srgb, var(--color-surface) ${t.glass.fill}%, transparent);`,
+  `--glass-edge: color-mix(in srgb, var(--color-text) ${t.glass.edge}%, transparent);`,
+  `--glass-blur: ${t.glass.blur}px;`,
+  `--glow-alpha: ${t.glow.alpha}%;`,
+  `--glow-blur: ${t.glow.blur}px;`,
+)
 
 const own = (o) => Object.entries(o).filter(([k]) => !k.startsWith('$'))
 const day = own(t.colorLight).map(([name, value]) => `--color-${kebab(name)}: ${value};`)

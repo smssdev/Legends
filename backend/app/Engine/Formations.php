@@ -2,6 +2,8 @@
 
 namespace App\Engine;
 
+use App\League\FormationBook;
+
 /**
  * Formation templates. Positions are pitch coordinates in decimetres for a
  * team attacking towards x = 1050 (the away team is mirrored), y = 0 is the
@@ -36,19 +38,33 @@ final class Formations
             ['LWB', 320, 70], ['CM', 450, 470], ['CDM', 420, 340], ['CM', 450, 210], ['ST', 630, 420], ['ST', 630, 260]],
     ];
 
+    /** The six the auto-pick weighs (unchanged, so no auto-picked side changes). */
     public static function names(): array
     {
         return array_keys(self::TEMPLATES);
     }
 
+    /**
+     * [Sprint 80 B3, the simulation comparison section 3] Every formation a coach may play in the simulator: the six,
+     * then the league's 24 (App\League\FormationBook), by their book names.
+     */
+    public static function all(): array
+    {
+        return array_values(array_unique([...self::names(), ...FormationBook::names()]));
+    }
+
     public static function exists(string $name): bool
     {
-        return isset(self::TEMPLATES[$name]);
+        return isset(self::TEMPLATES[$name]) || in_array($name, FormationBook::names(), true);
     }
 
     /** @return list<array{role: string, line: string, fits: list<string>, x: int, y: int}> */
     public static function slots(string $name): array
     {
+        if (! isset(self::TEMPLATES[$name]) && in_array($name, FormationBook::names(), true)) {
+            return array_map(fn ($s) => $s + ['fits' => self::SLOT[$s['role']][1] ?? [$s['role']]], FormationBook::slots($name));
+        }
+
         return array_map(fn ($s) => [
             'role' => $s[0], 'line' => self::SLOT[$s[0]][0], 'fits' => self::SLOT[$s[0]][1], 'x' => $s[1], 'y' => $s[2],
         ], self::TEMPLATES[$name] ?? self::TEMPLATES[self::DEFAULT]);

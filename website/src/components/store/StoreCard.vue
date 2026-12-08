@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { safeUrl } from '../../lib/safeUrl'
 // [Sprint 43 W2] A store item as its card (Sprint43Drafts.html): the picture in one shape (16:9), the discount and an
 // offer's end on it, the title, the description, the price and the price before, and the WhatsApp button.
 import { computed } from 'vue'
@@ -14,7 +15,7 @@ const until = computed(() =>
 </script>
 
 <template>
-  <article class="flex flex-col overflow-hidden rounded-2xl border border-surface-raised bg-surface">
+  <article class="shine flex flex-col overflow-hidden rounded-2xl border border-surface-raised bg-surface">
     <div class="relative aspect-video w-full overflow-hidden bg-surface-sunk">
       <img v-if="item.image_url" :src="item.image_url" :alt="item.title" class="size-full object-cover" loading="lazy" decoding="async" />
       <span v-if="item.discount" class="absolute start-2 top-2 rounded-full bg-live px-3 py-1 text-xs font-extrabold text-on-gold" dir="ltr"
@@ -36,10 +37,10 @@ const until = computed(() =>
         >
       </div>
       <a
-        v-if="item.whatsapp_url"
-        :href="item.whatsapp_url"
+        v-if="safeUrl(item.whatsapp_url)"
+        :href="safeUrl(item.whatsapp_url) ?? undefined"
         target="_blank"
-        rel="noopener"
+        rel="noopener noreferrer"
         class="flex min-h-touch items-center justify-center gap-2 rounded-xl bg-brand px-3 font-bold text-on-gold"
       >
         <svg viewBox="0 0 24 24" class="size-5 fill-current" aria-hidden="true">

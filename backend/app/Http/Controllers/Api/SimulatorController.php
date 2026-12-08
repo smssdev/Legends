@@ -61,8 +61,8 @@ class SimulatorController extends Controller
             'mode' => 'nullable|in:solo,live',
             'control.home' => 'nullable|in:me,cpu',
             'control.away' => 'nullable|in:me,cpu',
-            'home.formation' => ['nullable', Rule::in(Formations::names())],
-            'away.formation' => ['nullable', Rule::in(Formations::names())],
+            'home.formation' => ['nullable', Rule::in(Formations::all())],
+            'away.formation' => ['nullable', Rule::in(Formations::all())],
             'home.tactics' => $tactics,
             'away.tactics' => $tactics,
         ]);
@@ -107,7 +107,7 @@ class SimulatorController extends Controller
             'out' => 'required_if:type,sub|integer',
             'in' => 'required_if:type,sub|integer',
             'tactics' => 'required_if:type,tactics|array',
-            'formation' => ['required_if:type,formation', 'nullable', Rule::in(Formations::names())],
+            'formation' => ['required_if:type,formation', 'nullable', Rule::in(Formations::all())],
             'idempotency_key' => 'required|string|max:64',
         ]);
         abort_if($match->state['finished'], 409, 'انتهت المباراة.');

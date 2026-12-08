@@ -48,7 +48,7 @@ const onOpen = (o: boolean) => {
           </DialogContent>
           <DialogContent
             v-else
-            class="ui-window flex max-h-[88dvh] w-full origin-top flex-col overflow-y-auto overscroll-contain rounded-2xl border border-text/10 bg-bg p-4 shadow-overlay"
+            class="ui-window flex max-h-[88dvh] w-full origin-top flex-col overflow-y-auto overscroll-contain rounded-2xl border border-brand-light/25 bg-bg p-4 shadow-overlay"
             :class="wide ? 'max-w-2xl' : 'max-w-md'"
             :aria-describedby="undefined"
           >

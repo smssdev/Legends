@@ -4,6 +4,7 @@ namespace App\Console\Commands;
 
 use App\Data\PlayerValuation;
 use App\Data\Potential;
+use App\Support\GameClock;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
 
@@ -13,12 +14,20 @@ use Illuminate\Support\Facades\DB;
  */
 class DataValue extends Command
 {
-    protected $signature = 'data:value {--data-version= : Only this data version}';
+    protected $signature = 'data:value {--data-version= : Only this data version} {--once= : Run only if this mark was never run (start.sh, after a change of the prices)}';
 
     protected $description = 'Recalculate player potential and value, and report how they spread';
 
     public function handle(): int
     {
+        // [Sprint 80 S1] On the server's start, once per change of the price table: the admin's hand-set values after it
+        // are kept by every later start.
+        $mark = $this->option('once') ? 'data_value_once:'.$this->option('once') : null;
+        if ($mark && DB::table('game_settings')->where('key', $mark)->exists()) {
+            $this->info("data:value {$this->option('once')} already done.");
+
+            return self::SUCCESS;
+        }
         $valuation = PlayerValuation::fromConfig();
         $query = DB::table('master_players')->select('id', 'overall', 'age', 'line');
         if ($v = $this->option('data-version')) {
@@ -33,6 +42,9 @@ class DataValue extends Command
             }
         });
         $this->info("$n players valued.");
+        if ($mark) {
+            DB::table('game_settings')->insert(['key' => $mark, 'value' => json_encode(true), 'updated_at' => GameClock::now()]);
+        }
         $this->report();
 
         return self::SUCCESS;

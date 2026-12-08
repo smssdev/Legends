@@ -43,11 +43,14 @@ class CoachSlots
      */
     public static function unlock(User $user, int $slot): void
     {
-        $price = self::price($user, $slot);
-        if ($price === null) {
-            throw new HttpException(409, __('هذه الفتحة مفتوحة أو ليست فتحة تُشترى.'));
-        }
-        DB::transaction(function () use ($user, $slot, $price) {
+        // [audit 2.2] Priced under the write lock, from the account as stored: a slot that opened by its wait a moment
+        // ago is not charged for.
+        DB::transaction(function () use ($user, $slot) {
+            $user->refresh();
+            $price = self::price($user, $slot);
+            if ($price === null) {
+                throw new HttpException(409, __('هذه الفتحة مفتوحة أو ليست فتحة تُشترى.'));
+            }
             $moved = DB::table('users')->where('id', $user->id)
                 ->where(fn ($q) => $q->whereNull('slots_unlocked')->orWhere('slots_unlocked', '<', $slot))
                 ->update(['slots_unlocked' => $slot]);

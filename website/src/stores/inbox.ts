@@ -17,6 +17,8 @@ export const useInbox = defineStore('inbox', () => {
   const more = ref(false)
   const loaded = ref(false)
   const error = ref('')
+  /** [Sprint 80 M1] Days a message stays before the server deletes it by itself. */
+  const keepDays = ref(30)
   /** [Sprint 58 W7] The unread count could not be asked. */
   const countError = ref(false)
   let userId: number | null = null
@@ -40,6 +42,7 @@ export const useInbox = defineStore('inbox', () => {
       messages.value = next ? [...messages.value, ...data!.messages] : data!.messages
       more.value = data!.more
       unread.value = data!.unread
+      if (data!.keep_days) keepDays.value = data!.keep_days
       error.value = ''
     } catch (e) {
       error.value = asApiError(e).message
@@ -75,6 +78,16 @@ export const useInbox = defineStore('inbox', () => {
     }
   }
 
+  /** [Sprint 80 M1] Delete the picked messages; false when the server refused (the toast says why). */
+  async function remove(ids: number[]): Promise<boolean> {
+    if (!ids.length) return true
+    await ensureCsrf()
+    const { data } = await api.POST('/messages/delete', { body: { ids } })
+    messages.value = messages.value.filter((m) => !ids.includes(m.id))
+    unread.value = data!.unread
+    return true
+  }
+
   /** Start following the account's inbox (once signed in); stop when signed out. */
   function follow(id: number | null) {
     if (id === userId) return
@@ -107,5 +120,12 @@ export const useInbox = defineStore('inbox', () => {
   if (typeof document !== 'undefined')
     document.addEventListener('visibilitychange', () => document.visibilityState === 'visible' && userId && count())
 
-  return { unread, messages, more, loaded, error, load, read, readAll, follow, count }
+  /** [audit 3.4] Signed out: the last account's messages go. */
+  function forget() {
+    unread.value = 0
+    messages.value = []
+    more.value = false
+    loaded.value = false
+  }
+  return { unread, messages, more, loaded, error, keepDays, load, read, readAll, remove, follow, count, forget }
 })

@@ -38,6 +38,9 @@ class SendPush implements ShouldQueue
         $push = new WebPush(['VAPID' => ['subject' => $v['subject'], 'publicKey' => $v['public'], 'privateKey' => $v['private']]], ['TTL' => 3600]);
         $subs = DB::table('push_subscriptions')->where('user_id', $this->userId)->where('channel', 'webpush')->get();
         foreach ($subs as $s) {
+            if (! Push::allowedEndpoint($s->endpoint)) {
+                continue;
+            }
             $push->queueNotification(Subscription::create(['endpoint' => $s->endpoint, 'publicKey' => $s->p256dh, 'authToken' => $s->auth]),
                 json_encode($this->payload, JSON_UNESCAPED_UNICODE));
         }
