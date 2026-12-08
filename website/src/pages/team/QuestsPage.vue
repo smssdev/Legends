@@ -82,11 +82,8 @@ async function claim(quest: View['quests'][number]['quest']) {
         /></span>
         <span class="min-w-0">
           <b class="block text-sm">{{ $t(QUEST[q.quest].title) }}</b>
-          <span class="mt-1 block h-1.5 overflow-hidden rounded-full bg-surface-sunk"
-            ><span
-              class="block h-full rounded-full"
-              :class="q.complete ? 'bg-success' : 'bg-gold'"
-              :style="{ width: `${(q.progress / q.target) * 100}%` }"
+          <span class="stat-bar mt-1.5" :class="q.complete ? '' : 'is-top'" aria-hidden="true"
+            ><i :style="{ '--v': `${(q.progress / q.target) * 100}%` }"
           /></span>
           <span class="text-xs text-text-muted" dir="ltr">{{ q.progress }} / {{ q.target }}</span>
         </span>

@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="theme-color" content="#0B1A2C" />
+    <meta name="theme-color" content="#0B132B" />
     <!-- [Sprint 39 B1] The game's icons in every standard size and format, from the crest (brand/current). -->
     <!-- [X97] Google shows a site's favicon in its results only at 48 px or a multiple of it (48, 96, 192...): those first. -->
     <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
@@ -19,7 +19,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="Game Legend Manager" />
-    <meta name="msapplication-TileColor" content="#0B1A2C" />
+    <meta name="msapplication-TileColor" content="#0B132B" />
     <!-- The game's font, Tajawal (X100), and Barlow Condensed for the scores and counters [Sprint 58 W2], from our own files. -->
     <link rel="preload" href="/fonts/tajawal-400-arabic.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/tajawal-700-arabic.woff2" as="font" type="font/woff2" crossorigin />
@@ -29,10 +29,10 @@
     <!-- [X56] The day look before the first paint (src/lib/theme.ts keeps it after), so the page never flashes. -->
     <script>
       try {
-        // [Sprint 43 A1] Who has not chosen follows the device (the owner's decision 2026-11-05).
+        // [Sprint 81] Who has not chosen gets the night (the owner's decision 2026-12-08); «auto» follows the device.
         var t = null;
         try { t = localStorage.getItem('glm.theme') || localStorage.getItem('legends.theme'); } catch (e) {}
-        if (t === 'light' || (t !== 'dark' && matchMedia('(prefers-color-scheme: light)').matches)) {
+        if (t === 'light' || (t === 'auto' && matchMedia('(prefers-color-scheme: light)').matches)) {
           document.documentElement.classList.add('light');
           document.querySelector('meta[name="theme-color"]').setAttribute('content', '#EFEADF');
         }

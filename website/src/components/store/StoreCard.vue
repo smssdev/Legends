@@ -15,7 +15,7 @@ const until = computed(() =>
 </script>
 
 <template>
-  <article class="flex flex-col overflow-hidden rounded-2xl border border-surface-raised bg-surface">
+  <article class="shine flex flex-col overflow-hidden rounded-2xl border border-surface-raised bg-surface">
     <div class="relative aspect-video w-full overflow-hidden bg-surface-sunk">
       <img v-if="item.image_url" :src="item.image_url" :alt="item.title" class="size-full object-cover" loading="lazy" decoding="async" />
       <span v-if="item.discount" class="absolute start-2 top-2 rounded-full bg-live px-3 py-1 text-xs font-extrabold text-on-gold" dir="ltr"

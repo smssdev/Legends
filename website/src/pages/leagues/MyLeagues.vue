@@ -78,7 +78,7 @@ function link(l: League) {
         v-for="l in leagues"
         :key="l.id"
         :to="link(l)"
-        class="flex flex-col gap-3 rounded-xl border-t-4 !border-t-brand bg-surface p-4 hover:bg-surface-raised"
+        class="league-card relative flex flex-col gap-3 overflow-hidden rounded-xl bg-surface p-4 pt-6"
       >
         <div class="flex items-start justify-between gap-3">
           <div class="min-w-0">
@@ -108,3 +108,25 @@ function link(l: League) {
     </div>
   </div>
 </template>
+
+<style scoped>
+/* [Sprint 81] A league as a stadium card: a strip of mown pitch along its top, lifting and lit emerald under the pointer. */
+.league-card::before {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: 8px;
+  background: repeating-linear-gradient(90deg, var(--color-pitch) 0 18px, var(--color-pitch-dark) 18px 36px);
+  box-shadow: 0 2px 12px -2px var(--color-brand-light);
+}
+.league-card {
+  transition:
+    transform var(--duration-base) var(--ease-soft),
+    border-color var(--duration-base) var(--ease-soft);
+}
+.league-card:hover {
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--color-brand-light) 40%, transparent);
+}
+</style>

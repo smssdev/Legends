@@ -126,10 +126,28 @@ import { emblemSrc } from '../lib/i18n'
     font-size: 1.5rem;
   }
 }
+/* [Sprint 81] The form is the stadium's glass: a floodlight's emerald pool behind it, the blur over the ground, a lit
+   edge along the top. */
+.auth-main::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(55% 45% at 50% 30%, color-mix(in srgb, var(--color-brand) 16%, transparent), transparent 70%),
+    radial-gradient(40% 35% at 50% 100%, color-mix(in srgb, var(--color-gold) 7%, transparent), transparent 70%);
+}
 .auth-panel {
-  background: color-mix(in srgb, var(--color-panel) 85%, transparent);
-  border: 1px solid color-mix(in srgb, var(--color-brand-light) 22%, transparent);
-  border-top: 4px solid var(--color-brand);
-  box-shadow: 0 30px 60px -30px color-mix(in srgb, var(--color-shade) 90%, transparent);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--color-brand) 12%, transparent), transparent 90px), var(--glass-fill);
+  border: 1px solid var(--glass-edge);
+  border-top: 3px solid var(--color-brand-light);
+  box-shadow:
+    0 -6px 24px -12px var(--color-brand-light),
+    0 30px 60px -30px color-mix(in srgb, var(--color-shade) 90%, transparent);
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  backdrop-filter: blur(var(--glass-blur));
+}
+html.light .auth-main::before {
+  display: none;
 }
 </style>
