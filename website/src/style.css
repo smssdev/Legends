@@ -811,3 +811,156 @@ input[type='radio'] {
 .ui-choice:disabled {
   opacity: 0.4;
 }
+
+/*
+ * [Sprint 81 R1] The stadium language (.claude/skills/osm-system-redesign): the classes every component and screen
+ * draws with from here on. Colours from tokens.json only (the --glass-* and --glow-* values come from it too), the
+ * inline-start side for every bar and badge so Arabic and English mirror, transform and opacity only in the motion.
+ */
+
+/* Every number holds its width: the scores, the money, the clocks and the ratings never shake as they change. */
+.font-numbers,
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* The floodlights: two soft glows over the night ground, an emerald one from the pitch and a gold one from the stand. */
+html:not(.light):not(.smooth) body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(60% 45% at 85% 0%, color-mix(in srgb, var(--color-brand) 14%, transparent), transparent 70%),
+    radial-gradient(45% 40% at 10% 100%, color-mix(in srgb, var(--color-gold) 8%, transparent), transparent 70%);
+}
+
+/* A glass card: the surface over the stadium, the blur behind it, a fine edge. .glass-raised for a menu over it. */
+.glass {
+  background: var(--glass-fill);
+  border: 1px solid var(--glass-edge);
+  border-radius: var(--radius-lg);
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  backdrop-filter: blur(var(--glass-blur));
+}
+.glass-raised {
+  background: color-mix(in srgb, var(--color-surface-raised) 85%, transparent);
+  border: 1px solid var(--glass-edge);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-raised);
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  backdrop-filter: blur(var(--glass-blur));
+}
+/* A weak device draws no blur: the same card, solid. */
+html.smooth :is(.glass, .glass-raised) {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  background: var(--color-surface);
+}
+
+/* The overall rating's badge in a card's corner: gold, silver or bronze by .ovr-gold/.ovr-silver/.ovr-bronze. */
+.ovr {
+  display: inline-flex;
+  min-width: 2.25rem;
+  height: 2.25rem;
+  align-items: center;
+  justify-content: center;
+  padding-inline: var(--space-xs);
+  border-radius: var(--radius-md);
+  font-family: var(--font-numbers);
+  font-size: var(--text-title);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  color: var(--color-on-gold);
+  background: linear-gradient(160deg, var(--color-silver), color-mix(in srgb, var(--color-silver) 70%, var(--color-bg)));
+}
+.ovr-gold {
+  background: linear-gradient(160deg, var(--color-gold-light), var(--color-gold) 55%, var(--color-gold-dark));
+  box-shadow: 0 0 var(--glow-blur) color-mix(in srgb, var(--color-gold) var(--glow-alpha), transparent);
+}
+.ovr-bronze {
+  background: linear-gradient(160deg, color-mix(in srgb, var(--color-bronze) 70%, var(--color-gold-light)), var(--color-bronze));
+}
+
+/* A stat bar: the track and its fill (<i style="--v: 72%">) growing from the inline start. .is-low red, .is-top gold. */
+.stat-bar {
+  position: relative;
+  display: block;
+  height: 6px;
+  overflow: hidden;
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--color-text) 10%, transparent);
+}
+.stat-bar > i {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: var(--v, 0%);
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--color-brand-dark), var(--color-brand-light));
+  transform-origin: left center;
+  animation: stat-grow var(--duration-slow) var(--ease-soft) both;
+}
+[dir='rtl'] .stat-bar > i {
+  transform-origin: right center;
+  background: linear-gradient(270deg, var(--color-brand-dark), var(--color-brand-light));
+}
+.stat-bar.is-top > i {
+  background: var(--color-gold);
+}
+.stat-bar.is-low > i {
+  background: var(--color-live);
+}
+@keyframes stat-grow {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+/* The game's glow on hover for an action (.glow, or .glow-gold for the gold one). */
+.glow {
+  transition:
+    box-shadow var(--duration-base) var(--ease-soft),
+    transform var(--duration-fast) var(--ease-soft);
+}
+.glow:not(:disabled):hover {
+  box-shadow: 0 0 var(--glow-blur) color-mix(in srgb, var(--color-brand-light) var(--glow-alpha), transparent);
+}
+.glow-gold:not(:disabled):hover {
+  box-shadow: 0 0 var(--glow-blur) color-mix(in srgb, var(--color-gold) var(--glow-alpha), transparent);
+}
+
+/* A collectible card's shine: a light sweep across it on hover. */
+.shine {
+  position: relative;
+  overflow: hidden;
+}
+.shine::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    transparent 35%,
+    color-mix(in srgb, var(--color-broadcast-white) 22%, transparent) 50%,
+    transparent 65%
+  );
+  transform: translateX(-120%);
+  transition: transform var(--duration-slow) var(--ease-soft);
+}
+.shine:hover::after {
+  transform: translateX(120%);
+}
+
+/* A loading shape's pulse (the skeletons). */
+.pulse {
+  animation: pulse-soft 1.4s var(--ease-soft) infinite;
+}
+@keyframes pulse-soft {
+  50% {
+    opacity: 0.45;
+  }
+}
