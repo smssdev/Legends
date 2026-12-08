@@ -1,5 +1,6 @@
 // [Sprint 57 W4] Where the scenes happen: the stadium and the pitch behind the goal, and the TV studio between them.
 import { player } from './figures'
+import { backdrop, place } from './paint'
 import { K, KITS, type Kit, LIGHT, RAIN, RICH, SMOOTH, type Side, type Svg, type SvgNode, el, mix, nextId, rnd, sa, seg } from './kit'
 
 export const LINE = 150,
@@ -63,9 +64,6 @@ export function stadium(id: string, c: string, home: string) {
       <g>${crowd}</g>
       <rect x="-80" y="-40" width="800" height="200" fill="url(#@h)"/>
       ${beams}
-      <rect x="-80" y="118" width="800" height="4" fill="#0A1224"/>
-      <rect x="-80" y="122" width="800" height="16" fill="url(#@b)"/>
-      <rect x="-80" y="122" width="800" height="1.5" fill="#F5B82E" opacity=".6"/>
       <rect x="-120" y="138" width="880" height="250" fill="${mix(L.grass[1], '#000000', 0.25)}"/>
       <path d="M-120 380 L120 ${LINE - 12} L520 ${LINE - 12} L760 380 Z" fill="url(#@t)"/>
       ${Array.from({ length: 10 }, (_, i) => {
@@ -77,12 +75,23 @@ export function stadium(id: string, c: string, home: string) {
           ? ''
           : `<path d="M${120 - k0} ${y0} L${520 + k0} ${y0} L${520 + k1} ${y1} L${120 - k1} ${y1} Z" fill="#FFFFFF" fill-opacity=".06"/>`
       }).join('')}
+`,
+      // [Sprint 83 S4] The boards and the lines: drawn over the painted stadium too, so the goal and the scenes keep
+      // their places whatever the picture.
+      front: `<rect x="-80" y="118" width="800" height="4" fill="#0A1224"/>
+      <rect x="-80" y="122" width="800" height="16" fill="url(#@b)"/>
+      <rect x="-80" y="122" width="800" height="1.5" fill="#F5B82E" opacity=".6"/>
       <g fill="none" stroke="#FFFFFF" stroke-opacity=".75" stroke-width="1.8"><path d="M108 ${LINE} H532"/><path d="M196 ${LINE} L160 226 H480 L444 ${LINE}"/><path d="M258 ${LINE} L250 172 H390 L382 ${LINE}"/><path d="M262 226 Q320 254 378 226"/></g>
       <ellipse cx="320" cy="207" rx="2.4" ry="1.1" fill="#fff" opacity=".9"/>`,
     }
     STADIUMS.set(key, txt)
   }
-  return { defs: txt.defs.replaceAll('@', id), body: txt.body.replaceAll('@', id) }
+  // [Sprint 83 S4] The painted stadium (paint.ts), once decoded, in place of the drawn sky, stands and grass.
+  const b = backdrop(),
+    p = b && place(b)
+  const back =
+    b && p ? `<image href="${b.src}" x="${p.x}" y="${p.y}" width="${p.width}" height="${p.height}" preserveAspectRatio="none"/>` : txt.body
+  return { defs: txt.defs.replaceAll('@', id), body: (back + txt.front).replaceAll('@', id) }
 }
 
 // [Sprint 83] The boards behind the goal carry the game's name (the owner's, 2026-12-08): GLM behind the goal and at
