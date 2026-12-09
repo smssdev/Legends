@@ -1,6 +1,18 @@
 // [Sprint 83 S3] The painted stadium: which picture, where it goes, and that a scene draws it only once decoded.
 import { describe, expect, it } from 'vitest'
-import { GRASS_SEEN, GRASS_TOP, WORLD, backdrop, backdropFor, place, setBackdrop } from './paint'
+import {
+  GRASS_SEEN,
+  GRASS_TOP,
+  WORLD,
+  backdrop,
+  backdropFor,
+  loadMoment,
+  momentFor,
+  momentOf,
+  momentReady,
+  place,
+  setBackdrop,
+} from './paint'
 
 const painted = { night: [1344, 756, 516], 'night-rain': [1344, 756, 520], day: [1344, 756, 500] } as const
 
@@ -40,5 +52,42 @@ describe('paint', () => {
     expect(backdrop()).toBeNull()
     await setBackdrop(backdropFor('day', false, 'high', painted), () => Promise.reject(new Error('404')))
     expect(backdrop()).toBeNull()
+  })
+
+  // [Sprint 84 P5]
+  const cut = (name: string, data: Record<string, string> = {}) => ({ name, data })
+  it('turns the right cutaways into their moments, and leaves the rest drawn', () => {
+    const goal = { scene: 'goal', side: 'home', goal: true }
+    expect([momentOf(cut('crowd'), goal, 4, 10), momentOf(cut('crowd'), goal, 4, 11)]).toEqual(['M01', 'M02'])
+    expect(momentOf(cut('crowd'), { scene: 'whistle' }, 4, 10)).toBeNull()
+    expect(momentOf(cut('brawl'), { scene: 'card' }, 1, 1)).toBe('M12')
+    expect(momentOf(cut('meltdown'), { scene: 'miss' }, 1, 1)).toBe('M04')
+    expect(momentOf(cut('handshake'), { scene: 'whistle' }, 1, 1)).toBe('M24')
+    expect(momentOf(cut('coachReact'), { scene: 'save' }, 1, 1)).toBe('M03')
+    expect(momentOf(cut('coachReact'), { scene: 'penalty' }, 1, 1)).toBe('M06')
+    expect(momentOf(cut('coachReact', { mood: 'angry' }), { scene: 'var' }, 1, 1)).toBe('M14')
+    expect(momentOf(cut('coachReact', { mood: 'joy' }), { scene: 'var' }, 1, 1)).toBeNull()
+    expect(momentOf(cut('coachReact', { mood: 'joy' }), goal, 1, 1)).toBeNull()
+    expect(momentOf(cut('tunnel'), { scene: 'whistle' }, 1, 1)).toBeNull()
+  })
+
+  it("picks the seed's version, the other when it is missing, mirrors the away side, never on the weak tier", () => {
+    const painted = { M12a: [1344, 756], M12b: [1344, 756], M24a: [1000, 560] } as const
+    const red = (side: string, seed: number) => momentFor(cut('brawl', { side }), { scene: 'card' }, seed, 3, 'high', painted)
+    expect(red('home', 2)).toMatchObject({ id: 'M12a', flip: false, kind: 'red', src: '/sim/moments/M12a.webp' })
+    expect(red('away', 3)).toMatchObject({ id: 'M12b', flip: true })
+    expect(momentFor(cut('handshake', { side: 'away' }), {}, 3, 1, 'high', painted)).toMatchObject({ id: 'M24a', flip: false })
+    expect(momentFor(cut('brawl', { side: 'home' }), {}, 2, 3, 'low', painted)).toBeNull()
+    expect(momentFor(cut('meltdown', { side: 'home' }), {}, 2, 3, 'high', painted)).toBeNull()
+  })
+
+  it('loads a moment once, and a failed one stays not ready', async () => {
+    let calls = 0
+    const ok = () => (calls++, Promise.resolve())
+    await loadMoment('/sim/moments/M01a.webp', ok)
+    await loadMoment('/sim/moments/M01a.webp', ok)
+    expect([calls, momentReady('/sim/moments/M01a.webp')]).toEqual([1, true])
+    await loadMoment('/sim/moments/M03a.webp', () => Promise.reject(new Error('404')))
+    expect(momentReady('/sim/moments/M03a.webp')).toBe(false)
   })
 })
