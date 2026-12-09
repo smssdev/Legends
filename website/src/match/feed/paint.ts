@@ -7,6 +7,9 @@ import type { Tier } from '../perf'
 /** A painted stadium: its file's width, height and horizon (the row its grass begins), from tools/art/stage.py. */
 export const BACKDROPS: Record<string, readonly [number, number, number]> = {
   night: [1344, 756, 516],
+  'night-rain': [756, 433, 298],
+  day: [756, 431, 295],
+  'day-rain': [756, 431, 295],
 }
 
 export type Backdrop = { src: string; w: number; h: number; horizon: number }
