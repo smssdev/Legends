@@ -70,7 +70,24 @@ function decodeImage(src: string) {
 // picks); the moving side's to the right, so the away side's is mirrored.
 
 /** The painted moments: width and height of each file (public/sim/moments/<id>.webp), from tools/art/stage.py --plain. */
-export const MOMENTS: Record<string, readonly [number, number]> = {}
+export const MOMENTS: Record<string, readonly [number, number]> = {
+  M01a: [665, 371],
+  M02a: [665, 371],
+  M03a: [665, 371],
+  M04a: [665, 371],
+  M06a: [665, 371],
+  M12a: [665, 371],
+  M14a: [665, 371],
+  M24a: [665, 371],
+  M01b: [665, 371],
+  M02b: [665, 371],
+  M03b: [665, 371],
+  M04b: [665, 371],
+  M06b: [665, 371],
+  M12b: [665, 371],
+  M14b: [665, 371],
+  M24b: [665, 371],
+}
 
 /** What the picture shows (the effects over it follow it). */
 export type MomentKind = 'goal' | 'celebrate' | 'save' | 'over' | 'penalty' | 'red' | 'var' | 'end'

@@ -19,6 +19,8 @@ const WORDS: Record<MomentKind, string> = {
   end: 'نهاية المباراة',
 }
 
+const TOP = 64
+
 export function panel(m: MomentPick, side: Side, dur: number): Scene {
   const still = typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches
   const svg = el('svg', { viewBox: '0 0 640 340' }),
@@ -35,14 +37,16 @@ export function panel(m: MomentPick, side: Side, dur: number): Scene {
   const glow = el('filter', { id: `glow${id}`, x: '-50%', y: '-50%', width: '200%', height: '200%' }, defs)
   el('feGaussianBlur', { stdDeviation: 4 }, glow)
   svg.dataset.id = id
+  el('rect', { width: 640, height: 340, fill: '#040B1C' }, svg)
   svg.world = el('g', {}, svg)
   const cam = svg.world,
     pic = el('g', m.flip ? { transform: 'translate(640 0) scale(-1 1)' } : {}, cam)
-  // The picture covers the screen (cropped, never stretched), centred.
-  const s = Math.max(640 / m.w, 340 / m.h),
+  // The picture fills the screen under the title's band (0 to 64), its top never cropped (the red card, the referee's
+  // hands are up there): it covers the width and the rest of the height, the bottom (calm grass) cropped instead.
+  const s = Math.max(640 / m.w, (340 - TOP) / m.h),
     w = m.w * s,
     h = m.h * s
-  el('image', { href: m.src, x: (640 - w) / 2, y: (340 - h) / 2, width: w, height: h, preserveAspectRatio: 'none' }, pic)
+  el('image', { href: m.src, x: (640 - w) / 2, y: TOP, width: w, height: h, preserveAspectRatio: 'none' }, pic)
   // The moving side's colour: a glow at the edges.
   const kit = K(side).kit
   el('rect', { x: 3, y: 3, width: 634, height: 334, rx: 6, fill: 'none', stroke: kit, 'stroke-width': 6, opacity: 0.85 }, svg)
@@ -67,7 +71,7 @@ export function panel(m: MomentPick, side: Side, dur: number): Scene {
       // Ken Burns: from 1.04 to 1.12, drifting the way the moment moves (to the right, or the left when mirrored).
       const z = 1.04 + 0.08 * ease(f),
         dx = (m.flip ? 1 : -1) * 14 * f
-      sa(cam, 'transform', `translate(${320 + dx} 170) scale(${z.toFixed(4)}) translate(-320 -170)`)
+      sa(cam, 'transform', `translate(${320 + dx} ${TOP}) scale(${z.toFixed(4)}) translate(-320 -${TOP})`)
       party?.(still ? 0 : seg(t, 0.15, dur) * 2.4)
       flash?.(still ? 0 : 0.55 * (1 - seg(t, 0, 0.35)))
       tt(seg(t, 0.25, 0.7))
