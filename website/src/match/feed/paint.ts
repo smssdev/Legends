@@ -10,6 +10,8 @@ export const BACKDROPS: Record<string, readonly [number, number, number]> = {
   'night-rain': [756, 433, 298],
   day: [756, 431, 295],
   'day-rain': [756, 431, 295],
+  dusk: [864, 367, 256],
+  'dusk-rain': [864, 375, 259],
 }
 
 export type Backdrop = { src: string; w: number; h: number; horizon: number }
@@ -61,3 +63,68 @@ function decodeImage(src: string) {
   img.src = src
   return img.decode()
 }
+
+// ---------------------------------------------------------------- [Sprint 84] the painted big moments
+// A painted picture of the big moment in place of one of the director's cutaways, with that cutaway's name and length
+// (director.ts, its golden vectors and Unity's plan do not change). Two versions of each (a and b, the match's seed
+// picks); the moving side's to the right, so the away side's is mirrored.
+
+/** The painted moments: width and height of each file (public/sim/moments/<id>.webp), from tools/art/stage.py --plain. */
+export const MOMENTS: Record<string, readonly [number, number]> = {}
+
+/** What the picture shows (the effects over it follow it). */
+export type MomentKind = 'goal' | 'celebrate' | 'save' | 'over' | 'penalty' | 'red' | 'var' | 'end'
+const KIND: Record<string, MomentKind> = {
+  M01: 'goal',
+  M02: 'celebrate',
+  M03: 'save',
+  M04: 'over',
+  M06: 'penalty',
+  M12: 'red',
+  M14: 'var',
+  M24: 'end',
+}
+export type MomentPick = { id: string; src: string; w: number; h: number; flip: boolean; kind: MomentKind }
+type CutView = { name: string; data: { side?: string; mood?: string } }
+type StoryLike = { scene?: string | null; side?: string; goal?: boolean }
+
+/** Which moment a cutaway becomes: the goal's crowd (the ball in the net or the celebration, by the minute), the red
+ * card's brawl, the meltdown after a chance over the bar, the full-time handshake, and the coach's cutaway after a save,
+ * a penalty or a goal ruled out by VAR (the first coach, the angry one). Null: the drawn cutaway stays. */
+export function momentOf(c: CutView, s: StoryLike, seed: number, tick: number): string | null {
+  if (c.name === 'crowd' && s.goal) return (seed + tick) % 2 ? 'M02' : 'M01'
+  if (c.name === 'brawl') return 'M12'
+  if (c.name === 'meltdown') return 'M04'
+  if (c.name === 'handshake') return 'M24'
+  if (c.name === 'coachReact') {
+    if (s.scene === 'save') return 'M03'
+    if (s.scene === 'penalty') return 'M06'
+    if (s.scene === 'var' && c.data.mood === 'angry') return 'M14'
+  }
+  return null
+}
+
+/** The painted picture for a cutaway: its moment in the seed's version (the other one when that is not painted), none
+ * on the weak tier or when neither is painted. */
+export function momentFor(c: CutView, s: StoryLike, seed: number, tick: number, tier: Tier, painted = MOMENTS): MomentPick | null {
+  const m = tier === 'low' ? null : momentOf(c, s, seed, tick)
+  if (!m) return null
+  const pref = Math.abs(seed) % 2 ? ['b', 'a'] : ['a', 'b']
+  const id = pref.map((v) => m + v).find((k) => painted[k])
+  if (!id) return null
+  const [w, h] = painted[id]!
+  const side = c.data.side ?? s.side
+  return { id, src: `/sim/moments/${id}.webp`, w, h, flip: c.name !== 'handshake' && side === 'away', kind: KIND[m]! }
+}
+
+const loaded = new Set<string>()
+/** Load and decode a moment's picture ahead (while the minute's own scene plays); a failure leaves the drawn cutaway. */
+export function loadMoment(src: string, load: (src: string) => Promise<void> = decodeImage) {
+  if (loaded.has(src)) return Promise.resolve()
+  return load(src)
+    .then(() => {
+      loaded.add(src)
+    })
+    .catch(() => {})
+}
+export const momentReady = (src: string) => loaded.has(src)
