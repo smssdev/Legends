@@ -17,6 +17,14 @@ const WORDS: Record<MomentKind, string> = {
   red: 'طرد!',
   var: 'الفار',
   end: 'نهاية المباراة',
+  stands: 'فرحة الجماهير',
+  tunnel: 'إلى غرف الملابس',
+  blackout: 'انقطاع الكهرباء!',
+  bicycle: 'مقصية!',
+  nolook: 'تمريرة دون نظر!',
+  nutmeg: 'كوبري!',
+  double: 'تصدٍّ مزدوج!',
+  rant: 'المدرب غاضب!',
 }
 
 const TOP = 64
@@ -51,7 +59,7 @@ export function panel(m: MomentPick, side: Side, dur: number): Scene {
   const kit = K(side).kit
   el('rect', { x: 3, y: 3, width: 634, height: 334, rx: 6, fill: 'none', stroke: kit, 'stroke-width': 6, opacity: 0.85 }, svg)
   el('rect', { width: 640, height: 340, fill: 'none', stroke: 'rgba(4,11,28,.55)', 'stroke-width': 18 }, svg)
-  const rain = RAIN && m.kind !== 'end'
+  const rain = RAIN && m.kind !== 'end' && m.kind !== 'tunnel'
   if (rain) {
     const g = el('g', { stroke: 'rgba(200,215,235,.4)', 'stroke-width': 1.1 }, svg)
     for (let i = 0; i < (SMOOTH ? 30 : 80); i++) {
@@ -60,9 +68,9 @@ export function panel(m: MomentPick, side: Side, dur: number): Scene {
       el('line', { x1: x, y1: y, x2: x - 5, y2: y + 30 }, g)
     }
   }
-  const party = m.kind === 'goal' || m.kind === 'celebrate' ? confetti(svg, 40) : null
+  const party = ['goal', 'celebrate', 'stands', 'bicycle', 'nolook', 'nutmeg'].includes(m.kind) ? confetti(svg, 40) : null
   const flash = m.kind === 'red' ? tint(svg, '#EF4444') : m.kind === 'var' || m.kind === 'goal' ? tint(svg, '#FFFFFF') : null
-  const tt = title(svg, tr(WORDS[m.kind]), m.kind === 'red' ? '#EF4444' : undefined)
+  const tt = title(svg, tr(WORDS[m.kind]), m.kind === 'red' || m.kind === 'rant' ? '#EF4444' : undefined)
   return {
     dur,
     svg,

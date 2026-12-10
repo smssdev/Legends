@@ -4,7 +4,7 @@
 // the goal stands on the grass. Drawn with the match's own stage(), one after another (the stage reads global looks).
 import { onBeforeUnmount, onMounted, ref } from 'vue'
 import { setLight, setRain, setRich, setSmooth } from '../../match/feed/kit'
-import { backdropFor, setBackdrop } from '../../match/feed/paint'
+import { AERIALS, backdropFor, setBackdrop } from '../../match/feed/paint'
 import { goalFrame, stage } from '../../match/feed/stage'
 
 const STAGES = [
@@ -15,6 +15,11 @@ const STAGES = [
   { light: 'day', rain: false, name: 'نهار' },
   { light: 'day', rain: true, name: 'نهار ومطر' },
 ] as const
+// [Sprint 86 E6] The stadium from above (kick-off and half-time), each painted light.
+const AIR = ['night', 'night-rain', 'dusk', 'dusk-rain', 'day', 'day-rain'].map((k) => ({
+  k,
+  src: AERIALS[k] ? `/sim/aerial/${k}.webp` : null,
+}))
 const hosts: HTMLElement[] = []
 const files = ref<(string | null)[]>([])
 
@@ -51,6 +56,17 @@ onBeforeUnmount(() => {
         </span>
       </li>
     </ul>
+    <h3 class="text-title font-bold">{{ $t('الملعب من الأعلى') }}</h3>
+    <ul class="art-stage-grid">
+      <li v-for="a in AIR" :key="a.k" class="art-stage">
+        <div class="art-stage-pic">
+          <img v-if="a.src" :src="a.src" alt="" class="art-stage-img" loading="lazy" />
+        </div>
+        <span class="text-caption"
+          ><bdi dir="ltr">{{ a.k }}</bdi> · {{ a.src ? '' : $t('لم تُرسم بعد') }}</span
+        >
+      </li>
+    </ul>
   </section>
 </template>
 
@@ -77,6 +93,12 @@ onBeforeUnmount(() => {
   border-radius: var(--radius-md);
   overflow: hidden;
   background: var(--color-broadcast-tv);
+}
+.art-stage-img {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
 }
 .art-stage-pic :deep(svg) {
   display: block;

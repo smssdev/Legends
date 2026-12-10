@@ -3211,6 +3211,11 @@ export const EN: Record<string, string> = {
   // [Sprint 84] The painted big moments.
   'اللحظات الكبرى': 'The big moments',
   'الأستوديو': 'The studio',
+  'الملعب من الأعلى': 'The stadium from above',
+  'انقطاع الكهرباء!': 'Blackout!',
+  'مقصية!': 'Bicycle kick!',
+  'تمريرة دون نظر!': 'No-look pass!',
+  'كوبري!': 'Nutmeg!',
   'صاحب الأرض': 'Home side',
   'الضيف': 'Away side',
   'لم تُرسم بعد': 'Not painted yet',

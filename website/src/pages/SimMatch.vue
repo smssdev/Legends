@@ -82,6 +82,7 @@
           :lang="audio.commentary.value"
           :intro="intro"
           :live="live"
+          :aerial="intro || halftime || (minute[0] === 0 && !finished)"
           @cue="P.onCue"
           @sound="audio.onSound"
           @say="(line: any) => audio.voice.say(line)"

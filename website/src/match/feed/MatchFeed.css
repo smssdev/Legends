@@ -227,6 +227,55 @@
   position: absolute;
   inset: 0;
 }
+/* [Sprint 86 E2] The stadium from above over the studio before kick-off and at half-time: a slow drift, the rain
+   coming in after a few seconds, faded in and out. */
+.aerial {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+  pointer-events: none;
+}
+.aerial.on {
+  opacity: 1;
+}
+.aerial img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation: aerial-drift 24s ease-in-out infinite alternate;
+}
+.aerial img.rain {
+  opacity: 0;
+  animation:
+    aerial-drift 24s ease-in-out infinite alternate,
+    aerial-rain 2.5s ease 3s forwards;
+}
+@keyframes aerial-drift {
+  from {
+    transform: scale(1.04) translateX(-1.5%);
+  }
+  to {
+    transform: scale(1.12) translateX(1.5%);
+  }
+}
+@keyframes aerial-rain {
+  to {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .aerial img {
+    animation: none;
+  }
+  .aerial img.rain {
+    animation: none;
+    opacity: 1;
+  }
+}
 .studio :deep(svg) {
   width: 100%;
   height: 100%;
