@@ -5,6 +5,7 @@ import type { Tier } from '../match/perf'
 
 export type Screen = 'loading' | 'win' | 'loss' | 'draw' | 'landing' | 'trophy'
 export const SCREENS: Partial<Record<Screen, readonly [number, number]>> = {
+  loading: [1024, 576],
   win: [663, 370],
   loss: [663, 370],
   draw: [663, 369],
