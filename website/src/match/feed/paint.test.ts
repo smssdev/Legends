@@ -5,6 +5,9 @@ import {
   GRASS_TOP,
   WORLD,
   backdrop,
+  aerialFor,
+  momentById,
+  netcamFor,
   backdropFor,
   studioFor,
   loadMoment,
@@ -59,7 +62,7 @@ describe('paint', () => {
   const cut = (name: string, data: Record<string, string> = {}) => ({ name, data })
   it('turns the right cutaways into their moments, and leaves the rest drawn', () => {
     const goal = { scene: 'goal', side: 'home', goal: true }
-    expect([momentOf(cut('crowd'), goal, 4, 10), momentOf(cut('crowd'), goal, 4, 11)]).toEqual(['M01', 'M02'])
+    expect([8, 9, 10].map((t) => momentOf(cut('crowd'), goal, 4, t))).toEqual(['M01', 'M02', 'S01'])
     expect(momentOf(cut('crowd'), { scene: 'whistle' }, 4, 10)).toBeNull()
     expect(momentOf(cut('brawl'), { scene: 'card' }, 1, 1)).toBe('M12')
     expect(momentOf(cut('meltdown'), { scene: 'miss' }, 1, 1)).toBe('M04')
@@ -69,7 +72,25 @@ describe('paint', () => {
     expect(momentOf(cut('coachReact', { mood: 'angry' }), { scene: 'var' }, 1, 1)).toBe('M14')
     expect(momentOf(cut('coachReact', { mood: 'joy' }), { scene: 'var' }, 1, 1)).toBeNull()
     expect(momentOf(cut('coachReact', { mood: 'joy' }), goal, 1, 1)).toBeNull()
-    expect(momentOf(cut('tunnel'), { scene: 'whistle' }, 1, 1)).toBeNull()
+    expect(momentOf(cut('tunnel'), { scene: 'whistle' }, 1, 1)).toBe('S02')
+    expect(momentOf(cut('rant'), { scene: 'rant' }, 1, 1)).toBe('G06')
+  })
+
+  it("the server's tricks by their pictures, and the stands in the match's light", () => {
+    const trick = (drama: string) => ({ scene: 'goal', side: 'home', goal: true, data: { drama } })
+    expect(['blackout', 'bicycle', 'nolook', 'nutmeg', 'trap'].map((d) => momentOf(cut('crowd'), trick(d), 4, 8))).toEqual([
+      'G01',
+      'G02',
+      'G03',
+      'G04',
+      'M01',
+    ])
+    expect(momentOf(cut('coachReact'), { scene: 'save', data: { drama: 'double' } }, 1, 1)).toBe('G05')
+    const painted = { S01n: [665, 371], S01d: [665, 371], G02: [665, 371] } as const
+    const goal = { scene: 'goal', side: 'away', goal: true }
+    expect(momentFor(cut('crowd', { side: 'away' }), goal, 4, 10, 'high', painted, 'day')).toMatchObject({ id: 'S01d', flip: false })
+    expect(momentFor(cut('crowd', { side: 'away' }), goal, 4, 10, 'high', painted)).toMatchObject({ id: 'S01n' })
+    expect(momentFor(cut('crowd', { side: 'away' }), trick('bicycle'), 3, 1, 'high', painted)).toMatchObject({ id: 'G02', flip: true })
   })
 
   it("picks the seed's version, the other when it is missing, mirrors the away side, never on the weak tier", () => {
@@ -104,5 +125,22 @@ describe('paint', () => {
     await new Promise((r) => setTimeout(r))
     expect([calls, done]).toEqual([7, 1])
     expect(studioFor('mid', () => done++, slow)).toEqual({ src: '/sim/studio/studio.webp', crew: true })
+  })
+
+  it('the stadium from above: its light, the rain over a rainy match, none unpainted or on the weak tier', () => {
+    expect(aerialFor('night', false, 'high')).toEqual({ clear: '/sim/aerial/night.webp', rain: null })
+    expect(aerialFor('dusk', true, 'mid')).toEqual({ clear: '/sim/aerial/dusk.webp', rain: '/sim/aerial/dusk-rain.webp' })
+    expect(aerialFor('day', true, 'high', { day: [1, 1] })).toEqual({ clear: '/sim/aerial/day.webp', rain: null })
+    expect(aerialFor('night', false, 'low')).toBeNull()
+    expect(aerialFor('noon', false, 'high')).toBeNull()
+  })
+
+  it('the replay from inside the net at the full tier only, and any picture by its name', () => {
+    const painted = { N01: [665, 371], S02: [665, 371] } as const
+    expect(netcamFor('away', 'high', painted)).toMatchObject({ id: 'N01', flip: true, kind: 'goal' })
+    expect(netcamFor('home', 'mid', painted)).toBeNull()
+    expect(netcamFor('home', 'high', {})).toBeNull()
+    expect(momentById('S02', 'away', painted)).toMatchObject({ kind: 'tunnel', flip: false })
+    expect(momentById('G01', 'home', painted)).toBeNull()
   })
 })

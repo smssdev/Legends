@@ -87,10 +87,36 @@ export const MOMENTS: Record<string, readonly [number, number]> = {
   M12b: [665, 371],
   M14b: [665, 371],
   M24b: [665, 371],
+  S01n: [667, 373],
+  S01d: [667, 373],
+  S02: [667, 373],
+  N01: [667, 373],
+  G01: [667, 373],
+  G02: [667, 373],
+  G03: [667, 373],
+  G04: [667, 373],
+  G05: [667, 373],
+  G06: [667, 373],
 }
 
 /** What the picture shows (the effects over it follow it). */
-export type MomentKind = 'goal' | 'celebrate' | 'save' | 'over' | 'penalty' | 'red' | 'var' | 'end'
+export type MomentKind =
+  | 'goal'
+  | 'celebrate'
+  | 'save'
+  | 'over'
+  | 'penalty'
+  | 'red'
+  | 'var'
+  | 'end'
+  | 'stands'
+  | 'tunnel'
+  | 'blackout'
+  | 'bicycle'
+  | 'nolook'
+  | 'nutmeg'
+  | 'double'
+  | 'rant'
 const KIND: Record<string, MomentKind> = {
   M01: 'goal',
   M02: 'celebrate',
@@ -100,38 +126,83 @@ const KIND: Record<string, MomentKind> = {
   M12: 'red',
   M14: 'var',
   M24: 'end',
+  S01: 'stands',
+  S02: 'tunnel',
+  G01: 'blackout',
+  G02: 'bicycle',
+  G03: 'nolook',
+  G04: 'nutmeg',
+  G05: 'double',
+  G06: 'rant',
 }
+// [Sprint 86 E3, E5] The goal's tricks the server tells (MomentClock::gag) by their pictures.
+const GAG_GOALS: Record<string, string> = { blackout: 'G01', bicycle: 'G02', nolook: 'G03', nutmeg: 'G04' }
 export type MomentPick = { id: string; src: string; w: number; h: number; flip: boolean; kind: MomentKind }
 type CutView = { name: string; data: { side?: string; mood?: string } }
-type StoryLike = { scene?: string | null; side?: string; goal?: boolean }
+type StoryLike = { scene?: string | null; side?: string; goal?: boolean; data?: { drama?: string | null } }
 
-/** Which moment a cutaway becomes: the goal's crowd (the ball in the net or the celebration, by the minute), the red
- * card's brawl, the meltdown after a chance over the bar, the full-time handshake, and the coach's cutaway after a save,
- * a penalty or a goal ruled out by VAR (the first coach, the angry one). Null: the drawn cutaway stays. */
+/** Which moment a cutaway becomes: the goal's crowd (its trick when the server told one [Sprint 86 E5], else the ball
+ * in the net, the celebration or the stands, by the minute), the red card's brawl, the meltdown after a chance over the
+ * bar, the half-time tunnel [Sprint 86 E3], the full-time handshake, and the coach's cutaway after a save (a double save
+ * its own), a penalty or a goal ruled out by VAR (the first coach, the angry one). Null: the drawn cutaway stays. */
 export function momentOf(c: CutView, s: StoryLike, seed: number, tick: number): string | null {
-  if (c.name === 'crowd' && s.goal) return (seed + tick) % 2 ? 'M02' : 'M01'
+  const drama = s.data?.drama ?? ''
+  if (c.name === 'crowd' && s.goal) return GAG_GOALS[drama] ?? ['M01', 'M02', 'S01'][(seed + tick) % 3]
   if (c.name === 'brawl') return 'M12'
   if (c.name === 'meltdown') return 'M04'
+  if (c.name === 'tunnel') return 'S02'
   if (c.name === 'handshake') return 'M24'
+  if (c.name === 'rant') return 'G06'
   if (c.name === 'coachReact') {
-    if (s.scene === 'save') return 'M03'
+    if (s.scene === 'save') return drama === 'double' ? 'G05' : 'M03'
     if (s.scene === 'penalty') return 'M06'
     if (s.scene === 'var' && c.data.mood === 'angry') return 'M14'
   }
   return null
 }
 
-/** The painted picture for a cutaway: its moment in the seed's version (the other one when that is not painted), none
- * on the weak tier or when neither is painted. */
-export function momentFor(c: CutView, s: StoryLike, seed: number, tick: number, tier: Tier, painted = MOMENTS): MomentPick | null {
+/** The painted picture for a cutaway: its moment in the seed's version (the other one when that is not painted; the
+ * stands in the match's light, night or day), none on the weak tier or when neither is painted. */
+export function momentFor(
+  c: CutView,
+  s: StoryLike,
+  seed: number,
+  tick: number,
+  tier: Tier,
+  painted = MOMENTS,
+  light = 'night',
+): MomentPick | null {
   const m = tier === 'low' ? null : momentOf(c, s, seed, tick)
   if (!m) return null
-  const pref = Math.abs(seed) % 2 ? ['b', 'a'] : ['a', 'b']
+  const pref = m === 'S01' ? [light === 'day' ? 'd' : 'n'] : Math.abs(seed) % 2 ? ['b', 'a', ''] : ['a', 'b', '']
   const id = pref.map((v) => m + v).find((k) => painted[k])
   if (!id) return null
   const [w, h] = painted[id]!
   const side = c.data.side ?? s.side
-  return { id, src: `/sim/moments/${id}.webp`, w, h, flip: c.name !== 'handshake' && side === 'away', kind: KIND[m]! }
+  return {
+    id,
+    src: `/sim/moments/${id}.webp`,
+    w,
+    h,
+    flip: !['handshake', 'tunnel', 'rant'].includes(c.name) && m !== 'S01' && side === 'away',
+    kind: KIND[m]!,
+  }
+}
+
+/** A painted moment by its file's name (the art gallery shows each one so), null when not painted. */
+export function momentById(id: string, side: string, painted = MOMENTS): MomentPick | null {
+  const size = painted[id],
+    kind = KIND[id.slice(0, 3)] ?? (id === 'N01' ? 'goal' : null)
+  if (!size || !kind) return null
+  const still = ['end', 'stands', 'tunnel', 'rant'].includes(kind)
+  return { id, src: `/sim/moments/${id}.webp`, w: size[0], h: size[1], flip: !still && side === 'away', kind }
+}
+
+/** [Sprint 86 E4] The goal's replay seen from inside the net (its last part, at the full tier), once painted. */
+export function netcamFor(side: string | undefined, t: Tier, painted = MOMENTS): MomentPick | null {
+  if (t !== 'high' || !painted.N01) return null
+  const [w, h] = painted.N01
+  return { id: 'N01', src: '/sim/moments/N01.webp', w, h, flip: side === 'away', kind: 'goal' }
 }
 
 const loaded = new Set<string>()
@@ -168,4 +239,22 @@ export function studioFor(t: Tier, then: () => void = () => {}, load: (src: stri
       studioLoading = false
     })
   return null
+}
+
+// ---------------------------------------------------------------- [Sprint 86 E2] the stadium from above
+// Before kick-off and at half-time, in the studio's place: the stadium from above in the match's light. A rainy match
+// opens on the clear one and the rain comes in over it. None on the weak tier.
+export const AERIALS: Record<string, readonly [number, number]> = {
+  night: [667, 373],
+  'night-rain': [667, 373],
+  dusk: [667, 373],
+  'dusk-rain': [667, 373],
+  day: [667, 373],
+  'day-rain': [667, 373],
+}
+/** The clear picture of a light and, for a rainy match, its rainy one (null where not painted). */
+export function aerialFor(light: string, rain: boolean, t: Tier, painted = AERIALS) {
+  if (t === 'low' || !painted[light]) return null
+  const src = (k: string) => `/sim/aerial/${k}.webp`
+  return { clear: src(light), rain: rain && painted[`${light}-rain`] ? src(`${light}-rain`) : null }
 }

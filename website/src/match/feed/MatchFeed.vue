@@ -38,6 +38,11 @@
          the picture cuts to the clip. -->
     <div class="clockface tv" :class="{ frozen }">
       <div ref="studioHost" class="studio" aria-hidden="true" />
+      <!-- [Sprint 86 E2] Before kick-off and at half-time: the stadium from above, the rain coming in over a rainy one. -->
+      <div v-if="aerialPics" class="aerial" :class="{ on: aerial && aerialSeen }" aria-hidden="true">
+        <img :src="aerialPics.clear" alt="" @load="aerialSeen = true" />
+        <img v-if="aerialPics.rain" class="rain" :src="aerialPics.rain" alt="" />
+      </div>
       <span class="bug" dir="ltr">GLM TV</span>
       <span class="onair"><i />{{ $t('مباشر') }}</span>
       <span class="strap"
@@ -67,7 +72,7 @@
     <div class="moment" :class="{ on: sceneOn, tense }">
       <div class="mbox">
         <div ref="stage" class="stage" :class="{ shake }" />
-        <span v-if="replaying" class="replay">{{ replayAngle === 2 ? $t('إعادة · زاوية أخرى') : $t('إعادة') }}</span>
+        <span v-if="replaying" class="replay">{{ replayAngle > 1 ? $t('إعادة · زاوية أخرى') : $t('إعادة') }}</span>
         <!-- The goal: the scorer's name in his colours and confetti, after the ball is in. -->
         <div v-if="party" class="party" :style="{ '--c': kits[party.side].kit, '--t': kits[party.side].trim }" aria-hidden="true">
           <i v-for="c in tier === 'high' ? confetti : confetti.slice(0, 12)" :key="c.i" :style="c.style" />
@@ -167,7 +172,7 @@ import { theme } from '../../lib/theme'
 import { ICON, SCENES, crest, esc, setKits, setLight, setRain, setRich, setSmooth } from './art'
 import type { Kit, Scene, Side } from './kit'
 import { noteFrame, smooth, tier } from '../perf'
-import { backdropFor, loadMoment, momentFor, momentReady, setBackdrop } from './paint'
+import { aerialFor, backdropFor, loadMoment, momentFor, momentReady, netcamFor, setBackdrop } from './paint'
 import { panel } from './clips/panel'
 import { SCENE_TIME } from './timing'
 import { planMinute } from './plan'
@@ -205,6 +210,8 @@ const props = defineProps<{
    * cartoon's studio with its two commentators, as without it.
    */
   scene3d?: boolean
+  /** [Sprint 86 E2] Before kick-off or at half-time: the stadium from above in the studio's place. */
+  aerial?: boolean
 }>()
 const emit = defineEmits<{
   cue: [name: string]
@@ -333,6 +340,8 @@ type Plan = {
 }
 // [Sprint 36 F4] The replay's angle (1, then 2 at the full tier), and the frame that turns the scene round for it.
 const replayAngle = ref(1)
+let netScene: Scene | null = null,
+  netAt = 0
 let angleWrap: SVGGElement | null = null
 // [Sprint 35 C1] The minute's own scene (for its replay) and the cutaway playing now.
 let mainScene: Scene | null = null,
@@ -350,10 +359,20 @@ const blank = (): Scene => ({
   svg: document.createElementNS('http://www.w3.org/2000/svg', 'svg') as unknown as Scene['svg'],
   update: () => {},
 })
-const build = (s: Story) => (props.scene3d ? blank() : SCENES[s.scene!]({ ...s.data, side: s.side }))
+const build = (s: Story) => (props.scene3d ? blank() : (rantPainted(s) ?? SCENES[s.scene!]({ ...s.data, side: s.side })))
+// [Sprint 86 E5] The coach's megaphone: its painting in place of the drawn scene, with the scene's length (the first one
+// of a match starts it loading, the drawn one plays meanwhile).
+function rantPainted(s: Story): Scene | null {
+  if (s.scene !== 'rant') return null
+  const c = { name: 'rant', data: { side: s.side } }
+  const m = momentFor(c, s, Number(props.seed) || 0, 0, tier.value, undefined, lightOf())
+  if (!m) return null
+  if (!momentReady(m.src)) return (void loadMoment(m.src), null)
+  return panel(m, (s.side ?? 'home') as Side, SCENE_TIME.rant[0])
+}
 // [Sprint 84 P2] A cutaway: its painted moment when one is painted and decoded, the drawn cutaway otherwise (same name,
 // same length: the director and the timeline do not change).
-const paintedOf = (c: Cut, s: Story, tick: Tick) => momentFor(c, s, Number(props.seed) || 0, tick.tick, tier.value)
+const paintedOf = (c: Cut, s: Story, tick: Tick) => momentFor(c, s, Number(props.seed) || 0, tick.tick, tier.value, undefined, lightOf())
 const buildCut = (c: Cut, s: Story, tick: Tick): Scene => {
   if (props.scene3d) return blank()
   const m = paintedOf(c, s, tick)
@@ -392,6 +411,8 @@ function play(tick: Tick, startAt: number | null = null) {
     const m = paintedOf(c, s, tick)
     if (m) void loadMoment(m.src)
   }
+  const net = s.goal ? netcamFor(s.side, tier.value) : null
+  if (net) void loadMoment(net.src)
   mom.value = Math.max(15, Math.min(85, 50 + (tick.danger ?? 0) * 7))
   cur.value = s
   revealed.value = !s.pre
@@ -413,6 +434,7 @@ function play(tick: Tick, startAt: number | null = null) {
       made = null
     }
   angleWrap = null
+  netScene = null
   replayAngle.value = 1
   // [Sprint 42 I1] The cutaways are drawn ahead, in idle time while the scene plays, not at the instant they start.
   cuts.forEach((c, i) =>
@@ -669,14 +691,23 @@ function step(now: number) {
         }
       })
       // [Sprint 36 F4] Two angles at the full tier: halfway through, the director cuts to the reverse angle, closer.
-      const angle = tier.value === 'high' && (u - (rp.off ?? 0)) / Math.max(0.01, len - (rp.off ?? 0)) > 0.5 ? 2 : 1
+      // [Sprint 86 E4] A goal's third, its last quarter: from inside the net, once its painting is loaded.
+      const frac = (u - (rp.off ?? 0)) / Math.max(0.01, len - (rp.off ?? 0)),
+        net = s.goal ? netcamFor(s.side, tier.value) : null
+      const angle = tier.value !== 'high' ? 1 : net && momentReady(net.src) && frac > 0.75 ? 3 : frac > 0.5 ? 2 : 1
       if (angle !== replayAngle.value) {
         replayAngle.value = angle
         if (angleWrap) angleWrap.setAttribute('transform', angle === 2 ? 'translate(320 130) scale(-1.3 1.3) translate(-320 -130)' : '')
+        if (angle === 3 && net) {
+          netAt = t
+          netScene = panel(net, (s.side ?? 'home') as Side, (len - u) / Math.max(0.01, rp.rate))
+          showSvg(netScene.svg)
+        }
       }
       if (!smooth.value || now - drawn >= 32) {
         drawn = now
-        draw(u)
+        if (angle === 3 && netScene) netScene.update(t - netAt)
+        else draw(u)
       }
     } else
       fire('replay-end', () => {
@@ -714,6 +745,9 @@ watch(
 )
 // [Sprint 43 C7, Hamza 2026-11-05] The broadcast's light follows the coach's look: day by day, night at night.
 const lightOf = () => (theme.value === 'light' ? 'day' : 'night')
+// [Sprint 86 E2] The aerial pictures (loaded only once a match shows them), shown once the clear one has loaded.
+const aerialSeen = ref(false)
+const aerialPics = computed(() => (props.aerial || aerialSeen.value ? aerialFor(lightOf(), rainy(), tier.value) : null))
 watch(theme, () => {
   setLight(lightOf())
   studio.build()
