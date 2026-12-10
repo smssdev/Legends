@@ -1,4 +1,6 @@
 <template>
+  <!-- [X117] The room in the stadium language: glass cards, the rating badge on every club, the chosen club lit emerald,
+       and the host's wait as a match-up with an empty seat across. -->
   <main class="mx-auto flex min-h-dvh max-w-xl flex-col gap-5 px-4 py-5">
     <header class="flex items-center gap-3">
       <RouterLink to="/sim" class="flex items-center gap-2">
@@ -10,14 +12,18 @@
     <p v-if="error" class="rounded-lg bg-live/15 px-4 py-3 text-sm text-danger">{{ $t(error) }}</p>
 
     <!-- The host waits: share the link, the match starts when the friend joins. -->
-    <section v-if="room && isHost" class="flex flex-col items-center gap-4 rounded-xl bg-surface p-5 text-center">
-      <Crest
-        :logo="room.host.club.logo"
-        :code="room.host.club.code"
-        :primary="clubColors(room.host.club).primary"
-        :secondary="clubColors(room.host.club).secondary"
-        :size="64"
-      />
+    <UiCard v-if="room && isHost" class="items-center text-center">
+      <div class="room-duel" aria-hidden="true">
+        <Crest
+          :logo="room.host.club.logo"
+          :code="room.host.club.code"
+          :primary="clubColors(room.host.club).primary"
+          :secondary="clubColors(room.host.club).secondary"
+          :size="64"
+        />
+        <span class="room-vs font-numbers">VS</span>
+        <span class="room-seat"><Icon name="friendly" :size="28" /></span>
+      </div>
       <div>
         <div class="font-display text-2xl font-extrabold">{{ $nm(room.host.name) }} · {{ $nm(room.host.club.name) }}</div>
         <p class="mt-1 text-sm text-text-muted">{{ $t('أرسل الرابط لصديقك. حين يكتب اسمه ويختار فريقه تبدأ المباراة عندكما معاً.') }}</p>
@@ -31,31 +37,25 @@
           class="h-touch min-w-0 flex-1 rounded-md border border-text/10 bg-surface-sunk px-3 text-xs"
           @focus="($event.target as HTMLInputElement).select()"
         />
-        <button type="button" class="h-touch rounded-md bg-gold px-4 font-bold text-on-gold" @click="share">
-          {{ copied ? $t('نُسخ') : $t('مشاركة') }}
-        </button>
+        <UiButton :success="copied" @click="share"><Icon name="share" :size="18" />{{ copied ? $t('نُسخ') : $t('مشاركة') }}</UiButton>
       </div>
-      <span class="flex items-center gap-2 text-sm text-text-soft"
-        ><span class="size-2 animate-pulse rounded-full bg-gold" />{{ $t('بانتظار صديقك...') }}</span
+      <span class="flex items-center gap-2 text-sm text-text-soft" role="status"
+        ><span class="room-wait" aria-hidden="true" />{{ $t('بانتظار صديقك...') }}</span
       >
-    </section>
+    </UiCard>
 
     <!-- A full room on a device that did not join. -->
-    <section v-else-if="room && room.guest" class="rounded-xl bg-surface p-5 text-center">
+    <UiCard v-else-if="room && room.guest" class="items-center text-center">
       <div class="font-display text-xl font-extrabold">{{ $t('الغرفة ممتلئة') }}</div>
-      <p class="mt-1 text-sm text-text-muted">
+      <p class="text-sm text-text-muted">
         {{ $t('{v0} و{v1} يلعبان الآن. افتح غرفة جديدة لتلعب.', { v0: $nm(room.host.name), v1: $nm(room.guest.name) }) }}
       </p>
-      <RouterLink
-        :to="{ name: 'sim-room-new' }"
-        class="mt-3 inline-flex h-touch items-center rounded-md bg-gold px-5 font-bold text-on-gold"
-        >{{ $t('غرفة جديدة') }}</RouterLink
-      >
-    </section>
+      <UiButton :to="{ name: 'sim-room-new' }">{{ $t('غرفة جديدة') }}</UiButton>
+    </UiCard>
 
     <!-- Open a room (host) or join one (guest): a name and a club. -->
     <template v-else-if="!props.code || room">
-      <div v-if="room" class="flex items-center gap-3 rounded-xl border border-gold/40 bg-gold/10 p-4">
+      <div v-if="room" class="room-invite glass flex items-center gap-3 rounded-lg p-4">
         <Crest
           :logo="room.host.club.logo"
           :code="room.host.club.code"
@@ -85,7 +85,7 @@
         />
       </label>
 
-      <section class="flex flex-col gap-2 rounded-xl bg-surface p-3" :aria-label="$t('اختر فريقك')">
+      <UiCard :aria-label="$t('اختر فريقك')">
         <label class="sr-only" for="q">{{ $t('ابحث عن نادٍ') }}</label>
         <input
           id="q"
@@ -100,29 +100,29 @@
             v-for="c in results.filter((c) => c.id !== room?.host.club.id)"
             :key="c.id"
             type="button"
-            class="flex min-h-touch items-center gap-3 rounded-md px-2 text-start"
-            :class="club?.id === c.id ? 'bg-gold/15 ring-1 ring-gold' : 'hover:bg-surface-raised'"
+            class="room-club flex min-h-touch items-center gap-3 rounded-md px-2 text-start"
+            :aria-pressed="club?.id === c.id"
             @click="club = c"
           >
             <Crest :logo="c.logo" :code="c.code" :primary="clubColors(c).primary" :secondary="clubColors(c).secondary" :size="28" />
             <span class="flex-1 truncate font-semibold">{{ $nm(c.name) }}</span>
             <span class="text-xs text-text-muted">{{ $ln(c.league_name) }}</span>
-            <span class="w-10 text-start font-numbers text-lg text-gold">{{ ((c.strength_cp ?? 0) / 100).toFixed(1) }}</span>
+            <span class="ovr" :class="ovrTier((c.strength_cp ?? 0) / 100)">{{ ((c.strength_cp ?? 0) / 100).toFixed(1) }}</span>
           </button>
+          <p v-if="!results.length" class="py-4 text-center text-sm text-text-muted">
+            {{ $t('لا نتائج، جرّب اسماً آخر أو كل الدوريات') }}
+          </p>
         </div>
-      </section>
+      </UiCard>
 
-      <button
-        type="button"
-        class="sticky bottom-3 h-14 rounded-xl bg-gold font-display text-lg font-extrabold text-on-gold shadow-lg disabled:opacity-50"
-        :disabled="!ready || busy"
-        @click="go"
-      >
-        {{ busy ? '...' : room ? $t('ادخل المباراة') : $t('افتح الغرفة') }}
-      </button>
-      <p v-if="!ready" class="-mt-3 text-center text-xs text-text-muted">
-        {{ name.trim().length < 2 ? $t('اكتب اسمك (حرفان على الأقل)') : $t('اختر فريقك') }}
-      </p>
+      <div class="room-go sticky bottom-3 flex flex-col gap-1">
+        <UiButton block :disabled="!ready" :loading="busy" @click="go">
+          {{ room ? $t('ادخل المباراة') : $t('افتح الغرفة') }}
+        </UiButton>
+        <p v-if="!ready" class="text-center text-xs text-text-muted">
+          {{ name.trim().length < 2 ? $t('اكتب اسمك (حرفان على الأقل)') : $t('اختر فريقك') }}
+        </p>
+      </div>
     </template>
   </main>
 </template>
@@ -135,6 +135,12 @@ import { storage } from '../lib/storage'
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import Crest from '../components/Crest.vue'
+import Icon from '../components/Icon.vue'
+import UiButton from '../components/ui/UiButton.vue'
+import UiCard from '../components/ui/UiCard.vue'
+import { ovrTier } from '../lib/format'
+// The room is outside the game's frame, so it brings the stadium classes (.ovr) itself.
+import '../styles/stadium.css'
 import { clubColors, seats, sim, type Club, type Room } from '../api/sim'
 
 // [Sprint 66 T2] The room's code from the link (named apart from the room itself, below).
@@ -242,3 +248,62 @@ onMounted(() => {
 })
 onBeforeUnmount(() => clearTimeout(timer))
 </script>
+
+<style scoped>
+.room-duel {
+  display: flex;
+  align-items: center;
+  gap: var(--space-lg);
+}
+.room-vs {
+  font-size: var(--text-display);
+  font-style: italic;
+  font-weight: 800;
+  color: var(--ink-gold);
+}
+/* The friend's seat, empty until he joins: a dashed crest-sized ring breathing. */
+.room-seat {
+  display: grid;
+  width: 64px;
+  height: 64px;
+  place-items: center;
+  border: 2px dashed color-mix(in srgb, var(--color-text) 35%, transparent);
+  border-radius: 50%;
+  color: var(--color-text-muted);
+  animation: room-breathe 1.6s ease-in-out infinite;
+}
+.room-wait {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-brand);
+  animation: room-breathe 1.2s ease-in-out infinite;
+}
+@keyframes room-breathe {
+  50% {
+    opacity: 0.45;
+    transform: scale(0.92);
+  }
+}
+.room-invite {
+  border: 1px solid color-mix(in srgb, var(--color-gold) 40%, transparent);
+}
+.room-club:hover {
+  background: var(--color-surface-raised);
+}
+.room-club[aria-pressed='true'] {
+  background: color-mix(in srgb, var(--color-brand) 14%, transparent);
+  box-shadow: inset 0 0 0 1px var(--color-brand);
+}
+.room-go {
+  padding: var(--space-sm);
+  border-radius: var(--radius-lg);
+  background: color-mix(in srgb, var(--color-bg) 85%, transparent);
+}
+@media (prefers-reduced-motion: reduce) {
+  .room-seat,
+  .room-wait {
+    animation: none;
+  }
+}
+</style>

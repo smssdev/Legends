@@ -465,7 +465,7 @@ export const EN: Record<string, string> = {
   'إيقاف مؤقت': 'Pause',
   'تشغيل': 'Play',
   'تخطَّ اللقطة': 'Skip the moment',
-  'تخطٍّ للنهاية': 'Skip to the end',
+  'تخطَّ للنهاية': 'Skip to the end',
   'الصوت: يعمل': 'Sound: on',
   'تشغيل الصوت': 'Turn on the sound',
   'عربي': 'Arabic',

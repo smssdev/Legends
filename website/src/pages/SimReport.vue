@@ -54,8 +54,8 @@
         :aria-label="$t('النتيجة')"
       >
         <div class="score-band px-4 py-1.5 text-center text-xs font-extrabold tracking-wide text-white">{{ $t('نهاية المباراة') }}</div>
-        <!-- [Sprint 30 Q8] The result in one plain sentence too, for reading and for screen readers. -->
-        <p class="px-4 pt-3 text-center text-sm font-bold">
+        <!-- [Sprint 30 Q8] The result in one plain sentence too, for reading and for screen readers. [X117] The page's h1. -->
+        <h1 class="px-4 pt-3 text-center text-sm font-bold">
           {{
             $t('النتيجة: {v0} {v1} - {v2} {v3}', {
               v0: $nm(view.clubs.home.name),
@@ -64,7 +64,7 @@
               v3: $nm(view.clubs.away.name),
             })
           }}
-        </p>
+        </h1>
         <div class="relative flex items-center justify-center gap-3 p-5 md:gap-8 md:p-8">
           <span
             class="pointer-events-none absolute -start-10 top-1/2 size-40 -translate-y-1/2 rounded-full opacity-30 blur-3xl"
@@ -221,13 +221,19 @@
             >
           </div>
         </div>
-        <dl class="grid grid-cols-[1fr_auto_1fr] gap-x-2 gap-y-1 text-center text-sm">
-          <template v-for="k in ['shots', 'on_target', 'corners'] as const" :key="k">
-            <dd class="font-numbers font-bold">{{ report.stats?.[side]?.[k] ?? 0 }}</dd>
-            <dt class="text-text-muted">{{ $t({ shots: 'التسديدات', on_target: 'على المرمى', corners: 'الركنيات' }[k]) }}</dt>
-            <dd class="font-numbers">{{ report.stats?.[side === 'home' ? 'away' : 'home']?.[k] ?? 0 }}</dd>
-          </template>
-        </dl>
+        <!-- [X117] Each line a duel: the coach's number, the bar shared between the two (his part emerald), theirs. -->
+        <ul class="flex flex-col gap-2 text-sm">
+          <li v-for="k in ['shots', 'on_target', 'corners'] as const" :key="k" class="plan-row">
+            <span class="font-numbers text-lg font-bold tabular-nums">{{ planStat(side, k) }}</span>
+            <div class="flex flex-col gap-1">
+              <span class="text-center text-text-muted">{{
+                $t({ shots: 'التسديدات', on_target: 'على المرمى', corners: 'الركنيات' }[k])
+              }}</span>
+              <span class="plan-bar" :style="{ '--v': planShare(k) + '%' }" aria-hidden="true"><i /></span>
+            </div>
+            <span class="font-numbers text-lg tabular-nums text-text-soft">{{ planStat(side === 'home' ? 'away' : 'home', k) }}</span>
+          </li>
+        </ul>
       </section>
 
       <!-- [Sprint 30 Q8] The match's best three, both teams together. -->
@@ -236,8 +242,8 @@
         <ol class="grid gap-2 sm:grid-cols-3">
           <li v-for="(p, i) in best" :key="p.id" class="flex items-center gap-3 rounded-lg bg-surface-sunk p-3">
             <span
-              class="grid size-9 shrink-0 place-items-center rounded-full font-numbers font-bold"
-              :class="i === 0 ? 'bg-gold text-on-gold' : 'bg-surface-raised'"
+              class="podium grid size-9 shrink-0 place-items-center rounded-full font-numbers font-bold"
+              :class="['is-gold', 'is-silver', 'is-bronze'][i]"
               >{{ i + 1 }}</span
             >
             <span class="min-w-0 flex-1"
@@ -274,7 +280,7 @@
           <div v-for="p in report.ratings[s]" :key="p.id" class="flex min-h-9 items-center gap-2 text-sm">
             <span class="w-7 text-center font-numbers text-text-muted">{{ p.no }}</span>
             <span class="flex-1 truncate">{{ $nm(p.name) }}</span>
-            <span v-if="p.goals" class="text-xs" :aria-label="$t('{v0} هدف', { v0: p.goals })"
+            <span v-if="p.goals" class="text-xs" role="img" :aria-label="$t('{v0} هدف', { v0: p.goals })"
               ><Icon name="ball" :size="16" class="inline-block align-[-3px]" /> {{ p.goals > 1 ? p.goals : '' }}</span
             >
             <span v-if="p.assists" class="text-xs text-text-muted">{{ $t('صناعة {v0}', { v0: p.assists }) }}</span>
@@ -366,6 +372,13 @@ async function share() {
 }
 const color = (s: Side) => (view.value ? clubColors(view.value.clubs[s]).primary : '#163360')
 const rating = (r: number) => (r / 100).toFixed(1)
+/** One stat of the «plan against plan» duel, and the coach's share of the two (50 when both are nothing). */
+const planStat = (s: Side, k: 'shots' | 'on_target' | 'corners') => report.value?.stats?.[s]?.[k] ?? 0
+const planShare = (k: 'shots' | 'on_target' | 'corners') => {
+  const mine = planStat(side.value, k)
+  const all = mine + planStat(side.value === 'home' ? 'away' : 'home', k)
+  return all ? Math.round((mine / all) * 100) : 50
+}
 
 const resultPic = computed(() => screenSrc(report.value?.result as Screen | undefined, tier.value))
 const resultLabel = computed(() => ({ win: 'فوز', loss: 'خسارة', draw: 'تعادل' })[report.value?.result as 'win'] ?? '')
@@ -448,6 +461,41 @@ onMounted(async () => {
 </script>
 
 <style scoped>
+/* [X117] The best three on a podium: gold, silver, bronze. */
+.podium.is-gold {
+  color: var(--color-on-gold);
+  background: var(--color-gold);
+  box-shadow: 0 0 var(--glow-blur) color-mix(in srgb, var(--color-gold) var(--glow-alpha), transparent);
+}
+.podium.is-silver {
+  color: var(--color-on-gold);
+  background: var(--color-silver);
+}
+.podium.is-bronze {
+  color: var(--color-on-gold);
+  background: var(--color-bronze);
+}
+.plan-row {
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr) 2.5rem;
+  align-items: end;
+  gap: var(--space-sm);
+  text-align: center;
+}
+/* The coach's part of the stat from the inline start, the rest the opponent's. */
+.plan-bar {
+  display: block;
+  height: 6px;
+  overflow: hidden;
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--color-text) 22%, transparent);
+}
+.plan-bar > i {
+  display: block;
+  width: var(--v);
+  height: 100%;
+  background: var(--color-brand);
+}
 .score-board {
   background:
     linear-gradient(180deg, color-mix(in srgb, var(--color-bg-deep) 40%, transparent), var(--color-panel)),
