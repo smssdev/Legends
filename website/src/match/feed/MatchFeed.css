@@ -747,7 +747,8 @@
   inset: 0;
   z-index: 12;
   display: grid;
-  align-content: center;
+  /* safe: when the card is taller than the picture it starts at the top (and scrolls), never cut above it */
+  align-content: safe center;
   justify-items: center;
   gap: 16px;
   padding: 16px;
@@ -903,6 +904,74 @@
 @container (max-width: 560px) {
   .keys {
     grid-template-columns: 1fr;
+  }
+}
+/* A phone on its side (the picture under ~520px tall): the whole card in one screen, the button in sight without a
+   scroll. The two teams in one row, then the comparison and the key players side by side. */
+@container (max-height: 520px) {
+  .preview {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 8px 12px;
+    padding: 10px 56px;
+  }
+  .preview > .kick,
+  .preview > .plan,
+  .preview > .teams,
+  .preview > .go {
+    grid-column: 1 / -1;
+  }
+  .teams {
+    gap: 12px;
+  }
+  .team {
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    justify-items: start;
+    column-gap: 8px;
+    row-gap: 0;
+    text-align: start;
+  }
+  .team .crest {
+    grid-row: 1 / 3;
+    width: 44px;
+  }
+  .team b {
+    font-size: 17px;
+    max-width: 100%;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  .team small {
+    font-size: 12px;
+  }
+  .vs {
+    font-size: 30px;
+  }
+  .stats,
+  .keys {
+    width: 100%;
+    align-self: stretch;
+  }
+  .stats {
+    gap: 4px;
+    padding: 8px 12px;
+  }
+  .st {
+    font-size: 17px;
+  }
+  .keys {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+  .key {
+    padding: 5px 10px;
+  }
+  .key .no {
+    font-size: 22px;
+  }
+  .go {
+    min-height: 44px;
   }
 }
 

@@ -114,7 +114,9 @@
         <h2 id="why" class="font-display text-2xl font-extrabold">
           {{ report.result === 'loss' ? $t('لماذا خسرنا') : report.result === 'win' ? $t('لماذا فزنا') : $t('لماذا تعادلنا') }}
         </h2>
-        <div class="grid gap-3 md:grid-cols-3">
+        <!-- The reasons and the one point to improve share a row that fills itself (one reason used to leave two
+             thirds of the row empty). -->
+        <div class="grid gap-3 sm:grid-cols-[repeat(auto-fit,minmax(15rem,1fr))]">
           <article v-for="r in report.reasons" :key="r.title" class="flex flex-col gap-2 rounded-xl bg-surface p-4">
             <div class="flex items-baseline gap-2">
               <span class="font-numbers text-4xl text-gold" dir="ltr">{{ r.big }}</span>
@@ -123,16 +125,16 @@
             <h3 class="font-bold">{{ $t(r.title) }}</h3>
             <p class="text-sm text-text-soft">{{ $t(r.text) }}</p>
           </article>
+          <article v-if="report.improve" class="flex flex-col gap-1 rounded-xl border border-gold/40 bg-gold/10 p-4">
+            <span class="text-sm font-bold text-gold">{{ $t('نقطة للتحسين') }}</span>
+            <h3 class="font-bold">{{ $t(report.improve.title) }}</h3>
+            <p class="text-sm text-text-soft">{{ $t(report.improve.text) }}</p>
+            <!-- [Sprint 64 W9] The one suggestion has its place to act, from the server. -->
+            <UiButton v-if="league && report.improve.go" class="self-start" size="sm" :to="GO[report.improve.go]![0]">{{
+              $t(GO[report.improve.go]![1])
+            }}</UiButton>
+          </article>
         </div>
-        <article v-if="report.improve" class="flex flex-col gap-1 rounded-xl border border-gold/40 bg-gold/10 p-4">
-          <span class="text-sm font-bold text-gold">{{ $t('نقطة للتحسين') }}</span>
-          <h3 class="font-bold">{{ $t(report.improve.title) }}</h3>
-          <p class="text-sm text-text-soft">{{ $t(report.improve.text) }}</p>
-          <!-- [Sprint 64 W9] The one suggestion has its place to act, from the server. -->
-          <UiButton v-if="league && report.improve.go" class="self-start" size="sm" :to="GO[report.improve.go]![0]">{{
-            $t(GO[report.improve.go]![1])
-          }}</UiButton>
-        </article>
       </section>
 
       <div class="grid gap-4 md:grid-cols-[2fr_1fr]">

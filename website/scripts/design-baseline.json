@@ -173,10 +173,6 @@
     "button": 3,
     "card": 3
   },
-  "src/pages/SimSetup.vue": {
-    "button": 3,
-    "card": 2
-  },
   "src/pages/SupportPage.vue": {
     "button": 1,
     "card": 1,
