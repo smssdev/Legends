@@ -1,27 +1,32 @@
 <?php
 
 use App\Support\ServerHealth;
+use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Schedule;
 
 // The scheduler runs every minute on the server (Windows Task Scheduler or cron).
-// Leagues start at the time their owner chose [PLAN 2.1].
-Schedule::command('leagues:start')->everyMinute()->withoutOverlapping();
-// Absence [PLAN 2.2]: a warning at 48 hours, and 3 days away hands the club back to a bot.
-Schedule::command('leagues:absence')->everyMinute()->withoutOverlapping();
-// Before each match: the referee at 30 minutes, the lock (with the automatic fix) at 5 [PLAN 2.13].
-Schedule::command('matches:prepare')->everyMinute()->withoutOverlapping();
-// The market pool renews when each transfer window opens [PLAN 2.7, Sprint 24].
-Schedule::command('market:renew')->everyMinute()->withoutOverlapping();
-// The scouts' reports, coach online or not [Sprint 26].
-Schedule::command('scout:due')->everyMinute()->withoutOverlapping();
-// Training sessions, coach online or not [Sprint 27].
-Schedule::command('training:tick')->everyMinute()->withoutOverlapping();
-// A season whose last match is in: titles, objectives, then the new season or the end [Sprint 33].
-Schedule::command('seasons:close')->everyMinute()->withoutOverlapping();
-// The stadium's parts, coach online or not [Sprint 29].
-Schedule::command('stadium:due')->everyMinute()->withoutOverlapping();
-// Staff whose contract ended unrenewed resign [X20].
-Schedule::command('staff:due')->everyMinute()->withoutOverlapping();
+// [X120] The every-minute jobs run in ONE process, one after another: each used to boot Laravel on its own
+// (nine boots a minute), which kept the server's single CPU near 100% and got it throttled. Same jobs, same order,
+// every minute; one that fails is reported and the others still run.
+//  leagues:start      Leagues start at the time their owner chose [PLAN 2.1].
+//  leagues:absence    A warning at 48 hours, and 3 days away hands the club back to a bot [PLAN 2.2].
+//  matches:prepare    The referee at 30 minutes, the lock (with the automatic fix) at 5 [PLAN 2.13].
+//  market:renew       The market pool renews when each transfer window opens [PLAN 2.7, Sprint 24].
+//  scout:due          The scouts' reports, coach online or not [Sprint 26].
+//  training:tick      Training sessions, coach online or not [Sprint 27].
+//  seasons:close      A season whose last match is in: titles, objectives, then the new season [Sprint 33].
+//  stadium:due        The stadium's parts, coach online or not [Sprint 29].
+//  staff:due          Staff whose contract ended unrenewed resign [X20].
+Schedule::call(function () {
+    foreach (['leagues:start', 'leagues:absence', 'matches:prepare', 'market:renew', 'scout:due',
+        'training:tick', 'seasons:close', 'stadium:due', 'staff:due'] as $job) {
+        try {
+            Artisan::call($job);
+        } catch (Throwable $e) {
+            report($e);
+        }
+    }
+})->everyMinute()->name('game:minute')->withoutOverlapping();
 // A slot that opened with the account's age is announced in the inbox [Sprint 24 B3].
 Schedule::command('slots:announce')->everyFiveMinutes()->withoutOverlapping();
 
