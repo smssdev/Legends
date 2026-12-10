@@ -89,10 +89,17 @@ def label(e, lang):
 
 def main():
     os.makedirs(OUT, exist_ok=True)
-    players = []
-    for f in ('ea_fc26_outfield.csv', 'ea_fc26_goalkeepers.csv'):
-        with open(os.path.join(ROOT, 'data', 'ea-fc26', f), encoding='utf-8') as h:
-            players += [r for r in csv.DictReader(h) if r['birthdate']]
+    # The newest EA files (data 2027: EA FC 27), with the FC 26 players it no longer has: the names switch covers both.
+    players, seen = [], set()
+    for v in ('27', '26'):
+        for f in (f'ea_fc{v}_outfield.csv', f'ea_fc{v}_goalkeepers.csv'):
+            path = os.path.join(ROOT, 'data', f'ea-fc{v}', f)
+            if os.path.exists(path):
+                with open(path, encoding='utf-8') as h:
+                    for r in csv.DictReader(h):
+                        if r['birthdate'] and r['id'] not in seen:
+                            seen.add(r['id'])
+                            players.append(r)
     shown = {r['id']: (r['commonName'].strip() or (r['firstName'] + ' ' + r['lastName']).strip()) for r in players}
 
     def candidates(r):
