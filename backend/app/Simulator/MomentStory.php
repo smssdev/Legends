@@ -450,6 +450,22 @@ final class MomentStory
             if ($last) {
                 $this->item($last['team'], ! empty($last['scored']) ? 'goal' : 'miss', $nm($last['taker'] ?? null), ! empty($last['scored']) ? $t('ترجيح · سجّل') : $t('ترجيح · أضاع'));
             }
+        } elseif ($kind === 'attack' && $drama === 'raid' && $attack) {
+            // [Sprint 89 E2] A dangerous attack stopped before its shot: the run (or the counter), and how it ends, by its
+            // players (the same on every screen): cleared in the box or the keeper out to it; a tackle or a pass cut out.
+            $s = $attack['team'];
+            $carrier = $attack['carrier'] ?? null;
+            $def = $attack['defender'] ?? null;
+            $cleared = ($attack['result'] ?? null) === 'cleared';
+            $n = crc32('raid:'.($carrier ?? '').':'.($def ?? '').':'.($attack['receiver'] ?? ''));
+            $how = $cleared ? ($n % 3 === 0 ? 'keeper' : 'clear') : ($n % 2 === 0 ? 'tackle' : 'intercept');
+            $counter = ! empty($attack['counter']);
+            $assign(['p' => $carrier, 'q' => $def, 'A' => $s]);
+            $this->set('raid', $s, ['no' => $this->no($carrier), 'passNo' => ($attack['receiver'] ?? null) !== $carrier ? $this->no($attack['receiver'] ?? null) : '',
+                'defNo' => $this->no($def), 'lane' => $attack['lane'] ?? null, 'how' => $how, 'counter' => $counter, 'v' => $this->seed()],
+                $counter ? $t('هجمة مرتدة!') : $t('هجمة خطيرة!'), $nm($carrier),
+                $how === 'keeper' ? $t('الحارس يخرج ويقطعها') : ($this->has($def) ? $t('قطعها {v0}', $nm($def)) : $club($other($s))));
+            $this->speak('attack', ['key' => 0.15]);
         } elseif ($attack && ($this->served ? ($V['line'] ?? null) === 'attack' : $this->next() < 1932735284)) {
             // (The old R() < 0.45, in integers.)
             $assign(['A' => $attack['team']]);
@@ -462,6 +478,10 @@ final class MomentStory
             foreach (['bubble', 'bubble_en'] as $b) {
                 $this->out[$b] = $this->out[$b] ?: ['say' => ['m' => 'kickoff', 's' => 'bubble', 'i' => 0], 'vars' => $this->vars];
             }
+        }
+        // [Sprint 89 E4] The last ten minutes of a close match: every screen tightens (the moment's tense).
+        if (! empty($moment['tense'])) {
+            $this->out['tense'] = true;
         }
         // [X41] A small moment (the moment's brief): no scene, only its card and the commentator's one line.
         if (! empty($moment['brief'])) {

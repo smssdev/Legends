@@ -11,7 +11,7 @@ import { useReplay } from './useReplay'
 function make() {
   const play = vi.fn()
   const settle = vi.fn()
-  const sound = { danger() {}, chant() {}, whistle: vi.fn() }
+  const sound = { danger() {}, chant() {}, tension: vi.fn(), whistle: vi.fn() }
   const audio = { sound, voice: { remainingMs: () => 0, stop() {} }, soundOn: ref(true), toggleSound() {} } as any
   const P = useMatchPlayer({
     id: '1',

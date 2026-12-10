@@ -56,6 +56,7 @@ const FLAGS: Record<string, string> = {
   dz: `${V('#006233', '#fff')}${crescent(48, 32, 15, '#d21034', '#fff', 0.3)}${star(54, 32, 6, '#d21034')}`,
   iq: `${H('#ce1126', '#fff', '#000')}<path d="M34 34h28" stroke="#007a3d" stroke-width="4" stroke-linecap="round"/>`,
   ar: `${H('#74acdf', '#fff', '#74acdf')}<circle cx="48" cy="32" r="6" fill="#f6b40e"/>`,
+  mx: `${V('#006847', '#fff', '#ce1126')}<circle cx="48" cy="32" r="7" fill="#8c5a2b"/>`,
   us: `${H('#b22234', '#fff', '#b22234', '#fff', '#b22234', '#fff', '#b22234')}<rect width="44" height="34" fill="#3c3b6e"/>${[10, 22, 34].map((x) => star(x, 10, 3.4, '#fff') + star(x, 24, 3.4, '#fff')).join('')}`,
   kr: `<rect width="96" height="64" fill="#fff"/><path d="M48 18a14 14 0 0 1 0 28a7 7 0 0 1 0-14a7 7 0 0 0 0-14z" fill="#003478"/><path d="M48 18a14 14 0 0 0 0 28a7 7 0 0 0 0-14a7 7 0 0 1 0-14z" fill="#cd2e3a"/>`,
   cn: `<rect width="96" height="64" fill="#ee1c25"/>${star(30, 22, 10, '#ffff00')}${star(46, 12, 3, '#ffff00')}${star(50, 22, 3, '#ffff00')}${star(46, 32, 3, '#ffff00')}`,

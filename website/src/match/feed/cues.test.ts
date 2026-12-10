@@ -8,8 +8,16 @@ describe('cues', () => {
   it('each scene its sounds, the dramas theirs', () => {
     expect(soundsOf(s('goal'))).toEqual([
       [0.3, 'kick'],
+      [0.4, 'swell'],
       ['key', 'kick'],
       ['key', 'roar'],
+    ])
+    // [Sprint 89 E5] The raid: the stands rise with it, and gasp when it is stopped.
+    expect(soundsOf(s('raid'))).toEqual([
+      [0.1, 'swell'],
+      [0.14, 'kick'],
+      ['key', 'thud'],
+      ['key', 'gasp'],
     ])
     expect(soundsOf(s('foul', { drama: 'dive' }))).toEqual([
       [0.25, 'groan'],

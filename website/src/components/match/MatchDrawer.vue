@@ -39,6 +39,9 @@ watch(
 </script>
 
 <style scoped>
+.match-drawer > :deep(*) {
+  flex-shrink: 0;
+}
 .match-drawer {
   position: absolute;
   z-index: 47;
@@ -52,6 +55,7 @@ watch(
   overflow-y: auto;
   overscroll-behavior: contain;
   background: color-mix(in srgb, var(--color-bg) 96%, transparent);
+  /* [Sprint 89 V3] The drawer scrolls; what is in it keeps its height (squeezed, the feed's title was cut in half). */
   box-shadow: var(--shadow-overlay);
   transition:
     transform var(--duration-base) var(--ease-soft),

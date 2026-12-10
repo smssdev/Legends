@@ -6,18 +6,28 @@ import type { Story } from './told'
 export type Cue = [number | 'key', string]
 
 const SOUNDS: Record<string, Cue[]> = {
+  // [Sprint 89 E5] The stands rise as the shot comes (swell), and gasp when a move is stopped at the last moment.
   goal: [
     [0.3, 'kick'],
+    [0.4, 'swell'],
     ['key', 'kick'],
     ['key', 'roar'],
   ],
   save: [
     [0.3, 'kick'],
-    ['key', 'groan'],
+    [0.4, 'swell'],
+    ['key', 'gasp'],
   ],
   miss: [
     [0.3, 'kick'],
+    [0.4, 'swell'],
     ['key', 'groan'],
+  ],
+  raid: [
+    [0.1, 'swell'],
+    [0.14, 'kick'],
+    ['key', 'thud'],
+    ['key', 'gasp'],
   ],
   blocked: [
     ['key', 'thud'],

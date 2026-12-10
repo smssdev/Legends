@@ -1,9 +1,11 @@
 <template>
-  <div class="grid grid-cols-2 gap-x-6 gap-y-3 md:grid-cols-3">
-    <div v-for="row in rows" :key="row.label" class="flex flex-col gap-1.5">
-      <div class="flex justify-between text-sm">
+  <!-- [Sprint 89 V3] As many columns as its own width holds (three in a drawer were too narrow: the labels ran into the
+       numbers), the label between them never wrapping into them. -->
+  <div class="stats-grid grid gap-x-6 gap-y-3">
+    <div v-for="row in rows" :key="row.label" class="flex min-w-0 flex-col gap-1.5">
+      <div class="flex items-baseline justify-between gap-2 text-sm">
         <span class="font-numbers text-lg tabular-nums" :class="lead(row, 'h')">{{ row.h }}</span>
-        <span class="text-text-muted">{{ $t(row.label) }}</span>
+        <span class="min-w-0 truncate text-center text-text-muted">{{ $t(row.label) }}</span>
         <span class="font-numbers text-lg tabular-nums" :class="lead(row, 'a')">{{ row.a }}</span>
       </div>
       <!-- [Sprint 81, the simulator] Who had more reads at a glance: the larger side lit (emerald where more is better,
@@ -58,5 +60,8 @@ const rows = computed<Row[]>(() => {
 }
 .stats-bar.is-more {
   background: var(--color-text);
+}
+.stats-grid {
+  grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
 }
 </style>

@@ -300,6 +300,8 @@ export const REACT_POOLS: Record<string, string[]> = {
   clearance: ['wow', 'applaud', 'headhands'],
   double: ['applaud', 'wow', 'jump'],
   blackout: ['wow', 'laugh', 'headhands'],
+  // [Sprint 89 E2] A dangerous attack stopped at the last moment.
+  raid: ['wow', 'leanback', 'nails', 'point'],
   calm: ['nod', 'notes'],
 }
 export const REACT_COUNT = Object.keys(REACTIONS).length
