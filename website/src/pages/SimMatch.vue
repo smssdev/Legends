@@ -45,6 +45,10 @@
       </p>
     </div>
 
+    <!-- [Sprint 87 F1] While the match loads: the painted loading picture (none on the weak tier), faded in. -->
+    <div v-if="!view && !error && loadingPic" class="match-stage match-loading" aria-hidden="true">
+      <img :src="loadingPic" alt="" :class="{ on: loadingSeen }" @load="loadingSeen = true" />
+    </div>
     <div v-if="view" class="match-stage">
       <section class="relative size-full overflow-hidden bg-bg-deep" :aria-label="$t('المباراة')">
         <!-- [Sprint 11 W3, X113] The coach's «ثلاثي الأبعاد»: the Unity scene is the picture, under the feed, which keeps the
@@ -83,6 +87,7 @@
           :intro="intro"
           :live="live"
           :aerial="intro || halftime || (minute[0] === 0 && !finished)"
+          :final="finished ? outcomeOf(score, P.shootout.value, mine) : null"
           @cue="P.onCue"
           @sound="audio.onSound"
           @say="(line: any) => audio.voice.say(line)"
@@ -283,6 +288,7 @@ import GoalReplay from '../match/feed/GoalReplay.vue'
 import UnityScene from '../components/match/UnityScene.vue'
 import { unitySetup, withUnity, type UnityPitch } from '../match/unity/bridge'
 import { tier } from '../match/perf'
+import { outcomeOf, screenSrc } from '../lib/screens'
 import { theme } from '../lib/theme'
 import { onTouchline, useViewing } from '../match/viewing'
 import type { Model } from '../components/characters/art'
@@ -381,6 +387,8 @@ const { said } = useMatchAnnouncer({
   scoreWord: (h, a) => (view.value ? `${nm(view.value.clubs.home.name)} ${h} - ${a} ${nm(view.value.clubs.away.name)}` : `${h}-${a}`),
   windowWord: () => t('فترة التوقف: يمكنك تغيير التشكيلة والتكتيك الآن'),
 })
+const loadingPic = computed(() => screenSrc('loading', tier.value))
+const loadingSeen = ref(false)
 const wake = useWakeLock(() => live.value && !finished.value && !broadcast.away)
 const L = useLiveMatch({
   id: props.id,
@@ -572,6 +580,22 @@ onBeforeUnmount(() => {
 .match-stage {
   position: relative;
   min-height: 0;
+}
+.match-loading {
+  overflow: hidden;
+  background: var(--color-bg-deep);
+}
+.match-loading img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+.match-loading img.on {
+  opacity: 1;
 }
 .match-looks {
   position: absolute;

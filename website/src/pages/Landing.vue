@@ -5,12 +5,32 @@ import Character from '../components/characters/Character.vue'
 import UiCard from '../components/ui/UiCard.vue'
 import { ENGINE_PILLARS, FAQ, FEATURED_ARTICLES, FEATURED_GUIDES, FEATURES, STEPS, WHY } from '../content/landing'
 import { emblemSrc, locale } from '../lib/i18n'
+import { SCREENS, screenSrc } from '../lib/screens'
+import { ref } from 'vue'
+
+const heroPic = screenSrc('landing')
+const heroSeen = ref(false)
 </script>
 
 <template>
   <div class="landing -mx-3 -mt-5 flex flex-col md:-mx-6">
     <!-- The hero: the stadium at night, the promise and the entry doors. -->
     <section class="hero theme-night relative overflow-hidden px-4 py-14 text-center md:py-24">
+      <!-- [Sprint 87 F3] The painted front: the three coaches in their stadium, faded in once it has come (the page never
+           waits for it), under a veil that keeps the words readable. -->
+      <img
+        v-if="heroPic"
+        :src="heroPic"
+        alt=""
+        aria-hidden="true"
+        class="hero-art"
+        :class="{ on: heroSeen }"
+        :width="SCREENS.landing?.[0]"
+        :height="SCREENS.landing?.[1]"
+        decoding="async"
+        fetchpriority="low"
+        @load="heroSeen = true"
+      />
       <div class="relative mx-auto flex max-w-3xl flex-col items-center gap-5">
         <AppImage
           :src="emblemSrc"
@@ -197,5 +217,19 @@ import { emblemSrc, locale } from '../lib/i18n'
     linear-gradient(180deg, color-mix(in srgb, var(--color-bg-deep) 35%, transparent), var(--color-bg-deep)),
     url('/art/stadium-blur-1920.webp') center / cover no-repeat;
   background-blend-mode: soft-light, normal, normal, normal;
+}
+.hero-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 30%;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+  mask-image: linear-gradient(180deg, black 55%, transparent);
+}
+.hero-art.on {
+  opacity: 0.45;
 }
 </style>

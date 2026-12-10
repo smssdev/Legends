@@ -248,6 +248,9 @@
   object-fit: cover;
   animation: aerial-drift 24s ease-in-out infinite alternate;
 }
+.aerial.still img {
+  animation: aerial-drift 30s ease-out forwards;
+}
 .aerial img.rain {
   opacity: 0;
   animation:
@@ -268,7 +271,8 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .aerial img {
+  .aerial img,
+  .aerial.still img {
     animation: none;
   }
   .aerial img.rain {

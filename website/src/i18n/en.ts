@@ -3212,6 +3212,7 @@ export const EN: Record<string, string> = {
   'اللحظات الكبرى': 'The big moments',
   'الأستوديو': 'The studio',
   'الملعب من الأعلى': 'The stadium from above',
+  'الشاشات خارج المباراة': 'The screens outside the match',
   'انقطاع الكهرباء!': 'Blackout!',
   'مقصية!': 'Bicycle kick!',
   'تمريرة دون نظر!': 'No-look pass!',
