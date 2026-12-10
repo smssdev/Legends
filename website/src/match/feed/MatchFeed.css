@@ -545,7 +545,7 @@
   padding: 0 8px;
 }
 /* [Sprint 89 V1] A wide screen: the timeline is a column beside the frame (one card a row, as on a phone). */
-@container (min-width: 760px) and (min-aspect-ratio: 17 / 10) {
+@container (min-width: 760px) and (min-aspect-ratio: 21 / 10) {
   .tl {
     top: var(--sbh);
     left: 10px;
@@ -630,7 +630,7 @@
 }
 /* A wide screen (more than the frame and a column beside it): the frame on the scoreboard's home side, the timeline in
    the room beside it. (After their own rules, so it wins. A container query styles the container's children, not the container: hence the two rules.) */
-@container (min-width: 760px) and (min-aspect-ratio: 17 / 10) {
+@container (min-width: 760px) and (min-aspect-ratio: 21 / 10) {
   .clockface,
   .mbox {
     left: calc(100% - var(--fw) - 10px);
@@ -1293,4 +1293,11 @@
   inset: auto 0 100% 0;
   aspect-ratio: auto;
   height: 55cqh;
+}
+/* [Sprint 89 V3] A wide screen: the commentator's line over the timeline's column, not over the picture (last in the file,
+   after .mic's own rule). */
+@container (min-width: 760px) and (min-aspect-ratio: 21 / 10) {
+  .mic {
+    right: calc(var(--fw) + 20px);
+  }
 }
