@@ -30,7 +30,6 @@ class BroadcastPlay {
     required Tier tier,
     Map<String, String>? looks,
     int seed = 1,
-    bool tense = false,
   }) {
     final nominal = s.length;
     // The scene takes most of the minute; at the broadcast's fixed pace (a minute of 3.4 s or less) up to nine tenths.
@@ -39,7 +38,7 @@ class BroadcastPlay {
       tick: tick,
       story: s,
       sceneT: sceneT,
-      cuts: director(s, tick: tick, moods: moods, total: total, sceneT: sceneT, tier: tier, looks: looks, seed: seed, tense: tense),
+      cuts: director(s, tick: tick, moods: moods, total: total, sceneT: sceneT, tier: tier, looks: looks, seed: seed),
     );
   }
 

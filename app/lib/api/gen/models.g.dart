@@ -7472,7 +7472,7 @@ class LiveMinuteVoice {
 
 /// The minute's shot and its length on the broadcast (MomentClock::moment)
 class LiveMoment {
-  const LiveMoment({this.brief, this.drama, required this.kind, required this.ms, this.short, this.tense, this.var_});
+  const LiveMoment({this.brief, this.drama, required this.kind, required this.ms, this.var_});
 
   factory LiveMoment.fromJson(Object? json) {
     final r = JsonReader(json, 'LiveMoment');
@@ -7481,8 +7481,6 @@ class LiveMoment {
       drama: r.stringOrNull('drama'),
       kind: r.string('kind'),
       ms: r.int_('ms'),
-      short: r.boolOrNull('short'),
-      tense: r.boolOrNull('tense'),
       var_: r.stringOrNull('var'),
     );
   }
@@ -7490,16 +7488,10 @@ class LiveMoment {
   /// Only its card
   final bool? brief;
 
-  /// How a card or a foul is told [Sprint 42], and raid for a dangerous attack [Sprint 89 E2]
+  /// How a card or a foul is told [Sprint 42]
   final String? drama;
   final String kind;
   final int ms;
-
-  /// [Sprint 89 E1] A small chance played as a short scene (matches made since)
-  final bool? short;
-
-  /// [Sprint 89 E4] The last ten minutes of a match within a goal (matches made since)
-  final bool? tense;
 
   /// Why VAR ruled the goal out: offside or foul
   final String? var_;
@@ -9251,7 +9243,6 @@ class MomentStory {
     this.scene,
     required this.side,
     this.sub,
-    this.tense,
     this.who,
   });
 
@@ -9270,7 +9261,6 @@ class MomentStory {
       scene: r.stringOrNull('scene'),
       side: r.string('side'),
       sub: r.any('sub'),
-      tense: r.boolOrNull('tense'),
       who: r.any('who'),
     );
   }
@@ -9291,13 +9281,10 @@ class MomentStory {
   /// What the lower bar says until the key moment
   final MomentStoryPre? pre;
 
-  /// The scene to play (goal, save, penalty, freekick, card, foul, miss, blocked, clearance, var, offside, trap, corner, sub, injury, coach, rant, whistle, slip, board, and since Sprint 89 raid: a dangerous attack stopped before its shot, data how clear, keeper, tackle or intercept, and counter), or none
+  /// The scene to play (goal, save, penalty, freekick, card, foul, miss, blocked, clearance, var, offside, trap, corner, sub, injury, coach, rant, whistle, slip, board), or none
   final String? scene;
   final String side;
   final Object? sub;
-
-  /// [Sprint 89 E4] The last ten minutes of a match within a goal (the moment's tense): every screen tightens
-  final bool? tense;
   final Object? who;
 }
 

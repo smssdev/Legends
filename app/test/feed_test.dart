@@ -17,12 +17,11 @@ void main() {
     Map<String, String> m = moods,
     Map<String, String>? looks,
     int seed = 1,
-    bool tense = false,
-  }) => director(s, tick: 12, moods: m, total: total, sceneT: sceneT, tier: tier, looks: looks, seed: seed, tense: tense);
+  }) => director(s, tick: 12, moods: m, total: total, sceneT: sceneT, tier: tier, looks: looks, seed: seed);
 
   test('the director: the web\'s cases', () {
     expect(cut(goal, 30, 6, Tier.low), isEmpty, reason: 'low tier: no cutaways');
-    expect(names(cut(goal, 30, 6, Tier.mid)), 'crowd,coachReact', reason: 'mid tier: two cutaways, the crowd first [Sprint 89 E3]');
+    expect(names(cut(goal, 30, 6, Tier.mid)), 'crowd', reason: 'mid tier: one cutaway, the crowd first');
     expect(names(cut(goal, 30, 6, Tier.high)), 'crowd,coachReact,coachReact', reason: 'high tier: crowd then both coaches');
     final [_, mine, theirs] = cut(goal, 30, 6, Tier.high, looks: {'home': 'C3'});
     expect((mine.data['side'], mine.data['look'], mine.data['mood']), ('home', 'C3', 'joy'));
@@ -46,18 +45,6 @@ void main() {
     expect(names(cut(FeedStory(scene: 'whistle', data: {'name': 'fulltime'}), 30, 3.6, Tier.high)), 'handshake,coachReact,coachReact');
     expect(names(cut(FeedStory(scene: 'var'), 30, 8.2, Tier.high)), 'coachReact,coachReact');
     expect(cut(FeedStory(), 30, 0, Tier.high), isEmpty, reason: 'no scene: no cutaway');
-    // [Sprint 89 E3] A big save: the keeper's fans then the shooter's coach, with room for its replay; the post: the coach first.
-    final big = FeedStory(scene: 'save', data: {'quality': 'big'});
-    expect(names(cut(big, 12.5, 5.4, Tier.high)), 'crowd');
-    expect(cut(big, 12.5, 5.4, Tier.high).single.data['side'], 'away');
-    expect(names(cut(FeedStory(scene: 'miss', data: {'how': 'post'}), 30, 5, Tier.high)), 'coachReact,crowd');
-    expect(replayable(big), isTrue);
-    expect(replayable(FeedStory(scene: 'raid')), isFalse);
-    // [Sprint 89 E4] The last ten minutes of a close match: both coaches after a chance.
-    final tense = cut(FeedStory(scene: 'miss', data: {'how': 'wide'}), 30, 5, Tier.high, tense: true);
-    expect(tense.map((c) => c.data['side']), ['home', 'away']);
-    expect(FeedStory(scene: 'raid').length, 4.4, reason: 'the raid has its length');
-    expect(FeedStory(scene: 'a-scene-from-tomorrow').length, 0, reason: 'an unknown scene is not drawn');
     expect(
       '${cut(goal, 30, 6, Tier.high, seed: 9)}',
       '${cut(goal, 30, 6, Tier.high, seed: 9)}',

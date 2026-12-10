@@ -10,13 +10,6 @@ typedef Cut = ({String name, Map<String, Object?> data, double dur});
 
 const _moods = ['joy', 'cheer', 'angry', 'worried', 'sad', 'surprise'];
 
-/// [Sprint 89 E3] director.ts replayable(): a big chance, as a goal is: a big save, a clearance off the line, the post.
-bool replayable(FeedStory s) {
-  if (s.scene == null || s.goal) return s.goal;
-  final big = ['big', 'header'].contains(s.data['quality']);
-  return ((s.scene == 'save' || s.scene == 'clearance') && big) || (s.scene == 'miss' && s.data['how'] == 'post');
-}
-
 List<Cut> director(
   FeedStory s, {
   required int tick,
@@ -26,7 +19,6 @@ List<Cut> director(
   required Tier tier,
   Map<String, String>? looks,
   int seed = 1,
-  bool tense = false,
 }) {
   if (s.scene == null || tier == Tier.low) return const [];
   final other = s.side == 'home' ? 'away' : 'home';
@@ -34,12 +26,12 @@ List<Cut> director(
   String felt(String side, String fallback) => _moods.contains(moods[side]) ? moods[side]! : fallback;
   Cut coach(String side, String fallback) =>
       (name: 'coachReact', data: {'side': side, 'look': look(side), 'mood': felt(side, fallback)}, dur: sceneTime['coachReact']!.$1);
-  Cut crowd([String? side]) => (
+  Cut crowd() => (
     name: 'crowd',
-    data: {'side': side ?? s.side, 'v': seed * 7 + tick, 'count': tier == Tier.high ? 110 : 60, 'flares': tier == Tier.high},
+    data: {'side': s.side, 'v': seed * 7 + tick, 'count': tier == Tier.high ? 110 : 60, 'flares': tier == Tier.high},
     dur: sceneTime['crowd']!.$1,
   );
-  final d = s.data, big = replayable(s);
+  final d = s.data;
   var list = <Cut>[];
   if (s.goal) {
     list = [crowd(), coach(s.side, 'joy'), coach(other, 'angry')];
@@ -58,11 +50,6 @@ List<Cut> director(
     list = [
       (name: 'meltdown', data: {'side': s.side, 'v': seed * 5 + tick}, dur: sceneTime['meltdown']!.$1),
     ];
-  } else if (big && s.scene == 'miss') {
-    // [Sprint 89 E3] The woodwork: the shooter's coach, then the fans who breathed again; a big save: the reverse.
-    list = [coach(s.side, 'worried'), crowd(other)];
-  } else if (big) {
-    list = [crowd(other), coach(s.side, 'worried')];
   } else if (['miss', 'save', 'penalty', 'freekick'].contains(s.scene)) {
     list = [coach(s.side, 'worried')];
   } else if (s.scene == 'whistle' && d['name'] == 'halftime') {
@@ -78,14 +65,9 @@ List<Cut> director(
   } else if (s.scene == 'var') {
     list = [coach(s.side, 'angry'), coach(other, 'joy')];
   }
-  // [Sprint 89 E4] The last ten minutes of a close match: after a chance either way, the other coach too.
-  if (tense && !s.goal && ['miss', 'save', 'blocked', 'clearance', 'raid', 'penalty', 'freekick'].contains(s.scene)) {
-    list = [...list.where((c) => c.name != 'coachReact' || c.data['side'] != other), coach(other, 'worried')];
-  }
-  // [Sprint 89 E3] Two on mid (one before), three on high.
-  list = list.take(tier == Tier.high ? 3 : 2).toList();
-  // What fits: a goal or a big chance keeps room for its replay (4.5 s), the rest for the commentator's line (1.2 s).
-  final keep = s.goal || big ? 4.5 : 1.2;
+  list = list.take(tier == Tier.high ? 3 : 1).toList();
+  // What fits: a goal keeps room for its replay (4.5 s), the rest for the commentator's line (1.2 s).
+  final keep = s.goal ? 4.5 : 1.2;
   final fit = <Cut>[];
   var used = 0.0;
   for (final c in list) {
