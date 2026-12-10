@@ -46,7 +46,13 @@
     <template v-if="report && view">
       <!-- [X32] The scoreboard as a broadcast's, in Legends' signature: an emerald band, the crests on ivory discs with a
            glow in each club's colour, and the score that never breaks across lines. -->
-      <section class="score-board relative overflow-hidden rounded-2xl" :aria-label="$t('النتيجة')">
+      <!-- [Sprint 87 F2] Behind it, the painted result (win, loss or draw, the server's) where painted. -->
+      <section
+        class="score-board relative overflow-hidden rounded-2xl"
+        :class="{ painted: resultPic }"
+        :style="resultPic ? { '--paint': `url('${resultPic}')` } : undefined"
+        :aria-label="$t('النتيجة')"
+      >
         <div class="score-band px-4 py-1.5 text-center text-xs font-extrabold tracking-wide text-white">{{ $t('نهاية المباراة') }}</div>
         <!-- [Sprint 30 Q8] The result in one plain sentence too, for reading and for screen readers. -->
         <p class="px-4 pt-3 text-center text-sm font-bold">
@@ -305,6 +311,8 @@
 </template>
 
 <script setup lang="ts">
+import { screenSrc, type Screen } from '../lib/screens'
+import { tier } from '../match/perf'
 import Icon from '../components/Icon.vue'
 import UiButton from '../components/ui/UiButton.vue'
 import { scoreText } from '../lib/format'
@@ -357,6 +365,7 @@ async function share() {
 const color = (s: Side) => (view.value ? clubColors(view.value.clubs[s]).primary : '#163360')
 const rating = (r: number) => (r / 100).toFixed(1)
 
+const resultPic = computed(() => screenSrc(report.value?.result as Screen | undefined, tier.value))
 const resultLabel = computed(() => ({ win: 'فوز', loss: 'خسارة', draw: 'تعادل' })[report.value?.result as 'win'] ?? '')
 const resultClass = computed(() =>
   report.value?.result === 'win'
@@ -443,6 +452,11 @@ onMounted(async () => {
     url('/art/stadium-blur-1920.webp') center / cover;
   border: 1px solid color-mix(in srgb, var(--color-brand-light) 30%, transparent);
   box-shadow: 0 24px 50px -24px color-mix(in srgb, var(--color-shade) 90%, transparent);
+}
+.score-board.painted {
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--color-bg-deep) 55%, transparent), var(--color-panel)),
+    var(--paint) center 35% / cover;
 }
 .score-band {
   background:

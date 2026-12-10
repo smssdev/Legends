@@ -3,6 +3,7 @@ import Icon from '../../components/Icon.vue'
 // The league's three tabs (Sprint 15 W1), after the draft MobileLeague: the table (with "played" and
 // "rests" when the count is odd), the calendar in the device's own time, and the cup's bracket.
 import { intlLocale } from '../../lib/i18n'
+import { screenSrc } from '../../lib/screens'
 import { computed, onMounted, ref, watch } from 'vue'
 import ClubSquadDialog from '../../components/ClubSquadDialog.vue'
 import { api, asApiError } from '../../api/client'
@@ -57,6 +58,13 @@ async function openHonours() {
   }
 }
 const MEDALS = ['', 'الأول', 'الثاني', 'الثالث']
+// [Sprint 87 F3] The seasons come newest first: the last finished one's league champion, for the painted trophy.
+const trophyPic = screenSrc('trophy')
+const crowned = computed(() => {
+  const s = honours.value?.seasons.find((v) => v.status === 'finished')
+  const title = s?.titles.find((v) => v.competition === 'league' && v.position === 1)
+  return s && title ? { season: s.number, title } : null
+})
 const table = ref<Row[]>([])
 const fixtures = ref<Fixture[]>([])
 const stages = ref<Stage[]>([])
@@ -216,6 +224,21 @@ const zone = Intl.DateTimeFormat().resolvedOptions().timeZone
 
     <template v-else-if="tab === 'honours'">
       <p v-if="!honours" class="text-text-muted">{{ $t('جارٍ التحميل...') }}</p>
+      <!-- [Sprint 87 F3] The last finished season's champion, crowned on the painted trophy where painted. -->
+      <section
+        v-if="crowned && trophyPic"
+        class="relative flex min-h-40 flex-col items-start justify-end gap-2 overflow-hidden rounded-lg p-4"
+        :aria-label="$t('بطل الدوري')"
+      >
+        <img :src="trophyPic" alt="" aria-hidden="true" class="absolute inset-0 size-full object-cover" loading="lazy" decoding="async" />
+        <span class="absolute inset-0 bg-gradient-to-t from-bg-deep via-bg-deep/50 to-transparent" aria-hidden="true" />
+        <UiChip tone="gold" class="relative">{{ $t('بطل الدوري') }} · {{ $t('الموسم {v0}', { v0: crowned.season }) }}</UiChip>
+        <span class="relative flex items-center gap-2">
+          <ClubCrest :url="crowned.title.club.crest_url" :code="crowned.title.club.name.slice(0, 3)" :size="32" />
+          <b class="font-display text-xl font-extrabold">{{ $nm(crowned.title.club.name) }}</b>
+        </span>
+        <span class="relative text-sm text-text-soft">{{ crowned.title.coach?.name ?? $t('الحاسوب') }}</span>
+      </section>
       <div v-for="s in honours?.seasons ?? []" :key="s.number" class="flex flex-col gap-2 rounded-lg bg-surface-sunk p-3">
         <h3 class="font-display text-lg font-extrabold">
           {{ $t('الموسم {v0}', { v0: s.number }) }} <UiChip v-if="s.status !== 'finished'" tone="neutral">{{ $t('يجري الآن') }}</UiChip>

@@ -6,6 +6,7 @@ import { onBeforeUnmount, onMounted, ref } from 'vue'
 import { setLight, setRain, setRich, setSmooth } from '../../match/feed/kit'
 import { AERIALS, backdropFor, setBackdrop } from '../../match/feed/paint'
 import { goalFrame, stage } from '../../match/feed/stage'
+import { screenSrc } from '../../lib/screens'
 
 const STAGES = [
   { light: 'night', rain: false, name: 'ليل' },
@@ -20,6 +21,8 @@ const AIR = ['night', 'night-rain', 'dusk', 'dusk-rain', 'day', 'day-rain'].map(
   k,
   src: AERIALS[k] ? `/sim/aerial/${k}.webp` : null,
 }))
+// [Sprint 87 F5] The painted screens outside the match (loading, the three results, the visitor's front, the trophy).
+const SCREEN_LIST = (['loading', 'win', 'loss', 'draw', 'landing', 'trophy'] as const).map((k) => ({ k, src: screenSrc(k) }))
 const hosts: HTMLElement[] = []
 const files = ref<(string | null)[]>([])
 
@@ -59,6 +62,17 @@ onBeforeUnmount(() => {
     <h3 class="text-title font-bold">{{ $t('الملعب من الأعلى') }}</h3>
     <ul class="art-stage-grid">
       <li v-for="a in AIR" :key="a.k" class="art-stage">
+        <div class="art-stage-pic">
+          <img v-if="a.src" :src="a.src" alt="" class="art-stage-img" loading="lazy" />
+        </div>
+        <span class="text-caption"
+          ><bdi dir="ltr">{{ a.k }}</bdi> · {{ a.src ? '' : $t('لم تُرسم بعد') }}</span
+        >
+      </li>
+    </ul>
+    <h3 class="text-title font-bold">{{ $t('الشاشات خارج المباراة') }}</h3>
+    <ul class="art-stage-grid">
+      <li v-for="a in SCREEN_LIST" :key="a.k" class="art-stage">
         <div class="art-stage-pic">
           <img v-if="a.src" :src="a.src" alt="" class="art-stage-img" loading="lazy" />
         </div>

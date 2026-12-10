@@ -43,6 +43,10 @@
         <img :src="aerialPics.clear" alt="" @load="aerialSeen = true" />
         <img v-if="aerialPics.rain" class="rain" :src="aerialPics.rain" alt="" />
       </div>
+      <!-- [Sprint 87 F2] At full time: the painted result for the coach (win, loss or draw), once it has loaded. -->
+      <div v-if="finalPic" class="aerial still" :class="{ on: finalSeen }" aria-hidden="true">
+        <img :src="finalPic" alt="" @load="finalSeen = true" />
+      </div>
       <span class="bug" dir="ltr">GLM TV</span>
       <span class="onair"><i />{{ $t('مباشر') }}</span>
       <span class="strap"
@@ -172,6 +176,7 @@ import { theme } from '../../lib/theme'
 import { ICON, SCENES, crest, esc, setKits, setLight, setRain, setRich, setSmooth } from './art'
 import type { Kit, Scene, Side } from './kit'
 import { noteFrame, smooth, tier } from '../perf'
+import { screenSrc } from '../../lib/screens'
 import { aerialFor, backdropFor, loadMoment, momentFor, momentReady, netcamFor, setBackdrop } from './paint'
 import { panel } from './clips/panel'
 import { SCENE_TIME } from './timing'
@@ -212,6 +217,8 @@ const props = defineProps<{
   scene3d?: boolean
   /** [Sprint 86 E2] Before kick-off or at half-time: the stadium from above in the studio's place. */
   aerial?: boolean
+  /** [Sprint 87 F2] At full time, the coach's result (none for a spectator): its painted picture in the studio's place. */
+  final?: 'win' | 'loss' | 'draw' | null
 }>()
 const emit = defineEmits<{
   cue: [name: string]
@@ -748,6 +755,9 @@ const lightOf = () => (theme.value === 'light' ? 'day' : 'night')
 // [Sprint 86 E2] The aerial pictures (loaded only once a match shows them), shown once the clear one has loaded.
 const aerialSeen = ref(false)
 const aerialPics = computed(() => (props.aerial || aerialSeen.value ? aerialFor(lightOf(), rainy(), tier.value) : null))
+// [Sprint 87 F2] The full-time picture (loaded only at full time).
+const finalSeen = ref(false)
+const finalPic = computed(() => screenSrc(props.final, tier.value))
 watch(theme, () => {
   setLight(lightOf())
   studio.build()
