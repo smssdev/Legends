@@ -254,16 +254,18 @@ class LiveMatch extends Notifier<LiveMatchState> {
       // A minute with a scene waits for it (not the minutes already played when the page opened); the rest is told
       // in its turn.
       final story = _synced ? _story(t, st.teams) : null;
-      if (story?.scene != null) {
+      // A scene this app does not know (a newer server's) is told without its drawing.
+      if (story?.scene != null && story!.length > 0) {
         plays++;
         this.plays.add(
           BroadcastPlay.of(
             t.tick,
-            story!,
+            story,
             total: (t.moment?.ms ?? _view.tickMs) / 1000,
             moods: t.moods,
             tier: Tier.high,
             seed: _view.seed ?? 1,
+            tense: t.moment?.tense ?? false,
           ),
         );
         _untold.add((t, false));

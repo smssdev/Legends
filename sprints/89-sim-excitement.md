@@ -22,6 +22,7 @@
 | E2 | لقطة جديدة للهجمة الخطيرة التي تنتهي قبل التسديد (`raid`) | Claude | `MomentClock::raid`، `MomentStory`، `clips/raid.ts`، `timing.ts`، `MinutePlan.cs` |
 | E3 | إعادة بطيئة للفرص الكبيرة، والجمهور بعدها، ولقطتان بعد الحدث على الأجهزة المتوسطة | Claude | `director.ts` (`replayable`)، `plan.ts`، `MinutePlan.cs` |
 | E4 | التوتر في آخر 10 دقائق لمباراة الفارق فيها هدف أو أقل | Claude | `MomentClock::tense`، `MomentStory` (`tense`)، `director.ts`، `MatchFeed.vue` |
+| E6 | التطبيق بإذن صاحب المشروع (2026-12-10، «المس وخذ كامل الصلاحيات»): مشهد الهجمة الخطيرة ومخرج الفرص الكبيرة والتوتر، وأي مشهد لا يعرفه التطبيق لا يوقفه | Claude | `app/lib/features/match/feed/` (`story.dart` و`director.dart` و`clips.dart` و`broadcast.dart` و`story_words.dart`)، `match_event.dart`، `live_controller.dart`، `models.g.dart`، `test/feed_test.dart` |
 | E5 | صوت الإثارة: نبض القلب في التوتر، وارتفاع الجمهور مع الهجمة، و«أوووه» عند قطعها | Claude | `sound.ts`، `cues.ts`، `useMatchAudio.ts`، `useMatchPlayer.ts` |
 
 **تعريف الانتهاء:**
@@ -65,6 +66,14 @@
 - `swell()`: الجمهور يرتفع مع الهجمة والتسديدة.
 - `gasp()`: «أوووه» الملعب عند التصدي وعند قطع الهجمة.
 
+**E6 (التطبيق):**
+- مشهد `raid` بطوله 4.4 ثانية، وتُرسم بلقطة الهجمة المشتركة التي يُصد فيها الكرة في اللحظة الأخيرة (2.6).
+- كلماته بالإنجليزية في `story_words.dart`.
+- المخرج كمخرج الموقع: الجمهور بعد التصدي الكبير، ولقطتان على الأجهزة المتوسطة، والمدربان في التوتر.
+- `Moment.tense` من الحقل الجديد في `LiveMoment`.
+- **أي مشهد يرسله خادم أحدث ولا يعرفه التطبيق يُروى بلا رسم** بدل أن يتعثر (`length` صفر، و`live_controller` لا يضعه في البث).
+- `feed_test.dart` يثبت ذلك.
+
 **كيف يُجرَّب:**
 - من `/sim` مباراة جديدة ضد الكمبيوتر. تظهر الهجمات الخطيرة والفرص الصغيرة لقطات.
 - التصدي الكبير له إعادة بطيئة.
@@ -84,7 +93,7 @@
 
 **ما بقي:**
 - **Unity:** النقل مكتوب في `MinutePlan.cs` و`ShotList.cs` و`MatchFeed.cs` و`MatchScene.cs` و`DirectorTests.cs`، ولم يُبنَ هنا (لا Unity في الجلسة السحابية)، فيُشغَّل `build.ps1 test` على جهاز سليمان. ولقطة `raid` في Unity ترسم إطارات الخادم بكاميرا البث كأي لقطة.
-- **التطبيق (Flutter، موقوف بقرار صاحب المشروع):** `story.dart` يقرأ `sceneTime[scene]!`، فمشهد `raid` يحتاج سطره هناك قبل أي بناء جديد للتطبيق. وقرار ذلك في `README.md` القسم 11.
+- **التطبيق:** لا Flutter ولا Dart في الجلسة السحابية، فيُشغَّل على جهاز سليمان من `app/`: `dart run tool/api.dart` (يجب ألا يغيّر `models.g.dart` المكتوب على شكل المولِّد)، ثم `flutter analyze` و`flutter test`. ونسخة `app/spec/tokens.json` متأخرة عن الموقع منذ Sprint 81، ويفشل لها `SharedSpecCopiesTest`. وتصحيحها يغيّر ألوان التطبيق، فينتظر توليد `tokens.g.dart` على الجهاز نفسه.
 - اختبارات المتصفح (`npm run e2e`) تحتاج الخادم كاملاً، فلم تُشغَّل هنا.
 
 ## ملاحظات وتعديلات بالتوازي

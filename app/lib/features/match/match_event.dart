@@ -95,15 +95,16 @@ class LiveTick {
 }
 
 /// [Sprint 44 A1] The server's moment for a minute: its kind, its length on the broadcast, a brief one (only its card),
-/// how a card or a foul is told (drama), and why VAR ruled a goal out.
+/// how a card or a foul is told (drama), why VAR ruled a goal out, and [Sprint 89 E4] the last minutes' tension.
 class Moment {
-  const Moment({required this.kind, required this.ms, this.brief = false, this.drama, this.varReason});
+  const Moment({required this.kind, required this.ms, this.brief = false, this.tense = false, this.drama, this.varReason});
 
-  factory Moment.of(api.LiveMoment m) => Moment(kind: m.kind, ms: m.ms, brief: m.brief ?? false, drama: m.drama, varReason: m.var_);
+  factory Moment.of(api.LiveMoment m) =>
+      Moment(kind: m.kind, ms: m.ms, brief: m.brief ?? false, tense: m.tense ?? false, drama: m.drama, varReason: m.var_);
 
   final String kind;
   final int ms;
-  final bool brief;
+  final bool brief, tense;
   final String? drama, varReason;
 }
 

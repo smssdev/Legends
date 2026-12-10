@@ -183,6 +183,8 @@ final Map<String, void Function(_Scene)> _scenes = {
   'whistle': _whistle,
   'board': _board,
   'slip': _slip,
+  // ---- [Sprint 89 E2] A dangerous attack stopped before its shot: the move, and the last-ditch block at 2.6 s.
+  'raid': (s) => _attack(s, outcome: 'blocked', shotAt: 2.3),
   // ---- The director's cutaways.
   'crowd': _crowd,
   'coachReact': _coachReact,

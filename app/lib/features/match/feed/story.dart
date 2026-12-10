@@ -32,6 +32,8 @@ const sceneTime = <String, (double, double)>{
   'rant': (3.6, 0.6),
   'slip': (3.6, 1.0),
   'meltdown': (2.8, 0.3),
+  // [Sprint 89 E2] A dangerous attack stopped before its shot: the tackle, the cut-out or the hoof at 2.6 s.
+  'raid': (4.4, 2.6),
 };
 
 /// A player as the broadcast names him: his name (always in English, decision 2026-11-01), his shirt number, his side.
@@ -61,8 +63,9 @@ class FeedStory {
   final ({String head, String who, String sub})? pre;
   final bool goal;
 
-  double get length => scene == null ? 0 : sceneTime[scene]!.$1;
-  double get keyAt => scene == null ? 0 : sceneTime[scene]!.$2;
+  // A scene a newer server sends that this app does not know yet plays as nothing (the minute is still told).
+  double get length => scene == null ? 0 : sceneTime[scene]?.$1 ?? 0;
+  double get keyAt => scene == null ? 0 : sceneTime[scene]?.$2 ?? 0;
 }
 
 /// A text of the server's story (App\Simulator\MomentStory, StoryText in openapi.yaml), written for this screen: a
