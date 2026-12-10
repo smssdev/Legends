@@ -8,6 +8,7 @@ export const SCREENS: Partial<Record<Screen, readonly [number, number]>> = {
   win: [663, 370],
   loss: [663, 370],
   draw: [663, 369],
+  trophy: [800, 450],
 }
 
 /** A painted screen's file, null where not painted, and none on the weak tier (it keeps today's look). */
