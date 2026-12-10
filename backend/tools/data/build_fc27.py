@@ -210,7 +210,7 @@ def main():
     for name, head, keep in (('ea_fc27_outfield.csv', OUTFIELD, lambda r: r['position'] != 'GK'),
                              ('ea_fc27_goalkeepers.csv', KEEPERS, lambda r: r['position'] == 'GK')):
         with open(os.path.join(OUT, name), 'w', newline='', encoding='utf-8') as f:
-            w = csv.DictWriter(f, fieldnames=head, extrasaction='ignore')
+            w = csv.DictWriter(f, fieldnames=head, extrasaction='ignore', lineterminator='\n')
             w.writeheader()
             w.writerows(r for r in players if keep(r))
 
