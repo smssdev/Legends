@@ -82,4 +82,55 @@ class DataImportTest extends TestCase
         array_map('unlink', glob("$dir/*"));
         rmdir($dir);
     }
+
+    /**
+     * [data 2027] A new data version is a new set of rows beside the old one (running leagues keep theirs), and a club
+     * the old version had keeps the look the admin gave it in the data editor.
+     */
+    public function test_a_new_version_sits_beside_the_old_and_keeps_the_admins_kit(): void
+    {
+        $fixtures = base_path('tests/Fixtures/ea-fc26');
+        $this->artisan('data:import', ['--path' => $fixtures, '--data-version' => '2026'])->assertSuccessful();
+        MasterClub::where('name', 'Liverpool')->update(['kit_pattern' => 'stripes', 'away_color' => '#123456', 'color_primary' => '#AA0000']);
+
+        $this->artisan('data:import', ['--path' => $fixtures, '--data-version' => '2027', '--add' => true])->assertSuccessful();
+
+        $this->assertSame(['2026', '2027'], MasterClub::orderBy('data_version')->pluck('data_version')->all());
+        $new = MasterClub::where('data_version', '2027')->sole();
+        $this->assertSame(['stripes', '#123456', '#AA0000'], [$new->kit_pattern, $new->away_color, $new->color_primary]);
+        $this->assertSame(22, $new->players()->count());
+        $this->assertSame(44, MasterPlayer::count());
+    }
+
+    /** [data 2027] Each version reads its own folder: 2027 the EA FC 27 files built by tools/data/build_fc27.py. */
+    public function test_the_2027_files_are_complete_squads_in_the_leagues_the_game_knows(): void
+    {
+        $known = array_column(array_map('str_getcsv', array_slice(file(base_path('data/names/leagues.csv'), FILE_IGNORE_NEW_LINES), 1)), 0);
+        $squads = [];
+        foreach (['ea_fc27_outfield.csv', 'ea_fc27_goalkeepers.csv'] as $f) {
+            $h = fopen(base_path("data/ea-fc27/$f"), 'r');
+            $head = fgetcsv($h, escape: '');
+            while (($row = fgetcsv($h, escape: '')) !== false) {
+                $r = array_combine($head, $row);
+                $this->assertContains($r['leagueName'], $known, $r['leagueName'].' has no Arabic name in leagues.csv');
+                $squads[$r['team']][] = $r['position'];
+            }
+            fclose($h);
+        }
+        $this->assertGreaterThan(600, count($squads));
+        $this->assertSame('Trabzonspor', $this->clubOf(209331));   // Salah, after the summer of 2026
+    }
+
+    private function clubOf(int $id): ?string
+    {
+        $h = fopen(base_path('data/ea-fc27/ea_fc27_outfield.csv'), 'r');
+        $head = fgetcsv($h, escape: '');
+        while (($row = fgetcsv($h, escape: '')) !== false) {
+            if ((int) $row[0] === $id) {
+                return array_combine($head, $row)['team'];
+            }
+        }
+
+        return null;
+    }
 }

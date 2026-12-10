@@ -53,6 +53,7 @@ export const ATLAS: Record<string, LeaguePlace> = {
   'Iraq Stars League': P('iq', 'العراق', 'Iraq', 'arab'),
   LPF: P('ar', 'الأرجنتين', 'Argentina', 'americas'),
   MLS: P('us', 'أمريكا', 'USA', 'americas'),
+  'Liga BBVA MX': P('mx', 'المكسيك', 'Mexico', 'americas'),
   'K League 1': P('kr', 'كوريا الجنوبية', 'South Korea', 'asia'),
   CSL: P('cn', 'الصين', 'China', 'asia'),
   'A-League': P('au', 'أستراليا', 'Australia', 'asia'),

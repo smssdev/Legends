@@ -274,9 +274,12 @@ def ea_clubs():
     """The club names in the EA files: an Arab club with the same name (Qatar's Al Ahli, Egypt's Al Ittihad) takes its
     article's fuller name, or data:import would merge the two squads into one club."""
     names = set()
-    for f in ('ea_fc26_outfield.csv', 'ea_fc26_goalkeepers.csv'):
-        with open(os.path.join(ROOT, 'data', 'ea-fc26', f), encoding='utf-8') as h:
-            names.update(r['team'] for r in csv.DictReader(h))
+    for v in ('26', '27'):   # every data version the game may import beside the Arab file
+        for f in (f'ea_fc{v}_outfield.csv', f'ea_fc{v}_goalkeepers.csv'):
+            path = os.path.join(ROOT, 'data', f'ea-fc{v}', f)
+            if os.path.exists(path):
+                with open(path, encoding='utf-8') as h:
+                    names.update(r['team'] for r in csv.DictReader(h))
     return names
 
 
