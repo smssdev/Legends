@@ -6,6 +6,7 @@ import {
   WORLD,
   backdrop,
   backdropFor,
+  studioFor,
   loadMoment,
   momentFor,
   momentOf,
@@ -89,5 +90,19 @@ describe('paint', () => {
     expect([calls, momentReady('/sim/moments/M01a.webp')]).toEqual([1, true])
     await loadMoment('/sim/moments/M03a.webp', () => Promise.reject(new Error('404')))
     expect(momentReady('/sim/moments/M03a.webp')).toBe(false)
+  })
+
+  it('the studio: none on the weak tier, loaded once, then the picture', async () => {
+    let calls = 0,
+      done = 0
+    const finish: (() => void)[] = []
+    const slow = () => (calls++, new Promise<void>((r) => finish.push(r)))
+    expect(studioFor('low', () => done++, slow)).toBeNull()
+    expect(studioFor('high', () => done++, slow)).toBeNull()
+    expect(studioFor('high', () => done++, slow)).toBeNull()
+    finish.forEach((f) => f())
+    await new Promise((r) => setTimeout(r))
+    expect([calls, done]).toEqual([7, 1])
+    expect(studioFor('mid', () => done++, slow)).toEqual({ src: '/sim/studio/studio.webp', crew: true })
   })
 })

@@ -8,6 +8,7 @@ import UiCard from '../../components/ui/UiCard.vue'
 import UiDialog from '../../components/ui/UiDialog.vue'
 import ArtStages from './ArtStages.vue'
 import ArtMoments from './ArtMoments.vue'
+import ArtStudio from './ArtStudio.vue'
 import { t } from '../../lib/i18n'
 
 const LOOKS = [
@@ -46,6 +47,7 @@ const count = computed(() => LOOKS.length * MOODS.length)
     </div>
     <ArtStages />
     <ArtMoments />
+    <ArtStudio />
     <section v-for="l in LOOKS" :key="l.id" class="art-look" :aria-label="$t(l.name)">
       <h3 class="text-title font-bold">
         {{ $t(l.name) }} <small class="font-numbers text-text-muted" dir="ltr">{{ l.id.toUpperCase() }}</small>
