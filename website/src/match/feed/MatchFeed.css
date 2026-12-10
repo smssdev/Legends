@@ -11,7 +11,16 @@
   font-family: 'Tajawal', system-ui, sans-serif;
   container-type: size;
   background: #050d1f;
+  /* [Sprint 89 V1] The broadcast's one frame, the studio's and every scene's: its own shape (640 × 340), as large as the
+     screen allows under the scoreboard with room for the commentator's bar at the foot. It was a strip as wide as the
+     screen and 40 % of its height, so the picture was cropped (the commentators' faces cut at the mouth, the LED clock
+     at the top) and every scene opened in a box of its own over it. */
+  --sbh: clamp(84px, 16cqw, 106px);
+  --fw: min(calc(100cqw - 20px), calc((100cqh - var(--sbh) - 10px) * 640 / 340));
+  --fh: calc(var(--fw) * 340 / 640);
+  --fx: calc(50% - var(--fw) / 2);
 }
+
 .atmo {
   position: absolute;
   inset: 0;
@@ -212,10 +221,10 @@
 .clockface {
   position: absolute;
   z-index: 1;
-  top: clamp(84px, 16cqw, 106px);
-  left: 10px;
-  right: 10px;
-  height: min(40cqh, 62cqw);
+  top: var(--sbh);
+  left: var(--fx);
+  width: var(--fw);
+  height: var(--fh);
   border-radius: 14px;
   overflow: hidden;
   background: #040b1c;
@@ -407,7 +416,7 @@
 }
 .tl {
   position: absolute;
-  top: calc(clamp(84px, 16cqw, 106px) + min(40cqh, 62cqw) + 6px);
+  top: calc(var(--sbh) + var(--fh) + 6px);
   bottom: 70px;
   left: 0;
   right: 0;
@@ -535,6 +544,29 @@
   border-radius: 8px;
   padding: 0 8px;
 }
+/* [Sprint 89 V1] A wide screen: the timeline is a column beside the frame (one card a row, as on a phone). */
+@container (min-width: 760px) and (min-aspect-ratio: 17 / 10) {
+  .tl {
+    top: var(--sbh);
+    left: 10px;
+    right: calc(var(--fw) + 20px);
+  }
+  .spine {
+    left: auto;
+    right: 36px;
+  }
+  .row,
+  .row.away {
+    grid-template-columns: 52px 1fr;
+  }
+  .row .node {
+    grid-column: 1;
+  }
+  .row .card,
+  .row.away .card {
+    grid-column: 2;
+  }
+}
 /* Phones: one column of full-width cards, minute first. */
 @container (max-width: 560px) {
   .spine {
@@ -575,12 +607,17 @@
   content: '';
   position: absolute;
   inset: 0;
+  /* [Sprint 89 V1] The score stays lit over a scene, as on TV. */
+  top: var(--sbh);
   background: rgba(3, 8, 20, 0.55);
 }
 .mbox {
-  position: relative;
-  width: min(94cqw, 780px, calc((100cqh - 30px) * 1.5));
-  border-radius: 20px;
+  /* [Sprint 89 V1] The scene plays in the studio's frame, the same place and size, as a TV cuts to the pictures. */
+  position: absolute;
+  top: var(--sbh);
+  left: var(--fx);
+  width: var(--fw);
+  border-radius: 14px;
   overflow: hidden;
   background: #040b1c;
   border: 1px solid rgba(245, 184, 46, 0.28);
@@ -590,6 +627,14 @@
 }
 .moment.on .mbox {
   transform: none;
+}
+/* A wide screen (more than the frame and a column beside it): the frame on the scoreboard's home side, the timeline in
+   the room beside it. (After their own rules, so it wins. A container query styles the container's children, not the container: hence the two rules.) */
+@container (min-width: 760px) and (min-aspect-ratio: 17 / 10) {
+  .clockface,
+  .mbox {
+    left: calc(100% - var(--fw) - 10px);
+  }
 }
 /* The scene is walled off from the page [X30]: its every frame lays out and paints only itself, on its own layer. */
 .stage {
@@ -624,6 +669,16 @@
     transform: translate(3px, -1px);
   }
 }
+.mbox .lower {
+  /* [Sprint 89 V1] The caption over the foot of the picture, inside the frame, sized from the frame (a fifth of it at
+     most) so a phone's smaller picture keeps its players in view. */
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  gap: calc(var(--fh) * 0.04);
+  padding: calc(var(--fh) * 0.022) calc(var(--fh) * 0.045);
+  background: linear-gradient(90deg, color-mix(in srgb, var(--c) 55%, #071733e6), #071733d9 55%);
+}
 .lower {
   display: flex;
   align-items: center;
@@ -653,6 +708,19 @@
 .lower .who span {
   color: #c9d2e1;
   font-size: 12px;
+}
+.mbox .lower .ev {
+  font-size: max(14px, calc(var(--fh) * 0.075));
+  white-space: nowrap;
+}
+.mbox .lower .who b {
+  font-size: max(13px, calc(var(--fh) * 0.05));
+}
+.mbox .lower .who span {
+  font-size: 12px;
+}
+.mbox .lower .min {
+  font-size: max(14px, calc(var(--fh) * 0.06));
 }
 .lower .min {
   margin-inline-start: auto;
@@ -747,7 +815,8 @@
   inset: 0;
   z-index: 12;
   display: grid;
-  align-content: center;
+  /* [Sprint 89 V2] safe: taller than the screen, it starts at the top and scrolls (centred, its top was cut off). */
+  align-content: safe center;
   justify-items: center;
   gap: 16px;
   padding: 16px;
@@ -882,6 +951,48 @@
 .key span span {
   color: #93a3bf;
   font-size: 12px;
+}
+/* [Sprint 89 V2] The smallest phone on its side: the two key players give way, the rest fits. */
+@container (max-height: 340px) {
+  .keys {
+    display: none;
+  }
+}
+/* [Sprint 89 V2] A phone on its side (a short screen): the line-up before kick-off fits it whole. */
+@container (max-height: 520px) {
+  .preview {
+    gap: 8px;
+    padding: 8px 16px;
+  }
+  .team .crest {
+    width: clamp(36px, 11cqh, 56px);
+  }
+  .team b {
+    font-size: 17px;
+  }
+  .vs {
+    font-size: 34px;
+  }
+  .stats {
+    gap: 4px;
+    padding: 6px 14px;
+  }
+  .st {
+    row-gap: 2px;
+    font-size: 16px;
+  }
+  .team {
+    gap: 2px;
+  }
+  .go {
+    min-height: 44px;
+  }
+  .key {
+    padding: 4px 10px;
+  }
+  .key .no {
+    font-size: 22px;
+  }
 }
 .go {
   min-height: 50px;
@@ -1160,6 +1271,9 @@
   padding: 0 10px 74px;
 }
 .mc.s3d .mbox {
+  position: relative;
+  top: auto;
+  left: auto;
   width: auto;
   overflow: visible;
   background: transparent;
@@ -1168,6 +1282,7 @@
   transform: none;
 }
 .mc.s3d .lower {
+  position: relative;
   border-radius: 12px;
 }
 .mc.s3d .replay {
