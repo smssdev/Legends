@@ -35,7 +35,7 @@ namespace Legends.Shots
         /// <summary>The scenes whose key moment is a strike at goal or a decision worth a close shot.</summary>
         static readonly HashSet<string> Struck = new HashSet<string>
         {
-            "goal", "save", "miss", "blocked", "penalty", "freekick", "var", "clearance", "card", "offside", "foul",
+            "goal", "save", "miss", "blocked", "penalty", "freekick", "var", "clearance", "card", "offside", "foul", "raid",
         };
 
         /// <summary>How long before the key moment the close shot comes in, and how long after it stays (s).</summary>

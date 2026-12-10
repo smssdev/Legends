@@ -34,4 +34,6 @@ export const SCENE_TIME: Record<string, [number, number]> = {
   rant: [3.6, 0.6],
   slip: [3.6, 1.0],
   meltdown: [2.8, 0.3],
+  // [Sprint 89 E2] A dangerous attack stopped before its shot: the run, and the tackle, the cut-out or the hoof at 2.6 s.
+  raid: [4.4, 2.6],
 }

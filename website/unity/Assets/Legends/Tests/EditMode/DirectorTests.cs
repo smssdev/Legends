@@ -60,7 +60,8 @@ namespace Legends.Tests
                 };
                 int tickNo = (int)MiniJson.Int(tick, "tick");
                 var moods = Strings(tick.TryGetValue("moods", out var md) ? md : null);
-                var plan = MinutePlan.Of(story, tickNo, moods, (int)MiniJson.Int(tick, "ms", 3000), ctx);
+                bool tense = tick.TryGetValue("tense", out var tn) && tn is bool tb && tb;    // [Sprint 89 E4]
+                var plan = MinutePlan.Of(story, tickNo, moods, (int)MiniJson.Int(tick, "ms", 3000), ctx, tense);
 
                 var want = MiniJson.Obj(c, "plan");
                 Assert.AreEqual(D(want["total"]), plan.Total, 1e-9, at + " total");

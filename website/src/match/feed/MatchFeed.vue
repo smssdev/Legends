@@ -423,8 +423,9 @@ function play(tick: Tick, startAt: number | null = null) {
   mom.value = Math.max(15, Math.min(85, 50 + (tick.danger ?? 0) * 7))
   cur.value = s
   revealed.value = !s.pre
-  // The stadium holds its breath before a penalty or a free kick on the edge of the box.
-  tense.value = s.scene === 'penalty' || s.scene === 'freekick'
+  // The stadium holds its breath before a penalty or a free kick on the edge of the box, and [Sprint 89 E4] through the
+  // last ten minutes of a close match (the server's tense).
+  tense.value = s.scene === 'penalty' || s.scene === 'freekick' || !!tick.moment?.tense
   party.value = null
   t = startAt === null ? 0 : Math.max(0, (performance.now() - startAt) / 1000)
   let made: Scene | null = null
@@ -619,7 +620,7 @@ function step(now: number) {
   if (t >= keyT)
     fire('key', () => {
       revealed.value = true
-      tense.value = false
+      tense.value = !!p.tick.moment?.tense
     })
   if (s.goal && t >= keyT)
     fire('goal', () => {

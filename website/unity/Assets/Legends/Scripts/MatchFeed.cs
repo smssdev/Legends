@@ -99,6 +99,8 @@ namespace Legends
         /// <summary>[Sprint 26 U1] How each coach feels after the minute, as the server says (App\Characters\Mood).</summary>
         public string HomeMood = "idle", AwayMood = "idle";
         public bool Finished;
+        /// <summary>[Sprint 89 E4] The last ten minutes of a close match (the moment's tense): the director shows both coaches.</summary>
+        public bool Tense;
         /// <summary>[Sprint 11 W3] How far into the minute the page already is (s): a minute it started before the scene got it.</summary>
         public double Into;
         public readonly List<Frame> Frames = new List<Frame>();
@@ -133,6 +135,7 @@ namespace Legends
             m.HomeMood = MiniJson.Str(moods, "home", "idle");
             m.AwayMood = MiniJson.Str(moods, "away", "idle");
             m.Ms = (int)MiniJson.Int(moment, "ms", tickMs);
+            m.Tense = moment != null && moment.TryGetValue("tense", out var tn) && tn is bool tb && tb;
             if (m.Ms <= 0) m.Ms = tickMs;
             var story = MiniJson.Obj(json, "story");
             if (story != null)

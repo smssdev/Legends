@@ -343,7 +343,7 @@ namespace Legends
                     ["away"] = string.IsNullOrEmpty(Setup.AwayLook) ? null : Setup.AwayLook,
                 };
             var moods = new Dictionary<string, string> { ["home"] = m.HomeMood, ["away"] = m.AwayMood };
-            return Shots.MinutePlan.Of(m.Story, m.Tick, moods, m.Ms, ctx);
+            return Shots.MinutePlan.Of(m.Story, m.Tick, moods, m.Ms, ctx, m.Tense);
         }
 
         /// <summary>The cartoon's three tiers from Unity's quality levels (Assets/Legends/Quality): Low, Medium, High.</summary>
