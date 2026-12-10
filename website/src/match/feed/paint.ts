@@ -87,6 +87,16 @@ export const MOMENTS: Record<string, readonly [number, number]> = {
   M12b: [665, 371],
   M14b: [665, 371],
   M24b: [665, 371],
+  S01n: [667, 373],
+  S01d: [667, 373],
+  S02: [667, 373],
+  N01: [667, 373],
+  G01: [667, 373],
+  G02: [667, 373],
+  G03: [667, 373],
+  G04: [667, 373],
+  G05: [667, 373],
+  G06: [667, 373],
 }
 
 /** What the picture shows (the effects over it follow it). */
@@ -239,6 +249,8 @@ export const AERIALS: Record<string, readonly [number, number]> = {
   'night-rain': [667, 373],
   dusk: [667, 373],
   'dusk-rain': [667, 373],
+  day: [667, 373],
+  'day-rain': [667, 373],
 }
 /** The clear picture of a light and, for a rainy match, its rainy one (null where not painted). */
 export function aerialFor(light: string, rain: boolean, t: Tier, painted = AERIALS) {
