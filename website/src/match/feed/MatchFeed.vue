@@ -283,6 +283,8 @@ watch(
 // The smooth mode for weak phones [X30]: the scenes drawn from now on leave out the costly parts.
 watch(smooth, (v) => setSmooth(v), { immediate: true })
 watch(tier, (v) => setRich(v === 'high'), { immediate: true })
+// [Sprint 85 T2] The painted studio or the drawn one, with the tier.
+watch(tier, () => studio.build())
 watch(
   () => [props.score.home, props.score.away],
   () => {

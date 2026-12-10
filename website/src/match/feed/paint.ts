@@ -145,3 +145,27 @@ export function loadMoment(src: string, load: (src: string) => Promise<void> = d
     .catch(() => {})
 }
 export const momentReady = (src: string) => loaded.has(src)
+
+// ---------------------------------------------------------------- [Sprint 85 T2] the painted studio
+// The studio between the moments, painted: the code still writes the score, the clock and the clubs' colours on its LED
+// wall, and draws the commentators between it and its desk (stage.ts). None on the weak tier.
+export const STUDIO = '/sim/studio/studio.webp'
+let studioLoading = false
+/** The studio's picture and its two commentators' six for a tier, once all are decoded (loading them otherwise, and
+ * calling back when they are). */
+export function studioFor(t: Tier, then: () => void = () => {}, load: (src: string) => Promise<void> = decodeImage) {
+  if (t === 'low') return null
+  if (ready.has(STUDIO)) return { src: STUDIO, crew: true }
+  if (studioLoading) return null
+  studioLoading = true
+  void Promise.all([STUDIO, ...['a', 'b'].flatMap((c) => ['calm', 'hype', 'shock'].map((m) => `/sim/studio/${c}-${m}.webp`))].map(load))
+    .then(() => {
+      ready.add(STUDIO)
+      then()
+    })
+    .catch(() => {})
+    .finally(() => {
+      studioLoading = false
+    })
+  return null
+}

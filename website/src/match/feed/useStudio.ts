@@ -3,10 +3,11 @@
 // from a clip they react to it [Sprint 42 J2]. Drawn at 30 frames a second (20 on a weak phone), not behind a clip.
 import type { Ref } from 'vue'
 import { theme } from '../../lib/theme'
-import { smooth } from '../perf'
+import { smooth, tier } from '../perf'
 import { studio } from './art'
 import { reactionKey } from './cues'
 import type { Kit, Side } from './kit'
+import { studioFor } from './paint'
 import type { Story } from './told'
 
 /** What the studio shows now: the clock, the score (away - home), and whether a clip covers it or the mic is on. */
@@ -43,7 +44,7 @@ export function useStudio(host: Ref<HTMLElement | undefined>, kits: () => Record
   function build() {
     if (!host.value) return
     try {
-      view = studio(kits(), seed(), theme.value === 'light')
+      view = studio(kits(), seed(), theme.value === 'light', studioFor(tier.value, build))
       host.value.replaceChildren(view.svg)
       draw(performance.now(), true)
     } catch (e) {

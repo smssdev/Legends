@@ -3210,6 +3210,7 @@ export const EN: Record<string, string> = {
   'نهار ومطر': 'Day and rain',
   // [Sprint 84] The painted big moments.
   'اللحظات الكبرى': 'The big moments',
+  'الأستوديو': 'The studio',
   'صاحب الأرض': 'Home side',
   'الضيف': 'Away side',
   'لم تُرسم بعد': 'Not painted yet',

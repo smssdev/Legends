@@ -304,6 +304,17 @@ export const REACT_POOLS: Record<string, string[]> = {
 }
 export const REACT_COUNT = Object.keys(REACTIONS).length
 
+/** [Sprint 85 T2] The painted studio (paint.ts): drawn as one picture at (0, -10) 640x360, its desk again over the
+ * commentators (clipped to the desk's top and its monitor). */
+export type StudioPicture = { src: string; crew?: boolean }
+// Where the painted commentators sit: their pictures' centres (the painted chairs) and their tops.
+const STUDIO_SEATS = [190, 450],
+  STUDIO_TOP = 118,
+  STUDIO_MOODS = ['calm', 'hype', 'shock'] as const
+type StudioMood = (typeof STUDIO_MOODS)[number]
+/** A drawn commentator's face as a painted one: on his feet with joy, hands on his head at a shock, else calm. */
+export const studioMood = (m: string): StudioMood => (m === 'joy' ? 'hype' : ['shock', 'sad', 'angry'].includes(m) ? 'shock' : 'calm')
+const STUDIO_DESK = 'M19 244 Q320 202 621 244 L640 340 L0 340 Z M286 214 h68 v28 h-68 Z'
 /** The studio's moment: the clock, the score, the clock frozen, who talks, the goal's hype, the clip just seen. */
 export type StudioState = {
   clock: string
@@ -313,7 +324,7 @@ export type StudioState = {
   hype?: number
   react?: { key: string; seed: number; t0: number } | null
 }
-export function studio(kits: Record<Side, Kit>, seed = 1, day = false) {
+export function studio(kits: Record<Side, Kit>, seed = 1, day = false, painted: StudioPicture | null = null) {
   // [Sprint 42 J2] Each match its studio: the LED wall's colours, the desk's trim and the two commentators (their
   // faces, hair, suits and ties), all from the match's seed. [Sprint 43 C7] By day in the day look.
   const SR = rnd((Number(seed) || 1) * 101 + 17)
@@ -346,19 +357,49 @@ export function studio(kits: Record<Side, Kit>, seed = 1, day = false) {
     <filter id="glow${id}" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
     <filter id="soft${id}"><feGaussianBlur stdDeviation="14"/></filter>
   </defs>
-  <rect width="640" height="340" fill="url(#${id}bg)"/>
+  ${
+    painted
+      ? `<image href="${painted.src}" x="0" y="-10" width="640" height="360" preserveAspectRatio="none"/><rect x="150" y="17" width="12" height="129" fill="${A}" opacity=".85"/><rect x="478" y="17" width="12" height="129" fill="${H}" opacity=".85"/>`
+      : `  <rect width="640" height="340" fill="url(#${id}bg)"/>
   <radialGradient id="${id}la"><stop offset="0" stop-color="${A}" stop-opacity=".35"/><stop offset="1" stop-color="${A}" stop-opacity="0"/></radialGradient><radialGradient id="${id}lh"><stop offset="0" stop-color="${H}" stop-opacity=".35"/><stop offset="1" stop-color="${H}" stop-opacity="0"/></radialGradient>
   <circle cx="80" cy="60" r="130" fill="url(#${id}la)"/><circle cx="560" cy="60" r="130" fill="url(#${id}lh)"/>
   ${Array.from({ length: 9 }, (_, i) => `<rect x="${i * 72 - 4}" y="0" width="2" height="250" fill="rgba(255,255,255,.05)"/>`).join('')}
   <rect x="150" y="18" width="340" height="132" rx="10" fill="url(#${id}led)" stroke="url(#gold${id})" stroke-width="3"/>
   <g data-ledgrid="1" opacity=".18">${Array.from({ length: 22 }, (_, i) => `<rect x="${158 + i * 15}" y="26" width="1" height="116" fill="#7FB4FF"/>`).join('')}</g>
-  <rect x="150" y="18" width="12" height="132" fill="${A}" opacity=".9"/><rect x="478" y="18" width="12" height="132" fill="${H}" opacity=".9"/>
+  <rect x="150" y="18" width="12" height="132" fill="${A}" opacity=".9"/><rect x="478" y="18" width="12" height="132" fill="${H}" opacity=".9"/>`
+  }
   <text x="320" y="44" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-weight="800" font-size="15" letter-spacing="4" fill="#FFD36B">GLM · LIVE</text>
   <text data-score="1" x="320" y="88" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-weight="800" font-size="40" fill="#fff"></text>
   <text data-clock="1" x="320" y="130" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-weight="800" font-size="34" fill="#FFD36B" stroke="rgba(245,184,46,.35)" stroke-width="4" paint-order="stroke"></text>
-  <ellipse cx="320" cy="250" rx="300" ry="30" fill="${day ? '#6F8FB2' : '#0E2246'}" opacity=".9"/>
+  ${painted ? '' : `<ellipse cx="320" cy="250" rx="300" ry="30" fill="${day ? '#6F8FB2' : '#0E2246'}" opacity=".9"/>`}
   <g data-spot="1" opacity=".0"><path d="M120 0 L180 0 L260 250 L60 250 Z" fill="#FFF6DA" opacity=".07"/><path d="M460 0 L520 0 L580 250 L380 250 Z" fill="#FFF6DA" opacity=".07"/></g>`
   const g = el('g', {}, svg)
+  // [Sprint 85 T3] The painted commentators (one picture per mood, the second one mirrored to face his partner), in
+  // place of the drawn ones, between the wall and the desk.
+  const people = painted?.crew
+    ? [0, 1].map((i) => {
+        const e = el('g', {}, svg)
+        const moods = Object.fromEntries(
+          STUDIO_MOODS.map((m) => [
+            m,
+            el(
+              'image',
+              {
+                href: `/sim/studio/${'ab'[i]}-${m}.webp`,
+                x: -79,
+                y: 0,
+                width: 158,
+                height: 158,
+                display: m === 'calm' ? 'inline' : 'none',
+              },
+              e,
+            ),
+          ]),
+        )
+        return { e, moods, shown: 'calm' }
+      })
+    : null
+  if (people) sa(g, 'display', 'none')
   const suit = (trim: string) => ({ look: 0, shorts: '#1F2937', socks: '#111827', trim })
   const c1 = player(g, crew[0].suit, '', 2.1, { ...suit(crew[0].tie), look: crew[0].look }),
     c2 = player(g, crew[1].suit, '', 2.1, { ...suit(crew[1].tie), look: crew[1].look })
@@ -371,7 +412,10 @@ export function studio(kits: Record<Side, Kit>, seed = 1, day = false) {
   })
   // The desk in front of them: curved, with the channel's mark, two mics and a laptop.
   const desk = el('g', {}, svg)
-  desk.innerHTML = `<path d="M40 236 Q320 206 600 236 L620 340 L20 340 Z" fill="url(#${id}desk)" stroke="url(#gold${id})" stroke-width="3"/>
+  desk.innerHTML = painted
+    ? `<clipPath id="${id}dk"><path d="${STUDIO_DESK}"/></clipPath><image href="${painted.src}" x="0" y="-10" width="640" height="360" preserveAspectRatio="none" clip-path="url(#${id}dk)"/>
+    <text x="320" y="300" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-weight="800" font-size="22" letter-spacing="6" fill="url(#gold${id})">GLM TV</text>`
+    : `<path d="M40 236 Q320 206 600 236 L620 340 L20 340 Z" fill="url(#${id}desk)" stroke="url(#gold${id})" stroke-width="3"/>
     <path d="M70 262 Q320 236 570 262" fill="none" stroke="rgba(127,180,255,.25)" stroke-width="2"/>
     <text x="320" y="262" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-weight="800" font-size="22" letter-spacing="6" fill="url(#gold${id})">GLM TV</text>
     <rect x="290" y="214" width="60" height="22" rx="3" fill="#0A0F1C" stroke="#3A4256"/><rect x="294" y="217" width="52" height="15" fill="#123A7A" opacity=".8"/>
@@ -425,6 +469,26 @@ export function studio(kits: Record<Side, Kit>, seed = 1, day = false) {
         picks = [pool[Math.floor(R() * pool.length)], pool[Math.floor(R() * pool.length)]]
       }
       const rf = react ? (t - react.t0) / 3 : 2
+      if (people) {
+        people.forEach((p, i) => {
+          const r = rf >= 0 && rf < 1 && picks ? (REACTIONS[picks[i]]?.(rf, t, i ? -1 : 1) ?? {}) : null
+          const mood = studioMood(r?.mood ?? (hype > 0 ? 'joy' : 'idle'))
+          if (mood !== p.shown) {
+            sa(p.moods[p.shown], 'display', 'none')
+            sa(p.moods[mood], 'display', 'inline')
+            p.shown = mood
+          }
+          const x = STUDIO_SEATS[i] + Math.sin(t * 1.3 + i * 2) * 1.5,
+            up = mood === 'hype' ? Math.abs(Math.sin(t * 8 + i)) * 6 : st.talk === i + 1 ? Math.abs(Math.sin(t * 7)) * 1.6 : 0
+          sa(p.e, 'transform', `translate(${x.toFixed(1)} ${(STUDIO_TOP - up).toFixed(1)}) scale(${i ? -1 : 1} 1)`)
+          const so = r ? seg(rf, 0.05, 0.15) * (1 - seg(rf, 0.8, 0.95)) : 0
+          syms[i].textContent = r?.sym ?? ''
+          sa(syms[i], 'opacity', r?.sym ? so.toFixed(2) : 0)
+          sa(syms[i], 'x', (x + (i ? 92 : -92)).toFixed(1))
+          sa(syms[i], 'y', (STUDIO_TOP + 62 - so * 6).toFixed(1))
+        })
+        return
+      }
       ;[c1, c2].forEach((c, i) => {
         const [x0, y0] = POS[i]
         if (rf >= 0 && rf < 1 && picks) {
