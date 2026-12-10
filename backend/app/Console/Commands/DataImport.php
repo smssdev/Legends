@@ -12,8 +12,9 @@ use Illuminate\Support\Facades\DB;
 use RuntimeException;
 
 /**
- * Imports the EA FC 26 files into master_clubs and master_players
- * (README.md 2.6, data/ea-fc26/README.md), and the Arab leagues EA does not have (data/arab, X34).
+ * Imports the EA FC files into master_clubs and master_players
+ * (README.md 2.6), and the Arab leagues EA does not have (data/arab, X34). Each data version reads its own folder:
+ * 2026 data/ea-fc26 (EA FC 26), 2027 data/ea-fc27 (EA FC 27 after the summer of 2026, tools/data/build_fc27.py).
  * Re-running the same version replaces it, so the command is safe to repeat on an empty game.
  *
  * With --add it only adds the clubs this version does not have yet, and touches nothing that is there: a running
@@ -23,12 +24,12 @@ use RuntimeException;
 class DataImport extends Command
 {
     protected $signature = 'data:import
-        {--data-version=2026 : Version label stored on every row}
-        {--path= : Folder with the CSV files (default: data/ea-fc26)}
+        {--data-version=2027 : Version label stored on every row (the newest data by default)}
+        {--path= : Folder with the CSV files (default: data/ea-fc<yy> for the version)}
         {--arab= : Folder with the Arab leagues file (default: data/arab)}
         {--add : Only add the clubs that are not there yet, never replace or remove}';
 
-    protected $description = 'Import real clubs and players (with attributes) from the EA FC 26 files';
+    protected $description = 'Import real clubs and players (with attributes) from the EA FC files';
 
     /**
      * South American cup entries are tournaments, not leagues (README). EA's UAE entry is one club; the full UAE Pro
@@ -37,6 +38,8 @@ class DataImport extends Command
     private const SKIPPED_LEAGUES = ['Libertadores', 'Sudamericana', 'United Emirates League'];
 
     private const MIN_SQUAD = 18;
+
+    private const LOOK = ['code', 'color_primary', 'color_secondary', 'kit_pattern', 'away_color', 'away_pattern'];
 
     private const LINES = [
         'GK' => 'gk',
@@ -51,11 +54,14 @@ class DataImport extends Command
     {
         $this->valuation = PlayerValuation::fromConfig();
         $version = (string) $this->option('data-version');
-        $path = $this->option('path') ?: base_path('data/ea-fc26');
+        $path = $this->option('path') ?: base_path('data/ea-fc'.substr($version, -2));
 
         // The Arab file next to the EA files by default; a given --path (the tests' fixtures) reads only what it names.
         $arab = $this->option('arab') ?: ($this->option('path') ? '' : base_path('data/arab'));
-        $files = ["$path/ea_fc26_outfield.csv", "$path/ea_fc26_goalkeepers.csv"];
+        $files = [...glob("$path/*_outfield.csv") ?: [], ...glob("$path/*_goalkeepers.csv") ?: []];
+        if ($files === []) {
+            throw new RuntimeException("No EA files (*_outfield.csv, *_goalkeepers.csv) in $path");
+        }
         if ($arab !== '' && is_file("$arab/arab_players.csv")) {
             $files[] = "$arab/arab_players.csv";
         }
@@ -86,7 +92,12 @@ class DataImport extends Command
             $kept = array_diff_key($kept, $there);
         }
 
-        DB::transaction(function () use ($kept, $version, $add) {
+        // [data 2027] A club the last version had keeps the look the admin gave it in the data editor (code, colours,
+        // kit pattern, away kit): a new season's data changes the squads, not the shirts.
+        $looks = DB::table('master_clubs')->where('data_version', '<', $version)->where('source', '!=', 'nation')
+            ->orderBy('data_version')->get(['name', ...self::LOOK])->keyBy('name');
+
+        DB::transaction(function () use ($kept, $version, $add, $looks) {
             if (! $add) {
                 DB::table('master_clubs')->where('data_version', $version)->delete();
             }
@@ -98,7 +109,7 @@ class DataImport extends Command
                 $best = array_slice($overalls, 0, self::MIN_SQUAD);
                 [$primary, $secondary] = $club['colors'] ?? ClubIdentity::colors($name);
 
-                $clubId = DB::table('master_clubs')->insertGetId([
+                $clubId = DB::table('master_clubs')->insertGetId(array_merge([
                     'data_version' => $version,
                     'name' => $name,
                     'code' => ClubIdentity::code($name),
@@ -108,7 +119,7 @@ class DataImport extends Command
                     'color_secondary' => $secondary,
                     'created_at' => $now,
                     'updated_at' => $now,
-                ]);
+                ], array_filter((array) ($looks[$name] ?? []), fn ($v, $k) => $k !== 'name' && $v !== null, ARRAY_FILTER_USE_BOTH)));
 
                 $players = array_map(fn ($p) => $p + [
                     'data_version' => $version,

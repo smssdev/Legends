@@ -183,6 +183,8 @@ export function useMatchPlayer(d: PlayerDeps) {
       d.replay.replayTick.value = lastGoal
     lastGoal = live.value && t.events.some((e) => e.type === 'goal' && (e.kind ?? 'open') === 'open') ? t : null
     sound.danger(t.danger)
+    // [Sprint 89 E5] The heartbeat of the last ten minutes of a close match (the server's tense).
+    sound.tension(animate && !!t.moment?.tense)
     // The stands sing: after a goal, and now and then in a quiet spell [Sprint 35].
     if (animate && goal) sound.chant(6)
     else if (animate && t.moment?.kind === 'quiet' && t.minute?.[0] % 13 === 7) sound.chant()

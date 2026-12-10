@@ -39,4 +39,21 @@ class MomentStoryTest extends TestCase
     {
         $this->assertArrayNotHasKey('story', MomentStory::attach(['tick' => 3, 'minute' => [3, 0], 'events' => []], 1));
     }
+
+    /** [Sprint 89 E2, E4] A dangerous attack is told as its scene (how it ends by its players), and a tense minute says so. */
+    public function test_a_raid_and_a_tense_minute(): void
+    {
+        $tick = ['tick' => 84, 'minute' => [84, 0], 'score' => ['home' => 1, 'away' => 1], 'voice' => null, 'moment' => ['kind' => 'attack', 'drama' => 'raid', 'tense' => true],
+            'events' => [['type' => 'attack', 'team' => 'away', 'result' => 'cleared', 'counter' => true, 'carrier' => 11, 'receiver' => 12, 'defender' => 4, 'lane' => 'left']]];
+        $story = MomentStory::of($tick, 7);
+        $this->assertSame(['raid', 'away', 'هجمة مرتدة!', true], [$story['scene'], $story['side'], $story['head'], $story['tense']]);
+        $this->assertContains($story['data']['how'], ['clear', 'keeper']);
+        $this->assertSame([true, 'left'], [$story['data']['counter'], $story['data']['lane']]);
+        $lost = MomentStory::of(['events' => [['type' => 'attack', 'team' => 'home', 'result' => 'lost', 'carrier' => 9, 'defender' => 5]], 'moment' => ['kind' => 'attack', 'drama' => 'raid']] + $tick, 7);
+        $this->assertContains($lost['data']['how'], ['tackle', 'intercept']);
+        $this->assertSame('هجمة خطيرة!', $lost['head']);
+        $this->assertArrayNotHasKey('tense', $lost);
+        // Without the drama (a match made before) the attack is a line and no scene, as it was.
+        $this->assertNull(MomentStory::of(['moment' => ['kind' => 'attack']] + $tick, 7)['scene']);
+    }
 }

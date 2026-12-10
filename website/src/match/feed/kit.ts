@@ -45,6 +45,8 @@ export type SceneData = {
   mood?: string
   count?: number
   flares?: boolean
+  // [Sprint 89 E2] A raid from a counter-attack.
+  counter?: boolean
 }
 /** A scene made: its picture, how it moves at time t (seconds), and its own length when it has one. */
 export type Scene = { svg: Svg; update: (t: number) => void; dur?: number }

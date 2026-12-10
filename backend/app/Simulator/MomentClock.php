@@ -9,14 +9,37 @@ namespace App\Simulator;
  */
 class MomentClock
 {
-    /** @param  ?int  $seed  the match's seed (its rain, Sprint 42 F8); null for a check without one */
-    public static function moment(array $events, array $match, int $period = 1, ?int $seed = null): array
+    /**
+     * @param  ?int  $seed  the match's seed (its rain, Sprint 42 F8); null for a check without one
+     * @param  ?array  $at  the minute and the score after it (['minute' => int, 'diff' => home - away]): its tension (E4)
+     */
+    public static function moment(array $events, array $match, int $period = 1, ?int $seed = null, ?array $at = null): array
     {
         $m = self::shot($events, $match, $period, $seed);
         // [Sprint 42 A1] How a card or a foul is told (drama): decided here so every screen and the replay tell it alike.
         $drama = self::drama($m['kind'], $events);
+        // [Sprint 89 E2] A dangerous attack is its own scene only in a match made with its length.
+        if ($drama === 'raid' && ! isset($match['broadcast_ms']['raid'])) {
+            $drama = null;
+        }
+        $m = $drama ? $m + ['drama' => $drama] : $m;
 
-        return $drama ? $m + ['drama' => $drama] : $m;
+        return self::tense($match, $at) ? $m + ['tense' => true] : $m;
+    }
+
+    /** [Sprint 89 E4] What tense() reads of a minute the engine played (its out): the minute and the score after it. */
+    public static function at(array $out): array
+    {
+        return ['minute' => (int) ($out['minute'][0] ?? 0), 'diff' => (int) ($out['score']['home'] ?? 0) - (int) ($out['score']['away'] ?? 0)];
+    }
+
+    /**
+     * [Sprint 89 E4] The last ten minutes (and extra time) of a match still within a goal: the screens tighten (the
+     * stands, the heartbeat, the coaches watching both). Only in a match made with it (its 'raid' length).
+     */
+    public static function tense(array $match, ?array $at): bool
+    {
+        return isset($match['broadcast_ms']['raid'], $at['minute'], $at['diff']) && $at['minute'] >= 80 && abs($at['diff']) <= 1;
     }
 
     /**
@@ -44,11 +67,17 @@ class MomentClock
             // [Sprint 42 F] A small moment told as a gag (a clearance off the line, the offside trap, the coach's
             // megaphone) is a short scene of its own, in a match made with its length.
             $gag = self::drama($kind, $events);
-            if (in_array($gag, ['clearance', 'trap', 'rant'], true) && isset($table[$gag])) {
+            // [Sprint 89 E2] So is a dangerous attack stopped before its shot (raid).
+            if (in_array($gag, ['clearance', 'trap', 'rant', 'raid'], true) && isset($table[$gag])) {
                 return ['kind' => $kind, 'ms' => (int) $table[$gag]];
             }
             // [X94] And the kinds the highlights broadcast always tells as a card (broadcast_brief).
             if (self::brief($kind, $events) || (in_array($kind, $match['broadcast_brief'] ?? [], true) && ! self::scored($events))) {
+                // [Sprint 89 E1] In a match made with the short scenes, a small chance plays its scene, quickly.
+                if (isset($table['short'][$kind])) {
+                    return ['kind' => $kind, 'ms' => (int) $table['short'][$kind], 'short' => true];
+                }
+
                 return ['kind' => $kind, 'ms' => (int) $table['brief'], 'brief' => true];
             }
             $key = in_array($kind, ['free_kick', 'penalty'], true) && self::scored($events) ? $kind.'_goal' : $kind;
@@ -183,8 +212,25 @@ class MomentClock
             'offside' => $n('trap') % 3 === 0 ? 'trap' : null,
             'coach' => self::coachEvent($events) && crc32('rant:'.json_encode(self::coachEvent($events))) % 2 === 0 ? 'rant' : null,
             'slip' => 'slip',
+            'attack' => self::raid($attack) ? 'raid' : null,
             default => null,
         };
+    }
+
+    /**
+     * [Sprint 89 E2] An attack worth its own scene though it ends before a shot: cleared in the box (it reached the
+     * chance), a counter lost on the edge of the box, or one in two attacks lost there. From the events only.
+     */
+    private static function raid(array $attack): bool
+    {
+        $phases = array_column($attack['phases'] ?? [], 'n');
+        $result = $attack['result'] ?? '';
+        if ($result === 'cleared') {
+            return true;
+        }
+
+        return $result === 'lost' && end($phases) === 'progress'
+            && (! empty($attack['counter']) || crc32('raid:'.($attack['carrier'] ?? '').':'.($attack['defender'] ?? '').':'.($attack['lane'] ?? '')) % 2 === 0);
     }
 
     private static function coachEvent(array $events): ?array

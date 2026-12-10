@@ -7776,7 +7776,7 @@ components:
         language with its names switch; the commentator's lines are places in voice.json (its words never travel).
       required: [scene, side, data, head, who, sub, pre, items, lines, bubble, bubble_en, goal, minute]
       properties:
-        scene: { type: string, nullable: true, description: 'The scene to play (goal, save, penalty, freekick, card, foul, miss, blocked, clearance, var, offside, trap, corner, sub, injury, coach, rant, whistle, slip, board), or none' }
+        scene: { type: string, nullable: true, description: 'The scene to play (goal, save, penalty, freekick, card, foul, miss, blocked, clearance, var, offside, trap, corner, sub, injury, coach, rant, whistle, slip, board, and since Sprint 89 raid: a dangerous attack stopped before its shot, data how clear, keeper, tackle or intercept, and counter), or none' }
         side: { type: string, enum: [home, away] }
         data: { type: object, additionalProperties: true, description: 'What the scene draws: shirt numbers, lane, quality, drama, the scene''s own seed v, and so on. tactic and big are StoryText, stats [[StoryText, home, away]], score [home, away]' }
         head: { $ref: '#/components/schemas/StoryText' }
@@ -7789,6 +7789,7 @@ components:
         bubble_en: { $ref: '#/components/schemas/StoryText' }
         goal: { type: boolean }
         minute: { type: string }
+        tense: { type: boolean, description: '[Sprint 89 E4] The last ten minutes of a match within a goal (the moment''s tense): every screen tightens' }
     StoryText:
       description: >-
         [Sprint 57 B2] A text of the story: a string is a key to translate; {p} a player's name by id, {c} a club by
@@ -8257,7 +8258,9 @@ components:
         kind: { type: string }
         ms: { type: integer }
         brief: { type: boolean, description: Only its card }
-        drama: { type: string, nullable: true, description: 'How a card or a foul is told [Sprint 42]' }
+        short: { type: boolean, description: '[Sprint 89 E1] A small chance played as a short scene (matches made since)' }
+        tense: { type: boolean, description: '[Sprint 89 E4] The last ten minutes of a match within a goal (matches made since)' }
+        drama: { type: string, nullable: true, description: 'How a card or a foul is told [Sprint 42], and raid for a dangerous attack [Sprint 89 E2]' }
         var: { type: string, nullable: true, description: 'Why VAR ruled the goal out: offside or foul' }
     LiveSync:
       type: object

@@ -67,15 +67,22 @@ return [
             // [Sprint 42] The owner's (2026-11-03): the clock stops and a cartoon tells the moment, a card, a foul, an
             // injury and a sub too (they were a card and one line since X94). A foul is one in three (MomentClock::foul).
             'quiet' => 1000, 'attack' => 1200, 'brief' => 2600, 'stoppage' => 2600, 'whistle' => 10000, 'coach' => 2600,
-            'sub' => 7000, 'injury' => 8000, 'offside' => 2600, 'corner' => 2600, 'miss' => 8000, 'save' => 8000,
+            // [Sprint 89 E3] A big save or miss is long enough for its slow replay and the crowd (they were 8 s).
+            'sub' => 7000, 'injury' => 8000, 'offside' => 2600, 'corner' => 2600, 'miss' => 12000, 'save' => 12500,
             'goal' => 20000, 'yellow' => 9500, 'red' => 13000, 'foul' => 7500,
             // [Sprint 42 F] The second set's gags, each a short scene (3 to 5 s): a clearance off the line, the offside
             // trap, the coach's megaphone, a slip in the rain.
-            'clearance' => 6000, 'trap' => 5200, 'rant' => 5200, 'slip' => 5200, 'free_kick' => 11000, 'free_kick_goal' => 19000,
+            'clearance' => 10500, 'trap' => 5200, 'rant' => 5200, 'slip' => 5200, 'free_kick' => 11000, 'free_kick_goal' => 19000,
             'penalty' => 15000, 'penalty_goal' => 21000,
             // [Sprint 36 F5] A half's end (whistle, 10 s): its board, then the walk to the tunnel or the handshakes.
             // [Sprint 35 C3] A goal ruled out by VAR: the ball in, the check, no goal, and the coaches.
             'var' => 16000,
+            // [Sprint 89] The owner's (2026-12-10): more scenes, more excitement, whatever the match's length. A dangerous
+            // attack that ends before a shot (cleared in the box, or lost on the edge of it) is a scene of its own (E2);
+            // the small chances that were a card and one line are short scenes (E1); and the last ten minutes of a close
+            // match are tense (E4, MomentClock). A match made before has none of these keys and plays as it did.
+            'raid' => 6000,
+            'short' => ['miss' => 6200, 'save' => 6600, 'free_kick' => 6400, 'corner' => 5800, 'offside' => 5400],
         ],
         // [X94] Told as their card and one line, never a scene, unless the minute has a goal: only a goal, a penalty, a
         // red card, VAR and a real chance (a big save or miss) play in full. A match made before keeps its scenes (no key).
