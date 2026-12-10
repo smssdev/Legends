@@ -4,7 +4,11 @@
 import type { Tier } from '../match/perf'
 
 export type Screen = 'loading' | 'win' | 'loss' | 'draw' | 'landing' | 'trophy'
-export const SCREENS: Partial<Record<Screen, readonly [number, number]>> = {}
+export const SCREENS: Partial<Record<Screen, readonly [number, number]>> = {
+  win: [663, 370],
+  loss: [663, 370],
+  draw: [663, 369],
+}
 
 /** A painted screen's file, null where not painted, and none on the weak tier (it keeps today's look). */
 export function screenSrc(name: Screen | null | undefined, t: Tier = 'high', painted = SCREENS): string | null {
