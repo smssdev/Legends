@@ -167,7 +167,8 @@ import { theme } from '../../lib/theme'
 import { ICON, SCENES, crest, esc, setKits, setLight, setRain, setRich, setSmooth } from './art'
 import type { Kit, Scene, Side } from './kit'
 import { noteFrame, smooth, tier } from '../perf'
-import { backdropFor, setBackdrop } from './paint'
+import { backdropFor, loadMoment, momentFor, momentReady, setBackdrop } from './paint'
+import { panel } from './clips/panel'
 import { SCENE_TIME } from './timing'
 import { planMinute } from './plan'
 // [Sprint 57 B2] The minute's story is the server's (tick.story); told() writes it for this screen.
@@ -348,6 +349,14 @@ const blank = (): Scene => ({
   update: () => {},
 })
 const build = (s: Story) => (props.scene3d ? blank() : SCENES[s.scene!]({ ...s.data, side: s.side }))
+// [Sprint 84 P2] A cutaway: its painted moment when one is painted and decoded, the drawn cutaway otherwise (same name,
+// same length: the director and the timeline do not change).
+const paintedOf = (c: Cut, s: Story, tick: Tick) => momentFor(c, s, Number(props.seed) || 0, tick.tick, tier.value)
+const buildCut = (c: Cut, s: Story, tick: Tick): Scene => {
+  if (props.scene3d) return blank()
+  const m = paintedOf(c, s, tick)
+  return m && momentReady(m.src) ? panel(m, (c.data.side ?? s.side ?? 'home') as Side, c.dur) : SCENES[c.name](c.data as never)
+}
 // startAt (live): when the minute starts on performance.now(). The scene follows that clock
 // instead of counting frames, so two screens stay on the same instant even if one is slow.
 function play(tick: Tick, startAt: number | null = null) {
@@ -376,6 +385,11 @@ function play(tick: Tick, startAt: number | null = null) {
     tick,
   }
   plan = p
+  // [Sprint 84 P2] The minute's painted moments start loading while its own scene plays.
+  for (const c of cuts) {
+    const m = paintedOf(c, s, tick)
+    if (m) void loadMoment(m.src)
+  }
   mom.value = Math.max(15, Math.min(85, 50 + (tick.danger ?? 0) * 7))
   cur.value = s
   revealed.value = !s.pre
@@ -403,8 +417,11 @@ function play(tick: Tick, startAt: number | null = null) {
     idle(
       () => {
         if (plan !== p || p.built[i]) return
+        // [Sprint 84] A painted moment still loading is built when its turn comes (painted if it is ready by then).
+        const m = paintedOf(c, p.s, p.tick)
+        if (m && !momentReady(m.src)) return
         try {
-          p.built[i] = props.scene3d ? blank() : SCENES[c.name](c.data as never)
+          p.built[i] = buildCut(c, p.s, p.tick)
           p.built[i].update(0)
           stash(p.built[i].svg)
         } catch (e) {
@@ -599,7 +616,7 @@ function step(now: number) {
       fire('cut' + n, () => {
         party.value = null
         try {
-          cutScene = p.built[n] ?? (props.scene3d ? blank() : SCENES[c.name](c.data as never))
+          cutScene = p.built[n] ?? buildCut(c, p.s, p.tick)
           cutScene.update(0)
           showSvg(cutScene.svg)
           sceneOn.value = true

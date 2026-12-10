@@ -6,7 +6,11 @@ code's boards, lines and goal on its grass.
     python3 tools/art/stage.py SOURCE NAME
     python3 tools/art/stage.py SHEET '{}' --grid 2x3 --names night,night-rain,dusk,dusk-rain,day,day-rain
 
-Writes public/sim/stage/NAME.webp and prints `NAME: [width, height, horizon]` for paint.ts. With --grid the sheet is
+Writes public/sim/stage/NAME.webp and prints `NAME: [width, height, horizon]` for paint.ts.
+[Sprint 84] --plain for the painted moments: no horizon, `NAME: [width, height]` for MOMENTS, and --out public/sim/moments:
+    python3 tools/art/stage.py SHEET '{}' --plain --out public/sim/moments --grid 2x2 --names M01a,M02a,M03a,M04a
+
+With --grid the sheet is
 cut into equal cells, and the magenta (#FF00FF) separators between them are trimmed off each cell's edges.
 """
 import argparse
@@ -50,11 +54,11 @@ def horizon(img: Image.Image) -> int:
     raise SystemExit('no grass found: is it a stadium with grass at the bottom?')
 
 
-def save(img: Image.Image, name: str, quality: int, out: str = OUT):
+def save(img: Image.Image, name: str, quality: int, out: str = OUT, plain: bool = False):
     os.makedirs(out, exist_ok=True)
     img = img.convert('RGB')
     img.save(os.path.join(out, f'{name}.webp'), 'WEBP', quality=quality, method=6)
-    print(f"  '{name}': [{img.width}, {img.height}, {horizon(img)}],")
+    print(f"  {name}: [{img.width}, {img.height}]," if plain else f"  '{name}': [{img.width}, {img.height}, {horizon(img)}],")
 
 
 if __name__ == '__main__':
@@ -64,11 +68,12 @@ if __name__ == '__main__':
     p.add_argument('--grid', help='COLSxROWS')
     p.add_argument('--names', help='comma-separated, one per cell (left to right, top to bottom)')
     p.add_argument('--quality', type=int, default=80)
+    p.add_argument('--plain', action='store_true', help='a painted moment: no horizon')
     p.add_argument('--out', default=OUT, help='the folder (public/sim/stage by default)')
     o = p.parse_args()
     src = Image.open(o.src)
     if not o.grid:
-        save(trim_magenta(src), o.name, o.quality, o.out)
+        save(trim_magenta(src), o.name, o.quality, o.out, o.plain)
     else:
         cols, rows = (int(v) for v in o.grid.split('x'))
         names = o.names.split(',')
@@ -77,4 +82,4 @@ if __name__ == '__main__':
         for i, n in enumerate(names):
             c, r = i % cols, i // cols
             cell = src.crop((round(c * cw), round(r * ch), round((c + 1) * cw), round((r + 1) * ch)))
-            save(trim_magenta(cell), o.name.format(n), o.quality, o.out)
+            save(trim_magenta(cell), o.name.format(n), o.quality, o.out, o.plain)
