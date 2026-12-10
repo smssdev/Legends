@@ -255,6 +255,72 @@ export class MatchSound {
     }
   }
 
+  // [Sprint 89 E5] The last ten minutes of a close match: a slow heartbeat under the crowd, until the tension ends.
+  private beat: ReturnType<typeof setInterval> | null = null
+  tension(on: boolean) {
+    if (on === !!this.beat) return
+    if (this.beat) clearInterval(this.beat)
+    this.beat = null
+    if (on && this.ctx) this.beat = setInterval(() => !this.muted && this.thump(0.22), 1050)
+  }
+
+  /** One soft beat of the tension's heart. */
+  private thump(level: number) {
+    if (!this.ctx || !this.master) return
+    const t = this.ctx.currentTime
+    for (const [d, g] of [
+      [0, level],
+      [0.2, level * 0.7],
+    ]) {
+      const osc = this.ctx.createOscillator()
+      const gain = this.ctx.createGain()
+      osc.frequency.setValueAtTime(62, t + d)
+      osc.frequency.exponentialRampToValueAtTime(38, t + d + 0.16)
+      gain.gain.setValueAtTime(g, t + d)
+      gain.gain.exponentialRampToValueAtTime(0.001, t + d + 0.2)
+      osc.connect(gain).connect(this.master)
+      osc.start(t + d)
+      osc.stop(t + d + 0.25)
+    }
+  }
+
+  /** [Sprint 89 E5] The stands rise as a move breaks towards goal: the crowd swells over a second and a half. */
+  swell(seconds = 1.5) {
+    if (!this.crowd || !this.ctx) return
+    const t = this.ctx.currentTime
+    this.holdUntil = t + seconds + 0.4
+    this.crowd.gain.cancelScheduledValues(t)
+    this.crowd.gain.setValueAtTime(this.crowd.gain.value, t)
+    this.crowd.gain.linearRampToValueAtTime(0.62, t + seconds)
+    this.crowd.gain.setTargetAtTime(0.3, t + seconds, 0.5)
+  }
+
+  /** [Sprint 89 E5] The whole stadium's «ooh» when it is stopped at the last moment: a voice of noise rising, then falling. */
+  gasp() {
+    if (!this.ctx || !this.master) return
+    const ctx = this.ctx,
+      t = ctx.currentTime,
+      len = 1.3
+    const buf = ctx.createBuffer(1, Math.floor(ctx.sampleRate * len), ctx.sampleRate),
+      d = buf.getChannelData(0)
+    for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1
+    const src = ctx.createBufferSource(),
+      band = ctx.createBiquadFilter(),
+      gain = ctx.createGain()
+    src.buffer = buf
+    band.type = 'bandpass'
+    band.Q.value = 3
+    band.frequency.setValueAtTime(380, t)
+    band.frequency.linearRampToValueAtTime(820, t + 0.35)
+    band.frequency.linearRampToValueAtTime(420, t + len)
+    gain.gain.setValueAtTime(0.001, t)
+    gain.gain.linearRampToValueAtTime(0.5, t + 0.25)
+    gain.gain.exponentialRampToValueAtTime(0.001, t + len)
+    src.connect(band).connect(gain).connect(this.master)
+    src.start(t)
+    src.stop(t + len)
+  }
+
   /** The ball hits the post: a short metallic ring. */
   post() {
     if (!this.ctx || !this.master) return
@@ -287,6 +353,7 @@ export class MatchSound {
   }
 
   stop() {
+    this.tension(false)
     this.stopLevel?.()
     this.stopLevel = null
     this.ctx?.close()

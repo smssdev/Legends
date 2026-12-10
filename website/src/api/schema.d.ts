@@ -17412,7 +17412,7 @@ export interface components {
         };
         /** @description [Sprint 57 B2] What the minute becomes on the match feed, decided on the server (App\Simulator\MomentStory, told from the minute as the screen asking may see it): the scene and who is in it, the cards, the commentator's lines and the bubble. Texts are keys of the game's dictionary or parts (StoryText) the screen writes in its language with its names switch; the commentator's lines are places in voice.json (its words never travel). */
         MomentStory: {
-            /** @description The scene to play (goal, save, penalty, freekick, card, foul, miss, blocked, clearance, var, offside, trap, corner, sub, injury, coach, rant, whistle, slip, board), or none */
+            /** @description The scene to play (goal, save, penalty, freekick, card, foul, miss, blocked, clearance, var, offside, trap, corner, sub, injury, coach, rant, whistle, slip, board, and since Sprint 89 raid: a dangerous attack stopped before its shot, data how clear, keeper, tackle or intercept, and counter), or none */
             scene: string | null;
             /** @enum {string} */
             side: "home" | "away";
@@ -17459,6 +17459,8 @@ export interface components {
             bubble_en: components["schemas"]["StoryText"];
             goal: boolean;
             minute: string;
+            /** @description [Sprint 89 E4] The last ten minutes of a match within a goal (the moment's tense): every screen tightens */
+            tense?: boolean;
         };
         /** @description [Sprint 57 B2] A text of the story: a string is a key to translate; {p} a player's name by id, {c} a club by side, {r} as it is, {t, v} a key with its parts {v0}…, {j, by} parts joined, {say: {m, s, lang?, i}, vars} a line of voice.json with its names. */
         StoryText: string | {
@@ -18102,7 +18104,11 @@ export interface components {
             ms: number;
             /** @description Only its card */
             brief?: boolean;
-            /** @description How a card or a foul is told [Sprint 42] */
+            /** @description [Sprint 89 E1] A small chance played as a short scene (matches made since) */
+            short?: boolean;
+            /** @description [Sprint 89 E4] The last ten minutes of a match within a goal (matches made since) */
+            tense?: boolean;
+            /** @description How a card or a foul is told [Sprint 42], and raid for a dangerous attack [Sprint 89 E2] */
             drama?: string | null;
             /** @description Why VAR ruled the goal out: offside or foul */
             var?: string | null;

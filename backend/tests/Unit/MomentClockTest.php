@@ -71,7 +71,7 @@ class MomentClockTest extends TestCase
     /** [X41] The broadcast as on TV: a small chance is only its card, a big moment its real length. */
     public function test_the_broadcast_gives_the_big_moments_their_length_and_the_small_ones_a_card(): void
     {
-        $match = $this->match + ['minute_ms' => 3333, 'extra_minute_ms' => 2000, 'shootout_ms' => 30000, 'broadcast_ms' => config('game.match.broadcast_ms')];
+        $match = $this->match + ['minute_ms' => 3333, 'extra_minute_ms' => 2000, 'shootout_ms' => 30000, 'broadcast_ms' => self::before()];
         $shot = fn (string $result, string $quality) => [['type' => 'attack', 'team' => 'home', 'result' => $result, 'quality' => $quality]];
         $this->assertSame(['kind' => 'goal', 'ms' => 20000], MomentClock::moment([['type' => 'goal', 'team' => 'home', 'kind' => 'open']], $match));
         $this->assertSame(['kind' => 'miss', 'ms' => (int) config('game.match.broadcast_ms.miss')], MomentClock::moment($shot('missed', 'big'), $match));
@@ -90,7 +90,7 @@ class MomentClockTest extends TestCase
     public function test_the_highlights_broadcast_plays_only_the_big_moments(): void
     {
         $match = $this->match + ['minute_ms' => 3333, 'extra_minute_ms' => 2000, 'shootout_ms' => 30000,
-            'broadcast_ms' => config('game.match.broadcast_ms'), 'broadcast_brief' => config('game.match.broadcast_brief')];
+            'broadcast_ms' => self::before(), 'broadcast_brief' => config('game.match.broadcast_brief')];
         foreach ([[['type' => 'corner', 'team' => 'home', 'taker' => 1]], [['type' => 'free_kick', 'team' => 'home', 'taker' => 1, 'keeper' => 2]]] as $events) {
             $this->assertTrue(MomentClock::moment($events, $match)['brief'] ?? false, json_encode($events));
         }
@@ -129,8 +129,9 @@ class MomentClockTest extends TestCase
             $halves += 2;
         }
         $half = intdiv($ms, $halves);
-        $this->assertGreaterThan(90000, $half);
-        $this->assertLessThan(150000, $half);
+        // [Sprint 89] The owner's (2026-12-10): more scenes whatever the length; a half about three and a half minutes.
+        $this->assertGreaterThan(150000, $half);
+        $this->assertLessThan(260000, $half);
     }
 
     /** [Sprint 42 A1] How a card is told (its drama) comes from its players, the same every time, with every telling used. */
@@ -175,7 +176,7 @@ class MomentClockTest extends TestCase
     public function test_the_gags_come_from_the_events(): void
     {
         $match = $this->match + ['minute_ms' => 3333, 'extra_minute_ms' => 2000, 'shootout_ms' => 30000,
-            'broadcast_ms' => config('game.match.broadcast_ms'), 'broadcast_brief' => config('game.match.broadcast_brief')];
+            'broadcast_ms' => self::before(), 'broadcast_brief' => config('game.match.broadcast_brief')];
         $atk = fn (string $result, string $quality, int $p) => ['type' => 'attack', 'team' => 'home', 'result' => $result, 'quality' => $quality, 'shooter' => $p, 'carrier' => $p + 1, 'receiver' => $p, 'defender' => $p + 50, 'lane' => 'center'];
         $goal = fn (string $quality, int $p, ?int $assist) => [$atk('goal', $quality, $p), ['type' => 'goal', 'team' => 'home', 'kind' => 'open', 'scorer' => $p, 'assist' => $assist]];
         $dramas = fn (callable $events) => array_values(array_unique(array_filter(array_map(fn ($p) => MomentClock::moment($events($p), $match)['drama'] ?? null, range(1, 80)))));
@@ -238,5 +239,59 @@ class MomentClockTest extends TestCase
         $this->assertSame('var_foul', $voice['line']);
         $moods = Mood::forTick([$attack('offside', null, $r)], ['home' => 0, 'away' => 0], 30);
         $this->assertSame(['home' => 'angry', 'away' => 'joy'], $moods);
+    }
+
+    /** [Sprint 89] A match made before Sprint 89 (its config_snapshot without the new lengths) plays as it did. */
+    private static function before(): array
+    {
+        return array_diff_key(config('game.match.broadcast_ms'), ['raid' => 1, 'short' => 1]);
+    }
+
+    /** [Sprint 89 E1] In a new match the small chances are short scenes of their own length, never only a card. */
+    public function test_the_small_chances_are_short_scenes_in_a_new_match(): void
+    {
+        $match = $this->match + ['minute_ms' => 3333, 'extra_minute_ms' => 2000, 'shootout_ms' => 30000,
+            'broadcast_ms' => config('game.match.broadcast_ms'), 'broadcast_brief' => config('game.match.broadcast_brief')];
+        $short = config('game.match.broadcast_ms.short');
+        $shot = fn (string $result, string $quality) => [['type' => 'attack', 'team' => 'home', 'result' => $result, 'quality' => $quality, 'shooter' => 9, 'carrier' => 9, 'lane' => 'left']];
+        $this->assertSame(['kind' => 'miss', 'ms' => $short['miss'], 'short' => true], MomentClock::moment($shot('missed', 'long'), $match));
+        $this->assertSame(['kind' => 'save', 'ms' => $short['save'], 'short' => true], MomentClock::moment($shot('saved', 'normal'), $match));
+        $this->assertSame(['kind' => 'free_kick', 'ms' => $short['free_kick'], 'short' => true], MomentClock::moment([['type' => 'free_kick', 'team' => 'home', 'taker' => 1]], $match));
+        $this->assertSame(['kind' => 'corner', 'ms' => $short['corner'], 'short' => true], MomentClock::moment([['type' => 'corner', 'team' => 'home', 'taker' => 1]], $match));
+        // The coach's instructions and the added time stay a card; a big chance keeps its full length.
+        $this->assertTrue(MomentClock::moment([['type' => 'stoppage', 'team' => null, 'added' => 3]], $match)['brief'] ?? false);
+        $this->assertSame((int) config('game.match.broadcast_ms.save'), MomentClock::moment($shot('saved', 'big'), $match)['ms']);
+    }
+
+    /** [Sprint 89 E2] A dangerous attack stopped before its shot is its own scene in a new match, by its players. */
+    public function test_a_dangerous_attack_is_a_raid_in_a_new_match(): void
+    {
+        $new = config('game.match');
+        $old = ['broadcast_ms' => self::before()] + $new;
+        $atk = fn (string $result, array $phases, int $p, bool $counter = false) => [['type' => 'attack', 'team' => 'away', 'result' => $result, 'counter' => $counter,
+            'phases' => array_map(fn ($n) => ['n' => $n, 'ok' => true, 'p' => 5000], $phases), 'carrier' => $p, 'receiver' => $p + 1, 'defender' => $p + 40, 'lane' => 'right']];
+        $raid = ['kind' => 'attack', 'ms' => (int) $new['broadcast_ms']['raid'], 'drama' => 'raid'];
+        $this->assertSame($raid, MomentClock::moment($atk('cleared', ['build', 'progress', 'create'], 3), $new));
+        $this->assertSame($raid, MomentClock::moment($atk('lost', ['build', 'progress'], 3, true), $new), 'a counter lost on the edge of the box');
+        $lost = array_filter(range(1, 40), fn ($p) => (MomentClock::moment($atk('lost', ['build', 'progress'], $p), $new)['drama'] ?? null) === 'raid');
+        $this->assertGreaterThan(8, count($lost));
+        $this->assertLessThan(32, count($lost));
+        $this->assertArrayNotHasKey('drama', MomentClock::moment($atk('lost', ['build'], 3), $new), 'lost in its own half: no scene');
+        // A match made before: the attack runs by as it did.
+        $this->assertSame(['kind' => 'attack', 'ms' => (int) $new['broadcast_ms']['attack']], MomentClock::moment($atk('cleared', ['build', 'progress', 'create'], 3), $old));
+    }
+
+    /** [Sprint 89 E4] The last ten minutes of a match within a goal are tense, in a new match only. */
+    public function test_the_last_minutes_of_a_close_match_are_tense(): void
+    {
+        $new = config('game.match');
+        $old = ['broadcast_ms' => self::before()] + $new;
+        $at = fn ($minute, $home, $away) => MomentClock::at(['minute' => [$minute, 0], 'score' => ['home' => $home, 'away' => $away]]);
+        $this->assertTrue(MomentClock::moment([], $new, 2, 1, $at(80, 1, 1))['tense'] ?? false);
+        $this->assertTrue(MomentClock::moment([], $new, 2, 1, $at(90, 0, 1))['tense'] ?? false);
+        $this->assertTrue(MomentClock::moment([], $new, 3, 1, $at(105, 2, 2))['tense'] ?? false);
+        $this->assertArrayNotHasKey('tense', MomentClock::moment([], $new, 2, 1, $at(79, 1, 1)));
+        $this->assertArrayNotHasKey('tense', MomentClock::moment([], $new, 2, 1, $at(88, 3, 1)));
+        $this->assertArrayNotHasKey('tense', MomentClock::moment([], $old, 2, 1, $at(88, 1, 1)));
     }
 }

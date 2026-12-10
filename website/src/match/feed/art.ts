@@ -23,6 +23,7 @@ import { meltdown } from './clips/meltdown'
 import { miss } from './clips/miss'
 import { offside } from './clips/offside'
 import { penalty } from './clips/penalty'
+import { raid } from './clips/raid'
 import { rant } from './clips/rant'
 import { save } from './clips/save'
 import { slip } from './clips/slip'
@@ -58,6 +59,7 @@ export const SCENES: Record<string, (e: SceneData) => Scene> = {
   trap,
   rant,
   slip,
+  raid,
   meltdown,
   coach,
   whistle,
@@ -93,6 +95,7 @@ const WORDS: Record<string, string[]> = {
   clearance: ['SAVED!', 'PHEW!'],
   trap: ['STEP UP!', 'CAUGHT!'],
   slip: ['SPLASH!', 'OOPS!'],
+  raid: ['DANGER!', 'GO GO GO!', 'BREAK!'],
   rant: ['LISTEN!'],
   meltdown: ['ARGH!'],
   crowd: ['YEAH!', 'OLE!'],

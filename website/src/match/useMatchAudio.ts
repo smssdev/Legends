@@ -53,6 +53,9 @@ export function useMatchAudio() {
     else if (name === 'groan' || name === 'murmur') sound.groan()
     else if (name === 'heart') sound.heart()
     else if (name === 'post') sound.post()
+    // [Sprint 89 E5] The stands rising as a move breaks, and their «ooh» when it is stopped.
+    else if (name === 'swell') sound.swell()
+    else if (name === 'gasp') sound.gasp()
   }
 
   function dispose() {

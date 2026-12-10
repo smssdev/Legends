@@ -95,7 +95,8 @@ export interface Tick {
   rejected?: { action: any; reason: string }[]
   finished: boolean
   frames: Frame[]
-  moment?: { kind: string; ms: number }
+  // [Sprint 89] short: a small chance as a short scene; tense: the last ten minutes of a close match; drama: how it is told.
+  moment?: { kind: string; ms: number; short?: boolean; tense?: boolean; drama?: string | null }
   /** [Sprint 57 B2] The minute's story, told by the server (App\Simulator\MomentStory). */
   story?: ServerStory
   /** [X42] Play stops after this minute: the coach's window. */
